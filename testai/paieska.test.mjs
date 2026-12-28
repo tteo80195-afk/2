@@ -81,3 +81,8 @@ test('Kaip rašo išsigandęs žmogus: „nebe…“, „man bloga“, „užuod
   for (const q of ['nebėra vandens', 'nebėra elektros', 'nebėra duonos']) assert.ok(!pirmi(q).includes('sunku') && !pirmi(q).includes('insultas'), q);
   assert.ok(!pirmi('bloga nuotaika').includes('krutine')); assert.ok(!pirmi('įkando voras').includes('gyvate'));
 });
+test('Mama ir statybininkas: dūsta vaikas – ir užspringimas; dulkės akyje – ne alergija; alga ir atleidimas', () => {
+  for (const q of ['dūsta vaikas', 'vaikas dūsta']) for (const id of ['vaikas', 'uzspringo', 'kudikis']) assert.ok(pirmi(q).includes(id), `${q}: ${id}`);
+  assert.ok(!pirmi('dulkės akyse').includes('alergija')); assert.equal(pirmi('tinsta akys')[0], 'alergija'); assert.ok(!pirmi('užpylė žemėm').includes('vanduo'));
+  for (const q of ['neišmokėjo algos', 'atleido iš darbo', 'šefas nemoka']) assert.equal(pirmi(q)[0], 'teises-2', q);
+});

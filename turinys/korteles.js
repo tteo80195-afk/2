@@ -169,7 +169,7 @@ export const korteles = [
 {
   id: 'luzis', v: 'Lūžo ar išniro', sritis: 'pagalba', gr: 'zmogus', skambink: true, ik: 'luzis',
   z: [
-    { d: 'Nejudink ir netiesink.', t: 'Prilaikyk taip, kaip skauda mažiausiai. Ranką paremk rankšluosčiu kaip kilpa.', pies: 'paremk' },
+    { d: 'Nejudink ir netiesink.', t: 'Skauda koją, dubenį ar nugarą – nesikelk. Prilaikyk taip, kaip skauda mažiausiai. Ranką paremk rankšluosčiu kaip kilpa.', pies: 'paremk' },
     { d: 'Kyšo kaulas, daug kraujo, nejaučia pirštų? 112.', t: 'Kraujuoja? Spausk aplink kaulą, ne jį. Kreiva koja – irgi 112.', pies: 'luzis112' },
     { d: 'Nuimk žiedus ir laikrodį.', t: 'Tins, ir paskui nebenusiims.', pies: 'ziedas' },
     { d: 'Neduok valgyti ir gerti.', t: 'Gali reikėti operacijos. Į ligoninę veža kas nors kitas.', pies: 'nevalgyk' },

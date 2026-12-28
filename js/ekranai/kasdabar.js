@@ -27,6 +27,10 @@ export function kasDabar() {
     h('div', { class: 'dvi', style: 'margin-top:22px' }, manoSantrauka(), seimosNuoroda(), h('a', { class: 'kort mano-tuscia', href: '#/spauda' }, h('span', h('b', 'Atsispausdink viską'), h('br'), h('span', { class: 'maza blankus' }, 'Visos kortelės popieriuje, ant šaldytuvo. Kai telefonas išsikrovęs.')), pikt('pirmyn')))])) };
 }
 
+// Telefonas perkrovė puslapį vidury krizės: grįžtam į tą patį žingsnį. Tik iškart po perkrovimo ir tik nejautrioms kortelėms.
+const VIETA = 'atrama.krize'; let kaTikIkrauta = true;
+const vieta = { imk(id) { try { const x = JSON.parse(sessionStorage[VIETA]); return x.id === id && Date.now() - x.kada < 18e5 ? x : null; } catch { return null; } }, dek(x) { try { sessionStorage[VIETA] = JSON.stringify(x); } catch { /* nebūtina */ } }, trink() { try { sessionStorage.removeItem(VIETA); } catch { /* nebūtina */ } } };
+
 /** „vaikas“ arba iškart šaka: „vaikas.ikimetu“. */
 export function krizesKortele(adr) {
   const [id, sk0] = String(adr).split('.'), k = kortelePagal(id);
@@ -34,7 +38,9 @@ export function krizesKortele(adr) {
   // Kortelė su šakomis (oro pavojus): kelias – ką žmogus jau pasirinko.
   const kelias = [k.sakos?.v.find((x) => x.id === sk0)].filter(Boolean), nuo = /^\d$/.test(sk0 ?? '') ? Number(sk0) : 0; // „nekvepuoja.2“ – iškart prie paspaudimų
   const saka = () => kelias.at(-1) ?? k, nes = () => kelias.findLast((x) => x.ne)?.ne ?? k.ne;
-  let i = k.z[nuo] ? nuo : 0, visi = false, rit = null; const valymai = [], pabaigai = [];
+  const jautri = k.slapta || k.rimta, buvo = kaTikIkrauta && !jautri ? vieta.imk(id) : null; kaTikIkrauta = false;
+  if (buvo?.kelias?.length) { kelias.length = 0; for (const x of buvo.kelias) { const s = (kelias.at(-1) ?? k).sakos?.v.find((y) => y.id === x || y.v === x); if (!s) break; kelias.push(s); } }
+  let i = saka().z?.[buvo?.i ?? -1] ? buvo.i : k.z[nuo] ? nuo : 0, visi = false, rit = null; const valymai = [], pabaigai = [];
   // Ritmas vienas visai kortelei: perėjus į kitą žingsnį neišsijungia.
   const ritmo = (z) => { const r = [z, ...(saka().z ?? k.z)].find((x) => x?.ritmas); if (!r) return null; rit ??= ritmas(pabaigai, r.ritmas); return z?.ritmas || rit.classList.contains('eina') ? rit : null; };
   // Slapta kortelė: adreso juostoje ir naršyklės istorijoje lieka tik „Kas dabar?“, tad „atgal“ jos nebeatidaro.
@@ -82,6 +88,7 @@ export function krizesKortele(adr) {
   };
   const pies = () => {
     isvalyk();
+    if (!jautri) vieta.dek({ id, kelias: kelias.map((x) => x.id ?? x.v), i, kada: Date.now() });
     const s = saka(), Z = s.z, z = Z?.[i], pask = i === (Z?.length ?? 0) - 1;
     const linija = k.linija && h('a', { class: 'sal linija', href: `tel:${k.linija.nr}` }, pikt('telefonas', 24), k.linija.v);
     const atgal = () => { if (i > 0) i--; else kelias.pop(); pies(); };
@@ -105,7 +112,7 @@ export function krizesKortele(adr) {
     talpink(); skaityk();
   };
   pies();
-  return { el, pavadinimas: k.slapta ? 'Kas dabar?' : k.v, pilnas: true, baik: () => { isvalyk(); pabaigai.forEach((f) => f()); removeEventListener('resize', talpink); removeEventListener('popstate', atgalN); document.removeEventListener('visibilitychange', matom); uzraktas?.release?.().catch?.(() => {}); } };
+  return { el, pavadinimas: k.slapta ? 'Kas dabar?' : k.v, pilnas: true, baik: () => { vieta.trink(); isvalyk(); pabaigai.forEach((f) => f()); removeEventListener('resize', talpink); removeEventListener('popstate', atgalN); document.removeEventListener('visibilitychange', matom); uzraktas?.release?.().catch?.(() => {}); } };
 }
 
 /** Klausimas su dideliais mygtukais: spalva arba vieta. Spalva niekada nėra vienintelis ženklas – šalia visada žodis. */

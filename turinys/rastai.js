@@ -11,14 +11,14 @@ const vieta = [
 const SKUNDAS = '{vieta} {nuoKada} yra problema: {kas}. Nuotrauka pridedama.\nPrašau {prasau} ir raštu atsakyti, kada tai bus padaryta. Taip pat prašau atsiųsti šio rašto registracijos numerį.\n{vardas}, {kontaktas}';
 
 export const rastai = [
-  { id: 'alga', sritis: 'teises', pamoka: 'teises-2', v: 'Vėluoja alga', apie: 'Suma, data ir kas bus toliau', zodziai: 'atlyginimas nemoka negavau nesumokėjo skola darbdavys šefas viršininkas darbo užmokestis',
+  { id: 'alga', sritis: 'teises', pamoka: 'teises-2', v: 'Vėluoja alga', apie: 'Suma, data ir kas bus toliau', zodziai: 'algos atlyginimas neišmokėjo nemoka negavau nesumokėjo skola darbdavys šefas viršininkas darbo užmokestis',
     laukai: [{ k: 'menuo', v: 'Už kurį mėnesį', pvz: 'lapkritį', tuscia: 'mėnesį', menesiai: true }, { k: 'suma', v: 'Kiek nesumokėta, €', pvz: '1250', tuscia: 'sumą', skaicius: true }, { k: 'data', v: 'Iki kada sumokėti', tuscia: 'datą', data: { darbo: 5 } }, vardas],
     t: 'Laba diena,\nuž {menuo} man dar nesumokėta {suma} € darbo užmokesčio. Prašau sumokėti iki {data} ir raštu nurodyti, kodėl vėluojama.\nJei iki tos dienos pinigų negausiu, kreipsiuosi į darbo ginčų komisiją.\n{vardas}',
     pat: 'Komisijai turi 3 mėnesius nuo tada, kai sužinojai. Sekmadienį nuotaika gera, trečiadienį terminas prabėgęs. Įsidėk į kalendorių.', s: ['DK'] },
-  { id: 'noru', sritis: 'teises', pamoka: 'teises-2', v: 'Siūlo išeiti „savo noru“', apie: 'Nepasirašai, bet duris palieki praviras', zodziai: 'atleidimas atleidžia verčia prašymas sutartis', seima: 'noru', kitas: ['pasirase', 'Jau pasirašiau'],
+  { id: 'noru', sritis: 'teises', pamoka: 'teises-2', v: 'Siūlo išeiti „savo noru“', apie: 'Nepasirašai, bet duris palieki praviras', zodziai: 'atleidžia verčia prašymas sutartis', seima: 'noru', kitas: ['pasirase', 'Jau pasirašiau'],
     laukai: [{ k: 'data', v: 'Kada siūlė pasirašyti', tuscia: 'datą', data: {} }, vardas],
     t: 'Laba diena,\n{data} man pasiūlėte pasirašyti prašymą išeiti iš darbo savo noru. Tokio prašymo rašyti neketinu.\nJei norite nutraukti sutartį, prašau pateikti pasiūlymą raštu: nuo kada ir kokiomis sąlygomis. Atsakysiu per 5 darbo dienas.\n{vardas}', s: ['DK'] },
-  { id: 'pasirase', sritis: 'teises', pamoka: 'teises-2', v: 'Jau pasirašiau „savo noru“', apie: 'Atšaukti dar galima, bet greitai', zodziai: 'atšaukti prašymas atleidimas', seima: 'noru', kitas: ['noru', 'Dar nepasirašiau'],
+  { id: 'pasirase', sritis: 'teises', pamoka: 'teises-2', v: 'Jau pasirašiau „savo noru“', apie: 'Atšaukti dar galima, bet greitai', zodziai: 'atšaukti prašymas', seima: 'noru', kitas: ['noru', 'Dar nepasirašiau'],
     laukai: [{ k: 'padaviau', v: 'Kada padavei prašymą', tuscia: 'datą', data: {} }, vardas],
     t: 'Laba diena,\natšaukiu {padaviau} pateiktą prašymą nutraukti darbo sutartį. Toliau dirbu kaip iki šiol.\n{vardas}',
     terminas: { nuo: 'padaviau', darbo: 3, spek: (d) => `Atšaukti spėji iki ${d}`, praejo: 'Trys darbo dienos jau praėjo. Šis raštas greičiausiai nebepadės. Paskambink teisininkui dar šiandien.' },

@@ -50,6 +50,11 @@ const darbai = [
     const q = await naujas(B({ nustatymai: { variantai: 'visada' }, baigtos: { 'pagalba-1': { kada: Date.now() - 2 * D, kartai: 1 } }, korteles: { 'pagalba-1.1': { S: 1, D: 5, paskut: Date.now() - 3 * D, kitas: Date.now() - D, kartai: 1, klaidos: 0 } } })); await q.goto(`${url}#/`); await q.getByRole('link', { name: 'Pradėti nuo pamokos' }).waitFor();
     await q.goto(`${url}#/kartojimas`); await q.getByRole('button', { name: 'Nežinau' }).click(); await q.locator('.ats').waitFor(); assert.equal(await q.evaluate(() => JSON.parse(localStorage['atrama.v1']).korteles['pagalba-1.1'].klaidos), 1); await q.locator('.grot-a .pag').click(); await q.getByText('Dar kartą tas pats').waitFor(); gerai('be testo – be išgalvoto rezultato; „Nežinau“ kartojime');
   },
+  async () => { // telefonas perkrovė puslapį vidury krizės
+    const p = await naujas(B()), zyma = () => p.locator('.krk-t .zyma').innerText(); await p.goto(`${url}#/dabar/vaikas`); await p.getByRole('button', { name: /Vyresnis nei metai/ }).click(); await p.locator('.krk-a .du .pag').click(); await p.waitForTimeout(450); await p.locator('.krk-a .du .pag').click(); const k = await zyma(); assert.match(k, /3 iš/);
+    await p.reload(); await p.locator('.krk-t .zyma').waitFor(); assert.equal(await zyma(), k); await p.goto(`${url}#/dabar`); await p.locator('.paieska').waitFor(); await p.goto(`${url}#/dabar/vaikas`); await p.getByRole('button', { name: /Vyresnis nei metai/ }).waitFor();
+    await p.goto(`${url}#/dabar/sunku`); await p.waitForTimeout(200); assert.equal(await p.evaluate(() => sessionStorage['atrama.krize'] ?? null), null, 'jautri kortelė pėdsako nepalieka'); gerai('perkrovus krizės kortelė tęsiasi nuo to paties žingsnio, atidarius iš naujo – nuo pradžios');
+  },
 ];
 try { await Promise.all(darbai.map((f) => f().catch((e) => { blogai++; console.log(`KLAIDA: ${e.message.slice(0, 500)}\n${e.stack.split('\n').find((x) => x.includes('klaidos.mjs')) ?? ''}`); }))); } finally { await nar.close(); srv.closeAllConnections(); srv.close(); }
 assert.equal(blogai, 0);
