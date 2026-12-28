@@ -51,3 +51,14 @@ test('antra partija: 15 užklausų randa savo kortelę, 15 be kortelės – neap
   for (const q of ['skauda dantį', 'užstrigo lifte', 'karščiuoja vaikas', 'pamečiau raktus', 'pilvo skausmas', 'žemės drebėjimas']) { const r = ieskok(ind, q); assert.ok(!r.tikros, `${q}: ${pirmi(q)}`); assert.equal(trumpai(q), undefined, q); }
   for (const x of TRUMPAI) for (const s of x.s) assert.ok(SALTINIAI[s], s);
 });
+test('kai blogiausia: „Nebenori gyventi“ randama iš įprastų frazių, o kasdieniai žodžiai jos nerodo', () => {
+  const TAIP = ['noriu numirti', 'noriu mirt', 'geriau manęs nebūtų', 'geriau būčiau negimusi', 'nebenoriu nieko', 'nenoriu gyventi', 'nebenoriu gyvent', 'nusižudyti', 'nusizudysiu', 'savižudybė', 'pasikarti', 'pjaustausi', 'pjaustau sau rankas', 'žaloju save', 'žalojuosi', 'noriu susižaloti', 'nebegaliu', 'nebegaliu daugiau', 'nebematau prasmės', 'viskas beprasmiška', 'noriu išnykti', 'niekam manęs nereikia', 'visiems be manęs būtų geriau', 'pavargau gyventi', 'noriu užmigti ir nepabusti', 'draugas nori nusižudyti', 'persipjauti venas', 'nekenčiu savęs', 'nebeištveriu', 'gyvenimas neturi prasmės', 'noriu viską baigti', 'galvoju apie mirtį', 'nušokti nuo tilto', 'kam gyventi', 'NORIU MIRTI!!!'];
+  for (const q of TAIP) for (const x of [q, q.normalize('NFD').replace(/[\u0300-\u036f]/g, '')]) assert.deepEqual(pirmi(x, 9), ['sunku'], x);
+  for (const q of ['pamečiau pasą', 'pasas', 'pamečiau raktus', 'nenoriu dirbti', 'noriu miego', 'noriu numesti svorio', 'nenoriu mokėti', 'neturiu pinigų', 'nebegaliu kvėpuoti', 'mirė senelis', 'pasikartoti', 'nenoriu valgyti', 'nieko nevalgiau', 'mirė telefonas', 'nenoriu eiti į mokyklą', 'susižalojo ranką', 'iššoko pro langą', 'noriu namo', 'pavargau nuo darbo', 'kaip nustoti rūkyti', 'noriu nusipirkti butą', 'mirtis', 'kartis']) assert.ok(!pirmi(q, 9).includes('sunku'), q);
+});
+test('trečia partija: šaudo, astma, trumpi atsakymai ir klaidingi radiniai', () => {
+  for (const [q, id] of [['šaudo', 'saudo'], ['puola su peiliu', 'saudo'], ['astma', 'astma'], ['dūsta astma', 'astma'], ['peilis', 'kraujas']]) assert.equal(pirmi(q)[0], id, q);
+  for (const [q, id] of Object.entries({ smaugia: 'smaugia', 'nukrito cukrus': 'cukrus', 'žemas cukrus': 'cukrus', diabetas: 'cukrus', 'nupjovė pirštą': 'pirstas', 'į akį pateko': 'akis', 'valiklis akyse': 'akis', 'išmušė dantį': 'dantis', 'kraujas iš nosies': 'nosis', 'prarijo bateriją': 'baterija', išprievartavo: 'po-smurto', 'jodo tabletės': 'jodas', radiacija: 'jodas' })) assert.equal(trumpai(q)?.id, id, q);
+  for (const q of ['nėra vandens', 'dingo vanduo', 'pamečiau pasą']) { const r = ieskok(ind, q); assert.ok(!r.tikros, `${q}: ${pirmi(q)}`); }
+  assert.ok(pirmi('nėra vandens', 3).includes('krize-3')); assert.equal(trumpai('skauda dantį'), undefined);
+});

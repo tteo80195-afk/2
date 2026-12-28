@@ -227,6 +227,16 @@ export const korteles = [
   ne: ['Neliesk, kol neišjungta srovė.', 'Nepilk vandens.'], s: ['BH_ELEKTRA', 'ALKAS_ESO'],
 },
 {
+  id: 'astma', v: 'Astmos priepuolis', sritis: 'pagalba', gr: 'zmogus', skambink: true, ciklas: 1,
+  z: [
+    { d: 'Pasodink tiesiai. Neguldyk.', t: 'Kalbėk ramiai: „Lėtai. Aš čia.“', pies: 'sediTiesiai' },
+    { d: 'Mėlynas inhaliatorius: po vieną įpurškimą.', t: 'Kas 30–60 sekundžių, kol palengvės, **iki 10**. Kaskart papurtyk. Vienas inhaliatorius viskam? Kas 1–3 minutes, iki 6. Turi gydytojo planą – pagal jį.', pies: 'inhaliatorius' },
+    { d: 'Blogėja, nepadėjo ar nėra inhaliatoriaus? 112.', t: 'Nelauk dešimto įpurškimo, jei blogėja.', pies: 'telefonas112' },
+    { d: 'Po 10 minučių greitosios nėra? Purkšk vėl.', t: 'Vėl iki 10 įpurškimų. Nustojo kvėpuoti – gaivink.', pies: 'laikrodis', i: ['nekvepuoja.2', 'Kaip spausti'] },
+  ],
+  ne: ['Prie vairo nesėsk: į ligoninę tegul veža kas nors kitas.', 'Palengvėjo – vizito pas gydytoją neatidėk: per dvi dienas.'], s: ['NHS_ASTMA'],
+},
+{
   id: 'nuodai', v: 'Prarijo ne tai', sritis: 'pagalba', gr: 'zmogus', skambink: true,
   z: [
     { d: 'Pasiimk pakuotę ir skambink 112.', t: 'Kas, kiek, kada, žmogaus svoris. Pakuotę laikyk rankoje.', pies: 'pakuote' },
@@ -315,13 +325,23 @@ export const korteles = [
   ne: ['Negrįžk ko nors pasiimti.', 'Netikėk maršrutu iš persiųstos žinutės: tik oficialūs kanalai.'], s: ['LT72_ATSAKYMAI', 'KAM_LEIDINYS'],
 },
 {
+  id: 'saudo', v: 'Šaudo ar puola', sritis: 'krize', gr: 'aplink', skambink: true, ik: 'bega',
+  z: [
+    { d: 'Bėk. Daiktus palik.', t: 'Jei kelias saugus. Nefilmuok. Kviesk kitus kartu, bet jų nelauk.', pies: 'bega', palauk: '112 – kai būsi saugiai' },
+    { d: 'Negali bėgti? Slėpkis.', t: 'Kad tavęs nematytų. Už tvirtos sienos: stiklas ir plonos durys kulkos nesulaiko. Užsirakink, užstumk, atsitrauk nuo durų.', pies: 'slepiasi', palauk: '112 – kai būsi saugiai' },
+    { d: 'Telefoną nutildyk. Ir vibraciją.', t: 'Neskambink tiems, kurie gali būti viduje: garsas juos išduos.', pies: 'nutildyk', palauk: '112 – kai būsi saugiai' },
+    { d: 'Saugu? Skambink 112.', t: 'Kur, kas vyksta, kiek jų, kur matei paskutinį kartą. Kalbėti negali – rašyk SMS į 112.', pies: 'telefonas112' },
+  ],
+  ne: ['Negrįžk daiktų.', 'Neskelbk internete, kur slepiesi.'], s: ['JK_SAUDO', 'BPC_SMS'],
+},
+{
   id: 'radinys', v: 'Radau sprogmenį ar droną', sritis: 'krize', gr: 'aplink', skambink: true,
   z: [
     { d: 'Sustok. Neliesk.', t: 'Surūdijęs ar sulūžęs vis tiek gali sprogti.', pies: 'dronas', palauk: '112 – kai atsitrauksi' },
     { d: 'Grįžk tuo pačiu keliu, kuriuo atėjai.', t: 'Sustabdyk kitus, ypač vaikus.', pies: 'pedos', palauk: '112 – kai atsitrauksi' },
     { d: 'Saugiai atsitraukei? Skambink 112.', t: 'Kur, kaip atrodo, kas šalia. Lauk pareigūnų saugiu atstumu.', pies: 'telefonas112' },
   ],
-  ne: ['Nejudink, neardyk ir nenešk į policiją.', 'Nuotraukų nekelk į internetą.'], s: ['SPROGMENYS', 'LT72_DRONAI'],
+  ne: ['Šalia radinio telefonu neskambink. Pirma atsitrauk.', 'Nejudink, neardyk ir nenešk į policiją.', 'Nuotraukų nekelk į internetą.'], s: ['SPROGMENYS', 'LT72_DRONAI'],
 },
 {
   id: 'elektra', v: 'Dingo elektra ir ryšys', sritis: 'krize', gr: 'aplink',

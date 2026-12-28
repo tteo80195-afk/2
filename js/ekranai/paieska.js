@@ -17,14 +17,15 @@ export const pamirskPaieska = () => { for (const k of Object.keys(uzklausos)) de
 let ind = null, viskas = false;
 const visas = () => Promise.all([import('../../turinys/index.js'), import('../../turinys/rastai.js')]).then(([m, { rastai }]) => { if (viskas) return; viskas = true; ind = indeksas({ pamokos: m.visosPamokos, situacijos: m.situacijos, rastai, irankiai: Object.entries(IRANKIAI).map(([id, x]) => ({ id, v: x.v, apie: x.t, zodziai: x.zodziai ?? '', sritis: x.sritys[0] })), korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI }); });
 
-const trumpas = (x) => h('section', { class: 'kort tarpas' }, h('h2', x.v), x.t.map((t) => h('p', t)), x.sos && h('a', { class: 'k112', href: 'tel:112' }, 'Skambinti 112'),
-  x.kr && h('a', { class: 'sal', href: `#/dabar/${x.kr}` }, `${x.krv} Atidaryk kortelę`), h('p', { class: 'maza blankus' }, x.s.length ? [`Pagal: ${x.s.map((k) => SALTINIAI[k].v).join('; ')}`] : 'Trumpas patarimas be atskiro šaltinio. Svarbiausia čia – 112.'));
+const trumpas = (x) => h('section', { class: 'kort tarpas' },x.rimta && h('button', { type: 'button', class: 'pag', onclick: () => { pamirskPaieska(); location.replace('#/sritys'); if (location.hash === '#/sritys') dispatchEvent(new HashChangeEvent('hashchange')); } }, 'Greitai uždaryti'), h('h2', x.v), x.t.map((t) => h('p', t)), x.tel && h('a', { class: 'sal', href: `tel:${x.tel[1].replace(/\s/g, '')}` }, pikt('telefonas', 22), `${x.tel[0]} ${x.tel[1]}`), x.sos && h('a', { class: 'k112', href: 'tel:112' }, 'Skambinti 112'),
+  x.kr && h('a', { class: 'sal', href: `#/dabar/${x.kr}` }, `${x.krv} Atidaryk kortelę`), x.kr2 && h('a', { class: 'sal', href: `#/dabar/${x.kr2[0]}` }, x.kr2[1]), x.np && h('p', { class: 'maza nepatikr' }, h('b', 'Nepatikrinta. '), x.np), h('p', { class: 'maza blankus' }, x.np && !x.s.length ? 'Svarbiausia čia – 112.' : x.s.length ? [`Pagal: ${x.s.map((k) => SALTINIAI[k].v).join('; ')}`] : 'Trumpas patarimas be atskiro šaltinio. Svarbiausia čia – 112.'));
 
 function radiniai(q, kur) {
   ind ??= indeksas({ pamokos: [], situacijos: [], korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI });
   const r = ieskok(ind, q);
   // Sunkiausių žodžių neprisimenam: grįžus laukas būna tuščias.
   if (kortelesKrizei.find((k) => k.id === r[0]?.id)?.rimta) pamirskPaieska();
+  if (r[0]?.id !== 'sunku' && trumpai(q)?.rimta) pamirskPaieska();
   const n = r.tikros ?? 0, tr = !n || r[0].id !== 'sunku' ? trumpai(q) : null, kortele = (id) => kortelesKrizei.find((k) => k.id === id);
   const kr = tr ? [] : r.slice(0, n), kiti = tr && kur === 'dabar' ? [] : r.slice(n).filter((x) => kur !== 'dabar' || x.rusis !== 'dabar');
   // Kortelės nėra: taip ir pasakom. Žemiau – artimiausios, bet be „tai vyksta dabar“.

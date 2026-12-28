@@ -21,8 +21,24 @@ export function indeksas({ pamokos, situacijos, korteles, rastai = [], irankiai 
   return [...korteles.map((x) => d('dabar', x)), ...pamokos.map((x) => d('pamoka', x)), ...situacijos.map((x) => d('situacija', x)), ...rastai.map((x) => d('rastai', x)), ...irankiai.map((x) => d('irankis', x))];
 }
 
+/** Kai žmogui blogiausia, jis parašo vieną kartą. Todėl ne raktažodžiai, o įprastos frazės: su „ne“ ir be, be lietuviškų raidžių.
+ *  Geriau kartą parodyti be reikalo prie liūdnos frazės, nei nutylėti. */
+const SUNKU = [
+  /\b(nor\w*|galvoj\w*|mastau|svajoj\w*|mint\w*|laik\w* pats) (\w+ ){0,3}(nu)?mir(ti|t|ciau|siu)\b/, /^(nu)?mirti$/, /\bne(be)?(nor|nesinor)\w* (\w+ ){0,2}(gyvent?\w*|egzistuot\w*|nubust\w*|nubusti|prabust\w*|pabust\w*|atsibust\w*)\b/, /\bne(be)?nor\w* (cia )?buti$/, /\b(nenor|nebenor|nesinor|nebesinor)\w* (daugiau )?nieko( daugiau)?$|\bnieko (daugiau )?(nebenor|nenor|nebesinor|nesinor)\w*$/,
+  /\bmanes (cia )?(nebut\w*|nebebut\w*|nebus|nebera|niekam)\b/, /\bbe manes\b.*\b(geriau|lengviau)|\b(geriau|lengviau)\b.*\bbe manes\b/, /\b(geriau|gaila)\b.*\b(negim|mirt|mirc|neegzist)\w*|\bnegim(es|usi)\b/,
+  /\b(nu|pa)?si?zud\w*|\bnusizud\w*|\bzud(ytis|aus|osi|ysi\w*)\b|\bsavizud\w*|\bsuicid\w*/, /\b(pasi|nusi)kar(ti|t|siu|iau|e|s|es|usi)\b|\bkar(iuosi|siuosi)\b/,
+  /\b(zalojuos\w*|zalojas\w*|zalotis|susizalot\w*|susizalosiu|pjaustaus\w*|pjaustos\w*|pjaustyt\w*|raizaus\w*|raizos\w*|pjausiuos\w*)\b/, /\b(zaloj|zalot|suzalot|pjaust|raiz|deginu|musu|skriaud|nuskriaust|pakenk|nekenc|nekent)\w*\b.*\b(save|sau|saves)\b|\b(save|sau|saves)\b.*\b(zaloj|zalot|suzalot|pjaust|raiz|deginu|musu|skriaud|pakenk|nekenc|nekent)\w*/, /\b(pjau|pjov|pjaust|perpj|persipj|susipj)\w*\b.*\bven(as|a|os)\b|\bven(as|a|os)\b.*(pjau|pjov|pjaust|perpj|persipj|susipj)/,
+  /\bsau gyvyb|\bgyvyb\w* sau\b|\b(baigti|uzbaigti|nutraukti|baigsiu|pasitraukti)\b.*\b(gyvenim\w*|gyvybe|viska|save|su savimi|is gyvenimo)\b|\b(gyvenim\w*|viska|save) (baigti|uzbaigti|nutraukti)\b|\bviskas (tiesiog )?(baigtusi|pasibaigtu)\b/, /\bnor\w* (tiesiog |visam laikui )?(isnykt|pranykt|dingt)i?( visam laikui| is cia| is gyvenimo)?$/,
+  /\buzmig\w*\b.*\b(nepabus|nebepabus|neatsibus|nebeatsibus|neprabus|nebeprabus|nenubus|nebenubus)\w*/, /\bniekam\b.*\bne(be)?(reikaling|reik|rup)\w*|\bne(be)?reikaling\w* niekam\b/, /\b(ne(be)?turi\w*|ne(be)?mat\w*|nera|nebera)\b.*\bprasm\w*|\bprasmes (nera|nebera|nebematau|nematau)\b|\bbeprasm\w*/,
+  /\bpavarg\w* (gyvent|nuo (gyvenim|visko|saves))|\bpavarg\w* .*\bgyventi\b/, /\bne(be)?istver\w*|^nebegaliu$|\bnebegaliu( (daugiau|taip|gyvent\w*|viso sito|nieko))+$|\bnegaliu taip( daugiau)? gyvent/, /\bne(be)?(ra|be?ra|turiu|beturiu|verta|mat\w*)\b.*\b(del ko|kam|kodel)\b.*\bgyvent|\b(neverta|nebeverta|nesinori|nebesinori|kam|nusibodo|atsibodo) gyvent/, /\b(nu|is)?sok(ti|siu|ciau)\b.*\b(nuo|pro)\b.*\b(tilt|stog|lang|balkon|traukin)\w*/, /\bpo traukiniu\b/,
+];
+export const arSunku = (uzklausa) => { const t = zodziai(uzklausa).join(' '); return SUNKU.some((r) => r.test(t)); };
+/** Žodis sutampa, o bėda ne ta: kai čiaupas tuščias, niekas neskęsta. */
+const NE_TA = { skesta: /\b(nera|nebera|dingo|neteka|nebeteka|isjung\w*|atjung\w*|baigesi)\b.*\bvand|\bvand\w* (nera|nebera|dingo|neteka|nebeteka|baigesi)/, dingo: /\bvand/, vanduo: /\b(nera|nebera|dingo|neteka|isjung\w*|atjung\w*)\b.*\bvand/, elektra: /\bpameciau\b|\bvand/ };
+
 /** Randa tuos, kuriuose yra visi užklausos žodžiai; geriausi – pirmi. Neradus – bando trumpesnę žodžio pradžią. */
 export function ieskok(ind, uzklausa, kiek = 12) {
+  const s = arSunku(uzklausa) && ind.find((x) => x.id === 'sunku'); if (s) return pazymek([s], 1);
   const r = rask(ind, uzklausa, kiek, kamienas);
   return r.length ? r : rask(ind, uzklausa, kiek, (z) => (z.length > 6 ? z.slice(0, 5) : kamienas(z)));
 }
@@ -32,8 +48,9 @@ const pazymek = (sar, n) => Object.defineProperty(sar, 'tikros', { value: n });
 function rask(ind, uzklausa, kiek, trumpink) {
   const visi = zodziai(uzklausa).filter((z) => z.length > 1), svarbus = visi.filter((z) => !TUSTI.has(z)), q = svarbus.length ? svarbus : visi;
   if (!q.length) return [];
-  const r = [];
+  const r = [], fraze = visi.join(' ');
   for (const x of ind) {
+    if (NE_TA[x.id]?.test(fraze)) continue;
     let viso = 0, dalis = false;
     for (const z of q) {
       const k = trumpink(z); let b = 0;
@@ -50,7 +67,7 @@ function rask(ind, uzklausa, kiek, trumpink) {
   r.sort((a, b) => b[0] - a[0]);
   // Kas dabar kraujuoja, tam pamokos nereikia: krizės kortelė, tinkanti pagal pavadinimą ar raktažodžius, visada pirma.
   // Užtenka vieno stipraus žodžio: panikoje rašoma fraze.
-  const tinka = (x, z) => x.laukai.some(([svoris, zz]) => svoris >= 6 && zz.some((w) => w.startsWith(trumpink(z))));
+  const tinka = (x, z) => x.laukai.some(([svoris, zz]) => svoris >= 6 && zz.some((w) => { const k = trumpink(z); return w.startsWith(k) && (k.length > 3 || w.length <= z.length + 2); })); // „pasą“ – ne „pasikarti“
   const kortele = ([, x]) => x.rusis === 'dabar' && (q.every((z) => tinka(x, z)) || q.some((z) => stiprus(z) && tinka(x, z)));
   // Kai žmogus rašo „nenoriu gyventi“, jokių pamokų šalia: tik ši kortelė.
   const sunku = !visi.includes('noru') && r.find((x) => x[1].id === 'sunku' && kortele(x));
@@ -60,7 +77,7 @@ function rask(ind, uzklausa, kiek, trumpink) {
   const [pirmos, kitos] = [visai.length ? visai : r.filter(kortele), r.filter((x) => !kortele(x) && !x[2])];
   // Atsitiktinis paminėjimas tekste neverta vietos šalia tikro radinio.
   // Kortelė, kurioje žodis tik paminėtas („telefoną“), eina po pamokų – kitaip apsimestų atsakymu.
-  const verti = kitos.filter(([v]) => v >= kitos[0][0] * 0.2), minimos = verti.filter(([, x]) => x.rusis === 'dabar');
+  const verti = kitos.filter(([v, x]) => x.id !== 'sunku' && v >= kitos[0][0] * 0.2), minimos = verti.filter(([, x]) => x.rusis === 'dabar');
   // `tikros` – kiek pirmų kortelių tinka iš tikrųjų. Kitos tik paminėjo tą žodį, tad apsimesti atsakymu negali.
   return pazymek([...pirmos, ...verti.filter((x) => !minimos.includes(x)), ...minimos].slice(0, kiek).map(([, x]) => x), Math.min(kiek, pirmos.length));
 }
