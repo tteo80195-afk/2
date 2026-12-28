@@ -113,3 +113,34 @@ Savininko patikra 15:30 (tikrintas `388575e`; 1, 2, 3 ir 5 atsirado po jo):
 - Rasta einant 9 dienas iš eilės: jei daug klysti, vakarykštės pamokos klausimai netilpdavo į dešimtuką, nors pamoka žadėjo „Rytoj paklausiu“, o plakate penkias dienas stovėjo tas pats klausimas. Pataisyta, yra testas.
 - Nepatikrinta: Konstitucijos tekstas – iš 2006 m. redakcijos (WIPO), nes e-seimas.lrs.lt ir lrkt.lt iš čia atmeta (403). Apie tiesiogiai renkamą merą – pagal Vilniaus universiteto darbą, ne pagal įstatymo tekstą.
 - Neišbandyta: tikras telefonas, „Safari“, lietuviškas balsas.
+
+## 12-28 16:50
+Savininko patikra 16:15:
+- Spausdinimo klaida – pataisyta. Kortelėje „palauk“ buvo ne tekstas, ir visas lapas nulūždavo. Dabar `npm run marsrutai` atidaro kiekvieną adresą, kortelę ir šaką (213 adresų, tuščia ir pilna būsena), o schemos testas neleidžia ten įrašyti ne teksto.
+- „Kas tau dabar skauda?“: ketvirtą kartą bakstelėjus – „Jau trys. Vieną atleisk, ir tilps ši.“
+- Citatos: 2 ir 7 straipsniai sulyginti su vadovo DUOMENYS ir pažymėti patikrintais. Kitų Konstitucijos straipsnių tekstas vis dar iš 2006 m. redakcijos (WIPO).
+- Pirmos 3 dienos. **Penki žmonės buvo modelio vaidmenys, ne tikri žmonės.** Kur jie būtų metę ir kas pakeista:
+  - Moksleivis: pirma pinigų pamoka kalbėjo tik apie algą. Dabar tinka ir kišenpinigiams.
+  - Statybininkas: teste suklydo dėl algos, o planas siūlė pamoką apie policiją. Dabar pradedi nuo to, ko nežinojai. „Kas dabar?“ paieškoje „alga“ gatavas laiškas buvo po ekranu – dabar pirmas.
+  - Mama: nutrūkęs testas dingdavo, pradėta pamoka po dviejų dienų irgi, o Šeimos planas slėpėsi pačioje apačioje. Testas tęsiasi, pamoka laukia dvi savaites, planą randa paieška ir pamokos apie sireną galas.
+  - Senelis: naujos „Didžiausios“ raidės, mygtukas „Aa“ pirmame ekrane. Mažame telefone piešinys užleidžia vietą atsakymams.
+  - Skeptikas: iš 78 „Tiesa ar mitas?“ teiginių 73 buvo mitai, tad galėjai spėti neskaitęs. Dabar tiesų 38. Atsirado „Be testo, iškart į pamokas“ ir „Nežinau“ kartojime. Už nejudintą slankiklį nebegiriam.
+
+Vadovo užduotys 29–36:
+- 29 – padaryta. „Nebenori gyventi“ randama iš 35 skirtingų frazių, o „pamečiau pasą“ jos neberodo.
+- 30 – padaryta. Kortelės „Astmos priepuolis“ ir „Šaudo ar puola“, devyni trumpi atsakymai. Nepatikrinta: nupjauto piršto laikymas ir jodo tabletės (šaltinių atidaryti nepavyko).
+- 31, 32 – padaryta.
+- 33, 36 – padaryta. Tikrina `npm run telpa`: 12 žaislų per visą eigą 360x640 ir 390x664, visos pamokos ir „Paaiškink draugui“ su „Didžiausiomis“.
+- 34 – padaryta. Po 50 ženklų visur – vienas A4 (raidė mažėja iki 9 pt), po 200 – parašyta, kad bus du.
+- 35 – padaryta. `npm run viskas` perkuria vieno failo versiją ir paleidžia visus rinkinius.
+
+Pats radau ir pataisiau:
+- 12 klaidų tyčia laužydamas: „atgal“ slaptoje kortelėje jos neuždarydavo, per naktį palikta programėlė rodė vakarykštę dieną, dvigubas bakstelėjimas krizėje praleisdavo žingsnį, juodraščiai dingdavo. Saugo `npm run klaidos`.
+- Biologijos žaisluose buvo netikslumų (antikūnai, energija be deguonies, kraujo grupės, DNR ryšiai). Pataisyta.
+- Su „Didžiausiomis“ raidėmis paieškos rezultatai išlįsdavo už krašto.
+- Krizių kortelių lapas buvo šeši puslapiai, šeštame – viena eilutė. Dabar penki.
+
+Neišbandyta ir nepatikrinta:
+- Tikras telefonas, „Safari“, lietuviškas balsas. Viskas tikrinta tik Chromium.
+- 26 šaltiniai pažymėti „nepatikrinta“, sąrašas – TIKRINTI.md.
+- Nė vienas tikras žmogus programėlės dar nebandė.

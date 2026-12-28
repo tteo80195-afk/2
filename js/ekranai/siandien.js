@@ -1,4 +1,4 @@
-import { h, svg, pikt, kiek, savDiena, data, tekstas } from '../ui.js';
+import { h, svg, pikt, kiek, kab, savDiena, data, tekstas } from '../ui.js';
 import { SRITYS, srZenklas } from '../sritys.js';
 import { pamokos, visosPamokos, keliai, keliasPagal, situacijos, pamokaPagal, situacijaPagal, klausimasPagal } from '../../turinys/index.js';
 import { b, pradetaPamoka } from '../busena.js';
@@ -34,7 +34,7 @@ export function siandien() {
   else if (kas) pl = { slepk: ISDUODA.has(s.pies), sr: s.sritis, pies: s.pies, zyma: `Situacija · ${SRITYS[s.sritis].v}`, v: s.v, t: b.situacijos[s.id] ? `${s.kabliukas} Čia jau buvai, tad šįkart eik kitu keliu.` : b.baigtos[s.pamoka] ? s.kabliukas : `${s.kabliukas} Pamokos apie tai dar nebuvo, tad eik nuojauta.`, m: 'Į situaciją', href: `#/situacija/${s.id}` };
   else {
     const kp = pamokaPagal(kitaPamoka(b, pamokos, keliai));
-    pl = { sr: p?.sritis ?? 'pinigai', pies: 'diena', zyma: `${savDiena(Date.now())}, ${data(Date.now())}`, v: 'Diena padaryta', t: `Grįžk rytoj. Tarp dienų galva pati sudėlioja, ką šiandien matei, tad skubėti nėra kur.${kp ? ` Kita pamoka – „${kp.v}“.` : ''}`, m: kp ? 'Noriu dar vienos pamokos' : 'Noriu dar vienos situacijos', href: kp ? `#/pamoka/${kp.id}` : `#/situacija/${kitaSituacija(b, situacijos, pamokos)}` };
+    pl = { sr: p?.sritis ?? 'pinigai', pies: 'diena', zyma: `${savDiena(Date.now())}, ${data(Date.now())}`, v: 'Diena padaryta', t: `Grįžk rytoj. Tarp dienų galva pati sudėlioja, ką šiandien matei, tad skubėti nėra kur.${kp ? ` Kita pamoka – ${kab(kp.v)}.` : ''}`, m: kp ? 'Noriu dar vienos pamokos' : 'Noriu dar vienos situacijos', href: kp ? `#/pamoka/${kp.id}` : `#/situacija/${kitaSituacija(b, situacijos, pamokos)}` };
   }
 
   const el = h('main', { class: 'lapas' },
@@ -82,6 +82,6 @@ function savaite() {
   const baigta = sarasas.filter((p) => b.baigtos[p.id]).length;
   if (!sarasas.length || baigta === sarasas.length) return null;
   const dabar = sarasas.findIndex((p) => !b.baigtos[p.id]);
-  return h('section', { class: 'kort' }, h('h3', 'Pirmos septynios'), h('p', { class: 'maza blankus' }, baigta ? `${baigta} iš ${sarasas.length}. ${pertrauka(b, Date.now()) >= 2 ? 'Praleidai dieną? Nieko, planas palaukė.' : `Toliau – „${sarasas[dabar].v}“.`}` : 'Po vieną iš kiekvienos srities. Praleisi dieną – planas palauks.'),
+  return h('section', { class: 'kort' }, h('h3', 'Pirmos septynios'), h('p', { class: 'maza blankus' }, baigta ? `${baigta} iš ${sarasas.length}. ${pertrauka(b, Date.now()) >= 2 ? 'Praleidai dieną? Nieko, planas palaukė.' : `Toliau – ${kab(sarasas[dabar].v)}.`}` : 'Po vieną iš kiekvienos srities. Praleisi dieną – planas palauks.'),
     h('div', { class: 'savaite' }, sarasas.map((p, i) => h('a', { href: `#/pamoka/${p.id}`, class: b.baigtos[p.id] ? 'yra' : i === dabar ? 'dabar' : '', style: { '--sritis': `var(--${p.sritis})` }, 'aria-label': `${i + 1} diena: ${p.v}${b.baigtos[p.id] ? ' (baigta)' : ''}`, title: p.v }, svg(srZenklas(p.sritis)), b.baigtos[p.id] && pikt('varnele', 28)))));
 }

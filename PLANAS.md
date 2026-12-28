@@ -73,3 +73,11 @@ Programėlė **„Atrama“**: 10–15 min. per dieną, kad tikrame gyvenime bū
 - [x] Biologijos ir Konstitucijos keliai perskaityti iš eilės svetimomis akimis, pastabos pritaikytos
 - [x] „Paaiškink draugui“ po abiejų kelių
 - [x] Šeimos planas spausdinimui
+
+## 11. Savininko patikra 16:15
+- [x] Spausdinimo klaida, visų adresų testas, „palauk“ schema
+- [x] „Jau trys“, citatos valstybe-1 ir valstybe-2
+- [x] Pirmos 3 dienos: moksleivis, statybininkas, mama, senelis, skeptikas (modelio vaidmenys)
+- [x] „Didžiausios“ raidės ir mažas telefonas
+- [x] `npm run viskas`
+- [ ] Tos pačios trys dienos su tikrais žmonėmis – iš čia neįmanoma

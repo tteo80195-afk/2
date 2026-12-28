@@ -47,3 +47,11 @@
 - **teises-2**: bauda iki 500 € per savaitę (DK 232 str.) perskaityta „Infolex“; antstolio dalis – iš vadovo skaitytos VDI atmintinės, todėl „nepatikrinta“.
 - **„Paaiškink draugui“ savęs nevertina.** Programėlė be ryšio negali sąžiningai įvertinti laisvo teksto, todėl neapsimeta: žmogus pats lygina ir pasižymi, ką paminėjo. Galima atidaryti ir nebaigus kelio, tik pasakoma, kad geriausia baigus.
 - **Kartojime iki pusės vietų – vakarykštei pamokai**, nes jos gale žadam „Rytoj paklausiu“.
+
+## 12-28 17:00 – pirmos trys dienos
+- **Planas prasideda nuo klausimo, kurio nežinojai**, o ne nuo pirmos srities pamokos. Kiekvienas testo klausimas turi savo pamoką.
+- **Praleidus testą rezultato nėra visai**: nei „0 iš 7“, nei savaitės palyginimo. Išgalvotas nulis būtų melas.
+- **Antras bandymas kartojime – ne daugiau kaip trims klausimams.** Kiti grįš rytoj. Kitaip po kelių klaidų prieš pamoką laukia trisdešimt bakstelėjimų.
+- **Pradėta pamoka laukia dvi savaites**, o ne dvi paras.
+- **Paaugliui – ta pati vaiko kortelė**, kaip gairėse (RCUK 2025): 5 įpūtimai ir 30:2, tik gylis 5–6 cm.
+- **Mažame telefone mažėja piešinys, o ne raidės.** Žaislo piešinys nedingsta niekada.

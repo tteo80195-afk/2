@@ -1,5 +1,5 @@
 // „Vienas dalykas šiandienai“: mažas veiksmas po pamokos ir jo priminimas „Šiandien“ ekrane.
-import { h, tekstas } from '../ui.js';
+import { h, tekstas, kab } from '../ui.js';
 import { visosPamokos as pamokos } from '../../turinys/index.js';
 import { b, pazymekDarba, klaustaApieDarba } from '../busena.js';
 import { laikasKartoti } from '../kartojimas.js';
@@ -44,7 +44,7 @@ export function darbuKorteles() {
     if (kl) { klausiam.add(p.id); if (!d.klausta) klaustaApieDarba(p.id); }
     const dez = h('section', { class: 'kort darbas', style: { '--sritis': `var(--${p.sritis})` } });
     const baik = (kas, zinia) => { klausiam.delete(p.id); pazymekDarba(p.id, kas); dez.replaceChildren(h('p', { role: 'status', tabindex: '-1' }, zinia)); dez.firstChild.focus(); };
-    dez.append(h('h3', kl ? 'Na, ar pavyko?' : 'Prašei priminti'), laukia.has(p.id) ? h('details', { class: 'ka' }, h('summary', `Darbas iš pamokos „${p.v}“`), h('p', tekstas(p.siandien))) : h('p', { class: 'ka' }, tekstas(p.siandien)),
+    dez.append(h('h3', kl ? 'Na, ar pavyko?' : 'Prašei priminti'), laukia.has(p.id) ? h('details', { class: 'ka' }, h('summary', `Darbas iš pamokos ${kab(p.v)}`), h('p', tekstas(p.siandien))) : h('p', { class: 'ka' }, tekstas(p.siandien)),
       h('div', { class: 'eilute' },
         myg(kl ? 'Pavyko' : 'Padariau', () => baik('padaryta', 'Va taip. Viena smulkmena padaryta tikrame gyvenime, ne ekrane.')),
         myg(kl ? 'Ne, ir nieko' : 'Ne šiandien', () => baik('ne', 'Gerai. Daugiau neklausiu.'))));

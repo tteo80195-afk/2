@@ -28,6 +28,8 @@ export function svg(tekstas) {
 }
 
 /** Kad eilutė nesibaigtų „3“ ar „į“: skaičius laikosi vieneto, viena raidė – kito žodžio, brūkšnys – ankstesnio. */
+/** Pavadinimas kabutėse. Jei jis pats su kabutėmis, antrų nededam: „„Skambinu iš banko““ atrodo kaip klaida. */
+export const kab = (v) => (/[„“]/.test(v) ? v : `„${v}“`);
 export const tarpai = (t) => t.replace(/(\d) (?=[€%°×]|(?:km|cm|m|l|kg|g|min|val|proc)(?![a-ząčęėįšųūž]))/g, '$1\u00a0').replace(/ (?=[–—])/g, '\u00a0').replace(/(^|[\s(„])(\p{L}) (?=\S)/gu, '$1$2\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d[–-])(?=[\p{L}\d])/gu, '$1\u2060');
 
 /** „**stipru**“ ir „_pabrėžta_“ → DOM gabalai. */
