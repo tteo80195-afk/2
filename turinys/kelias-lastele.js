@@ -93,7 +93,7 @@ export const pamokos = [
       { t: 'Karštis pats nukeliauja per kraują iki smegenų', g: 0, p: 'Kol nukeliautų, pirštas jau būtų pietūs. Reikia ko nors gerokai greitesnio.' },
       { t: 'Pirštas nusprendžia pats', g: 1, p: 'Arti! Patraukti ranką nugaros smegenys liepia dar nesulaukusios galvos. Bet signalas vis tiek turi iki jų nubėgti.' }] },
     { tipas: 'aiskink', pies: 'z-nervas', a: 'Durys, kurios šauna', t: 'Atsimeni membraną su durimis? Neurono membranoje jos ypatingos: įleidžia **jonus** – daleles su elektros krūviu. Todėl signalas ir yra elektrinis. Atsidaro vienos, nuo jų – kaimyninės, ir taip iki galo. Kaip banga stadione.\nO durys – tai baltymai iš praeitos pamokos.' },
-    { tipas: 'zaisk', kas: 'nervas', a: 'Rask slenkstį', t: 'Paliesk neuroną trimis stiprumais.' },
+    { tipas: 'zaisk', kas: 'nervas', a: 'Rask slenkstį', t: 'Dirgink neuroną trimis stiprumais.' },
     { tipas: 'mitas', pies: 'z-nervas', t: 'Kuo stipriau skauda, tuo didesnis nervo signalas', tiesa: false, p: 'Signalas visada vienodas: **viskas arba nieko**. Kai skauda smarkiau, jų tiesiog daugiau ir dažniau.' },
     { tipas: 'aiskink', pies: 'z-smegenys', a: 'Tarpelis gale', t: 'Laidas baigiasi, bet iki kitos ląstelės lieka mažytis tarpas. Tokia jungtis vadinasi **sinapsė**. Elektra tarpo paprastai neperšoka. Todėl neuronas išbarsto **chemines žinutes**, o kitas jas pagauna savo baltymais.\nElektra, chemija, vėl elektra. Taip ir galvoji.' },
   ],

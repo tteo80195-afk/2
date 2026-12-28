@@ -10,7 +10,7 @@ export const pamokos = [
       { t: 'Nė vienas: visi jie dirba žmonėms', g: 2, p: 'Taip ir parašyta: suverenitetas – aukščiausia galia – priklauso Tautai. Visi kiti turi tik tiek, kiek jiems paskolinta.' },
       { t: 'Prezidentas, jis juk valstybės vadovas', g: 1, p: 'Vadovas – taip. Savininkas – ne. Vadovą savininkai pasamdo ir po penkerių metų gali pakeisti.' },
       { t: 'Seimas, nes jis priima visus įstatymus', g: 1, p: 'Įstatymus – taip. Bet pats atsirado iš tavo balso ir po ketverių metų vėl ateis jo prašyti.' }] },
-    { tipas: 'citata', patikrinta: false, pies: 'knyga', a: 'Du trumpi, bet svarbiausi sakiniai', c: '„Lietuvos valstybę kuria Tauta. Suverenitetas priklauso Tautai.“', is: K(2), t: 'Neparašyta „priklausys, jei gerai elgsis“. Tiesiog priklauso.' },
+    { tipas: 'citata', patikrinta: true, pies: 'knyga', a: 'Du trumpi, bet svarbiausi sakiniai', c: '„Lietuvos valstybę kuria Tauta. Suverenitetas priklauso Tautai.“', is: K(2), t: 'Neparašyta „priklausys, jei gerai elgsis“. Tiesiog priklauso.' },
     { tipas: 'aiskink', pies: 'balsadeze', a: 'Du būdai naudotis galia', t: '**Tiesiogiai** – referendumu, kai patys atsakom į klausimą (9 straipsnis). Jį turi paskelbti Seimas, jei prašo ne mažiau kaip 300 tūkstančių rinkėjų.\n**Per atstovus** – išrenkam žmones, kurie sprendžia už mus (4 straipsnis).\nDažniausiai einam antru keliu: visiems balsuoti dėl kiekvieno kelio ženklo būtų ilgoka.' },
     { tipas: 'scena', pies: 'protestas', t: '**Ką gali?** Ministerija nori uždaryti tavo miestelio autobusų maršrutą. Rinkimai – tik po dvejų metų.', v: [
       { t: 'Kritikuoju viešai, renku parašus ir teikiu peticiją', g: 2, p: '33 straipsnis: gali kritikuoti įstaigas, skųsti jų sprendimus ir teikti peticiją. Persekioti už kritiką draudžiama.' },
@@ -30,7 +30,7 @@ export const pamokos = [
   kabliukas: 'Yra viena knyga, kurios turi klausyti ir tie, kurie rašo įstatymus.',
   zingsniai: [
     { tipas: 'aiskink', a: 'Žaidimo taisyklės', t: 'Praeitą kartą: galia priklauso Tautai, ji paskolinta atstovams. O kas neleidžia atstovams pasilikti jos visam laikui?\n**Konstitucija.** Ne dar vienas įstatymas, o taisyklės tiems, kurie įstatymus rašo.' },
-    { tipas: 'citata', patikrinta: false, pies: 'knyga', a: 'Svarbiausias sakinys', c: '„Negalioja joks įstatymas ar kitas aktas, priešingas Konstitucijai. Galioja tik paskelbti įstatymai.“', is: K(7), t: 'Du sargai vienoje vietoje: nei prieštaraujančio, nei slapto. Tik ar prieštarauja, sprendi ne tu ir ne įstaiga, o Konstitucinis Teismas. Iki jo sprendimo įstatymo laikomės.' },
+    { tipas: 'citata', patikrinta: true, pies: 'knyga', a: 'Svarbiausias sakinys', c: '„Negalioja joks įstatymas ar kitas aktas priešingas Konstitucijai. Galioja tik paskelbti įstatymai.“', is: K(7), t: 'Du sargai vienoje vietoje: nei prieštaraujančio, nei slapto. Tik ar prieštarauja, sprendi ne tu ir ne įstaiga, o Konstitucinis Teismas. Iki jo sprendimo įstatymo laikomės.' },
     { tipas: 'scena', pies: 'laiskas', t: '**Ką gali?** Įstaigos darbuotoja sako: „Čia vidinė mūsų taisyklė, jos rodyti negaliu. Bet jūs privalot.“', v: [
       { t: 'Prašau raštu nurodyti, kokiu įstatymu remiasi', g: 2, p: '7 straipsnis: galioja tik tai, kas paskelbta. Dažnai jau šitas klausimas atšildo pokalbį: arba atsiranda numeris, arba dingsta reikalavimas.' },
       { t: 'Vykdau, juk įstaiga geriau žino', g: 1, p: 'Gal ir žino. Bet paklausti nieko nekainuoja, o „vidinė taisyklė“ tau pareigų paprastai nesukuria.' },

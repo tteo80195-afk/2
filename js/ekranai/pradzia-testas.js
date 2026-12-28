@@ -30,12 +30,13 @@ export function testas(el, sveiki) {
   let gr = null; const aktualu = new Set(), ats = {};
   const viso = TESTAS.length + 1;
   const aktualuma = () => {
+    const jau = h('p', { class: 'pasir-z', role: 'status' });
     gr = grotuvas({ sritis: 'krize', isKur: '#/pradzia', pavadinimas: 'Pradžia', zingsniu: viso });
     gr.el.querySelector('header a').addEventListener('click', (e) => { if (location.hash === '#/pradzia') { e.preventDefault(); sveiki(); } });
     el.replaceChildren(gr.el);
     gr.rodyk({ i: 0, piesinys: 'kryzkele', turinys: [
       h('h2', { tabindex: '-1' }, 'Kas tau dabar skauda?'), h('p', { class: 'blankus' }, 'Pasirink iki trijų. Nuo jų ir pradėsim. Jei nieko – irgi gerai.'),
-      h('div', { class: 'pasir' }, BAZINE.map((id) => { const m = h('button', { type: 'button', 'aria-pressed': 'false', style: { '--sritis': `var(--${id})` }, onclick: () => { if (aktualu.has(id)) aktualu.delete(id); else if (aktualu.size < 3) aktualu.add(id); m.setAttribute('aria-pressed', String(aktualu.has(id))); } }, svg(srZenklas(id)), SRITYS[id].v); return m; })),
+      h('div', { class: 'pasir' }, BAZINE.map((id) => { const m = h('button', { type: 'button', 'aria-pressed': 'false', style: { '--sritis': `var(--${id})` }, onclick: () => { const per = !aktualu.has(id) && aktualu.size >= 3; if (aktualu.has(id)) aktualu.delete(id); else if (!per) aktualu.add(id); m.setAttribute('aria-pressed', String(aktualu.has(id))); jau.textContent = per ? 'Jau trys. Vieną atleisk, ir tilps ši.' : ''; if (per) jau.scrollIntoView({ block: 'nearest' }); } }, svg(srZenklas(id)), SRITYS[id].v); return m; })), jau,
     ], veiksmai: [h('button', { type: 'button', class: 'pag pilnas', onclick: () => klausk(0) }, 'Toliau')] });
   };
   const klausk = (n) => (n >= TESTAS.length ? planas() : testoKlausimas(gr, TESTAS[n], { i: n + 1, tolyn: n === TESTAS.length - 1 ? 'Rodyk planą' : 'Toliau', atsake: (r) => { ats[TESTAS[n].sritis] = r; }, toliau: () => klausk(n + 1) }));
