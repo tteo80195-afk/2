@@ -48,13 +48,13 @@ Matyta tik paieškos ištrauka
 
 ### Situacija `teises-s5`: Klubas, trečia nakties
 
-- [ ] Trys ramūs klausimai ir vienas sakinys apie advokatą. Tylėti – teisė, o ne prisipažinimas.
+- [ ] Du ramūs klausimai ir vienas sakinys apie advokatą. Tylėti – teisė, o ne prisipažinimas.
 - [ ] Be uniformos „policija“ gali pasakyti bet kas. Pažymėjimo paprašyti galima bet kurią akimirką.
 - [ ] Pyktis suprantamas, bet naudingesnis buvo klausimas: „Ar mane sulaikot?“
 - [ ] Kalbėti galima. Tik geriau išsimiegojus ir su advokatu šalia.
 - [ ] Paprasčiau buvo paklausti iškart. Nuo policijos tolstantis žmogus visada atrodo įdomesnis.
 - [ ] Tylėti gali. Meluoti – ne ta pati teisė. Melas tik prideda antrą bėdą prie pirmos.
-- [ ] Fiziškai nesipriešink net tada, kai tiesa tavo pusėje. Ginčytis geriau raštu ir ryte.
+- [ ] Nuo tikros policijos nebėk ir nesistumdyk, net jei tiesa tavo pusėje. Paprašyk pažymėjimo, o ginčykis raštu ir ryte.
 - [ ] Pirma pažymėjimas, tada visa kita. Tikram pareigūnui šis prašymas įprastas.
 
 ### Krizės kortelė `policija`: Sustabdė policija
@@ -265,7 +265,7 @@ Matyta tik paieškos ištrauka
 
 ### Situacija `krize-s8`: Šeštas aukštas, minus dvylika
 
-- [ ] Prašymas padėti veikia geriau nei gailestis. O vienas šiltas kambarys visiems – paprasta fizika.
+- [ ] Prašymas padėti veikia geriau nei gailestis. O keli žmonės viename kambaryje sušyla greičiau – paprasta fizika.
 - [ ] Žibintuvėlis vietoj žvakės ir sutartas laikas. Tiek dažnai ir užtenka, kad niekas neliktų vienas.
 - [ ] Grupėje linkčioja visi, o lipa vienas. Pati Aldona toje grupėje nesėdi.
 - [ ] Vienas padėjėjas gali būti išvykęs. Todėl vyresniam žmogui reikia kelių, sutartų iš anksto.

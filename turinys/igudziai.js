@@ -202,7 +202,7 @@ export const situacijos = [
   },
 },
 {
-  id: 'igudziai-s2', v: 'Daviklis pypsi 3 nakties', pamoka: 'igudziai-4', pies: 'daviklis', kabliukas: 'Tikriausiai baterija. Tikriausiai.',
+  id: 'igudziai-s2', v: 'Daviklis pypsi 3 nakties', pamoka: 'igudziai-4', pies: 'pyp3', kabliukas: 'Tikriausiai baterija. Tikriausiai.',
   mazgai: {
     pradzia: { t: '3:12. Smalkių daviklis pypsi be perstojo. Lauke −9 °C, krosnis kūrenta vakare. Dūmų nėra, kvapo nėra.', v: [
       { t: 'Žadinu visus, laukan su striukėmis', i: 'lauke' }, { t: 'Išimu bateriją, ryt pažiūrėsiu', i: 'baterija' }, { t: 'Pauostau. Nekvepia, vadinasi, gerai', i: 'uosto' }] },

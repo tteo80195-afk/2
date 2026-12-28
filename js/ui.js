@@ -9,7 +9,7 @@ export function h(zyma, attr = {}, ...vaikai) {
     else if (k in e && typeof v !== 'string' && k !== 'role') e[k] = v;
     else e.setAttribute(k, v === true ? '' : v);
   }
-  e.append(...vaikai.flat(3).filter((v) => v !== null && v !== undefined && v !== false && v !== true));
+  e.append(...vaikai.flat(3).filter((v) => v !== null && v !== undefined && v !== false && v !== true).map((v) => typeof v === 'string' ? tarpai(v) : v));
   return e;
 }
 
@@ -19,6 +19,9 @@ export function svg(tekstas) {
   d.innerHTML = tekstas;
   return d.firstElementChild;
 }
+
+/** Kad eilutė nesibaigtų „3“ ar „į“: skaičius laikosi vieneto, viena raidė – kito žodžio, brūkšnys – ankstesnio. */
+export const tarpai = (t) => t.replace(/(\d) (?=[€%°×]|(?:km|cm|m|l|kg|g|min|val|proc)(?![a-ząčęėįšųūž]))/g, '$1\u00a0').replace(/ (?=[–—])/g, '\u00a0').replace(/(^|[\s(„])(\p{L}) (?=\S)/gu, '$1$2\u00a0');
 
 /** „**stipru**“ ir „_pabrėžta_“ → DOM gabalai. */
 export function tekstas(t) {

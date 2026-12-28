@@ -12,7 +12,7 @@ try {
     const telpa = async (kur) => { await p.locator('.krk .did').waitFor(); await p.evaluate(() => document.fonts.ready); const per = await p.evaluate(() => Math.max(document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth)); if (out) await p.screenshot({ path: `${out}/oro-${width}-${kur}.png` }); if (height >= 640) assert.ok(per <= 1, `${width}x${height} ${kur}: netelpa ${per}px`); else if (per > 1) console.log(`${width}x${height} ${kur}: ${per}px žemiau`); };
     await p.goto(`${url}#/dabar`);
     const pradeti = async () => { await p.goto(`${url}#/dabar`); await p.locator('a[href="#/dabar/sirena"]').first().click(); await p.locator('.sakos').waitFor(); };
-    const zingsniai = async (sak, kur) => { for (let i = 0; i < sak.z.length; i++) { assert.equal(await p.locator('.did').innerText(), sak.z[i].d); await telpa(`${kur}-${i + 1}`); if (i < sak.z.length - 1) await p.getByRole('button', { name: 'Toliau' }).click(); } };
+    const zingsniai = async (sak, kur) => { for (let i = 0; i < sak.z.length; i++) { assert.equal((await p.locator('.did').innerText()).replace(/\s+/g, ' '), sak.z[i].d); await telpa(`${kur}-${i + 1}`); if (i < sak.z.length - 1) await p.getByRole('button', { name: 'Toliau' }).click(); } };
     const rink = (v) => p.locator('.saka').filter({ has: p.locator('b', { hasText: new RegExp(`^${v}$`) }) }).click();
     const k = kortelePagal('sirena');
     for (const s of k.sakos.v) {

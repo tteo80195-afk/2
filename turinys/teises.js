@@ -185,7 +185,7 @@ export const pamokos = [
 
 export const situacijos = [
 {
-  id: 'teises-s1', v: '„Pasirašyk savo noru“', pamoka: 'teises-2', pies: 'pasirasyk', kabliukas: 'Penktadienis, 16:50. Personalo skyrius labai malonus.',
+  id: 'teises-s1', v: '„Pasirašyk savo noru“', pamoka: 'teises-2', pies: 'dabarPat', kabliukas: 'Penktadienis, 16:50. Personalo skyrius labai malonus.',
   mazgai: {
     pradzia: { t: 'Kviečia „trumpam pokalbiui“. Ant stalo lapas: „Prašau atleisti mane savo noru.“ Vadovė šypsosi: „Taip tau bus gražiau.“', v: [
       { t: '„Pasiimsiu namo perskaityti“', i: 'namo' }, { t: 'Pasirašau, nepatogu ginčytis', i: 'pasirase' }, { t: '„O kas bus, jei nepasirašysiu?“', i: 'namo' }] },
@@ -235,7 +235,7 @@ export const situacijos = [
   },
 },
 {
-  id: 'teises-s4', v: 'Laiškas su antspaudu', pamoka: 'teises-6', pies: 'laiskas', kabliukas: 'Voke bauda, kurios neužsidirbai.',
+  id: 'teises-s4', v: 'Laiškas su antspaudu', pamoka: 'teises-6', pies: 'bauda', kabliukas: 'Voke bauda, kurios neužsidirbai.',
   mazgai: {
     pradzia: { t: 'Registruotas laiškas: bauda už greitį. Tą dieną automobilis buvo servise, turi kvitą.', v: [
       { t: 'Ieškau apačioje, iki kada galima skųsti', i: 'terminas' }, { t: 'Dedu į stalčių, susitvarkysiu vėliau', i: 'stalcius' }, { t: 'Paskambinu ir viską paaiškinu žodžiu', i: 'telefonu' }] },

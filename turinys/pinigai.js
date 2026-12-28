@@ -195,7 +195,7 @@ export const situacijos = [
   },
 },
 {
-  id: 'pinigai-s2', v: 'Naujas telefonas „tik už 39 € per mėnesį“', pamoka: 'pinigai-2', pies: 'kreditas', kabliukas: 'Senas veikia. Bet naujas toks lygus.',
+  id: 'pinigai-s2', v: 'Naujas telefonas „tik už 39 € per mėnesį“', pamoka: 'pinigai-2', pies: 'vitrina39', kabliukas: 'Senas veikia. Bet naujas toks lygus.',
   mazgai: {
     pradzia: { t: 'Telefonas už 890 €. „Arba tik 39 € per mėnesį, 36 mėnesius!“ Pardavėjas jau laiko dėžutę.', v: [
       { t: '„Kiek iš viso sumokėsiu?“', i: 'viso' }, { t: '„39 – nieko tokio, imu“', i: 'ima' }, { t: '„Dar pagalvosiu iki rytojaus“', i: 'miega' }] },

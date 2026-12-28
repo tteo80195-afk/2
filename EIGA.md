@@ -47,5 +47,7 @@ Projekto chato užduotys (numeriai kaip UZDUOTYS.md):
 - Padaryta: dar 28 situacijos, po vieną kiekvienai pamokai, kuri jos neturėjo. Iš viso 56. Dabar 8 užduotis įvykdyta iki galo: 56 dienų simuliacijoje nė viena situacija neateina prieš savo pamoką.
 - Padaryta: peržiūrėti visi pamokų piešiniai. Rasta ir pataisyta: prie „ledų ir nusikaltimų“ buvo nupieštas skęstantis žmogus; linijų bandyme visi sakė „A“, o turi „C“; ląstelės „siena“ (gyvūnų ląstelės sienos neturi) dabar „membrana“.
 - Padaryta: piešinių užrašai, kurie pasako atsakymą („neliesk“, „20 minučių“), pasislepia, kol nepasirenki.
-- Neišbandyta: naujus situacijų tekstus kol kas skaičiau tik aš.
 - Padaryta: 24 naujos scenos istorijoms (kirpykla, aikštelė, vestuvės, beržas miške…), nes senieji piešiniai istorijoms netiko: prie ausinių buvo telefonas, prie sirenos kirpykloje užrašas jau sakė atsakymą. 390x844 peržiūrėjau visas 28 naujas istorijas.
+- Padaryta: naujas istorijas nuo pradžios iki pabaigos perskaitė atskiras skaitytojas (irgi modelis, ne žmogus). Rado 46 bėdas, 45 pataisytos. Svarbiausios: po užmigimo prie vairo istorija ramiai leido važiuoti toliau; nuo sriubos permirkusių drabužių niekas nenuvilko; žvejys be reikalo laikytas šaltame vandenyje. Nepridėta spaudimo riba „180“: jai neturiu šaltinio, todėl parašyta pagal požymius (skauda krūtinę, sunku kvėpuoti ar kalbėti – 112).
+- Padaryta: dar 8 scenos senosioms istorijoms, kurių piešinys išduodavo atsakymą. Eilutės nebelūžta tarp skaičiaus ir vieneto („3 %“) ir po vienos raidės žodžių.
+- Žinau: istorijoje „Klubas, trečia nakties“ tie patys du vyrai viename kelyje yra tikri policininkai, kitame – apsimetėliai. Palikta tyčia: iš pradžių to nežinai, todėl ir prašai pažymėjimo.

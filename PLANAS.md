@@ -51,5 +51,5 @@ Programėlė **„Atrama“**: 10–15 min. per dieną, kad tikrame gyvenime bū
 
 ## 8. Dabar
 - [x] Situacija kiekvienai pamokai: dar 28, kad situacija visada ateitų po savo pamokos
-- [ ] Nepriklausomas skaitytojas naujoms situacijoms
+- [x] Nepriklausomas skaitytojas naujoms situacijoms
 - [ ] Visų ekranų peržiūra akimis po šios dienos pakeitimų

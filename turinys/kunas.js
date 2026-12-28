@@ -168,7 +168,7 @@ export const pamokos = [
 
 export const situacijos = [
 {
-  id: 'kunas-s1', v: 'Naktis prieš egzaminą', pamoka: 'kunas-8', pies: 'miegas', kabliukas: '23:10. Trys temos, vienas energetinis.',
+  id: 'kunas-s1', v: 'Naktis prieš egzaminą', pamoka: 'kunas-8', pies: 'egzaminas', kabliukas: '23:10. Trys temos, vienas energetinis.',
   mazgai: {
     pradzia: { t: 'Egzaminas 9 ryto. Dabar 23:10. Trys temos dar neliestos. Šaldytuve – energetinis.', v: [
       { t: 'Viena svarbiausia tema, bandau prisiminti be užrašų, tada miegas', i: 'tema' }, { t: 'Energetinis ir visos trys iki ryto', i: 'energ' }, { t: 'Pusvalandis su telefonu, kad galva pailsėtų', i: 'telefonas' }] },
@@ -184,7 +184,7 @@ export const situacijos = [
   },
 },
 {
-  id: 'kunas-s2', v: 'Trečia diena su sloga', pamoka: 'kunas-2', pies: 'antibiotikai', kabliukas: 'Žalia, bjauru ir rytoj svarbus susitikimas.',
+  id: 'kunas-s2', v: 'Trečia diena su sloga', pamoka: 'kunas-2', pies: 'sloga', kabliukas: 'Žalia, bjauru ir rytoj svarbus susitikimas.',
   mazgai: {
     pradzia: { t: 'Sloga, 37,9 °C, laužo kaulus. Rytoj susitikimas. Kolegė siūlo: „Imk mano antibiotikų, man per dieną praėjo!“', v: [
       { t: '„Ačiū, ne.“ Rašau, kad dirbsiu iš namų', i: 'namie' }, { t: 'Imu, rytoj reikia būti geros formos', i: 'geria' }, { t: 'Išgeriu nuo karščio ir einu į susitikimą', i: 'susitikimas' }] },
@@ -202,7 +202,7 @@ export const situacijos = [
   },
 },
 {
-  id: 'kunas-s3', v: 'Pirma treniruotė po dvejų metų', pamoka: 'kunas-5', pies: 'laiptai', kabliukas: 'Draugas sako: „Lengvai, tik pašilsim.“',
+  id: 'kunas-s3', v: 'Pirma treniruotė po dvejų metų', pamoka: 'kunas-5', pies: 'stanga', kabliukas: 'Draugas sako: „Lengvai, tik pašilsim.“',
   mazgai: {
     pradzia: { t: 'Salė. Draugas krauna svorius sau ir „truputį mažiau“ tau. Dveji metai ant sofos.', v: [
       { t: '„Man pusę to. Ir tik dvi serijos“', i: 'lengvai' }, { t: 'Dar pasijuoks. Kraunam', i: 'sunkiai' }, { t: '„Darom viską, bet su tuščia štanga“', i: 'lengvai' }] },
@@ -218,7 +218,7 @@ export const situacijos = [
   },
 },
 {
-  id: 'kunas-s4', v: 'Prekybos centras, širdis daužosi', pamoka: 'kunas-6', pies: 'panika', kabliukas: 'Šviesa per ryški, oro per mažai, išėjimas per toli.',
+  id: 'kunas-s4', v: 'Prekybos centras, širdis daužosi', pamoka: 'kunas-6', pies: 'eile', kabliukas: 'Šviesa per ryški, oro per mažai, išėjimas per toli.',
   mazgai: {
     pradzia: { t: 'Eilė prie kasos. Staiga karšta, širdis daužosi, pirštai dilgčioja. Tai jau trečias kartas šiemet, gydytoja sakė: panikos ataka.', v: [
       { t: 'Mintyse: „Žinau, kas čia. Praeis“', i: 'zino' }, { t: 'Metu krepšį ir bėgu', i: 'bega' }, { t: 'Bandau giliai ir greitai prisikvėpuoti', i: 'svaigsta' }] },

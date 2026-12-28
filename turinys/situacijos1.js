@@ -30,7 +30,7 @@ export const pagalba = [
   id: 'pagalba-s6', v: 'Sriuba ant kelių', pamoka: 'pagalba-5', pies: 'sriuba', kabliukas: 'Trys metai, sriuba ir vienas staigus judesys.',
   mazgai: {
     pradzia: { t: 'Trimetis trukteli staltiesę. Karšta sriuba – ant šlaunies. Rėkia. Tu rėki. Šuo irgi.', v: [
-      { t: 'Šlaunį po vėsiu vandeniu', i: 'vanduo' }, { t: 'Visą vaiką į šaltą vonią', i: 'vonia' }, { t: 'Tepu riebiu kremu ir pučiu', i: 'kremas' }] },
+      { t: 'Šlapias kelnes šalin, šlaunį po vėsiu vandeniu', i: 'vanduo' }, { t: 'Visą vaiką į šaltą vonią', i: 'vonia' }, { t: 'Tepu riebiu kremu ir pučiu', i: 'kremas' }] },
     vanduo: { t: 'Po dviejų minučių nurimsta ir sako: „Jau viskas.“ Vieta raudona, kyla pūslė.', v: [
       { t: 'Dar ne viskas: iki dvidešimties minučių, su filmuku', i: 'plevele' }, { t: 'Išjungiu, juk nebeverkia', i: 'vidutine' }] },
     plevele: { t: 'Dvidešimt minučių, du filmukai, kilimas šlapias. Pūslė delno dydžio.', v: [
@@ -39,13 +39,13 @@ export const pagalba = [
       { t: 'Išimu, šiltai apkloju, vėsinu tik šlaunį', i: 'vidutine3' }, { t: 'Laikau toliau, sakė dvidešimt minučių', i: 'bloga' }] },
     kremas: { t: 'Blizga gražiai. Vaikas rėkia dar garsiau.', v: [
       { t: 'Nuplaunu ir laikau po vėsiu vandeniu', i: 'vidutine4' }, { t: 'Tepu antrą sluoksnį', i: 'bloga2' }] },
-    gera: { pabaiga: 'gera', t: 'Gydytoja nuima plėvelę, linkteli: „Kas čia taip gražiai padarė?“ Po poros savaičių lieka tik istorija apie sriubą.', kodel: 'Dvidešimt minučių vėsaus vandens ant nudegimo, ne ant viso vaiko. Tada plėvelės lapas ir gydytojas.' },
+    gera: { pabaiga: 'gera', t: 'Gydytoja nuima plėvelę, linkteli: „Kas čia taip gražiai padarė?“ Po poros savaičių lieka tik istorija apie sriubą.', kodel: 'Dvidešimt minučių vėsaus vandens ant nudegimo, ne ant viso vaiko. Prilipusio drabužio neplėšiam. Tada plėvelės lapas ir gydytojas.' },
     vidutine: { pabaiga: 'vidutine', t: 'Vakare pūslė didesnė, verkia iš naujo. Gydytoja klausia, kiek laikėt po vandeniu. Atsakymas jai nepatinka.', kodel: 'Oda kepa iš vidaus dar ilgai. Dvi minutės numalšina rėksmą, o ne nudegimą.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Atvėsinta puikiai. Bet po trijų dienų žaizda parausta ir ima tvinkti. Prireikia antibiotikų.', kodel: 'Sveika pūslė – sterilus tvarstis, kurį kūnas pasidarė pats. Nesprogdink.' },
     vidutine3: { pabaiga: 'vidutine', t: 'Sušyla, nurimsta. Nudegimas sugis. Tik tas drebantis vaikas dar ilgai stovės tau prieš akis.', kodel: 'Vėsinam nudegimą, o vaiką šildom. Mažas kūnas šilumą praranda per kelias minutes.' },
     vidutine4: { pabaiga: 'vidutine', t: 'Vanduo padeda. Tik gydytoja paskui ilgai valo kremo likučius, ir tai skauda labiau nei sriuba.', kodel: 'Riebalai laiko karštį viduje. Pirma vanduo. Bet vėsinti verta ir pavėlavus.' },
     bloga: { pabaiga: 'bloga', t: 'Vaikas pasidaro vangus. Greitoji pirmiausia šildo jį, o tik tada žiūri į šlaunį.', kodel: 'Dvidešimt minučių – nudegimui, ne visam kūnui. Mažas vaikas sušąla labai greitai.' },
-    bloga2: { pabaiga: 'bloga', t: 'Nudegimas gilesnis, nei galėjo būti. Ligoninėje pirmas darbas – nuvalyti kremą. Klauso visas koridorius.', kodel: 'Kremas, sviestas, pasta – viskas užrakina karštį. Tik vėsus vanduo jį išleidžia.' },
+    bloga2: { pabaiga: 'bloga', t: 'Nudegimas gilesnis, nei galėjo būti. Ligoninėje pirmas darbas – nuvalyti kremą. Ir tai skauda labiausiai.', kodel: 'Kremas, sviestas, pasta – viskas užrakina karštį. Tik vėsus vanduo jį išleidžia.' },
   },
   s: ['NHS_NUDEGIMAI', 'PSO_NUDEGIMAI'],
 },
@@ -73,7 +73,7 @@ export const pagalba = [
   id: 'pagalba-s8', v: 'Keistas Dariaus rytas', pamoka: 'pagalba-8', pies: 'darius', kabliukas: 'Kolega kalba nesąmones, o darbo diena dar neprasidėjo.',
   mazgai: {
     pradzia: { t: 'Darius prie kompiuterio prakaituoja, dreba ir ginčijasi su spausdintuvu. Ant jo rankos – diabetiko apyrankė.', v: [
-      { t: '„Dariau, gal cukrus?“ Ir duodu sulčių', i: 'sultys' }, { t: 'Nešu „Zero“, kitos nėra', i: 'zero' }, { t: 'Pagirios. Nelendu', i: 'pagirios' }] },
+      { t: '„Dariau, gal cukrus?“ Ir duodu sulčių', i: 'sultys' }, { t: 'Nešu kolą „Zero“, kitokios nėra', i: 'zero' }, { t: 'Pagirios. Nelendu', i: 'pagirios' }] },
     sultys: { t: 'Išgeria pusę stiklinės. Po penkiolikos minučių vis dar dreba, bet jau atpažįsta spausdintuvą.', v: [
       { t: 'Duodu dar pusę stiklinės ir lieku šalia', i: 'gera' }, { t: 'Atrodo geriau, einu į susirinkimą', i: 'vidutine' }] },
     zero: { t: 'Išgeria. Niekas nesikeičia, tik žiovauja ir ima šlubuoti kalba. Dar ryja.', v: [
@@ -82,7 +82,7 @@ export const pagalba = [
       { t: 'Verčiu ant šono, 112, į burną nieko', i: 'vidutine3' }, { t: 'Pilu į burną sulčių', i: 'bloga2' }] },
     gera: { pabaiga: 'gera', t: 'Dar po ketvirčio valandos Darius normalus ir raudonas: „Praleidau pusryčius.“ Nuo tada tavo stalčiuje guli jo sultys.', kodel: 'Sąmoningas ir ryja – duok cukraus. Po 15 minučių negeriau – dar kartą. Ir nepalik vieno.' },
     vidutine: { pabaiga: 'vidutine', t: 'Per susirinkimą išgirsti triukšmą: Darius vėl dreba, šįkart jį sultimis girdo buhalterė. Baigiasi gerai, bet ne dėl tavęs.', kodel: 'Pagerėjo – dar ne viskas. Po 15 minučių tikrini iš naujo ir lieki šalia.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Saldainiai suveikia. Darius paskui parodo skardinę: „Čia nulis. Man reikėjo priešingai.“', kodel: 'Diabetikui, kuriam cukraus per mažai, „be cukraus“ yra tiesiog vanduo su burbulais.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Saldainiai suveikia. Darius paskui parodo skardinę: „Čia nulis. Man reikėjo atvirkščiai.“', kodel: 'Diabetikui, kuriam cukraus per mažai, „be cukraus“ yra tiesiog vanduo su burbulais.' },
     vidutine3: { pabaiga: 'vidutine', t: 'Medikai suleidžia vaistų, ir jis atsimerkia. Kol nešė, dar spėjo aprėkti spausdintuvą.', kodel: 'Be sąmonės į burną nieko. Bet dvidešimt minučių anksčiau būtų užtekę stiklinės sulčių.' },
     bloga: { pabaiga: 'bloga', t: 'Po dešimties minučių Darius nuslysta nuo kėdės. Greitoji klausia, ką davei. Rodai dvi tuščias skardines su užrašu „0“.', kodel: 'Reikia būtent cukraus: sulčių, saldainių, gliukozės. „Zero“ čia nedaro nieko.' },
     bloga2: { pabaiga: 'bloga', t: 'Sultys patenka ne į skrandį, o į plaučius. Dabar jam trūksta ir cukraus, ir oro.', kodel: 'Be sąmonės žmogus neryja. Ant šono, 112, ir lauki.' },
@@ -109,7 +109,7 @@ export const krize = [
     vidutine: { pabaiga: 'vidutine', t: 'Raudona užklumpa pusiaukelėje. Prasėdi svetimoje laiptinėje, su puse šukuosenos ir smarkiai plakančia širdimi.', kodel: 'Geltona skirta rasti vietą čia, o ne lėkti per visą miestą.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Po dešimties minučių vėl raudona. Atgal į sandėliuką bėgat šlapiomis galvomis, su pelerinomis ant pečių.', kodel: 'Geltona po raudonos reiškia „dar neišeik“. Tyla irgi. Lauk baltos.' },
     vidutine3: { pabaiga: 'vidutine', t: 'Dunksteli kažkur toli. Vitrina suskyla. Jūs jau sandėliuke, ir pabyra tik ant tuščių kėdžių.', kodel: 'Spėjot per plauką. Pavojingiausia vieta kirpykloje buvo gražiausia: prie stiklo.' },
-    vidutine4: { pabaiga: 'vidutine', t: 'Dvi žinutės: „Geltona“ ir „Raudona“. Į sandėliuką spėjat, tik ne visi ir su žirklėmis rankose.', kodel: 'Gal ir tikrina. Bet sužinoti užtrunka penkias sekundes: žinutė telefone.' },
+    vidutine4: { pabaiga: 'vidutine', t: 'Dvi žinutės: „Geltona“ ir „Raudona“. Į sandėliuką įgriūvat paskutinę sekundę, kirpėja – vis dar su žirklėmis rankoje.', kodel: 'Gal ir tikrina. Bet sužinoti užtrunka penkias sekundes: žinutė telefone.' },
     bloga: { pabaiga: 'bloga', t: 'Vaizdo įrašas gavosi trumpas. Stiklas sužeidė veidą ir rankas.', kodel: 'Per sprogimą dažnai žeidžia ne jis, o langas. Nuo stiklo traukiamės pirmiausia.' },
     bloga2: { pabaiga: 'bloga', t: 'Trečią kartą vibruoja jau kartu su stiklais. Kirpėja sužeista, tu po kėde.', kodel: 'Sirena sako „dėmesio“, žinutė sako, ką daryti. Jos neperskaitei du kartus.' },
   },
@@ -118,7 +118,7 @@ export const krize = [
 {
   id: 'krize-s6', v: 'Viena padala', pamoka: 'krize-5', pies: 'padala', kabliukas: '23 procentai, viena ryšio padala ir labai nerami mama.',
   mazgai: {
-    pradzia: { t: 'Visame rajone nėra elektros nei interneto. Telefone 23 %, viena ryšio padala. Mama kitame mieste tikrai jau vaikšto ratais.', v: [
+    pradzia: { t: 'Visame rajone nėra elektros, internetas vos kvėpuoja. Telefone 23 %, viena ryšio padala. Mama kitame mieste tikrai jau vaikšto ratais.', v: [
       { t: 'SMS mamai ir sutartas laikas', i: 'sms' }, { t: 'Skambinu, kol prisiskambinsiu', i: 'skambina' }, { t: 'Naršau, gal kur atsiras žinių', i: 'narso' }] },
     sms: { t: '„Man viskas gerai, namie. Parašysiu 20 val.“ Nuėjo iš trečio karto. Dabar norisi žinoti, kas čia vyksta.', v: [
       { t: 'Radijas. Yra bent automobilyje, lauke', i: 'radijas' }, { t: 'Feisbukas, ten viskas greičiausiai', i: 'vidutine' }] },
@@ -129,7 +129,7 @@ export const krize = [
     narso: { t: 'Puslapis kraunasi ketvirtą minutę. Atsidarė pusė antraštės: „SKUBIAI! Visam mieste…“ Liko 9 %.', v: [
       { t: 'Išjungiu, rašau mamai SMS', i: 'vidutine3' }, { t: 'Laukiu antros pusės', i: 'bloga2' }] },
     gera: { pabaiga: 'gera', t: 'Vakare prie lapelio – pusė laiptinės ir kažkieno arbata. 20:00 parašai mamai. Telefone dar 15 %.', kodel: 'Žinutei užtenka akimirkos ryšio, radijui jo nereikia visai, o popierius niekada neišsikrauna.' },
-    gera2: { pabaiga: 'gera', t: 'Ryte su dviem kibirais prie mokyklos ateini tarp pirmųjų. Mama jau žino, kad tau viskas gerai.', kodel: 'SMS ramybei, radijas žinioms. O lapelis laiptinėje būtų padėjęs dar dešimčiai žmonių.' },
+    gera2: { pabaiga: 'gera', t: 'Ryte su dviem kibirais prie mokyklos ateini tarp pirmųjų. Mama rami: 20 val. gavo žinutę, kaip ir žadėta.', kodel: 'SMS ramybei, radijas žinioms. O lapelis laiptinėje būtų padėjęs dar dešimčiai žmonių.' },
     vidutine: { pabaiga: 'vidutine', t: 'Po valandos žinai tris gandus ir vieną anekdotą. Baterija miršta 19:40. Mama 20:00 žinutės nesulaukia.', kodel: 'Per krizę oficialius nurodymus skelbia LRT radijas. Jis veikia ir tada, kai internetas – ne.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Žinutė nueina iš pirmo karto. Mama nurimsta. Tau visam vakarui lieka 10 % ir žvakė.', kodel: 'SMS prasprūsta ten, kur skambutis neprasimuša. Pradėk nuo jos ir pusę baterijos pasiliksi.' },
     vidutine3: { pabaiga: 'vidutine', t: 'Žinutė nueina. Tik visą naktį svarstai, kas ten buvo toje antraštėje. Buvo reklama.', kodel: 'Kai ryšio mažai, pirma saviškiams viena žinutė. Žinios – per radiją.' },
@@ -146,15 +146,15 @@ export const krize = [
     klauso: { t: '„Kad Rainis liks vienas.“ Tyla. Ji laukia, ką pasakysi.', v: [
       { t: '„Mes tai aptarėm. Rainis turi narvelį ir važiuoja kartu“', i: 'planas' }, { t: '„Pažadu, kad niekada nieko nenutiks“', i: 'vidutine' }] },
     planas: { t: '„O jei tuo metu aš darželyje?“ Šviesoforas žalias. Už nugaros pypsi.', v: [
-      { t: '„Auklėtoja veda visus į slėptuvę, o aš ateinu po to“', i: 'gera' }, { t: '„Tada iškart lekiu tavęs“', i: 'vidutine2' }] },
-    nebus: { t: 'Ji nutyla. Vakare randi Rainio maistą savo rankinėje. Ir savo batą. Ji ruošiasi be tavęs.', v: [
+      { t: '„Auklėtoja veda visus į priedangą, o aš ateinu po to“', i: 'gera' }, { t: '„Tada iškart lekiu tavęs“', i: 'vidutine2' }] },
+    nebus: { t: 'Ji nutyla. Vakare jos kuprinėlėje randi Rainio maistą. Ir savo batą. Ji ruošiasi be tavęs.', v: [
       { t: 'Atsisėdu šalia: „Pasakok, ką čia kraunam“', i: 'gera2' }, { t: 'Išimu maistą ir liepiu miegoti', i: 'bloga' }] },
     viskas: { t: 'Įpusėji apie raketų tipus. Veidrodėlyje – dvi didelės akys ir virpanti lūpa.', v: [
       { t: 'Sustoju: „Per daug pripasakojau. Ko tu klausei?“', i: 'vidutine3' }, { t: 'Baigiu mintį, tegul žino', i: 'bloga2' }] },
     gera: { pabaiga: 'gera', t: 'Pagalvoja ir sako: „Gerai. Tada įjunk dainą.“ Tą savaitę daugiau neklausia. Rainis savo narvelyje miega ir taip.', kodel: 'Atsakei į tai, ko klausė, ir parodei, kad yra planas. Garantijų vaikui nereikia.' },
     gera2: { pabaiga: 'gera', t: 'Kuprinėlė dabar oficiali: Rainio maistas, meškiukas, lapelis su tavo numeriu. Batą grąžina po derybų.', kodel: 'Pirma jai pasirodė, kad apie tai kalbėti negalima. Bet grįžai ir paklausei, o bendra kuprinė ramina labiau nei „nebijok“.' },
     vidutine: { pabaiga: 'vidutine', t: 'Nurimsta iki kitų žinių. Tada klausia: „Bet tu pažadėjai?“ Ir tau nėra ką atsakyti.', kodel: 'Pažado, kurio negali tesėti, vaikas neužmiršta. Planas laiko geriau: „žinom, ką daryti“.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Per pratybas darželyje ji atsisako eiti į slėptuvę: „Man sakė, kad iškart mane pasiims.“ Auklėtoja paprašo pasikalbėti.', kodel: 'Raudonos metu niekur nelekiam. Vaikas turi žinoti: auklėtoja veda, o tu ateini po to.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Per pratybas darželyje ji atsisako eiti į priedangą: „Man sakė, kad iškart mane pasiims.“ Auklėtoja paprašo pasikalbėti.', kodel: 'Raudonos metu niekur nelekiam. Vaikas turi žinoti: auklėtoja veda, o tu ateini po to.' },
     vidutine3: { pabaiga: 'vidutine', t: '„Kas maitins Rainį.“ Atsakai per vieną sakinį. Bet naktį ji ateina miegoti pas tave. Ir kitą naktį.', kodel: 'Vaikui užtenka atsakymo į jo klausimą. Detalės lieka galvoje ilgiau, nei norėtum.' },
     bloga: { pabaiga: 'bloga', t: 'Kitą rytą darželyje ji visiems pasakoja, kad namie apie karą kalbėti negalima, nes suaugę irgi bijo.', kodel: 'Nutildytas klausimas nedingsta. Jis lieka, tik jau be tavęs.' },
     bloga2: { pabaiga: 'bloga', t: 'Savaitę nemiega, krūpčioja nuo kiekvieno lėktuvo. Tenka eiti pas psichologę. Pirmas jos klausimas: „O ko mergaitė tada klausė?“', kodel: 'Klausimas buvo apie katiną. Atsakyk į klausimą ir sustok.' },
@@ -170,12 +170,12 @@ export const krize = [
       { t: '„Man reikia. Gal pabūtumėt su mano vaikais?“', i: 'gera' }, { t: 'Palieku žibintuvėlį vietoj žvakių, užeisiu vakare', i: 'gera2' }, { t: '„Na, jei nereikia…“ Ir nulipu', i: 'bloga' }] },
     grupe: { t: 'Keturi liūdni veidukai ir vienas „+1“. Niekas neužlipo.', v: [
       { t: 'Gerai, lipu', i: 'vidutine' }, { t: 'Palaukiu, gal kas atrašys', i: 'bloga2' }] },
-    sunus: { t: 'Vakare sutinki sūnų… jo nuotrauką feisbuke. Iš Tenerifės.', v: [
+    sunus: { t: 'Vakare sūnų pamatai. Feisbuke. Tenerifėje.', v: [
       { t: 'Tada lipu iškart, su termosu', i: 'vidutine2' }, { t: 'Parašau jam žinutę ir ramu', i: 'bloga3' }] },
-    gera: { pabaiga: 'gera', t: 'Vakare jūsų virtuvėje: Aldona moko vaikus lošti kortomis ir laimi. Žvakės užpūstos, šiltų kojų dabar daugiau.', kodel: 'Prašymas padėti veikia geriau nei gailestis. O vienas šiltas kambarys visiems – paprasta fizika.' },
+    gera: { pabaiga: 'gera', t: 'Vakare jūsų virtuvėje: Aldona moko vaikus lošti kortomis ir laimi. Žvakės užpūstos, šiltų kojų dabar daugiau.', kodel: 'Prašymas padėti veikia geriau nei gailestis. O keli žmonės viename kambaryje sušyla greičiau – paprasta fizika.' },
     gera2: { pabaiga: 'gera', t: 'Vakare randi ją su žibintuvėliu ir kryžiažodžiu. Sutariat: kasryt pabeldi du kartus, ji atsako vienu.', kodel: 'Žibintuvėlis vietoj žvakės ir sutartas laikas. Tiek dažnai ir užtenka, kad niekas neliktų vienas.' },
     vidutine: { pabaiga: 'vidutine', t: 'Aldona atidaro, pirštai balti nuo šalčio. „O, maniau, kad visi išvykę.“ Dvi valandos pas jus po pledais, ir pirštai vėl rausvi.', kodel: 'Grupėje linkčioja visi, o lipa vienas. Pati Aldona toje grupėje nesėdi.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Termosas ateina laiku, bet jau vos. Greitoji sako: dar viena naktis būtų buvusi per ilga.', kodel: 'Vienas padėjėjas gali būti išvykęs. Todėl vyresniam žmogui reikia kelių, sutartų iš anksto.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Su termosu spėji, bet per plauką. Greitoji sako: dar viena naktis būtų buvusi per ilga.', kodel: 'Vienas padėjėjas gali būti išvykęs. Todėl vyresniam žmogui reikia kelių, sutartų iš anksto.' },
     bloga: { pabaiga: 'bloga', t: 'Naktį užuolaida paliečia žvakę. Ugniagesiai Aldoną išneša gyvą. Buto nebėra.', kodel: '„Man nieko nereikia“ dažnai reiškia „nenoriu trukdyti“. Žvakę prie užuolaidos matei.' },
     bloga2: { pabaiga: 'bloga', t: 'Kitą rytą kažkas parašo: „Prie namo greitoji, nežinot, pas ką?“ Dabar jau žinai.', kodel: 'Taip galvoja visa laiptinė, ir niekas nepasibeldžia. Keli aukštai – dvi minutės.' },
     bloga3: { pabaiga: 'bloga', t: 'Žinutė lieka neperskaityta: Tenerifėje irgi naktis. Ryte Aldoną išveža labai sušalusią.', kodel: 'Žinutė sūnui – geras antras žingsnis. Pirmas buvo laiptai.' },
@@ -198,13 +198,13 @@ export const teises = [
       { t: 'Sustoju ir paprašau pažymėjimo', i: 'vidutine3' }, { t: 'Trūkteliu ranką ir bėgu', i: 'bloga2' }] },
     eina: { t: 'Jie veda ne prie policijos automobilio, o už kampo, kur tamsu.', v: [
       { t: 'Sustoju šviesoje: „Pirma pažymėjimas“', i: 'gera2' }, { t: 'Einu toliau, nenoriu ginčytis', i: 'bloga3' }] },
-    gera: { pabaiga: 'gera', t: 'Atvyksta valstybės paskirtas advokatas. Kameros rodo, kaip stovi su telefonu ir lauki taksi. Ryte tu namie, be jokios bylos.', kodel: 'Trys ramūs klausimai ir vienas sakinys apie advokatą. Tylėti – teisė, o ne prisipažinimas.' },
+    gera: { pabaiga: 'gera', t: 'Atvyksta valstybės paskirtas advokatas. Kameros rodo, kaip stovi su telefonu ir lauki taksi. Ryte tu namie, be jokios bylos.', kodel: 'Du ramūs klausimai ir vienas sakinys apie advokatą. Tylėti – teisė, o ne prisipažinimas.' },
     gera2: { pabaiga: 'gera', t: 'Vienas sumurma „tuoj“, ir abu greitai nueina. Po dešimties minučių atvažiuoja tikra policija, su uniformomis ir klausimais apie du apsimetėlius.', kodel: 'Be uniformos „policija“ gali pasakyti bet kas. Pažymėjimo paprašyti galima bet kurią akimirką.' },
     vidutine: { pabaiga: 'vidutine', t: 'Protokole atsiranda „triukšmavo“. Dėl muštynių paleidžia, dėl triukšmo – bauda.', kodel: 'Pyktis suprantamas, bet naudingesnis buvo klausimas: „Ar mane sulaikot?“' },
     vidutine2: { pabaiga: 'vidutine', t: 'Trečią nakties supainioji laiką ir striukės spalvą. Paskui tą painiavą dar du kartus tenka aiškinti. Galiausiai kameros viską išsprendžia.', kodel: 'Kalbėti galima. Tik geriau išsimiegojus ir su advokatu šalia.' },
     vidutine3: { pabaiga: 'vidutine', t: 'Pažymėjimas tikras. Bet pirmas klausimas komisariate: „Tai kodėl bėgot?“ Aiškinies iki ryto.', kodel: 'Paprasčiau buvo paklausti iškart. Nuo policijos tolstantis žmogus visada atrodo įdomesnis.' },
-    bloga: { pabaiga: 'bloga', t: 'Įraše tu stovi pačiame viduryje kadro. Nuo šiol niekuo, ką sakai, nebetiki.', kodel: 'Tylėti gali. Meluoti – ne ta pati teisė. Melas tik prideda antrą bėdą prie pirmos.' },
-    bloga2: { pabaiga: 'bloga', t: 'Už muštynes tau nieko nebūtų buvę. Už pasipriešinimą – protokolas ir teismas.', kodel: 'Fiziškai nesipriešink net tada, kai tiesa tavo pusėje. Ginčytis geriau raštu ir ryte.' },
+    bloga: { pabaiga: 'bloga', t: 'Įraše tu stovi pačiame viduryje kadro. Nuo šiol niekas nebetiki tuo, ką sakai.', kodel: 'Tylėti gali. Meluoti – ne ta pati teisė. Melas tik prideda antrą bėdą prie pirmos.' },
+    bloga2: { pabaiga: 'bloga', t: 'Už muštynes tau nieko nebūtų buvę. Už pasipriešinimą – protokolas ir teismas.', kodel: 'Nuo tikros policijos nebėk ir nesistumdyk, net jei tiesa tavo pusėje. Paprašyk pažymėjimo, o ginčykis raštu ir ryte.' },
     bloga3: { pabaiga: 'bloga', t: 'Už kampo jie paprašo ne dokumentų, o piniginės. Pažymėjimo taip ir nebuvo.', kodel: 'Pirma pažymėjimas, tada visa kita. Tikram pareigūnui šis prašymas įprastas.' },
   },
   s: ['KONSTITUCIJA', 'POLICIJOS_IST', 'BPK'],
@@ -261,7 +261,7 @@ export const teises = [
     vagys: { t: 'Kitą rytą – jau laiškas nuo advokato. „Pagrįskite arba paneikite.“', v: [
       { t: 'Pataisau: „Įrodymų neturiu. Sūpynės tikrai sulūžusios“', i: 'vidutine2' }, { t: 'Rašau dar aštriau', i: 'bloga2' }] },
     gera: { pabaiga: 'gera', t: 'Po dviejų savaičių – naujos sūpynės ir oficialus atsakymas dviejuose lapuose. Įrašas vis dar kabo. Dabar su „ačiū“.', kodel: 'Kritikuoti valdžią – tavo teisė pagal Konstituciją. O skundas verčia atsakyti raštu.' },
-    gera2: { pabaiga: 'gera', t: 'Po įrašu atsiranda dar trys nuotraukos ir gydytojos pažyma. Sūpynes tą pačią savaitę aptveria, paskui pakeičia.', kodel: 'Už nuomonę ir tikrą nuotrauką bausti negalima. Trinti nebuvo nė vienos priežasties.' },
+    gera2: { pabaiga: 'gera', t: 'Po įrašu atsiranda dar trys sūpynių nuotraukos. Sūpynes tą pačią savaitę aptveria, paskui pakeičia.', kodel: 'Už nuomonę ir tikrą sulūžusių sūpynių nuotrauką bausti negalima. Trinti nebuvo nė vienos priežasties.' },
     vidutine: { pabaiga: 'vidutine', t: 'Meras kalba per televiziją jau ne apie sūpynes, o apie „minią prie namų“. Sūpynės sutvarkomos rudenį.', kodel: 'Protestuoti taikiai galima, bet prie namų slenksčio kalba pakrypsta kitur. Popierius tiesesnis.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Advokatas nurimsta. Bet visi komentarai dabar apie tave, o ne apie sūpynes.', kodel: '„Blogai rūpinasi“ – nuomonė. „Pasivogė“ – kaltinimas, kurį reikia įrodyti.' },
     bloga: { pabaiga: 'bloga', t: 'Sūpynės stovi, kaip stovėjo. Kitą mėnesį – dar vienas antakis.', kodel: 'Skambutis be rašto nieko neįpareigoja. „Atsiųskit raštu“ būtų užtekę.' },
@@ -281,12 +281,12 @@ export const pinigai = [
       { t: 'Palieku. O pakėlus algą atidėsiu 50 €', i: 'gera' }, { t: 'Jis teisus. Nutraukiu', i: 'vidutine' }] },
     svente: { t: 'Po trejų metų alga dvigubai didesnė. Mėnesio gale vis tiek lieka tie patys 60 €.', v: [
       { t: 'Gerai, nuo šiandien 50 € algos dieną', i: 'vidutine2' }, { t: 'Dar truputį, kai bus dar didesnė', i: 'bloga' }] },
-    viskas: { t: 'Trečias mėnuo be vieno kakavos puodelio su draugais. Pyktis ant viso pasaulio, o ypač ant sąskaitos.', v: [
+    viskas: { t: 'Trečias mėnuo be nė vieno kakavos puodelio su draugais. Pyktis ant viso pasaulio, o ypač ant sąskaitos.', v: [
       { t: 'Sumažinu iki sumos, kurios nejaučiu', i: 'gera2' }, { t: 'Išimu viską ir išleidžiu per savaitgalį', i: 'bloga2' }] },
-    gera: { pabaiga: 'gera', t: 'Praeina dvidešimt metų. Draugas klausia: „Iš kur tau tiek?“ Didžioji dalis atsirado paskutiniais metais, kai jau seniai nebeskaičiavai.', kodel: 'Pirmais metais gniūžtė atrodo juokingai. Čia dauguma ir meta, o įdomiausia dalis – pabaigoje.' },
+    gera: { pabaiga: 'gera', t: 'Praeina dvidešimt metų. Draugas klausia: „Iš kur tau tiek?“ Daugiausia palūkanų prisidėjo pačiais paskutiniais metais, kai jau seniai nebeskaičiavai.', kodel: 'Pirmais metais gniūžtė atrodo juokingai. Čia dauguma ir meta, o įdomiausia dalis – pabaigoje.' },
     gera2: { pabaiga: 'gera', t: 'Atidedi 25 € per mėnesį ir vėl eini kakavos. Po penkerių metų įprotis vis dar gyvas, draugystės irgi.', kodel: 'Geriausia suma – ta, kurios nemeti po trijų mėnesių. Padidinti visada lengviau nei pradėti.' },
     vidutine: { pabaiga: 'vidutine', t: 'Už 367 € nusiperki ausines. Geras. Po dešimties metų randi seną išrašą ir pasidaro smalsu, kiek būtų buvę.', kodel: 'Pirmų metų palūkanos ir turi būti mažos. Jos auga nuo jau užaugusių.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Šįkart lieka. Tik trejus metus gniūžtė stovėjo kalno viršuje, ir tų metų jau nebepirksi.', kodel: 'Taupymas prasideda ne nuo didelės algos, o nuo pavedimo algos dieną.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Šįkart lieka. Tik trejus metus gniūžtė stovėjo kalno viršuje, ir tų metų jau nebeatpirksi.', kodel: 'Taupymas prasideda ne nuo didelės algos, o nuo pavedimo algos dieną.' },
     bloga: { pabaiga: 'bloga', t: 'Penkiasdešimties sužinai, kad kolegė, uždirbusi mažiau, turi butą. Ji pradėjo nuo 20 € per mėnesį.', kodel: '„Kai bus daugiau“ neateina: išlaidos užauga kartu su alga. Laikas buvo brangesnis už sumą.' },
     bloga2: { pabaiga: 'bloga', t: 'Sekmadienio vakaras. Sąskaitoje nulis, galvoje mintis „taupymas ne man“. Ji lieka dešimčiai metų.', kodel: 'Ne tau netiko taupymas, o suma. Per griežtas planas visada baigiasi savaitgaliu.' },
   },
@@ -303,7 +303,7 @@ export const pinigai = [
     tyliu: { t: 'Pokalbis baigiasi. „Turi klausimų?“ – „Ne, viskas gerai.“ Koridoriuje sutinki kolegę: jai ką tik pridėjo.', v: [
       { t: 'Grįžtu: „Dar vienas dalykas. Galim rytoj 15 minučių?“', i: 'gera2' }, { t: 'Pykstu tyliai, bet ilgai', i: 'bloga2' }] },
     gera: { pabaiga: 'gera', t: '„1850 nuo kito mėnesio.“ Išeini ramiai, o laiptinėje pašoksti. Kažkas tai mato. Nesvarbu.', kodel: 'Du darbai, vienas skaičius, konkreti suma ir tyla. Kas po sumos prabyla pirmas, tas nusileidžia.' },
-    gera2: { pabaiga: 'gera', t: 'Rytoj ateini su lapeliu: du darbai, viena suma. Gauni ne viską, bet daugiau nei kolegė. Ji paskui prašo lapelio.', kodel: 'Vadovė tavo darbų mintinai nežino. Ir antras pokalbis po dienos – visai normalu.' },
+    gera2: { pabaiga: 'gera', t: 'Kitą dieną ateini su lapeliu: du darbai, viena suma. Gauni ne viską, bet daugiau nei kolegė. Ji paskui prašo lapelio.', kodel: 'Vadovė tavo darbų mintinai nežino. Ir antras pokalbis po dienos – visai normalu.' },
     vidutine: { pabaiga: 'vidutine', t: '„1750? Puiku, sutarta.“ Ji sutinka taip greitai, kad viskas aišku.', kodel: 'Tyla spaudžia abu. Tu ją nutraukei savo pinigais: 150 € per mėnesį.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Pokalbis pasisuka gerai, bet sumos nepasakai. „Pagalvosiu“, – sako vadovė. Galvoja iki rudens.', kodel: 'Darbai – stiprus argumentas, „brangu“ – silpnas. Trūko trečio dalyko: konkretaus skaičiaus.' },
     bloga: { pabaiga: 'bloga', t: '„Gaila. Kada paskutinė diena?“ Dabar ieškai darbo be algos ir be plano.', kodel: 'Grasinti verta tik tada, kai tikrai turi kur eiti. Kitaip tai ne derybos, o loterija.' },
@@ -323,7 +323,7 @@ export const pinigai = [
       { t: 'Einu į darbo ginčų komisiją su visais įrašais', i: 'vidutine2' }, { t: 'Nutyliu, juk gražiai sutarėm', i: 'bloga2' }] },
     gera: { pabaiga: 'gera', t: 'Jis pagalvoja ir perrašo sutartį. Rudenį bankas be jokių klausimų duoda paskolą dviračiui. Barmenas, dirbęs už vokelį, negauna.', kodel: 'Ligos išmoka, atostogos, pensija ir paskola skaičiuojamos tik nuo oficialios algos.' },
     vidutine: { pabaiga: 'vidutine', t: 'Nuo kovo sutartis tikra. Bet vasaris liko minuse, o jo jau niekas nebegrąžins.', kodel: 'Vokelis atrodo didesnis tik tol, kol sveikata gera ir kavinei sekasi.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Sąsiuvinis padeda įrodyti dalį. Atgauni ne viską ir jau kitame darbe, su visa alga sutartyje.', kodel: 'Be oficialios sumos viską tenka įrodinėti po trupinį. Pasisekė, kad rašei.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Sąsiuvinis padeda įrodyti dalį. Atgauni ne viską. Bet dirbi jau kitur, ir ten visa alga – sutartyje.', kodel: 'Be oficialios sumos viską tenka įrodinėti po trupinį. Pasisekė, kad rašei.' },
     bloga: { pabaiga: 'bloga', t: 'Vasarą kavinė užsidaro. Nedarbo išmoka – nuo pusės etato. Likusi pusė tavęs, pasirodo, niekada nedirbo.', kodel: 'Vokelis dingsta pirmas, kai įmonei sunku. Kartu dingsta ir draudimas nuo tos dalies.' },
     bloga2: { pabaiga: 'bloga', t: 'Gegužę vokelio visai nėra. „Koks vokelis?“ – nustemba savininkas. Vis dar draugiškai.', kodel: 'Neoficialus pažadas laikosi ant geros nuotaikos. O tu ir įrašus turėjai, tik nepanaudojai.' },
   },
@@ -342,9 +342,9 @@ export const pinigai = [
     gera: { pabaiga: 'gera', t: 'Po dviejų dienų: „Atsiųskit, pakeisim.“ Mandagumas niekur nedingo, tik kryptis pasikeitė.', kodel: 'ES pardavėjas atsako bent dvejus metus. O pirmais metais aiškintis, kodėl sugedo, turi jis, ne tu.' },
     gera2: { pabaiga: 'gera', t: 'Ryte krepšelis atrodo kvailai: vienetų vis dar „2“. Prie kavos parašai pardavėjui apie dvejus metus ir gauni pakeistas.', kodel: 'Viena naktis kainuoja nulį. O skubos užrašas nebuvo skirtas tavo naudai.' },
     vidutine: { pabaiga: 'vidutine', t: 'Susirašinėjat tris savaites, tada pakeičia. Tavo istorija apie dėkliuką visą skyrių sujaudino, bet nieko nelėmė.', kodel: 'Teisinti savęs nereikėjo. Vieno sakinio apie pirmus metus būtų užtekę.' },
-    vidutine2: { pabaiga: 'vidutine', t: '„Kadangi ardėt, pakeisti negalim, bet pasiūlysim nuolaidą.“ Atgauni 30 € ir pamoką.', kodel: 'Pirma garantija, paskui atsuktuvas. Išardytą daiktą lengva nurašyti tau.' },
+    vidutine2: { pabaiga: 'vidutine', t: '„Kadangi ardėt, pakeisti negalim, bet pasiūlysim nuolaidą.“ Gauni 30 € nuolaidą kitoms ir vieną pamoką.', kodel: 'Pirma garantija, paskui atsuktuvas. Išardytą daiktą lengva nurašyti tau.' },
     bloga: { pabaiga: 'bloga', t: 'Ausinės dabar negroja, bet labai tvirtai. Garantijos klausti jau nebėra ko.', kodel: 'Kartu su ausinėmis užklijavai ir garantiją. Pirma reikėjo rašyti pardavėjui.' },
-    bloga2: { pabaiga: 'bloga', t: 'Naujos spaudžia ausis. Senosios guli stalčiuje, nors jas būtų pakeitę nemokamai. Iš viso 208 €.', kodel: 'Pavargusi galva pirko vidurnaktį. Senosios dar turėjo daugiau nei metus garantijos.' },
+    bloga2: { pabaiga: 'bloga', t: 'Naujos spaudžia ausis. Senosios guli stalčiuje, nors jas būtų pakeitę nemokamai. Iš viso 208 €.', kodel: 'Pavargusi galva pirko vidurnaktį. Bet pirktas internetu naujas dar 14 dienų gali grąžinti, o senosioms garantija tebegalioja.' },
   },
 },
 ];
@@ -357,13 +357,13 @@ export const mastymas = [
       { t: '„Vėlavo tris kartus. Kodėl – dar nežinau“', i: 'faktas' }, { t: '„Neatsakinga, visi tai mato“', i: 'verdiktas' }, { t: 'Pasižiūriu, ką dar blogo padarė', i: 'ieskau' }] },
     faktas: { t: '„Tai sužinok“, – sako vadovas. Ieva prie kavos aparato.', v: [
       { t: '„Matau, rytai sunkūs. Kas nutiko?“', i: 'gera' }, { t: '„Kodėl tu nuolat vėluoji?“', i: 'vidutine' }] },
-    verdiktas: { t: 'Vadovas linkteli: „Tada bandomojo nepratęsim.“ Greitai kažkaip.', v: [
+    verdiktas: { t: 'Vadovas linkteli: „Tada per bandomąjį ir atsisveikinsim.“ Greitai kažkaip.', v: [
       { t: '„Palaukit. Pirma pasikalbėsiu su ja“', i: 'vidutine2' }, { t: 'Tyliu, juk jau pasakiau', i: 'bloga' }] },
     ieskau: { t: 'Per dieną randi viską: ilgą pietų pertrauką, neatsakytą laišką, net per garsų juoką. O kas sutvarkė visą ketvirčio ataskaitą, nepasižymėjai.', v: [
       { t: 'Klausiu savęs: kas mane perkalbėtų?', i: 'gera2' }, { t: 'Nešu sąrašą vadovui', i: 'bloga2' }] },
     gera: { pabaiga: 'gera', t: 'Pasirodo, pasikeitė autobuso grafikas, o paprašyti kito laiko ji nedrįso. Nuo pirmadienio pradeda pusvalandžiu vėliau ir niekada nevėluoja.', kodel: 'Pasakei faktą, o ne nuosprendį. Kol nežinai „kodėl“, trys pavėlavimai yra tik trys pavėlavimai.' },
     gera2: { pabaiga: 'gera', t: '„Jei būtų padariusi ką nors sunkaus.“ Atsiverti ataskaitą, o ten jos vardas. Sąrašą išmeti, o Ievą pasikvieti kavos.', kodel: 'Kas ieško blogo, tas randa. Klausimas „kas mane perkalbėtų?“ pasuka lempą į kitą pusę.' },
-    vidutine: { pabaiga: 'vidutine', t: '„Atsiprašau, nebesikartos.“ Nesikartoja. Bet apie autobusą sužinai tik po pusmečio, per kalėdinį vakarėlį.', kodel: '„Nuolat“ skamba kaip nuosprendis, ir žmogus ginasi. Smalsus klausimas atneša priežastį.' },
+    vidutine: { pabaiga: 'vidutine', t: '„Atsiprašau, nebesikartos.“ Nesikartoja. Bet kad tada pasikeitė jos autobuso grafikas, sužinai tik po pusmečio, per kalėdinį vakarėlį.', kodel: '„Nuolat“ skamba kaip nuosprendis, ir žmogus ginasi. Smalsus klausimas atneša priežastį.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Ieva lieka. Tik vadovas dabar į ją žiūri tavo akimis, ir tą užrašą nuvalyti užtrunka mėnesius.', kodel: 'Etiketę užklijuoti – sekundė. Gerai, kad spėjai pasakyti „palaukit“.' },
     bloga: { pabaiga: 'bloga', t: 'Ieva išeina. Po savaitės paaiškėja, kad pusę skyriaus darbo tyliai darė ji. Dabar ją darai tu.', kodel: 'Nuomonę palaikei faktu. Vieno klausimo prie kavos aparato būtų užtekę.' },
     bloga2: { pabaiga: 'bloga', t: 'Vadovas perskaito ir klausia: „O apie ataskaitą kodėl nieko?“ Sąrašas pasako daugiau apie tave nei apie Ievą.', kodel: 'Tai ir yra patvirtinimo šališkumas: matei tik tai, kas tiko išvadai.' },
@@ -376,7 +376,7 @@ export const mastymas = [
       { t: '„Tėti, 50 procentų nuo ko?“', i: 'nuoko' }, { t: '„Imam, sveikata svarbiausia“', i: 'imam' }, { t: '„Čia viskas apgavystė“', i: 'apgavyste' }] },
     nuoko: { t: 'Vaistininkė randa mažą raštą: „Nuo 2 iš 1000 iki 1 iš 1000. Tyrimą užsakė gamintojas.“', v: [
       { t: '„Vadinasi, 999 iš 1000 nieko nepajus“', i: 'gera' }, { t: '„Bet perpus yra perpus“', i: 'vidutine' }] },
-    imam: { t: 'Po trijų mėnesių – 147 €. Ir tėtis pasako: „O tų tabletėlių nuo spaudimo šįmet nebepirkau, juk brangu.“', v: [
+    imam: { t: 'Po trijų mėnesių – 147 €. Ir tėtis pasako: „O tų tabletėlių nuo spaudimo nuo tada nebeperku, juk abiem neužtenka.“', v: [
       { t: '„Stop. Skambinam šeimos gydytojai“', i: 'vidutine2' }, { t: '„Na, papildas juk irgi padeda“', i: 'bloga' }] },
     apgavyste: { t: 'Tėtis užsispiria: „Tau viskas apgavystė! Ir skiepai turbūt?“ Žmonės eilėje atsisuka.', v: [
       { t: '„Gerai, pažiūrėkim kartu, kas parašyta mažai“', i: 'gera2' }, { t: '„Pirk ką nori, tavo pinigai“', i: 'bloga2' }] },
@@ -399,9 +399,9 @@ export const mastymas = [
       { t: 'Pasiūlau palyginti skaičius prieš ir po', i: 'gera2' }, { t: 'Šokinėju toliau', i: 'bloga' }] },
     pamoka: { t: 'Direktorius: „Kas, atsiprašau?“ Kažkas prunkšteli.', v: [
       { t: '„Norėjau paklausti: gal jie ir anksčiau pardavė geriau?“', i: 'vidutine2' }, { t: '„Pasiskaitykit statistikos vadovėlį“', i: 'bloga2' }] },
-    gera: { pabaiga: 'gera', t: 'Po dviejų mėnesių pardavimai nepasikeitė, bet trys žmonės mankštintis liko: jiems smagu. Visi kiti miega ir parduoda kaip parduodavo.', kodel: 'Galbūt energingi žmonės ir mankštinasi, ir gerai parduoda. Bandymas su palyginimu tai parodo be ginčo.' },
+    gera: { pabaiga: 'gera', t: 'Po dviejų mėnesių pardavimai nepasikeitė, bet trys žmonės mankštintis liko: jiems smagu. Visi kiti miega ir parduoda kaip parduodavo.', kodel: 'Galbūt energingi žmonės ir mankštinasi, ir gerai parduoda. Bandymas su palyginimu pasako daug daugiau nei viena skaidrė.' },
     gera2: { pabaiga: 'gera', t: 'Skaičiai sutampa iki kablelio. Direktorius atšaukia mankštą ir vietoj jos nuperka gerą kavos aparatą. Buhalterė tave apkabina.', kodel: 'Prieš ir po – paprasčiausias patikrinimas. Geriau vėlai nei visą žiemą 6 ryto.' },
-    vidutine: { pabaiga: 'vidutine', t: 'Mankštą atšaukia. Kartu ir tą, kuri tiems trims tikrai patiko. Dabar jie su tavimi nesisveikina.', kodel: 'Pardavimų ji nekelia, bet „nesąmonė“ – irgi per greita išvada. Užteko pasakyti „neįrodyta“.' },
+    vidutine: { pabaiga: 'vidutine', t: 'Mankštą atšaukia visiems. Ir trims kolegoms, kuriems ji tikrai patiko. Dabar jie su tavimi nesisveikina.', kodel: 'Pardavimų ji nekelia, bet „nesąmonė“ – irgi per greita išvada. Užteko pasakyti „neįrodyta“.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Paklausei antru bandymu, ir direktorius suklūsta. Mankštą atideda mėnesiui, kol „kas nors pažiūrės skaičius“.', kodel: 'Lotyniškas žodis nieko nepaaiškina. Paprastas klausimas – paaiškina.' },
     bloga: { pabaiga: 'bloga', t: 'Kovą serga pusė skyriaus, pardavimai krinta. Naujoje skaidrėje: „Mankštintis reikia DAUGIAU.“', kodel: 'Kai niekas neklausia „o kaip buvo prieš?“, bet koks rezultatas patvirtina idėją.' },
     bloga2: { pabaiga: 'bloga', t: 'Tave paskiria atsakingu žmogumi už mankštą. 5:45, su švilpuku.', kodel: 'Tiesa buvo tavo pusėje, tonas – ne. Klausimą žmogus priima, pamokymą – retai.' },
@@ -421,7 +421,7 @@ export const mastymas = [
     gera: { pabaiga: 'gera', t: 'Vasara biure: pusę laiko nuobodu, pusę – akys dega. Rudenį keiti studijas, ir šįkart žinai kodėl.', kodel: 'Praeiti metai nebalsuoja, balsuoja kiti. O pabandyti pigiau nei spėlioti.' },
     gera2: { pabaiga: 'gera', t: 'Vasarą neši padėklus, rudenį – brėžinius. Teisės egzaminai pravertė kartą: skaitant nuomos sutartį.', kodel: 'Mesti, kai beprasmiška, – ne silpnumas. Tik kitą dieną reikia plano, ne vien drąsos.' },
     vidutine: { pabaiga: 'vidutine', t: 'Po metų turi pilną sąsiuvinį namų ir tris skolas. Dekanatas paklausia už tave.', kodel: 'Atsakymą jau žinojai. Nieko nedaryti – irgi pasirinkimas, tik lėtas.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Dvidešimt penkerių pradedi iš naujo. Kurse visi jaunesni, ir niekam tai nerūpi. Tau irgi.', kodel: 'Klausimas veikia bet kada. Tiesiog dvejais metais anksčiau jis kainavo pigiau.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Dvidešimt trejų pradedi iš naujo. Kurse visi jaunesni, ir niekam tai nerūpi. Tau irgi.', kodel: 'Klausimas veikia bet kada. Tiesiog dvejais metais anksčiau jis kainavo pigiau.' },
     bloga: { pabaiga: 'bloga', t: 'Keturiasdešimties ant darbo stalo guli bylos, o jų kraštuose – maži namai.', kodel: '„Jau tiek įdėta“ kasmet tampa svaresnis. Praeitų metų neatgausi, bet kitus dar gali rinktis.' },
     bloga2: { pabaiga: 'bloga', t: 'Ženklo nėra, yra skolos už nuomą. Žiemą grįži į teisę, nes „ten bent aišku“.', kodel: 'Išeiti nuo – tik pusė sprendimo. Kita pusė – kur.' },
   },
@@ -444,7 +444,7 @@ export const kunas = [
     gera2: { pabaiga: 'gera', t: 'Po pusvalandžio pasaulis vėl normalus. Pusseserei nusiunti nuotrauką lėkštės: „Štai tikras detoksas.“ Vakare valgot kartu.', kodel: 'Silpnumas nebuvo ženklas, kad „valosi“. Elektrinės paprasčiausiai liko be kuro.' },
     vidutine: { pabaiga: 'vidutine', t: 'Ties žodžiu „ATP“ ji užsimerkia. Ne iš nuobodulio: silpna. Pamokslą tenka baigti prie šaldytuvo.', kodel: 'Paaiškinimas geras, tik eilė ne ta. Pirma sriuba, tada biologija.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Suvalgo, nurausta, nurimsta. „Žinai, kas blogiausia? Kad tyčiojaisi.“ Atsiprašai.', kodel: 'Pašaipa užtrenkia duris kaip tik tada, kai žmogui reikia, kad kas nors pastebėtų: jam bloga.' },
-    bloga: { pabaiga: 'bloga', t: 'Ketvirtą dieną nualpsti parduotuvėje, prie duonos lentynos. Likimas turi humoro.', kodel: 'Svaigsta, silpna, juoda akyse – kūnas prašo maisto, o ne giria už valią.' },
+    bloga: { pabaiga: 'bloga', t: 'Ketvirtą dieną nualpsti parduotuvėje, prie duonos lentynos. Likimas turi humoro jausmą.', kodel: 'Svaigsta, silpna, juoda akyse – kūnas prašo maisto, o ne giria už valią.' },
     bloga2: { pabaiga: 'bloga', t: 'Ji nebeatrašo. Vakare greitoji: nualpo vonioje ir susitrenkė galvą.', kodel: '„Sakiau juk“ dar niekam nepakėlė cukraus kraujyje. Juoda akyse – reikia žmogaus šalia.' },
   },
 },
@@ -460,9 +460,9 @@ export const kunas = [
     panika: { t: 'Tėtis išraudęs, mama verkia, močiutė ieško lašų. Matuoklis dabar rodo 181.', v: [
       { t: '„Atsiprašau. Sėdam visi, kvėpuojam, matuojam vėliau“', i: 'vidutine2' }, { t: 'Duodu jam močiutės vaistų', i: 'bloga2' }] },
     gera: { pabaiga: 'gera', t: 'Lapelis su keturiolika skaičių įtikina gydytoją per minutę. Vaistai, pasivaikščiojimai. Po mėnesio tėtis visiems matuoja spaudimą pats.', kodel: 'Aukšto spaudimo dažniausiai nejauti. Vienas matavimas – užuomina, savaitė matavimų – atsakymas.' },
-    gera2: { pabaiga: 'gera', t: '163/99. Močiutė pergalingai žiūri į visus. Pirmadienį tėtis jau registruojasi pas gydytoją, nes su ja nesiginčijama.', kodel: '„Puikiai jaučiuosi“ apie spaudimą nieko nesako. Skaičius – sako.' },
+    gera2: { pabaiga: 'gera', t: '163/99. Močiutė pergalingai žiūri į visus. Pirmadienį tėtis jau registruojasi pas gydytoją, nes su močiute nesiginčijama.', kodel: '„Puikiai jaučiuosi“ apie spaudimą nieko nesako. Skaičius – sako.' },
     vidutine: { pabaiga: 'vidutine', t: 'Prisimenat po metų, kai per darbo patikrą gydytoja pakelia antakius. Gerai, kad tik antakius.', kodel: 'Vis tiek buvo per aukštas, o tylus spaudimas laukia ir kenkia. Tortas palauktų.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Po pusvalandžio 164/100. Pas gydytoją tėtis nueina, bet matuoklio nuo tada bijo kaip vapsvos.', kodel: 'Išgąstis spaudimą tik pakelia. Tas pats sakinys ramiu balsu būtų veikęs geriau.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Po pusvalandžio 164/100. Pas gydytoją tėtis nueina, bet matuoklio nuo tada bijo kaip vapsvos.', kodel: 'Išgąstis spaudimą tik pakelia. Pirma ramybė, tada matavimas. O jei kartu skauda krūtinę, sunku kvėpuoti ar kalbėti – iškart 112.' },
     bloga: { pabaiga: 'bloga', t: 'Po pusantrų metų – insultas. Močiutės matuoklis visą tą laiką gulėjo stalčiuje. Veikiantis.', kodel: 'Tylus nereiškia nekaltas. Vieną nejaukią minutę verta iškentėti per bet kurią šventę.' },
     bloga2: { pabaiga: 'bloga', t: 'Po valandos tėtis nualpsta: svetima dozė spaudimą numušė per staigiai. Šventė baigiasi greitosios automobilyje.', kodel: 'Svetimi vaistai – ne pagalba. Vaistus ir dozę parenka gydytojas, ne močiutės stalčius.' },
   },
@@ -470,7 +470,7 @@ export const kunas = [
 {
   id: 'kunas-s7', v: 'Trečia naktis be miego', pamoka: 'kunas-4', pies: 'nemiga', kabliukas: '01:40. Lubos labai įdomios. Rytoj – vairuoti.',
   mazgai: {
-    pradzia: { t: 'Trečia naktis: 01:40, o tu spoksai į lubas. Popiet buvo dvi kavos, lovoje – telefonas. Ryte tris valandas vairuoti.', v: [
+    pradzia: { t: 'Trečia naktis: 01:40, o tu spoksai į lubas. Popiet buvo dvi kavos, lovoje – telefonas. Ryte su kolege trys valandos kelio, vairuoji tu.', v: [
       { t: 'Telefoną į virtuvę, šviesą prigesinu, skaitau popierinę knygą', i: 'knyga' }, { t: 'Dar viena serija, vis tiek nemiegu', i: 'serija' }, { t: 'Skaičiuoju, kiek valandų dar liko', i: 'skaiciuoju' }] },
     knyga: { t: 'Trečias puslapis, akys limpa. 7:00 žadintuvas. Miegota penkias valandas.', v: [
       { t: 'Prašau kolegės vairuoti pirmą pusę', i: 'gera' }, { t: 'Dviguba kava ir langas pravertas', i: 'vidutine' }] },
@@ -478,11 +478,11 @@ export const kunas = [
       { t: 'Išjungiu. Kelionę perkeliu į popietę', i: 'vidutine2' }, { t: 'Išmiegosiu savaitgalį, o ryte važiuosiu', i: 'bloga' }] },
     skaiciuoju: { t: '„Jei užmigsiu dabar – penkios. Dabar – keturios su puse.“ Kuo tiksliau skaičiuoji, tuo budriau.', v: [
       { t: 'Nusuku laikrodį į sieną ir atsikeliu paskaityti', i: 'gera2' }, { t: 'Geriu tėvų migdomųjų', i: 'bloga2' }] },
-    gera: { pabaiga: 'gera', t: 'Užmiegi dar mašinoje, keleivio vietoje. Vakare paskutinė kava – 13:00, telefonas – virtuvėje. Ketvirta naktis: 23:10 ir tyla.', kodel: 'Kava kraujyje laikosi iki aštuonių valandų, o telefonas žadina. Ir po penkių valandų miego geriau, kai vairuoja kitas.' },
+    gera: { pabaiga: 'gera', t: 'Užmiegi dar mašinoje, keleivio vietoje. Tą dieną paskutinė kava – 13:00, vakare telefonas – virtuvėje. Ketvirta naktis: 23:10 ir tyla.', kodel: 'Kava kraujyje laikosi iki aštuonių valandų, o telefonas žadina. Ir po penkių valandų miego geriau, kai vairuoja kitas.' },
     gera2: { pabaiga: 'gera', t: 'Po dvidešimties puslapių grįžti į lovą ir nebeprisimeni, kaip užmigai. Ryte vairuoja kolegė, popiet nebegeri kavos.', kodel: 'Laikrodis lovoje tik kelia įtampą. O kaltininkas buvo popietinė kava, ne tu.' },
-    vidutine: { pabaiga: 'vidutine', t: 'Antroje kelio pusėje pabundi nuo ratų dundesio į kelkraščio juostą. Toliau vairuoji plačiai atmerktomis akimis.', kodel: 'Kava paslepia mieguistumą, bet jo nepanaikina. Kai tik ji pasitraukia, visi žetonai susėda iškart.' },
+    vidutine: { pabaiga: 'vidutine', t: 'Antroje kelio pusėje pabundi nuo ratų dundesio į kelkraščio juostą. Suki į artimiausią aikštelę ir drebančiomis rankomis užleidi vairą kolegei.', kodel: 'Kava paslepia mieguistumą, bet jo nepanaikina. Kai tik ji pasitraukia, visi žetonai susėda iškart.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Klientas suraukia nosį, bet popietė tinka. Miegojai iki dešimtos ir vakare vėl nemiegi.', kodel: 'Gerai, kad ne už vairo. Bet kėlimasis vis kitu laiku kitą naktį vėl pavagia miegą.' },
-    bloga: { pabaiga: 'bloga', t: 'Trečia valanda kelio, tiesi atkarpa, sekundė užmerktų akių. Griovys minkštas. Šįkart.', kodel: 'Po beveik nemiegotos nakties savaitgalis nepadės: vairuoti reikia dabar. Atšaukta kelionė – pigiausia avarija.' },
+    bloga: { pabaiga: 'bloga', t: 'Trečia valanda kelio, tiesi atkarpa, sekundė užmerktų akių. Griovys minkštas. Šįkart.', kodel: 'Savaitgalis nepadės, jei prie vairo sėdi šįryt, beveik be miego. Atšaukta kelionė – pigiausia avarija.' },
     bloga2: { pabaiga: 'bloga', t: 'Žadintuvo neišgirsti. Atsibundi pusę dvylikos, su dvylika praleistų skambučių ir medvilnine galva.', kodel: 'Svetimi migdomieji veikia ne pagal tavo tvarkaraštį. Dėl nemigos, kuri nepraeina, eik pas gydytoją.' },
   },
 },
@@ -499,8 +499,8 @@ export const kunas = [
       { t: 'Kitą dieną vietoj jo – pietūs ir pasivaikščiojimas', i: 'vidutine2' }, { t: 'Antras energetinis', i: 'bloga2' }] },
     gera: { pabaiga: 'gera', t: 'Po dviejų savaičių pastebi, kad ketvirtos valandos duobės nebėra. Dubenį kažkas perstatė prie spausdintuvo. Tu.', kodel: 'Skaidulos ir baltymai sulėtina cukraus šuolį, tad nėra nuo ko kristi. O dubuo toliau nuo akių – mažiau valios reikia.' },
     gera2: { pabaiga: 'gera', t: 'Pyragas geras. Rytoj avižos, poryt gal vėl pyragas. „Niekada“ išbrauki iš žodyno.', kodel: 'Vienas gabalas nieko nesugadina, svarbu, ką valgai dažniausiai. Taisyklė, kurios laikaisi, geriau už tobulą.' },
-    vidutine: { pabaiga: 'vidutine', t: 'Pusė šeštos, akys merkiasi, bet jau rečiau nei anksčiau. Rytai geri, popietės dar derinamos.', kodel: 'Pusryčiai suveikė. Popiet trūko to paties: ko nors su skaidulomis po ranka.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Veikia keistai gerai. Tik miegas dar dvi naktis kreivas: energetiniame buvo ir kofeino.', kodel: 'Cukrus duoda valandą, o pietūs – popietę. Dar dešimt minučių lauke, ir visai kitas žmogus.' },
+    vidutine: { pabaiga: 'vidutine', t: 'Pusė šeštos, akys vėl merkiasi. Bet jau ne kasdien. Rytai geri, popietės dar derinamos.', kodel: 'Pusryčiai suveikė. Popiet trūko to paties: ko nors su skaidulomis po ranka.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Veikia keistai gerai. Tik naktis po energetinio buvo kreiva: jame ir kofeino nemažai.', kodel: 'Cukrus duoda valandą, o pietūs – popietę. Dar dešimt minučių lauke, ir visai kitas žmogus.' },
     bloga: { pabaiga: 'bloga', t: 'Vakare bloga nuo pyrago ir pykčio. Kitą dieną dubuo vėl geriausias draugas, dabar jau dvigubai.', kodel: 'Griuvo ne valia, o taisyklė „niekada“. Po jos vienas gabalas atrodo kaip pabaiga.' },
     bloga2: { pabaiga: 'bloga', t: 'Širdis daužosi, rankos dreba, naktis be miego. Rytoj viskas nuo pradžių, tik jau su trimis.', kodel: 'Du puslitriai – cukraus gerokai per PSO ribą ir dar kofeinas. Nuovargio jie negydo, tik skolina iš rytojaus.' },
   },
@@ -514,17 +514,17 @@ export const igudziai = [
     pradzia: { t: 'Šeštadienis, skalbi. Spragt – tamsu. Skydinėje nukritusi relė su mygtuku „T“. Pakeli – vėl krenta.', v: [
       { t: 'Ištraukiu viską iš lizdų ir pakeliu vėl', i: 'traukiu' }, { t: 'Laikau pakeltą pirštu', i: 'laikau' }, { t: 'Skambinu elektrikui, lai atvažiuoja', i: 'elektrikas' }] },
     traukiu: { t: 'Laikosi. Jungi po vieną: šaldytuvas – gerai, virdulys – gerai, skalbyklė – spragt.', v: [
-      { t: 'Skalbyklę palieku išjungtą ir kviečiu meistrą', i: 'gera' }, { t: 'Įjungiu skalbyklę per ilgintuvą iš kito kambario', i: 'bloga' }] },
+      { t: 'Skalbyklės kištuką palieku ištrauktą, kviečiu meistrą', i: 'gera' }, { t: 'Įjungiu skalbyklę per ilgintuvą iš kito kambario', i: 'bloga' }] },
     laikau: { t: 'Nesilaiko ir pirštu. Kažkur tyliai zvimbia.', v: [
-      { t: 'Paleidžiu. Traukiu kištukus po vieną', i: 'vidutine' }, { t: 'Priklijuoju lipnia juosta', i: 'bloga2' }] },
+      { t: 'Paleidžiu. Traukiu kištukus po vieną', i: 'vidutine' }, { t: 'Kaimynas moka relę „apeiti“. Kviečiu jį', i: 'bloga2' }] },
     elektrikas: { t: '„Atvažiuosiu pirmadienį. O skalbyklę ištraukėt?“ – klausia balsas.', v: [
       { t: 'Ištraukiu – ir relė laikosi', i: 'gera2' }, { t: '„Ne, palauksiu jūsų“', i: 'vidutine2' }] },
     gera: { pabaiga: 'gera', t: 'Meistras parodo prakiurusį kaitintuvą: „Per jį srovė ėjo į korpusą.“ Kitą kartą prie būgno būtų buvusi tavo ranka.', kodel: 'Relė saugo tave, o ne skalbyklę. Ji krito ne be reikalo: rodė į kaltininką.' },
     gera2: { pabaiga: 'gera', t: '„Va ir viskas. Už patarimą telefonu neimu.“ Skalbyklę išveža remontuoti, elektriko nebereikia.', kodel: 'Ištraukti ir jungti po vieną gali bet kas. Elektrikas reikalingas, kai krenta ir be jokių prietaisų.' },
-    vidutine: { pabaiga: 'vidutine', t: 'Randi: skalbyklė. Tik pirštas dar ilgai prisimena tą zvimbimą.', kodel: 'Jei relė krenta, ji tave gina. Laikydami ją jėga, atimam vienintelį sargą.' },
+    vidutine: { pabaiga: 'vidutine', t: 'Randi: skalbyklė. Tik pirštas dar ilgai prisimena tą zvimbimą.', kodel: 'Jei relė krenta, ji tave gina. Ieškom, kas ją numuša, o ne kovojam su ja.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Savaitgalis su žvakėmis ir tirpstančiais ledais. Pirmadienį meistras ištraukia skalbyklės kištuką ir paima 40 €.', kodel: 'Vienas ištrauktas kištukas būtų sutaupęs savaitgalį. Verta išbandyti prieš laukiant.' },
     bloga: { pabaiga: 'bloga', t: 'Tas pats prietaisas, tas pats gedimas. Spragt, ir šįkart kartu su dūmeliu iš skalbyklės.', kodel: 'Kalta skalbyklė, o ne lizdas. Radus kaltininką, jo nebejungiam niekur.' },
-    bloga2: { pabaiga: 'bloga', t: 'Juosta laiko. Vakare paliečia skalbyklę sūnus. Gerai, kad tik nukrečia ir numeta į šoną.', kodel: 'Užklijuoti relę – tas pats, kas nupjauti saugos diržą, nes spaudžia.' },
+    bloga2: { pabaiga: 'bloga', t: 'Relė nebekrenta, visi patenkinti. Vakare skalbyklę paliečia sūnus. Jį nukrečia ir numeta į šoną. Naktį praleidžiat priimamajame.', kodel: 'Apeiti relę – tas pats, kas nupjauti saugos diržą, nes spaudžia.' },
   },
 },
 {
@@ -538,11 +538,11 @@ export const igudziai = [
       { t: 'Pasivejam ir rišu kilpą pagal piešinį telefone', i: 'vidutine' }, { t: 'Dabar penkis kartus batų mazgą', i: 'vidutine2' }] },
     apvynioju: { t: 'Vėjo gūsis. Virvė švilpteli per delną ir palieka raudoną ruožą.', v: [
       { t: 'Delną po vandeniu, o tada tikrą kilpą', i: 'gera2' }, { t: 'Laikysiu rankomis visą naktį', i: 'bloga2' }] },
-    gera: { pabaiga: 'gera', t: 'Žvejys užsideda kilpą po pažastimis, ir jūs keturiese prilaikot jį prie lieptelio, kol atvyksta gelbėtojai. Ryte jis atneša žuvies.', kodel: 'Ši kilpa neužsiveržia, todėl tinka žmogui. O tu likai ten, kur nuo tavęs yra naudos: ant krašto.' },
+    gera: { pabaiga: 'gera', t: 'Žvejys užsideda kilpą po pažastimis, ir keturiese pritraukiat jį į seklumą. Kol atvyksta gelbėtojai, šyla po visais jūsų miegmaišiais. Ryte atneša žuvies.', kodel: 'Ši kilpa neužsiveržia, todėl tinka žmogui. O tu likai ten, kur nuo tavęs yra naudos: ant krašto.' },
     gera2: { pabaiga: 'gera', t: 'Iš trečio karto triušis grįžta į urvą. Tentas laiko iki ryto. Vaikai prašo parodyti, ir po valandos moka geriau už tave.', kodel: 'Kilpa laiko ir paskui lengvai atsiriša. Trys bandymai lietuje, ir ranka jau prisimena.' },
-    vidutine: { pabaiga: 'vidutine', t: 'Nuo ketvirto bandymo laiko. Miegot einat trečią nakties, bet sausi. Kaimynai prašo grąžinti jų kepsninę, kuri buvo tente.', kodel: 'Batų mazgas tinka batui. Kai traukia vėjas, reikia kilpos, ir geriau ją išmokti prie stalo, ne lietuje.' },
+    vidutine: { pabaiga: 'vidutine', t: 'Nuo ketvirto bandymo laiko. Miegot einat trečią nakties, bet sausi. Kaimynai prašo grąžinti jų kepsninę: parsitempėt ją kartu su tentu.', kodel: 'Batų mazgas tinka batui. Kai traukia vėjas, reikia kilpos, ir geriau ją išmokti prie stalo, ne lietuje.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Dabar neatsiriša niekada. Ryte virvę pjaunat peiliu, o tentas šiek tiek trumpesnis.', kodel: 'Penki blogi mazgai – ne vienas geras. Geras laiko, kai reikia, ir atsiriša, kai nebereikia.' },
-    bloga: { pabaiga: 'bloga', t: 'Šaltame vandenyje išsigandęs žvejys griebiasi tavęs. Abu iškelia tik gelbėtojai, ir abiem to šalčio prireikia ligoninės.', kodel: 'Skęstantis kabinasi į viską. Virvė su kilpa pasiekia jį be tavęs, o krante lieka kas nors, kas traukia.' },
+    bloga: { pabaiga: 'bloga', t: 'Šaltame vandenyje išsigandęs žvejys griebiasi tavęs. Abu iškelia tik gelbėtojai, ir abiem po to šalčio prireikia ligoninės.', kodel: 'Skęstantis kabinasi į viską. Virvė su kilpa pasiekia jį be tavęs, o krante lieka kas nors, kas traukia.' },
     bloga2: { pabaiga: 'bloga', t: 'Antrą nakties paleidi. Tentas ežere, miegmaišiai šlapi, visi važiuoja namo tylėdami.', kodel: 'Rankos pavargsta, mazgas – ne. Penkios minutės su batraiščiu namuose būtų išgelbėjusios išvyką.' },
   },
 },
@@ -553,12 +553,12 @@ export const igudziai = [
       { t: '„Ta, kur šaldytuve, – mielai. Šita stovėjo per ilgai“', i: 'sakau' }, { t: 'Imu, namie paragausiu', i: 'imu' }, { t: 'Imu ir iškepsiu, karštis viską užmuš', i: 'kepsiu' }] },
     sakau: { t: 'Močiutė suspaudžia lūpas: „Mes per karą ir ne tokią valgėm.“', v: [
       { t: '„Žinau. Bet už tave dar noriu dešimt gimtadienių“', i: 'gera' }, { t: '„Čia nuodai, mesk lauk!“', i: 'vidutine' }] },
-    imu: { t: 'Namie kvepia normaliai. Skonis normalus. 23 valanda, šaukštas rankoje.', v: [
-      { t: 'Metu lauk, kvapas nieko nesako', i: 'gera2' }, { t: 'Dar vieną šaukštą, juk gera', i: 'bloga' }] },
+    imu: { t: 'Namie kvepia normaliai. Atrodo irgi normaliai. 23 valanda, šaukštas rankoje.', v: [
+      { t: 'Metu lauk, kvapas nieko nesako', i: 'gera2' }, { t: 'Vieną šaukštą, juk kvepia gerai', i: 'bloga' }] },
     kepsiu: { t: 'Kepta mišrainė atrodo kaip bausmė. Tėtis sako: „Aš tai valgysiu.“', v: [
       { t: '„Nuodų kaitra gali ir nesunaikinti. Į šiukšles“', i: 'vidutine2' }, { t: '„Skanaus“', i: 'bloga2' }] },
     gera: { pabaiga: 'gera', t: 'Močiutė juokiasi pro ašaras ir įdeda dėžutę iš šaldytuvo, su data. Kitais metais mišrainė ant stalo atkeliauja mažais dubenėliais.', kodel: 'Dvi valandos ant stalo – riba, per kaitrą – viena. O sakyti galima ir su meile.' },
-    gera2: { pabaiga: 'gera', t: 'Kitą rytą šeimos grupėje: „Kam dar bloga po vakar?“ Penkios rankos. Tavęs tarp jų nėra.', kodel: 'Pavojingos bakterijos dažnai neturi nei kvapo, nei skonio. Žiūrim ne nosimi, o laikrodžiu.' },
+    gera2: { pabaiga: 'gera', t: 'Kitą rytą šeimos grupėje: „Kam dar bloga po vakar?“ Penkios rankos. Tavęs tarp jų nėra.', kodel: 'Pavojingos bakterijos dažnai neturi nei kvapo, nei skonio. Tikrinam ne nosimi, o laikrodžiu.' },
     vidutine: { pabaiga: 'vidutine', t: 'Mišrainę išmeta. Močiutė savaitę kalba tik apie orą.', kodel: 'Dėl laiko – tiesa. Bet „nuodai“ apie darbą, kurį ji dirbo nuo šeštos ryto, skaudžiau nei apsinuodijimas.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Tėtis liūdi, bet sveikas. Keptuvę tenka šveisti pusvalandį.', kodel: 'Kaitra užmuša bakterijas, bet kai kurių paliktų nuodų – ne. Tai buvo aišku dar prie stalo.' },
     bloga: { pabaiga: 'bloga', t: 'Pusė šešių ryto. Tu, vonia ir labai aiškus supratimas, kas yra šešios valandos ant stalo.', kodel: 'Paragauti – ne patikrinti. Šiltai stovėjęs maistas gali kvepėti puikiai.' },
@@ -576,7 +576,7 @@ export const igudziai = [
       { t: 'Beržas, pelkė kairėje. Lieku vietoje, po savimi kraunu lapus', i: 'gera' }, { t: 'Padedu ragelį ir einu jų pasitikti', i: 'vidutine' }] },
     einu: { t: 'Po keturiasdešimties minučių – pelkė. Vienas batas liko joje. Visai tamsu.', v: [
       { t: 'Stop. Sėdu sausoje vietoje, skambinu 112', i: 'vidutine2' }, { t: 'Einu toliau, juk kažkur išeisiu', i: 'bloga2' }] },
-    saukiu: { t: 'Atsiliepia tik varna. Balsas po dešimties minučių baigiasi.', v: [
+    saukiu: { t: 'Atsiliepia tik varna. Balsas po dešimties minučių baigiasi. Kišenėje užčiuopi seną švilpuką.', v: [
       { t: 'Trys švilptelėjimai, pauzė. Ir skambinu 112', i: 'gera2' }, { t: 'Kopiu į medį, iš ten geriau girdėsis', i: 'bloga3' }] },
     gera: { pabaiga: 'gera', t: 'Po valandos tarp medžių šviečia žibintuvėliai. Sėdi ant lapų krūvos, sausas šalikas ant kojų. Baravykus dalinat visiems.', kodel: 'Likai ten, kur tave ieškojo. 112 dažnai susijungia per kito operatoriaus tinklą, o lapai laiko šilumą.' },
     gera2: { pabaiga: 'gera', t: 'Vieta nustatyta apytiksliai, o paskutinius tris šimtus metrų gelbėtojus atveda tavo švilpukas.', kodel: 'Švilpti galima valandų valandas, šaukti – ne. Trys garsai, pauzė, vėl trys – taip prašoma pagalbos.' },
