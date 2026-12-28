@@ -4,8 +4,8 @@ export const pamokos = [
   kabliukas: 'Ką gali jie, ką gali tu ir kodėl ginčytis kelkraštyje neverta.',
   zingsniai: [
     { tipas: 'scena', t: 'Eini vakare namo. Prie tavęs prieina du žmonės: „Policija. Dokumentus.“ Vienas be uniformos.', v: [
-      { t: 'Ramiai: „Gal galit prisistatyti ir parodyti pažymėjimą?“', g: 2, p: 'Normalus, teisėtas prašymas. Pareigūnas turi prisistatyti, o be uniformos ar tau paprašius – parodyti pažymėjimą. Perskaityk pavardę.' },
-      { t: 'Nieko nesakau ir greitai nueinu', g: 0, p: 'Jei jie tikri – atrodys kaip bėgimas. Iš paprasto patikrinimo pasidarysi sau nuotykį.' },
+      { t: '„Gal galit parodyti pažymėjimą?“', g: 2, p: 'Normalus, teisėtas prašymas. Pareigūnas turi prisistatyti, o be uniformos ar tau paprašius – parodyti pažymėjimą. Perskaityk pavardę.' },
+      { t: 'Nieko nesakau ir greitai pereinu į kitą gatvės pusę', g: 0, p: 'Jei jie tikri – atrodys kaip bėgimas. Iš paprasto patikrinimo pasidarysi sau nuotykį.' },
       { t: 'Iškart atiduodu dokumentą', g: 1, p: 'Nieko baisaus. Bet be uniformos bet kas gali pasakyti „policija“. Pirma pažymėjimas, tada dokumentas.' }] },
     { tipas: 'aiskink', pies: 'policija2', a: 'Klausk trijų dalykų', t: '**Kas jūs?** **Kodėl mane sustabdėt?** **Ar aš sulaikytas, ar galiu eiti?**\nTrečias klausimas svarbiausias. Jei nesulaikytas – atsisveikini ir eini. Jei sulaikytas – nuo tos minutės skaičiuojamas laikas ir atsiranda tavo teisės.' },
     { tipas: 'citata', pies: 'konstitucija', a: 'Laisvė – ne malonė', c: '„Žmogaus laisvė neliečiama. […] Niekam neturi būti atimta laisvė kitaip, kaip tokiais pagrindais ir pagal tokias procedūras, kokias yra nustatęs įstatymas.“', is: 'Konstitucijos 20 straipsnis', t: 'Žmonių kalba: „nes man taip atrodo“ – ne pagrindas. Turi būti įstatymas ir tvarka.' },
@@ -16,12 +16,13 @@ export const pamokos = [
       { t: 'Sugalvoju gražesnę versiją', g: 0, p: 'Tylėti gali. Meluodamas tik susikuri antrą problemą.' }] },
     { tipas: 'mitas', t: 'Jei tyli, vadinasi, kaltas', tiesa: false, p: 'Konstitucija draudžia versti liudyti prieš save, šeimą ir artimus giminaičius. Tik nesupainiok: pasakyti savo vardą – ne tas pats, kas liudyti prieš save.' },
   ],
+  siandien: 'Įsirašyk telefone tris klausimus: „Kas jūs? Kodėl sustabdėt? Ar aš sulaikytas?“',
   issinesk: ['**Pažymėjimas, priežastis, „ar aš sulaikytas?“** Ramiu balsu.', '**Prieš save liudyti neprivalai.** Advokatas – nuo pirmos apklausos.', '**Ginčykis raštu, ne kelkraštyje.** Skundas veikia, stumdymasis – ne.'],
   klausimai: [
-    { k: 'Pareigūnas be uniformos prašo dokumento. Ko pirma paprašyti?', v: ['Prisistatyti ir parodyti tarnybinį pažymėjimą', 'Teismo leidimo', 'Dviejų liudytojų', 'Nieko, prašyti negalima'], kodel: 'Prisistatyti – jo pareiga. O tau tai apsauga nuo apsimetėlių.' },
-    { k: 'Koks klausimas parodo, kokioje padėtyje esi?', v: ['„Ar aš sulaikytas, ar galiu eiti?“', '„Ar jūs žinot, kas mano tėvas?“', '„Kiek kainuos bauda?“', '„Kur jūsų viršininkas?“'], kodel: 'Nuo sulaikymo skaičiuojamas laikas ir įsijungia teisės.' },
-    { k: 'Įtariamąjį per 48 valandas reikia…', v: ['pristatyti pas teisėją arba paleisti', 'nuteisti', 'išsiųsti į kalėjimą', 'apklausti bent tris kartus'], kodel: 'Taip sako Konstitucijos 20 straipsnis: dėl suėmimo sprendžia teismas, ne policija.' },
-    { k: 'Prieš ką neprivalai liudyti?', v: ['Prieš save, šeimos narius ir artimus giminaičius', 'Prieš draugus ir kolegas', 'Prieš kaimynus', 'Privalai prieš visus'], kodel: 'Konstitucijos 31 straipsnis.' }],
+    { k: 'Pareigūnas be uniformos prašo dokumento. Ko pirma paprašyti?', v: ['Prisistatyti ir parodyti pažymėjimą', 'Parodyti teismo leidimą mane tikrinti', 'Pakviesti du liudytojus', 'Nieko, prašyti tokių dalykų negaliu'], kodel: 'Prisistatyti – jo pareiga. O tau tai apsauga nuo apsimetėlių.' },
+    { k: 'Koks klausimas parodo, kokioje padėtyje esi?', v: ['„Ar aš sulaikytas, ar galiu eiti?“', '„Ar žinot, kad aš viską filmuoju?“', '„Kur jūsų viršininkas ir kokia jo pavardė?“', '„Kiek man dabar kainuos bauda?“'], kodel: 'Nuo sulaikymo skaičiuojamas laikas ir įsijungia teisės.' },
+    { k: 'Įtariamąjį per 48 valandas reikia…', v: ['pristatyti pas teisėją arba paleisti', 'nuteisti arba išteisinti', 'apklausti bent tris kartus su advokatu', 'perkelti į kalėjimą'], kodel: 'Taip sako Konstitucijos 20 straipsnis: dėl suėmimo sprendžia teismas, ne policija.' },
+    { k: 'Prieš ką neprivalai liudyti?', v: ['Prieš save, šeimos narius ir artimus giminaičius', 'Prieš save, kaimynus ir bendradarbius', 'Tik prieš save, prieš kitus privalai', 'Privalai prieš visus'], kodel: 'Konstitucijos 31 straipsnis.' }],
   s: ['KONSTITUCIJA', 'POLICIJOS_IST', 'ANK', 'BPK'],
 },
 {
@@ -38,12 +39,13 @@ export const pamokos = [
     { tipas: 'spek', pies: 'kalendorius', k: 'Per kiek mėnesių turi kreiptis dėl nesumokėtos algos?', min: 1, max: 24, zing: 1, ats: 3, vnt: 'mėn.', paklaida: 1, p: 'Trys mėnesiai nuo tada, kai sužinojai. O jei ginčiji **atleidimą** – tik **vienas** mėnuo. Čia nemažai kas ir pavėluoja.' },
     { tipas: 'mitas', t: 'Kreipsiuosi į komisiją – iškart atleis', tiesa: false, p: 'Atleisti dėl to, kad gyniesi, negalima. Žinoma, visko pasitaiko. Todėl laiškų apie algą kopijas laikyk ir asmeniniame pašte, ne tik darbo.' },
   ],
+  siandien: 'Atsiversk darbo sutartį ir rask eilutę, kurią dieną turi ateiti alga.',
   issinesk: ['**Raštu, su skaičiais ir data.** Tą pačią savaitę.', '**Darbo ginčų komisija – nemokama.** Dėl algos per 3 mėnesius.', '**Dėl atleidimo – tik 1 mėnuo.** Nelauk.'],
   klausimai: [
-    { k: 'Per kiek laiko kreiptis į darbo ginčų komisiją dėl nesumokėtos algos?', v: ['Per 3 mėnesius', 'Per savaitę', 'Per 3 metus', 'Termino nėra'], kodel: 'Skaičiuojama nuo tada, kai sužinojai ar turėjai sužinoti.' },
+    { k: 'Per kiek laiko kreiptis į darbo ginčų komisiją dėl nesumokėtos algos?', v: ['Per 3 mėnesius', 'Per 1 mėnesį', 'Per 6 mėnesius', 'Per 3 metus'], kodel: 'Skaičiuojama nuo tada, kai sužinojai ar turėjai sužinoti.' },
     { k: 'O dėl neteisėto atleidimo?', v: ['Per 1 mėnesį', 'Per 3 mėnesius', 'Per pusmetį', 'Per metus'], kodel: 'Čia terminas trumpesnis, ir dėl to daug kas pralošia dar nepradėjęs.' },
     { k: 'Kiek kainuoja kreiptis į darbo ginčų komisiją?', v: ['Nieko', '50 eurų', '10 % skolos', 'Advokato honorarą'], kodel: 'Ji veikia prie Darbo inspekcijos, ir advokato nereikia.' },
-    { k: 'Pirmas žingsnis, kai alga vėluoja?', v: ['Parašyti darbdaviui su suma ir data', 'Nebeiti į darbą', 'Parašyti komentarą internete', 'Palaukti dar mėnesį'], kodel: 'Raštas tampa įrodymu, o neatėjimas – tavo problema.' }],
+    { k: 'Pirmas žingsnis, kai alga vėluoja?', v: ['Parašyti darbdaviui su suma ir data', 'Nebeiti į darbą, kol nesumokės visko', 'Paskambinti ir gražiai paprašyti dar kartą', 'Palaukti dar vieną mėnesį'], kodel: 'Raštas tampa įrodymu, o neatėjimas – tavo problema.' }],
   s: ['DK', 'VDI_ALGA', 'VDI_DGK'],
 },
 {
@@ -51,23 +53,24 @@ export const pamokos = [
   kabliukas: 'Butas jo. Bet namai – tavo, kol teismas nepasakė kitaip.',
   zingsniai: [
     { tipas: 'scena', t: 'Penktadienio vakarą žinutė: „Radau brangesnius nuomininkus. Iki sekmadienio išsikraustyk, kitaip pakeisiu spyną.“', v: [
-      { t: 'Atrašau: „Turime sutartį, iškeldinti gali tik teismas. Visa kita – el. paštu“', g: 2, p: 'Trumpai, ramiai ir jau turi įrodymą. Išsaugok jo žinutę – ji tau dar pravers.' },
+      { t: 'Atrašau: „Turime sutartį. Iškeldinti gali tik teismas“', g: 2, p: 'Trumpai, ramiai ir jau turi įrodymą. Išsaugok jo žinutę – ji tau dar pravers.' },
       { t: 'Pakuojuosi. Butas gi jo', g: 0, p: 'Daug kas taip ir daro, nes nežino. Nuosavybė jo, bet nuomos sutartis – abiejų.' },
-      { t: 'Nustoju mokėti nuomą, tegul žino', g: 0, p: 'Taip pats padovanoji jam priežastį. Už tris mėnesius nemokėjimo sutartį per teismą jau galima nutraukti.' }] },
+      { t: 'Nustoju mokėti nuomą, tegul žino, kaip elgtis su žmonėmis', g: 0, p: 'Taip pats padovanoji jam priežastį. Jei nemoki tris mėnesius, savininkas sutartį jau gali nutraukti per teismą.' }] },
     { tipas: 'aiskink', pies: 'teismas', a: 'Iškelti gali tik teismas', t: 'Ne savininkas, ne jo pusbrolis, ne policija jo prašymu. **Teismo sprendimas**, o tada **antstolis**.\nSpynos keitimas, daiktai laiptinėje, išjungtas vanduo – ne „priemonės“, o savavaliavimas.' },
     { tipas: 'spek', pies: 'kalendorius', k: 'Sutartis neterminuota. Prieš kiek mėnesių savininkas turi įspėti raštu?', min: 1, max: 12, zing: 1, ats: 6, vnt: 'mėn.', paklaida: 1, p: 'Pusmetis jam. O tau, jei pats nori išeiti, užtenka įspėti prieš vieną mėnesį.' },
     { tipas: 'mitas', pies: 'nuoma', t: 'Nuomos kainą šeimininkas gali kelti kada nori', tiesa: false, p: 'Ne dažniau kaip kartą per metus ir tik jei taip numatyta sutartyje. Punktas „keisiu, kada panorėsiu“ negalioja, net jei pasirašei.' },
     { tipas: 'scena', pies: 'spyna', t: 'Grįžti namo. Raktas nebetinka. Viduje tavo daiktai ir katė.', v: [
-      { t: 'Nufilmuoju spyną, skambinu 112 ir sakau, kad manęs neįleidžia į namus', g: 2, p: 'Taip. Turėk po ranka sutartį ir mokėjimo išrašą. O pirmadienį – į savivaldybę dėl nemokamos teisinės pagalbos.' },
-      { t: 'Laužiu duris', g: 1, p: 'Žmogiškai suprantama. Bet tada ginčas bus dėl durų, o ne dėl jo elgesio.' },
+      { t: 'Filmuoju spyną, skambinu 112: neįleidžia į namus', g: 2, p: 'Taip. Turėk po ranka sutartį ir mokėjimo išrašą. O pirmadienį – į savivaldybę dėl nemokamos teisinės pagalbos.' },
+      { t: 'Laužiu duris: ten mano namai', g: 1, p: 'Žmogiškai suprantama. Bet tada ginčas bus dėl durų, o ne dėl jo elgesio.' },
       { t: 'Einu pas draugą ir palieku viską kaip yra', g: 0, p: 'Su kiekviena savaite įrodyti vis sunkiau. Ir katė nesutiktų.' }] },
     { tipas: 'daryk', pies: 'nuoma', a: 'Penkios minutės, kurios išgelbės', t: 'Jei nuomojiesi, padaryk dabar. Jei ne – perduok draugui.', kas: 'sarasas', v: ['Sutartis nufotografuota ir išsaugota', 'Mokėjimai eina pavedimu, ne grynais', 'Buto nuotraukos iš įsikėlimo dienos', 'Skaitiklių rodmenys užrašyti'] },
   ],
+  siandien: 'Nufotografuok nuomos sutartį ir nusiųsk sau į paštą. Nesinuomoji – primink draugui.',
   issinesk: ['**Iškeldina tik teismas ir antstolis.** Ne šeimininkas.', '**Neterminuota sutartis – 6 mėnesiai** raštu iš jo, 1 mėnuo iš tavęs.', '**Mokėk toliau, bet pavedimu.** Viską raštu.'],
   klausimai: [
-    { k: 'Kas gali priverstinai iškeldinti nuomininką?', v: ['Tik teismas, o vykdo antstolis', 'Savininkas', 'Policija savininko prašymu', 'Namo pirmininkas'], kodel: 'Taip numato Civilinio kodekso 6.610 straipsnis.' },
-    { k: 'Prieš kiek laiko savininkas įspėja, jei būsto sutartis neterminuota?', v: ['Prieš 6 mėnesius', 'Prieš savaitę', 'Prieš mėnesį', 'Įspėti nereikia'], kodel: 'O nuomininkui išeinant užtenka vieno mėnesio.' },
-    { k: 'Kodėl neverta „iš principo“ nustoti mokėti nuomos?', v: ['Tai tampa teisėta priežastimi nutraukti sutartį', 'Uždarys banko sąskaitą', 'Už tai iškart sulaiko policija', 'Nuoma padvigubėja'], kodel: 'Po trijų mėnesių nemokėjimo teismas gali stoti jo pusėn.' }],
+    { k: 'Kas gali priverstinai iškeldinti nuomininką?', v: ['Tik teismas, o vykdo antstolis', 'Savininkas, jei įspėjo prieš savaitę', 'Policija, jei paprašo savininkas', 'Namo bendrijos pirmininkas'], kodel: 'Taip numato Civilinio kodekso 6.610 straipsnis.' },
+    { k: 'Prieš kiek laiko savininkas įspėja, jei būsto sutartis neterminuota?', v: ['Prieš 6 mėnesius', 'Prieš 3 mėnesius', 'Prieš 1 mėnesį', 'Prieš savaitę'], kodel: 'O nuomininkui išeinant užtenka vieno mėnesio.' },
+    { k: 'Kodėl neverta „iš principo“ nustoti mokėti nuomos?', v: ['Tai teisėta priežastis nutraukti sutartį', 'Už tai gali iškart pakeisti spyną', 'Nuoma pagal įstatymą padvigubėja', 'Bankas uždarys sąskaitą'], kodel: 'Po trijų mėnesių nemokėjimo teismas gali stoti jo pusėn.' }],
   s: ['CK_NUOMA', 'VGTPT'],
 },
 {
@@ -78,11 +81,12 @@ export const pamokos = [
     { tipas: 'aiskink', a: 'Trys jų darbai', t: '**Rašo taisykles** – priima įstatymus.\n**Tvirtina piniginę** – valstybės biudžetą.\n**Prižiūri vadovus** – gali pareikšti nepasitikėjimą premjerui ar ministrui.\nVisa kita, ką matai per žinias, yra triukšmas aplink šituos tris.' },
     { tipas: 'scena', pies: 'skundas', t: 'Tavo gatvėje pusę metų duobė. Kam rašai?', v: [
       { t: 'Savivaldybei', g: 2, p: 'Taip. Duobės, darželiai, šiukšlės, autobusai – savivaldybė. Seimo narys tau atrašys gražų laišką ir persiųs jį ten pat.' },
-      { t: 'Seimo nariui', g: 1, p: 'Jis kuria įstatymus, o ne lygina asfaltą. Bet jei problema pačiame įstatyme – tada tikrai jam.' },
+      { t: 'Seimo nariui, už kurį balsavau', g: 1, p: 'Jis kuria įstatymus, o ne lygina asfaltą. Bet jei problema pačiame įstatyme – tada tikrai jam.' },
       { t: 'Prezidentui', g: 0, p: 'Jis nuomonę apie duobes gal ir turi, asfalto – ne.' }] },
     { tipas: 'mitas', t: 'Kandidatuoti į Seimą galima nuo 21 metų', tiesa: true, p: 'Taip, anksčiau reikėjo 25. Konstituciją pataisė, galioja nuo 2022 metų. Internete dar pilna senų tekstų.' },
     { tipas: 'aiskink', pies: 'valdzios', a: 'Kodėl valdžia padalyta', t: 'Seimas rašo taisykles. Vyriausybė ir Prezidentas vykdo. Teismas žiūri, ar jų laikomasi.\nNe todėl, kad taip gražu. Todėl, kad vienas žmogus su visais raktais anksčiau ar vėliau užrakina kitus.' },
   ],
+  siandien: 'Sužinok, kuris Seimo narys atstovauja tavo apygardai. Vienas ieškojimas, viena pavardė.',
   issinesk: ['**Įstatymai, biudžetas, priežiūra.** Tai Seimo darbas.', '**Duobė – savivaldybei, įstatymas – Seimo nariui.**', '**Jie pasamdyti ketveriems metams.** Darbo pokalbis – rinkimai.'],
   klausimai: [
     { k: 'Kas tvirtina valstybės biudžetą?', v: ['Seimas', 'Prezidentas', 'Konstitucinis Teismas', 'Lietuvos bankas'], kodel: 'Vyriausybė parengia, Seimas tvirtina.' },
@@ -95,18 +99,19 @@ export const pamokos = [
   kabliukas: 'Per rinkimus žadama daug. Konstitucija leidžia mažiau.',
   zingsniai: [
     { tipas: 'scena', t: 'Kandidatas į prezidentus per debatus: „Kitą dieną po rinkimų padidinsiu pensijas ir sumažinsiu mokesčius!“', k: 'Ką galvoji?', v: [
-      { t: 'To jis padaryti negali: mokesčius ir biudžetą tvirtina Seimas', g: 2, p: 'Taip. Gali siūlyti, spausti, kalbėti. Bet mygtuko „mokesčiai“ jo kabinete nėra.' },
-      { t: 'Puiku, balsuoju', g: 0, p: 'Balsuok už ką nori. Tik žinok, kad šitas pažadas ne jo rankose.' },
+      { t: 'To jis negali: mokesčius tvirtina Seimas', g: 2, p: 'Taip. Gali siūlyti, spausti, kalbėti. Bet mygtuko „mokesčiai“ jo kabinete nėra.' },
+      { t: 'Puiku, balsuoju: pagaliau kažkas kalba konkrečiai', g: 0, p: 'Balsuok už ką nori. Tik žinok, kad šitas pažadas ne jo rankose.' },
       { t: 'Prezidentas apskritai nieko negali', g: 1, p: 'Irgi ne. Užsienio politika, kariuomenė, veto – čia jo balsas svarbus.' }] },
     { tipas: 'citata', a: 'Kas jis toks', c: '„Respublikos Prezidentas yra valstybės vadovas. Jis atstovauja Lietuvos valstybei ir daro visa, kas jam pavesta Konstitucijos ir įstatymų.“', is: 'Konstitucijos 77 straipsnis', t: 'Paskutiniai žodžiai svarbiausi: daro tai, kas pavesta. Ne viską, ką nori.' },
     { tipas: 'aiskink', pies: 'veto', a: 'Veto: stabdis, ne siena', t: 'Seimas priima įstatymą. Prezidentas per **10 dienų** pasirašo arba grąžina su paaiškinimu, kas negerai.\nGrąžino? Seimas svarsto iš naujo ir gali priimti vis tiek. Tai ne „ne“, o „pagalvokit dar kartą“.' },
     { tipas: 'mitas', t: 'Prezidentas gali paleisti Seimą, kai tik supyksta', tiesa: false, p: 'Tik dviem Konstitucijoje aprašytais atvejais: kai Seimas nesusitvarko su Vyriausybės programa arba kai pareiškia nepasitikėjimą Vyriausybe ir ši pati to paprašo.' },
     { tipas: 'aiskink', pies: 'prezidentas', a: 'Kur jis tikrai svarbus', t: '**Užsienio politika** – kartu su Vyriausybe.\n**Kariuomenė** – jis vyriausiasis ginkluotųjų pajėgų vadas.\n**Malonė ir pilietybė** – jo parašas.\nTad per debatus klausyk, ką jis sako apie šituos dalykus.' },
   ],
+  siandien: 'Rask vieną pažadą, kurį girdėjai per televizorių, ir paklausk savęs: ar tai apskritai jo darbas?',
   issinesk: ['**Užsienio politika, kariuomenė, veto.** Čia jo galia.', '**Mokesčiai ir pensijos – Seimo ir Vyriausybės.**', '**Pažadą tikrink klausimu:** ar tai apskritai jo darbas?'],
   klausimai: [
-    { k: 'Kandidatas į prezidentus žada sumažinti mokesčius. Kas negerai?', v: ['Mokesčius tvirtina Seimas, ne Prezidentas', 'Mokesčių mažinti išvis negalima', 'Tai sprendžia teismas', 'Viskas gerai'], kodel: 'Prezidentas gali siūlyti, bet balsuoja Seimas.' },
-    { k: 'Ką reiškia prezidento veto?', v: ['Grąžina įstatymą Seimui svarstyti iš naujo', 'Įstatymas panaikinamas visam laikui', 'Seimas paleidžiamas', 'Įstatymą perrašo pats Prezidentas'], kodel: 'Seimas gali veto įveikti.' },
+    { k: 'Kandidatas į prezidentus žada sumažinti mokesčius. Kas negerai?', v: ['Mokesčius tvirtina Seimas, ne Prezidentas', 'Mokesčius tvirtina Konstitucinis Teismas', 'Mokesčius keičia tik Vyriausybė', 'Viskas gerai, tai jo darbas'], kodel: 'Prezidentas gali siūlyti, bet balsuoja Seimas.' },
+    { k: 'Ką reiškia prezidento veto?', v: ['Grąžina įstatymą Seimui svarstyti iš naujo', 'Panaikina įstatymą visam laikui', 'Perrašo įstatymą savo nuožiūra', 'Paleidžia Seimą ir skelbia rinkimus'], kodel: 'Seimas gali veto įveikti.' },
     { k: 'Kas yra vyriausiasis ginkluotųjų pajėgų vadas?', v: ['Prezidentas', 'Krašto apsaugos ministras', 'Seimo Pirmininkas', 'Kariuomenės vadas'], kodel: 'Taip numato Konstitucijos 140 straipsnis.' }],
   s: ['KONSTITUCIJA'],
 },
@@ -117,17 +122,18 @@ export const pamokos = [
     { tipas: 'mitas', t: 'Teisėjui gali paskambinti ministras ir liepti, kaip nuspręsti', tiesa: false, p: 'Kištis į teisėjo darbą draudžia Konstitucija, ir už tai baudžiama. Teisėjas klauso tik įstatymo. Skambutis būtų ne įsakymas, o skandalas.' },
     { tipas: 'citata', a: 'Vienas sakinys, kurį verta mokėti', c: '„Teisėjai, nagrinėdami bylas, klauso tik įstatymo. Teismas priima sprendimus Lietuvos Respublikos vardu.“', is: 'Konstitucijos 109 straipsnis', t: 'Ne valdžios vardu ir ne liaudies pykčio vardu. Todėl teismas kartais nusprendžia tai, kas visiems nepatinka.' },
     { tipas: 'scena', pies: 'skundas', t: 'Gavai baudą, bet esi tikras, kad tai klaida: automobilis tą dieną stovėjo servise.', v: [
-      { t: 'Pažiūriu, iki kada galima skųsti, ir rašau skundą su serviso kvitu', g: 2, p: 'Taip. Terminas parašytas pačiame dokumente, dažniausiai apačioje mažomis raidėmis. Pirmas dalykas, kurį ten skaitai.' },
-      { t: 'Sumoku, nenoriu vargo', g: 1, p: 'Tavo valia. Bet su kvitu rankose šansai puikūs, o skundas – vienas puslapis.' },
+      { t: 'Žiūriu terminą ir rašau skundą su serviso kvitu', g: 2, p: 'Taip. Terminas parašytas pačiame dokumente, dažniausiai apačioje mažomis raidėmis. Pirmas dalykas, kurį ten skaitai.' },
+      { t: 'Sumoku: nervai brangesni', g: 1, p: 'Tavo valia. Bet su kvitu rankose šansai puikūs, o skundas – vienas puslapis.' },
       { t: 'Numetu į stalčių', g: 0, p: 'Terminas praeis, bauda įsigalios, prisidės antstolio išlaidos. Stalčius – brangiausias advokatas.' }] },
     { tipas: 'aiskink', pies: 'teismas', a: 'Laiptai aukštyn', t: 'Nesutinki su sprendimu? Yra **apeliacija**, paskui **kasacija**.\nVisai pabaigoje – **Konstitucinis Teismas**: nuo 2019 metų ten gali kreiptis ir paprastas žmogus, jei perėjo visus teismus ir mano, kad pats įstatymas prieštarauja Konstitucijai.' },
     { tipas: 'aiskink', pies: 'pagalbaT', a: 'Neturi pinigų advokatui?', t: '**Pirminė teisinė pagalba – savo savivaldybėje.** Nemokamai, visiems, kad ir kiek uždirbtum. Iki valandos pokalbio su teisininku.\nJei pajamos mažos, valstybė gali skirti ir advokatą byloje.' },
   ],
+  siandien: 'Atsiversk paskutinį oficialų raštą ir rask, kur parašyta, iki kada galima skųsti.',
   issinesk: ['**Pirma – terminas.** Rask datą, iki kada gali skųsti.', '**Nemokamas teisininkas** – savo savivaldybėje, visiems.', '**Teisėjas klauso įstatymo**, ne telefono.'],
   klausimai: [
-    { k: 'Gavai oficialų sprendimą, su kuriuo nesutinki. Ko ieškai pirmiausia?', v: ['Iki kada ir kam galima skųsti', 'Kas pasirašė', 'Panašių istorijų internete', 'Pažįstamo policijoje'], kodel: 'Praleistas terminas pražudo net pačią teisingiausią bylą.' },
+    { k: 'Gavai oficialų sprendimą, su kuriuo nesutinki. Ko ieškai pirmiausia?', v: ['Iki kada ir kam galima skųsti', 'Kas pasirašė ir kur jis dirba', 'Panašių istorijų socialiniuose tinkluose', 'Pažįstamo, kuris dirba policijoje'], kodel: 'Praleistas terminas pražudo net pačią teisingiausią bylą.' },
     { k: 'Kur gauti nemokamą teisininko konsultaciją?', v: ['Savo savivaldybėje', 'Konstituciniame Teisme', 'Bažnyčioje', 'Tik privačiai už pinigus'], kodel: 'Pirminė teisinė pagalba teikiama visiems, nepriklausomai nuo pajamų.' },
-    { k: 'Ar paprastas žmogus gali kreiptis į Konstitucinį Teismą?', v: ['Taip, bet tik perėjęs visus kitus teismus', 'Ne, tik Seimas', 'Taip, iškart', 'Tik turintis teisininko diplomą'], kodel: 'Taip yra nuo 2019 m. rugsėjo.' }],
+    { k: 'Ar paprastas žmogus gali kreiptis į Konstitucinį Teismą?', v: ['Taip, kai praeina kitus teismus', 'Ne, tai gali tik Seimas ir Prezidentas', 'Taip, iškart, vietoj kitų teismų', 'Tik su teisininko diplomu'], kodel: 'Taip yra nuo 2019 m. rugsėjo.' }],
   s: ['KONSTITUCIJA', 'KT', 'VGTPT'],
 },
 {
@@ -137,20 +143,21 @@ export const pamokos = [
     { tipas: 'scena', t: 'Beldžiasi du pareigūnai: „Gavom skundą dėl triukšmo. Įsileiskit apsižiūrėti.“ Pas tave tylu.', v: [
       { t: 'Išeinu į laiptinę, pasikalbu, bet vidun nekviečiu', g: 2, p: 'Galima. Be tavo sutikimo į būstą įeinama tik su teismo sprendimu arba skubiais įstatymo atvejais, pavyzdžiui, gelbstint žmogų.' },
       { t: 'Užtrenkiu duris', g: 1, p: 'Teisę neįsileisti turi, bet pokalbis tarpduryje baigiasi per dvi minutes, o karas – ne.' },
-      { t: 'Įsileidžiu, juk policija', g: 1, p: 'Gali. Tik žinok, kad tai tavo sprendimas, o ne pareiga.' }] },
+      { t: 'Įsileidžiu: juk policija, o slėpti neturiu ko', g: 1, p: 'Gali. Tik žinok, kad tai tavo sprendimas, o ne pareiga.' }] },
     { tipas: 'citata', a: 'Namai', c: '„Žmogaus būstas neliečiamas. Be gyventojo sutikimo įeiti į būstą neleidžiama kitaip, kaip tik teismo sprendimu arba įstatymo nustatyta tvarka tada, kai reikia garantuoti viešąją tvarką, sulaikyti nusikaltėlį, gelbėti žmogaus gyvybę, sveikatą ar turtą.“', is: 'Konstitucijos 24 straipsnis', t: 'Žodis – **gyventojo**, ne savininko. Nuomojamas kambarys irgi tavo namai.' },
     { tipas: 'mitas', pies: 'telefonasS', t: 'Vadovas gali be tavo žinios skaityti asmenines žinutes, nes telefonas darbo', tiesa: false, p: 'Susirašinėjimas neliečiamas – 22 straipsnis. Bet nežaisk: asmeninius reikalus tvarkyk savo telefone, ir ginčytis nereikės.' },
     { tipas: 'scena', pies: 'telefonasS', t: 'Pareigūnas nori paimti tavo telefoną: „Čia įrodymas.“', v: [
-      { t: 'Atiduodu nesipriešindamas, prašau protokolo ir pasižymiu pavardę', g: 2, p: 'Taip. Protokole – kas, kada ir kodėl paimta. Jei baudžiamojoje byloje paėmė skubiai, be teisėjo, per 3 dienas jis tą paėmimą turi patvirtinti. Kitaip telefoną grąžina.' },
-      { t: 'Greitai ištrinu viską', g: 0, p: 'Iš liudytojo tampi tuo, kuris naikina įrodymus. Bloga karjera.' },
+      { t: 'Atiduodu, bet prašau protokolo ir pavardės', g: 2, p: 'Taip. Protokole – kas, kada ir kodėl paimta. Jei baudžiamojoje byloje paėmė skubiai, be teisėjo, per 3 dienas jis tą paėmimą turi patvirtinti. Kitaip telefoną grąžina.' },
+      { t: 'Greitai ištrinu nuotraukas ir žinutes, tada atiduodu', g: 0, p: 'Iš liudytojo tampi tuo, kuris naikina įrodymus. Bloga karjera.' },
       { t: 'Ištraukiu iš rankų', g: 0, p: 'Dabar kalbam nebe apie telefoną, o apie pasipriešinimą pareigūnui.' }] },
     { tipas: 'citata', pies: 'durys', a: 'Ir tavo kūnas', c: '„Su žmogumi, be jo žinios ir laisvo sutikimo, negali būti atliekami moksliniai ar medicinos bandymai.“', is: 'Konstitucijos 21 straipsnis', t: 'Tas pats straipsnis draudžia kankinti ir žeminti orumą. Niekam, jokiomis aplinkybėmis.' },
   ],
+  siandien: 'Įjunk telefono užraktą su kodu, jei dar neįjungtas. Šešių skaitmenų, ne 1234.',
   issinesk: ['**Be sutikimo į namus** – tik su teismo sprendimu arba skubiu atveju.', '**Paima daiktą – prašyk protokolo.** Nieko netrink, nesistumdyk.', '**Nuomininko namai irgi namai.**'],
   klausimai: [
-    { k: 'Kada į tavo namus gali įeiti be sutikimo?', v: ['Su teismo sprendimu arba skubiais įstatymo atvejais', 'Kada tik panori pareigūnas', 'Kai paprašo buto savininkas', 'Niekada, net gelbstint gyvybę'], kodel: 'Konstitucijos 24 straipsnis. Skubus atvejis – pavyzdžiui, gelbėti žmogų.' },
+    { k: 'Kada į tavo namus gali įeiti be sutikimo?', v: ['Su teismo sprendimu arba skubiais įstatymo atvejais', 'Kai pareigūnas mano, kad to reikia', 'Kai paprašo buto savininkas', 'Niekada, net gelbstint gyvybę'], kodel: 'Konstitucijos 24 straipsnis. Skubus atvejis – pavyzdžiui, gelbėti žmogų.' },
     { k: 'Pareigūnas paima tavo telefoną. Ko prašai?', v: ['Protokolo', 'Pakaitinio telefono', 'Pinigų', 'Nieko, tik ištrinu nuotraukas'], kodel: 'Be popieriaus vėliau neįrodysi nei ką paėmė, nei kada.' },
-    { k: 'Ar nuomininko kambarį saugo būsto neliečiamybė?', v: ['Taip, Konstitucija kalba apie gyventoją', 'Ne, tik savininko namus', 'Tik jei nuomoja ilgiau nei metus', 'Tik jei turi signalizaciją'], kodel: 'Šeimininkas irgi negali ateiti kada nori.' }],
+    { k: 'Ar nuomininko kambarį saugo būsto neliečiamybė?', v: ['Taip, saugomas tas, kas ten gyvena', 'Ne, saugomi tik savininko namai', 'Taip, bet tik kai nuomoja ilgiau nei metus', 'Tik jei kambarys atskirai rakinamas'], kodel: 'Šeimininkas irgi negali ateiti kada nori.' }],
   s: ['KONSTITUCIJA', 'POLICIJOS_IST', 'BPK'],
 },
 {
@@ -160,17 +167,18 @@ export const pamokos = [
     { tipas: 'scena', t: 'Parašei internete, kad savivaldybė tvarkosi blogai ir merui trūksta sveiko proto. Skambina tarnautojas: „Ištrinkit, bus nemalonumų.“', v: [
       { t: '„Atsiųskit savo prašymą raštu“', g: 2, p: 'Stebuklingas sakinys. Dauguma tokių skambučių po jo ir baigiasi. Už kritiką persekioti draudžia Konstitucija.' },
       { t: 'Ištrinu', g: 0, p: 'Tavo valia, bet už nuomonę apie valdžios darbą bausti negali.' },
-      { t: 'Parašau, kad meras vagis', g: 0, p: 'Stop. „Blogai tvarkosi“ – nuomonė. „Vagis“ – kaltinimas nusikaltimu, ir jį teks įrodyti teisme.' }] },
+      { t: 'Parašau dar vieną įrašą: kad meras vagis', g: 0, p: 'Stop. „Blogai tvarkosi“ – nuomonė. „Vagis“ – kaltinimas nusikaltimu, ir jį teks įrodyti teisme.' }] },
     { tipas: 'citata', a: 'Tavo teisė būti nepatenkintam', c: '„Piliečiams laiduojama teisė kritikuoti valstybės įstaigų ar pareigūnų darbą, apskųsti jų sprendimus. Draudžiama persekioti už kritiką.“', is: 'Konstitucijos 33 straipsnis', t: 'Gražiausias šito straipsnio žodis – „apskųsti“. Bambėti gali kiekvienas, skundas verčia atsakyti.' },
     { tipas: 'aiskink', pies: 'burbulai', a: 'Kur baigiasi nuomonė', t: '**Nuomonė:** „Man šita paslauga siaubinga.“\n**Faktas, kurį teks įrodyti:** „Jie vagia pinigus.“\n**Už ribos:** kurstyti neapykantą ar smurtą, šmeižti. Žodžio laisvė to nedengia.' },
     { tipas: 'mitas', t: 'Į taikų protestą galima eiti tik tada, kai valdžiai patinka jo tema', tiesa: false, p: 'Rinktis be ginklo į taikius susirinkimus drausti ar trukdyti negalima – 36 straipsnis. Riboti galima tik įstatymu ir tik dėl saugumo, tvarkos, sveikatos ar kitų žmonių teisių. Tema čia nedalyvauja.' },
     { tipas: 'daryk', pies: 'skundas', a: 'Skundas, į kurį atsako', t: 'Penkios eilutės, daugiau nereikia. Pažymėk, ką jau turi savo problemai.', kas: 'sarasas', v: ['Kas nutiko: vienas sakinys', 'Kada ir kur: data, adresas', 'Įrodymas: nuotrauka ar dokumentas', 'Ko prašau: konkretus veiksmas', 'Iki kada laukiu atsakymo raštu'] },
   ],
+  siandien: 'Pagalvok apie vieną bėdą savo gatvėje ir parašyk jai skundo pirmą sakinį: ko prašau.',
   issinesk: ['**„Atsiųskit raštu“** – geriausias atsakymas į spaudimą.', '**Nuomonę sakyk drąsiai, faktus – tik įrodomus.**', '**Skundas:** kas, kada, įrodymas, ko noriu, iki kada.'],
   klausimai: [
-    { k: 'Kuris sakinys gali atvesti į teismą dėl šmeižto?', v: ['„Direktorius vagia pinigus“ be įrodymų', '„Man šita įstaiga nepatinka“', '„Aptarnavimas siaubingas“', '„Meras dirba prastai“'], kodel: 'Tai teiginys apie nusikaltimą, o ne nuomonė.' },
-    { k: 'Tau skambina ir spaudžia ištrinti kritišką įrašą. Geriausias atsakymas?', v: ['„Atsiųskit prašymą raštu“', '„Tuoj ištrinsiu“', 'Grasinimas atgal', 'Padėti ragelį ir bijoti'], kodel: 'Raštu grasinti niekas nenori.' },
-    { k: 'Kas būtina gerame skunde?', v: ['Konkretus prašymas ir data', 'Daug šauktukų', 'Tavo gyvenimo istorija', 'Pažįstamų pavardės'], kodel: 'Jei neparašyta, ko nori, tau atsakys „susipažinome“.' }],
+    { k: 'Kuris sakinys gali atvesti į teismą dėl šmeižto?', v: ['„Direktorius vagia pinigus“ be įrodymų', '„Direktorius man visai nepatinka“', '„Čia blogiausia įstaiga mieste“', '„Meras dirba prastai“'], kodel: 'Tai teiginys apie nusikaltimą, o ne nuomonė.' },
+    { k: 'Tau skambina ir spaudžia ištrinti kritišką įrašą. Geriausias atsakymas?', v: ['„Atsiųskit prašymą raštu“', '„Gerai, tuoj ištrinsiu ir atsiprašysiu“', '„Tuoj pasamdysiu advokatą, ir pasigailėsit“', 'Tyliai padėti ragelį'], kodel: 'Raštu grasinti niekas nenori.' },
+    { k: 'Kas būtina gerame skunde?', v: ['Konkretus prašymas ir data', 'Stiprūs žodžiai, kad sureaguotų', 'Visa istorija nuo pat pradžių', 'Pažįstamų pavardės'], kodel: 'Jei neparašyta, ko nori, tau atsakys „susipažinome“.' }],
   s: ['KONSTITUCIJA'],
 },
 ];
@@ -180,7 +188,7 @@ export const situacijos = [
   id: 'teises-s1', v: '„Pasirašyk savo noru“', pamoka: 'teises-2', pies: 'pasirasyk', kabliukas: 'Penktadienis, 16:50. Personalo skyrius labai malonus.',
   mazgai: {
     pradzia: { t: 'Kviečia „trumpam pokalbiui“. Ant stalo lapas: „Prašau atleisti mane savo noru.“ Vadovė šypsosi: „Taip tau bus gražiau.“', v: [
-      { t: '„Pasiimsiu namo perskaityti“', i: 'namo' }, { t: 'Pasirašau, nepatogu ginčytis', i: 'pasirase' }] },
+      { t: '„Pasiimsiu namo perskaityti“', i: 'namo' }, { t: 'Pasirašau, nepatogu ginčytis', i: 'pasirase' }, { t: '„O kas bus, jei nepasirašysiu?“', i: 'namo' }] },
     namo: { t: '„Reikia dabar. Kitaip atleisim pagal straipsnį.“', v: [
       { t: '„Tada atsiųskit pasiūlymą raštu, atsakysiu“', i: 'rastas' }, { t: 'Išsigąstu ir pasirašau', i: 'pasirase' }] },
     pasirase: { t: 'Namie nemiegi. Supranti: savo noru – vadinasi, be išeitinės. Šiandien antra darbo diena po parašo.', v: [
@@ -197,7 +205,7 @@ export const situacijos = [
   id: 'teises-s2', v: 'Grįžti namo, o raktas netinka', pamoka: 'teises-3', pies: 'spyna', kabliukas: 'Nuoma sumokėta. Spyna nauja. Lauke lyja.',
   mazgai: {
     pradzia: { t: 'Raktas nesisuka: spyna nauja. Šeimininkas ragelio nekelia. Nuomą sumokėjai prieš savaitę.', v: [
-      { t: 'Fotografuoju spyną, susirandu telefone sutartį ir pavedimą', i: 'irodymai' }, { t: 'Spardau duris', i: 'spardau' }] },
+      { t: 'Fotografuoju spyną, susirandu telefone sutartį ir pavedimą', i: 'irodymai' }, { t: 'Spardau duris', i: 'spardau' }, { t: 'Pervedu dar už mėnesį, kad tik greičiau atrakintų', i: 'moku' }] },
     spardau: { t: 'Durys atlaikė, kaimynės nervai – ne: ji iškvietė policiją.', v: [{ t: 'Ramiai parodau sutartį ir pavedimą', i: 'policija' }, { t: 'Šaukiu, kad čia mano namai', i: 'bloga' }] },
     irodymai: { t: 'Šeimininkas atrašo: „Butas mano. Daiktus atsiimsi, kai sumokėsi už mėnesį į priekį.“', v: [
       { t: 'Išsaugau žinutę ir skambinu 112', i: 'policija' }, { t: 'Pervedu, kad tik atidarytų', i: 'moku' }] },
@@ -213,7 +221,7 @@ export const situacijos = [
   id: 'teises-s3', v: '„Parodyk telefoną“', pamoka: 'teises-7', pies: 'telefonasS', kabliukas: 'Vakaras, skveras, du pareigūnai ir tavo galerija.',
   mazgai: {
     pradzia: { t: 'Skvere buvo muštynės, tu tik ėjai pro šalį. Pareigūnas: „Matėm, filmavot. Parodykit telefoną.“', v: [
-      { t: '„Prašau prisistatyti. Ar aš liudytojas, ar įtariamasis?“', i: 'klausia' }, { t: 'Atrakinu ir paduodu', i: 'padave' }] },
+      { t: '„Prašau prisistatyti. Ar aš liudytojas, ar įtariamasis?“', i: 'klausia' }, { t: 'Atrakinu ir paduodu', i: 'padave' }, { t: '„Nieko aš nefilmavau“, ir einu savo keliu', i: 'eina' }] },
     padave: { t: 'Jis naršo ne tik šiandienos vaizdus, bet ir žinutes.', v: [{ t: '„Vaizdą atsiųsiu, bet žinutes prašau uždaryti“', i: 'klausia' }, { t: 'Tyliu', i: 'vidutine' }] },
     klausia: { t: '„Esat liudytojas, o vaizdas svarbus bylai.“', v: [
       { t: 'Siūlau nukopijuoti būtent tą įrašą ir palieku kontaktus', i: 'gera' }, { t: 'Ištrinu, kad atstotų', i: 'bloga' }, { t: '„Neturit teisės!“, ir einu šalin', i: 'eina' }] },
@@ -227,7 +235,7 @@ export const situacijos = [
   id: 'teises-s4', v: 'Laiškas su antspaudu', pamoka: 'teises-6', pies: 'laiskas', kabliukas: 'Voke bauda, kurios neužsidirbai.',
   mazgai: {
     pradzia: { t: 'Registruotas laiškas: bauda už greitį. Tą dieną automobilis buvo servise, turi kvitą.', v: [
-      { t: 'Ieškau apačioje, iki kada galima skųsti', i: 'terminas' }, { t: 'Dedu į stalčių, susitvarkysiu vėliau', i: 'stalcius' }] },
+      { t: 'Ieškau apačioje, iki kada galima skųsti', i: 'terminas' }, { t: 'Dedu į stalčių, susitvarkysiu vėliau', i: 'stalcius' }, { t: 'Paskambinu ir viską paaiškinu žodžiu', i: 'telefonu' }] },
     stalcius: { t: 'Po dviejų mėnesių rašo antstolis. Suma jau didesnė.', v: [{ t: 'Einu į savivaldybę pas nemokamą teisininką', i: 'vidutine' }, { t: 'Ir šitą į stalčių', i: 'bloga' }] },
     terminas: { t: 'Parašyta: skundas per nurodytą terminą. Liko dvylika dienų.', v: [
       { t: 'Rašau šiandien: kas, kada, kvitas, ko prašau', i: 'skundas' }, { t: 'Skambinu ir ilgai aiškinu telefonu', i: 'telefonu' }] },

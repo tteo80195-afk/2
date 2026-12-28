@@ -32,7 +32,7 @@ test('pamokos: žingsniai, klausimai ir išvados tvarkingi', () => {
     for (const [i, z] of p.zingsniai.entries()) {
       const kur = `${p.id} žingsnis ${i}`;
       assert.ok(ZINGSNIU_TIPAI.includes(z.tipas), kur);
-      if (z.tipas === 'scena') { assert.ok(z.t && z.v.length >= 2, kur); assert.equal(z.v.some((x) => x.g === 2), true, kur); for (const v of z.v) assert.ok(v.t && v.p && [0, 1, 2].includes(v.g), kur); }
+      if (z.tipas === 'scena') { assert.ok(z.t && z.v.length === 3, `${kur}: turi būti 3 pasirinkimai`); assert.equal(z.v.some((x) => x.g === 2), true, kur); for (const v of z.v) assert.ok(v.t && v.p && [0, 1, 2].includes(v.g), kur); }
       if (z.tipas === 'mitas') assert.ok(z.t && typeof z.tiesa === 'boolean' && z.p, kur);
       if (z.tipas === 'spek') { assert.ok(z.min < z.ats && z.ats < z.max && z.k && z.p, kur); assert.ok(Number.isInteger(+((z.ats - z.min) / z.zing).toFixed(6)), `${kur}: atsakymo negalima pasirinkti`); }
       if (z.tipas === 'eile') assert.ok(z.v.length >= 3 && new Set(z.v).size === z.v.length && z.p, kur);
@@ -64,6 +64,20 @@ test('krizių kortelės: trumpi dideli sakiniai', () => {
 
 test('po „Tik nedaryk šito“ – tik draudimai, ne patarimai', () => {
   for (const k of kortelesKrizei) for (const n of k.ne) assert.match(n.replace(/\*\*/g, '').split(/[.!?:]/)[0], /(^|\s)(ne|jok|niek)/i, `${k.id}: „${n}“`);
+});
+test('ilgis neišduoda teisingo atsakymo', () => {
+  const vienas = (g, b) => Math.max(...g) > Math.max(...b), ilgis = (t) => t.replaceAll('**', '').length;
+  const kl = pamokos.flatMap((p) => p.klausimai).map((k) => vienas([ilgis(k.v[0])], k.v.slice(1).map(ilgis)));
+  const sc = pamokos.flatMap((p) => p.zingsniai).filter((z) => z.tipas === 'scena')
+    .map((z) => vienas(z.v.filter((x) => x.g === 2).map((x) => ilgis(x.t)), z.v.filter((x) => x.g !== 2).map((x) => ilgis(x.t))));
+  const dalis = (a) => a.filter(Boolean).length / a.length;
+  assert.ok(dalis(kl) <= 0.35, `klausimuose teisingas ilgiausias ${Math.round(dalis(kl) * 100)} %`);
+  assert.ok(dalis(sc) <= 0.45, `scenose teisingas ilgiausias ${Math.round(dalis(sc) * 100)} %`);
+  assert.ok(dalis(kl) >= 0.1 && dalis(sc) >= 0.1, 'niekada nebūti ilgiausiam – irgi užuomina');
+});
+test('situacijų pirmas mazgas turi tris kelius', () => { for (const s of situacijos) assert.equal(s.mazgai.pradzia.v.length, 3, s.id); });
+test('kiekviena pamoka baigiasi vienu dalyku šiandienai', () => {
+  for (const p of pamokos) { assert.ok(p.siandien, p.id); assert.ok(p.siandien.length <= 110, `${p.id}: ${p.siandien.length} ženklų`); assert.doesNotMatch(p.siandien, /nusipirk|nupirk/i, p.id); }
 });
 test('visi piešiniai nupiešti ir taisyklingi', () => {
   const truksta = new Set();
