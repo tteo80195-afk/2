@@ -186,3 +186,5 @@ Savininko patikra 16:55:
   - Atminčiai svarbus ir gilus miegas, ne tik sapnai. Dalis baltųjų kūnelių gamina antikūnus, ne visi.
 - **Šių pataisymų medikas nematė.** Dalis jų (vertimas po traumos, spaudimas sau) – pagal „St John Ambulance“ ir „MedlinePlus“, nes Europos gairės to neaptaria.
 - Neperžiūrėta pagal šaltinį: sirenos, chemijos, evakuacijos ir drono kortelės (lt72.lt iš čia neatsidaro), telefonų numeriai, administracinių bylų tvarka.
+- Visos šešios raidžių ir temos poros, po 823 pamokų, situacijų, atvejų ir kortelių vaizdus 320 px ekrane: bėdų 0. `npm run viskas` iš švarios kopijos (`f644468`): 24 iš 24 žali.
+- Naujų atvejų ir išbandymų žmogus dar nebandė. Ar po savaitės tikrai mokama daugiau, parodys tik žmogus: programėlėje tam yra „Savaitės įrodymas“.
