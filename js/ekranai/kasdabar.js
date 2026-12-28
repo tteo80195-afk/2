@@ -114,6 +114,7 @@ const nedaryk = (k) => h('div', { class: 'ats', style: 'background:var(--popieri
 
 /** Nuoroda draugui: atsidaro iškart ties šia kortele. */
 function nusiusk(k) {
+  if (globalThis.VIENAS) return null; // nuoroda į failą tavo telefone draugui nieko nepasakytų
   const busena = h('span', { class: 'maza', role: 'status' }), url = `${location.origin}${location.pathname}#/dabar/${k.id}`;
   return h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'sal', style: 'min-height:52px', onclick: async () => {
     if (navigator.share) { try { await navigator.share({ title: k.v, url }); } catch { /* žmogus persigalvojo */ } return; }

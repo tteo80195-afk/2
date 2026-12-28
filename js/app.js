@@ -51,7 +51,7 @@ piesk();
 // Kai pirmas vaizdas jau yra: likęs turinys, o tada – kopija darbui be ryšio.
 const poPirmo = async () => {
   await krauk(visi).catch(() => {}); await krauk(dabar).catch(() => {});
-  if (!('serviceWorker' in navigator) || new URLSearchParams(location.search).has('be-sw')) return;
+  if (globalThis.VIENAS || !('serviceWorker' in navigator) || new URLSearchParams(location.search).has('be-sw')) return;
   const buvo = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.register('sw.js').catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (buvo) zinute('Atsirado naujesnė versija.', { t: 'Įkelti', f: () => location.reload() }); });

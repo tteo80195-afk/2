@@ -13,7 +13,7 @@ const iOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.pla
 export function diegimoKortele(slepiama = false) {
   const el = h('section', { class: 'kort tarpas' });
   const pies = () => {
-    const galima = !idiegta() && (siulymas || iOS()) && !(slepiama && b.nustatymai.beDiegimo);
+    const galima = !globalThis.VIENAS && !idiegta() && (siulymas || iOS()) && !(slepiama && b.nustatymai.beDiegimo);
     el.hidden = !galima; if (!galima) return;
     el.replaceChildren(h('h2', { class: 'maz' }, 'Įsidėk į pradžios ekraną'),
       h('p', { class: 'maza' }, siulymas ? 'Atsidarys vienu bakstelėjimu, veiks ir be interneto. Ypač praverčia krizių kortelės.' : 'Naršyklėje „Safari“ spausk „Bendrinti“ (kvadratėlis su rodykle), tada „Įtraukti į pradžios ekraną“. Veiks ir be interneto. Be to, „Safari“ ištrina duomenis svetainių, kurių savaitę neatidarei, o įsidėtų neliečia. Pažanga nepersikėlė? Padės kopija iš „Nustatymų“.'),
