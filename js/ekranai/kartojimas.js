@@ -63,7 +63,7 @@ export function kartojimas() {
   };
   const pabaiga = () => {
     const liko = laikasKartoti(b.korteles, Date.now()).filter(klausimasPagal).length;
-    gr.rodyk({ i: eile.length, n: Math.max(1, eile.length), piesinys: atsiminta ? 'pakartota' : 'atmintis', turinys: [
+    gr.rodyk({ i: eile.length, n: Math.max(1, eile.length), piesinys: atsiminta ? 'pakartota' : 'smegenys', turinys: [
       h('h2', { tabindex: '-1' }, !viso ? 'Šiandien nėra ko kartoti' : pamirsta.length === 0 ? 'Viskas dar galvoje' : atsiminta ? 'Pakartota' : 'Šiandien nė vieno. Būna.'),
       h('p', !viso ? 'Dar per anksti: kartoti verta tada, kai jau truputį pradedi pamiršti. Tada ir įstringa stipriausiai.'
         : pamirsta.length === 0 ? `${kiek(viso, 'klausimas', 'klausimai', 'klausimų')}, nė vieno pro šalį. Kitą kartą paklausiu vėliau.`
