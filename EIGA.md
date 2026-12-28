@@ -142,7 +142,7 @@ Pats radau ir pataisiau:
 
 ## 12-28 17:15 – pabaiga
 Vadovo 37–40:
-- 37 – padaryta. Visa lentelė – teste. Pats pridėjau dar: „nebekvėpuoja“, „paspringo“, „užuodžiu dujas“, „matau dūmus“, „nėra pulso“, „dūsta vaikas“ (rodo ir užspringimą), „dulkės akyje“ (nebe alergija).
+- 37 – padaryta. Visa lentelė – teste. Pats pridėjau dar: „nebekvėpuoja“, „paspringo“, „užuodžiu dujas“, „matau dūmus“, „nėra pulso“, „dūsta vaikas“ (rodo ir užspringimą), „dulkės akyje“ (nebe alergija), „negaliu įkvėpti“, „pamečiau vaiką“, „veidas nukrito“. Iš viso perėjau dar apie 200 frazių; kitokios formuluotės vis tiek gali nerasti nieko – tada ekranas siūlo 112.
 - 38 – padaryta. Abu numeriai matosi neslenkant 360x640, ir su „Didžiausiomis“.
 - 39 – padaryta, ir daugiau. Atsidarė dabartinė Konstitucija, Civilinis, Darbo kodeksas, Policijos ir Vartojimo kredito įstatymai (Infolex). Sulyginti visi pamokose minimi Konstitucijos straipsniai – sutampa. Nuomos, algos ir policijos pamokos – taip pat.
 - 40 – `npm run viskas` paleista iš švariai klonuotos kopijos, žalia. README pradžioje – trys žingsniai „Android“ telefonui.
