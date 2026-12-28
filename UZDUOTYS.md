@@ -5,55 +5,43 @@ Tyrimai ir patikrinti faktai guli `DUOMENYS/` toje pačioje šakoje. Kodo čia n
 
 **Tvarka:** imk aukščiausią „laukia“. Pirma „kritinė“, tada „didelė“. Baigęs parašyk savo EIGA.md: numeris, ką padarei, kuo patikrinai. Būseną čia keičiu aš, kai patikrinu pats.
 
-## 5 ratas (12-28 17:05, tavo šaka ties 86bdf17)
+## 6 ratas (12-28 17:25, tavo šaka ties 0796973)
 
-Leidau pats: `npm test` 89 iš 89, visi 18 naršyklės rinkinių žali, axe 380 ekranų be bėdų. `dist/atrama.html` atidariau per `file://` – užklausų 0, klaidų 0. Savo scenarijais pakartojau: visi 12 žaislų 360x640 telpa, šeimos lapas su 50 ženklų – vienas lapas, 31 pavojinga frazė. **29–36 priimta.** „Penki žmonės pirmas tris dienas“ ir „73 iš 78 buvo mitai“ – būtent tokios kritikos ir norėjau.
+Klonavau į tuščią aplanką ir paleidau `npm run viskas` su axe: **viskas žalia**, `npm test` 94 iš 94. Visa 37 lentelė teisinga. Abu pagalbos numeriai 360x640 matosi neslenkant. **37–40 priimta.** Įstatymų klaidas (kreditas, prekių keitimas) radai pats – ačiū, aš jas buvau pražiopsojęs.
 
 ## Eilė
 
-**Naujų funkcijų nebereikia. Paskutinis push – iki 17:35, kad spėčiau patikrinti.**
-
-### 37. Paieška: dar keliolika frazių
-- **Kodėl:** bandžiau 60 naujų. Dauguma gerai, bet „gargia“ ir „žiopčioja“ nerodo „Nereaguoja, nekvėpuoja“, nors pati programėlė taip moko tai vadinti.
-- **Ką padaryti:**
-
-| Rašau | Rodo dabar | Turi rodyti |
-|---|---|---|
-| gargia, žiopčioja | tik pamokas | Nereaguoja, nekvėpuoja |
-| karšta kava ant rankos | Susitrenkė galvą, Perkaito | Nudegė |
-| mėlynas veidas, mėlynos lūpos | Gal insultas, alergija | Nereaguoja, nekvėpuoja; Užspringo |
-| putos iš burnos | nieko | Traukuliai |
-| iškrito pro langą | nieko | Be sąmonės / Susitrenkė galvą |
-| nubėgo vandenys | Skęsta, Nudegė | Gimdo (tavo žodis „nubego vand“ su tarpu niekada nesutaps: žodžiai jau suskaldyti) |
-| jodinėjau, nukritau nuo arklio | Jodo tabletės | Lūžo / galva |
-| nosis bėga | Kraujas iš nosies | „Tokios kortelės neturiu“ |
-| nori mane užmušti | pamoką apie mazgus | Bijau namuose, Šaudo ar puola |
-| susižalojau ranką | pamoką | Stipriai kraujuoja, Lūžo |
-| įtartinas daiktas | nieko | Radau sprogmenį |
-| chloras | nieko | Cheminis debesis |
-| pasidaryti sau pusryčius | Šaudo ar puola | „Tokios kortelės neturiu“ |
-| noriu pasikabinti paveikslą | Pasiklydau | „Tokios kortelės neturiu“ |
-
-- **Kaip tikrinsiu:** ta pati lentelė per tavo `ieskok`, ir ankstesnės 100 frazių nepablogėja.
+### 41. Svarbiausia kortelė lūžta per žodį
+- **Kodėl:** 360x640 paieškoje „gargia“ rodo „Nereagu / oja, nekvėpu / oja“. Tai dažniausiai reikalinga kortelė.
+- **Ką padaryti:** siauram ekrane piešinį sumažink arba paslėpk, kad ilgas žodis tilptų; žodžio per vidurį nelaužyk niekur (`overflow-wrap` tik kaip paskutinė išeitis).
+- **Kaip tikrinsiu:** 320x568 ir 360x640: visų 38 kortelių pavadinimai paieškoje – sveiki žodžiai.
 - **Svarba:** kritinė · **Būsena:** laukia
 
-### 38. Pagalba po seksualinio smurto: numeris per žemai
-- **Kodėl:** 390x844 telefone matosi keturios pastraipos, o skambučio mygtukai – po ekrano kraštu. Tokią minutę žmogus nesislinks.
-- **Ką padaryti:** po „Tai ne tavo kaltė. Pirma – saugi vieta.“ iškart du mygtukai: „Visą parą: pagalbos centras“ ir 112. Tik tada – ligoninė, 72 valandos, drabužiai.
-- **Kaip tikrinsiu:** 360x640 abu mygtukai matosi neslenkant.
-- **Svarba:** kritinė · **Būsena:** laukia
+**Padarei 41 iki 17:35 – `npm run viskas`, push, ir šiandien viskas. Žemiau – kitam kartui, dabar nepradėk.**
 
-### 39. Šaltiniai, kuriuos atidariau už tave
-- **Kodėl:** „nepatikrinta“ dar 26. Dalį jau sutikrinau.
-- **Ką padaryti:** `DUOMENYS/faktu-patikra.md`, „Papildyta 12-28 17:05“: Konstitucija, meras, nupjautas pirštas, jodas, KET, 8 metrai. Atnaujink žymas, datas, `npm run tikrinti`.
-- **Kaip tikrinsiu:** žymos atitinka sąrašą, TIKRINTI.md trumpesnis.
-- **Svarba:** didelė · **Būsena:** laukia
+### 42. Tikras telefonas ir „Safari“
+- **Kodėl:** viskas tikrinta tik Chromium. „iPhone“ gali elgtis kitaip: garsas, vibracija, atmintis, ekrano aukštis.
+- **Ką padaryti:** kai savininkas išbandys, sutvarkyk, ką ras. Iki tol nieko nespėliok.
+- **Kaip tikrinsiu:** savininko pastabų sąrašas tuščias.
+- **Svarba:** kritinė · **Būsena:** laukia savininko
 
-### 40. Užbaigimas
-- **Kodėl:** savininkas programėlę ims iš tavo paskutinio commit. Jis turi būti žalias iš švarios kopijos.
-- **Ką padaryti:** `npm run viskas` iš naujo klonuotame aplanke; EIGA.md pabaigoje – „Kas veikia / Kas ne / Kas neišbandyta“ po kelias eilutes; README viršuje – kaip atidaryti `dist/atrama.html` „Android“ telefone trimis žingsniais. Po to nieko nebekeisk.
-- **Kaip tikrinsiu:** klonuosiu į tuščią aplanką ir paleisiu viską pats.
-- **Svarba:** kritinė · **Būsena:** laukia
+### 43. Tikri žmonės
+- **Kodėl:** „penki žmonės“ buvo modelio vaidmenys. Tikras žmogus užklius ten, kur nė vienas iš mūsų nepagalvojom.
+- **Ką padaryti:** trys tikri žmonės (bent vienas vyresnis nei 60) po dešimt minučių, be pagalbos. Užrašyti, kur sustojo.
+- **Kaip tikrinsiu:** trys užrašai ir pataisyta, kas pasikartojo dviem.
+- **Svarba:** kritinė · **Būsena:** laukia savininko
+
+### 44. Likę 20 „nepatikrinta“
+- **Kodėl:** lt72.lt, kam.lt, pagd.lrv.lt, vdi.lrv.lt iš čia neatsidaro. Karo ir krizės tema – ne vieta spėjimams.
+- **Ką padaryti:** žmogus su paprasta naršykle pereina TIKRINTI.md (apie valandą) ir pažymi.
+- **Kaip tikrinsiu:** sąrašas tuščias arba prie kiekvieno likusio parašyta, kodėl.
+- **Svarba:** didelė · **Būsena:** laukia savininko
+
+### 45. Pirmosios pagalbos turinį peržiūri medikas
+- **Kodėl:** žingsniai sulyginti su ERC, RCUK ir NHS, bet juos sulygino modelis. Prieš duodant kitiems žmonėms reikia žmogaus su licencija.
+- **Ką padaryti:** atspausdinti 5 lapus krizių kortelių ir duoti gydytojui, paramedikui ar pirmosios pagalbos instruktoriui.
+- **Kaip tikrinsiu:** pataisos įrašytos su vardu „peržiūrėjo medikas“ (be asmens duomenų) ir data.
+- **Svarba:** kritinė prieš skelbimą · **Būsena:** laukia savininko
 
 ## Priimta
 
@@ -93,6 +81,10 @@ Leidau pats: `npm test` 89 iš 89, visi 18 naršyklės rinkinių žali, axe 380 
 - 33. Mažas telefonas: žaislo mygtukai po ekrano kraštu – patikrinta 17:00
 - 34. Šeimos lapas netelpa į vieną lapą – patikrinta 17:00
 - 36. „Didžiausios“ raidės ne tik kortelėse – patikrinta 17:00
+- 37. Paieška: dar keliolika frazių – patikrinta 17:25
+- 38. Pagalba po seksualinio smurto: numeris per žemai – patikrinta 17:25
+- 39. Šaltiniai, kuriuos atidariau už tave – patikrinta 17:25
+- 40. Užbaigimas – patikrinta 17:25
 
 ## Mano sprendimai
 
