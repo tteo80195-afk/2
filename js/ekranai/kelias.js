@@ -28,5 +28,5 @@ export function kelias(id) {
       h('h1', k.v), h('p', n === k.pamokos.length ? k.baigta : k.apie), juosta(k),
       kita && h('a', { class: 'pag', style: 'justify-self:start', href: `#/pamoka/${kita.id}` }, n ? 'Tęsti' : 'Pradėti', pikt('pirmyn', 20)), kita && pas),
     h('section', { class: 'kort' }, h('h2', { style: 'padding:0 10px 4px' }, 'Pamokos iš eilės'), h('p', { class: 'maza blankus', style: 'padding:0 10px 8px' }, `${kiek(k.pamokos.length, 'pamoka', 'pamokos', 'pamokų')}. Kiekviena remiasi ankstesne, tad geriau nešokinėti.`),
-      h('ol', { class: 'sarasas' }, k.pamokos.map((p) => h('li', h('a', { href: `#/pamoka/${p.id}`, 'aria-current': p === kita ? 'step' : null }, h('span', { class: `zenkl ${b.baigtos[p.id] ? 'yra' : p === kita ? 'dabar' : ''}` }, b.baigtos[p.id] ? pikt('varnele', 20) : p.nr), h('span', h('b', p.v), h('br'), h('span', { class: 'maza blankus' }, p.kabliukas))))))), paaiskinkKortele(k)) };
+      h('ol', { class: 'sarasas' }, k.pamokos.map((p) => h('li', h('a', { href: `#/pamoka/${p.id}`, 'aria-current': p === kita ? 'step' : null }, h('span', { class: `zenkl ${b.baigtos[p.id] ? 'yra' : p === kita ? 'dabar' : ''}` }, b.baigtos[p.id] ? pikt('varnele', 20) : p.nr), h('span', h('b', p.v), h('br'), h('span', { class: 'maza blankus' }, p.kabliukas))))))), h('div', { style: 'margin-top:14px' }, paaiskinkKortele(k))) };
 }

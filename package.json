@@ -19,6 +19,7 @@
     "rastai": "node testai/rastai.mjs",
     "irankiai": "node testai/irankiai.mjs",
     "pabaigos": "node testai/pabaigos.mjs",
+    "dideles": "node testai/dideles.mjs",
     "krizes": "node testai/krizes.mjs",
     "greitis": "node testai/greitis.mjs",
     "prieinamumas": "node testai/prieinamumas.mjs"
