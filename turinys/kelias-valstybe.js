@@ -52,7 +52,7 @@ export const pamokos = [
   zingsniai: [
     { tipas: 'aiskink', a: 'Atstovai', t: 'Pirmoje pamokoje buvo antras kelias: spręsti **per atstovus**. Tie atstovai ir yra Seimas.\n**141 narys, ketveriems metams** (55 straipsnis). Dalis jų renkama apygardose – šalies dalyse. Renka Lietuvos piliečiai, kuriems rinkimų dieną jau 18 (34 straipsnis). Balsas slaptas.' },
     { tipas: 'mitas', pies: 'seimas', t: 'Seimo narys privalo balsuoti taip, kaip liepia jo rinkėjai', tiesa: false, p: '59 straipsnis: jis vadovaujasi Konstitucija, valstybės interesais ir savo sąžine, o įpareigojimų varžyti jo negali. Tu gali rašyti, prašyti, gėdyti. Ir kitą kartą balsuoti kitaip.' },
-    { tipas: 'aiskink', pies: 'seimas', a: 'Ką Seimas daro', t: '**Leidžia įstatymus.** Tvirtina **biudžetą**. **Prižiūri Vyriausybę** ir gali pareikšti nepasitikėjimą. Pritaria arba ne Ministro Pirmininko kandidatūrai.\nVisas sąrašas – 67 straipsnyje. Asfalto lyginimo ten nėra.' },
+    { tipas: 'aiskink', pies: 'seimoDarbai', a: 'Ką Seimas daro', t: '**Leidžia įstatymus.** Tvirtina **biudžetą**. **Prižiūri Vyriausybę** ir gali pareikšti nepasitikėjimą. Pritaria arba ne Ministro Pirmininko kandidatūrai.\nVisas sąrašas – 67 straipsnyje. Asfalto lyginimo ten nėra.' },
     { tipas: 'scena', pies: 'laiskas', t: '**Ką gali?** Įstatymas verčia tavo močiutę kas mėnesį važiuoti šimtą kilometrų dėl popieriaus.', v: [
       { t: 'Rašau savo apygardos Seimo nariui: kas blogai ir ką keisti', g: 2, p: 'Jis turi teisę teikti įstatymo pataisą (68 straipsnis). Trumpas laiškas su konkrečiu pavyzdžiu dirba geriau nei trys puslapiai pykčio.' },
       { t: 'Rašau Prezidentui, nes jis aukščiausias', g: 1, p: 'Teikti įstatymus gali ir jis, tad kelias nėra tuščias. Bet tavo krašte išrinktas Seimo narys arčiau vietos bėdų.' },
@@ -71,7 +71,7 @@ export const pamokos = [
   id: 'valstybe-4', v: 'Kaip gimsta įstatymas', min: 5, pies: 'veto',
   kabliukas: 'Nuo „reikėtų uždrausti“ iki tikro draudimo – ilgokas kelias.',
   zingsniai: [
-    { tipas: 'aiskink', pies: 'seimas', a: 'Kas gali pasiūlyti', t: '68 straipsnis išvardija: **Seimo nariai, Prezidentas, Vyriausybė**. Ir dar – **50 tūkstančių piliečių**. Tada Seimas projektą **privalo** svarstyti.\nSvarstyti – dar nereiškia priimti. Bet numesti į stalčių nebegali.' },
+    { tipas: 'aiskink', pies: 'siulo', a: 'Kas gali pasiūlyti', t: '68 straipsnis išvardija: **Seimo nariai, Prezidentas, Vyriausybė**. Ir dar – **50 tūkstančių piliečių**. Tada Seimas projektą **privalo** svarstyti.\nSvarstyti – dar nereiškia priimti. Bet numesti į stalčių nebegali.' },
     { tipas: 'eile', pies: 'veto', k: 'Sudėk įstatymo kelią', v: ['Kas nors pateikia projektą', 'Seimas svarsto ir balsuoja', 'Prezidentas pasirašo', 'Įstatymas paskelbiamas', 'Įsigalioja'], p: '68–70 straipsniai. Neparašyta kitaip – galioja po paskelbimo. Bet dažnai pačiame įstatyme nurodyta vėlesnė diena, tad visada ieškok datos.' },
     { tipas: 'scena', pies: 'veto', t: 'Prezidentui įstatymas nepatinka. Jis grąžina jį Seimui – tai vadinama **veto**. Kas toliau?', v: [
       { t: 'Seimas gali jį priimti dar kartą, jei surenka daugiau balsų', g: 2, p: 'Paprastam įstatymui reikia daugiau nei pusės **visų** Seimo narių, ne tik tų, kurie salėje (72 straipsnis). Tada Prezidentas pasirašo per tris dienas.' },
@@ -147,13 +147,13 @@ export const pamokos = [
       { t: 'Savivaldybė', g: 2, p: 'Vietos reikalai – jos. Ir ji daug arčiau nei ministerija: tarybos narį gali sutikti eilėje prie bulvių.' },
       { t: 'Seimo narys, kurį čia išrinkom', g: 1, p: 'Jis kuria taisykles visai šaliai. Dėl lemputės persiųs laišką… savivaldybei.' },
       { t: 'Kaimynas, kuris viską žino', g: 0, p: 'Žino jis viską, bet kopėčių neturi.' }] },
-    { tipas: 'aiskink', pies: 'valdzios', a: 'Atskira valdžia', t: '**Savivaldybės taryba** renkama ketveriems metams (119 straipsnis) ir sprendžia. **Meras** renkamas tiesiogiai ir rūpinasi, kad sprendimai virstų darbais. Balsuoja **visi nuolatiniai gyventojai**, ne tik piliečiai.\nTai ne ministerijos skyrius: pagal savo kompetenciją savivaldybė veikia **laisvai ir savarankiškai** (120 straipsnis) ir turi savo biudžetą (127).' },
+    { tipas: 'aiskink', pies: 'savivaldybe', a: 'Atskira valdžia', t: '**Savivaldybės taryba** renkama ketveriems metams (119 straipsnis) ir sprendžia. **Meras** renkamas tiesiogiai ir rūpinasi, kad sprendimai virstų darbais. Balsuoja **visi nuolatiniai gyventojai**, ne tik piliečiai.\nTai ne ministerijos skyrius: pagal savo kompetenciją savivaldybė veikia **laisvai ir savarankiškai** (120 straipsnis) ir turi savo biudžetą (127).' },
     { tipas: 'mitas', pies: 'balsadeze', t: 'Savivaldybės tarybos rinkimuose balsuoja tik Lietuvos piliečiai', tiesa: false, p: 'Balsuoja ir kiti nuolatiniai gyventojai. Seimas – valstybės reikalas, o šaligatviu vaikšto visi.' },
     { tipas: 'scena', pies: 'laiskas', t: '**Ką gali?** Savivaldybė nusprendė iškirsti alėją ir, tavo manymu, pažeidė tavo teises. Į laiškus neatsako.', v: [
       { t: 'Skundžiu sprendimą teismui, žiūriu termino', g: 2, p: '124 straipsnis: savivaldybės aktai ir veiksmai, pažeidžiantys žmonių teises, gali būti skundžiami teisme. Terminai trumpi, tad pirma – data.' },
       { t: 'Skundžiuosi Prezidentui, kad jis atšauktų', g: 0, p: 'Savivaldybės sprendimų jis neatšaukia. Prisimeni jo sąrašą?' },
       { t: 'Einu į tarybos posėdį ir kalbu ten', g: 1, p: 'Gera mintis, kol dar sprendžiama. Kai jau nuspręsta, terminas skundui bėga ir posėdžio nelaukia.' }] },
-    { tipas: 'eile', pies: 'valdzios', k: 'Kas arčiausiai tavo durų? Pradėk nuo artimiausio', v: ['Tavo savivaldybė', 'Ministerija', 'Seimas'], p: 'Paprasta taisyklė: pradėk nuo artimiausio laiptelio. Aukštesnis dažniausiai pasiųs atgal.' },
+    { tipas: 'eile', pies: 'savivaldybe', k: 'Kas arčiausiai tavo durų? Pradėk nuo artimiausio', v: ['Tavo savivaldybė', 'Ministerija', 'Seimas'], p: 'Paprasta taisyklė: pradėk nuo artimiausio laiptelio. Aukštesnis dažniausiai pasiųs atgal.' },
   ],
   siandien: 'Pranešk savivaldybei apie vieną mažą gedimą gatvėje. Dažnai tam užtenka nuotraukos.',
   issinesk: ['**Žibintai, šaligatviai, darželiai – savivaldybė.**', '**Balsuoja visi nuolatiniai gyventojai** (119 straipsnis).', '**Pažeidė tavo teises?** Skųsk teismui (124).'],
@@ -173,7 +173,7 @@ export const pamokos = [
       { t: 'Sustabdo bylą ir klausia Konstitucinio Teismo', g: 2, p: '110 straipsnis: taikyti įstatymo, prieštaraujančio Konstitucijai, teisėjas negali. Bet pats jo ir nepanaikina – klausia tų, kurie tam ir yra.' },
       { t: 'Taiko: įstatymas yra įstatymas', g: 0, p: 'Prisimeni antrą pamoką? Prieštaraujantis Konstitucijai negalioja. Todėl teisėjas sustoja ir klausia, o ne aklai taiko.' },
       { t: 'Tyliai apeina jį ir sprendžia pagal sąžinę', g: 1, p: 'Sąžinė gerai, bet tyla ne. Kitoje byloje tas pats įstatymas vėl kam nors pakenktų.' }] },
-    { tipas: 'aiskink', pies: 'knyga', a: 'Konstitucinis Teismas', t: 'Jis nesprendžia, kas pavogė dviratį. Jis klausia vieno: **ar šitas įstatymas neprieštarauja Konstitucijai?** (102 straipsnis)\nPrieštarauja – nebetaikomas (107 straipsnis). Nuo 2019 metų ten gali kreiptis ir žmogus, kai jau perėjo visus kitus teismus.' },
+    { tipas: 'aiskink', pies: 'sulygina', a: 'Konstitucinis Teismas', t: 'Jis nesprendžia, kas pavogė dviratį. Jis klausia vieno: **ar šitas įstatymas neprieštarauja Konstitucijai?** (102 straipsnis)\nPrieštarauja – nebetaikomas (107 straipsnis). Nuo 2019 metų ten gali kreiptis ir žmogus, kai jau perėjo visus kitus teismus.' },
     { tipas: 'scena', pies: 'skundas', t: '**Ką gali?** Institucija atėmė iš tavęs leidimą. Manai – neteisingai.', v: [
       { t: 'Ieškau termino ir einu į teismą', g: 2, p: '30 straipsnis: kai pažeidžiamos konstitucinės teisės, gali kreiptis į teismą. Ten institucija turės paaiškinti lygiai taip pat, kaip ir tu.' },
       { t: 'Iškart rašau Konstituciniam Teismui', g: 1, p: 'Per anksti. Pirma – paprasti teismai, iki galo. Tik tada ten.' },

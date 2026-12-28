@@ -88,9 +88,9 @@ const Z = {
       if (fok) { const m = ol.children[fok[0]].querySelectorAll('button'); (m[fok[1] < 0 ? 0 : 1].disabled ? m[fok[1] < 0 ? 1 : 0] : m[fok[1] < 0 ? 0 : 1]).focus(); }
     };
     const tikr = h('button', { type: 'button', class: 'sal', onclick: () => {
-      baigta = true; const ok = tv.every((x, i) => x === z.v[i]);
+      baigta = true; const vietoj = tv.filter((x, i) => x === z.v[i]).length, ok = vietoj === tv.length;
       pies(); tikr.remove();
-      ats.append(h('div', { class: `ats g${ok ? 2 : 1}` }, h('b', { class: 'v1' }, ok ? 'Tiksliai tokia eilė.' : 'Beveik. Teisinga eilė tokia:'),
+      ats.append(h('div', { class: `ats g${ok ? 2 : 1}` }, h('b', { class: 'v1' }, ok ? 'Tiksliai tokia eilė.' : `${vietoj * 2 >= tv.length ? 'Beveik.' : 'Dar ne.'} Teisinga eilė tokia:`),
         !ok && h('ol', { style: 'padding-left:1.3em;margin-bottom:8px' }, z.v.map((x) => h('li', tekstas(x)))), tekstas(z.p)));
       leisk(true); parodyk(ats); toliau();
     } }, 'Tikrinu');

@@ -18,7 +18,7 @@ export const PIESINIAI = { ...pagalba, ...krize, ...teises, ...pinigai, ...masty
 export const ISDUODA = new Set(('gargia gaivinimas uzspringo kosti kudikis heimlich spaudimas turniketas nosis kranas plevele insultas sonas bite traukuliai cukrus aed '
   + 'sienos automobilis rusys dronas vanduo suo telefonas112 mociuteT vaikasK mokykla tyliu durys telefonasS skundas stalcius du sniegas antra vokelis kreive deze telefonasG '
   + 'skuba lupaG proc ledai trys3 arbata kinas mitochondrija bakterijos karstis antibiotikai imunitetas spaudimas2 kava panika bandele skaidulos smegenys '
-  + 'ventilis lasa keptuve dumai langas krosnis mazgas2 tiltelis miskas saltis').split(' '));
+  + 'veto ventilis lasa keptuve dumai langas krosnis mazgas2 tiltelis miskas saltis').split(' '));
 /** Ar šitam žingsniui piešinį rodyti be užrašų, kol neatsakyta. */
 export const slaptas = (z, vardas) => ['spek', 'eile'].includes(z.tipas) || (['scena', 'mitas'].includes(z.tipas) && ISDUODA.has(vardas));
 const talpykla = new Map();
