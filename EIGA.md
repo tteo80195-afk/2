@@ -17,3 +17,8 @@
 - Padaryta: atsparumo patikra (sugadinti duomenys, atsarginė kopija, klaviatūra, kontrastas, ar krizės žingsnis telpa be slinkimo). Ji rado ir pataisyta: programėlę griovė nuoroda su sugadintu kodavimu; neryškus tekstas ant nepasirinktų atsakymų; gaivinimo žingsnis netilpo mažame telefone.
 - Padaryta: TIKRINTI.md – viskas, ką turi patvirtinti projekto chatas.
 - Neveikia / neaišku: 32 šaltiniai „nepatikrinta“ (oficialūs LT puslapiai iš čia neatsidaro). Tikrame telefone nebandyta, tik Chromium. Su „didelėmis“ raidėmis mažame ekrane dviejų gaivinimo kortelių paskutinį žingsnį reikia truputį paslinkti.
+
+## 12-28 13:58
+- Padaryta: paieška (randa ir su kita galūne, ir be lietuviškų raidžių), „Kas nori išsprūsti“, dienos klausimas plakate, „Įsidėk į pradžios ekraną“, priminimas per kalendoriaus failą.
+- Padaryta: piešinių užrašai slepiami, kol neatsakei. Anksčiau piešinys su „12 l“ pats pasakydavo atsakymą.
+- Neišbandyta: diegimas ir kalendoriaus failas tikrame telefone.

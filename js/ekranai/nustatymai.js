@@ -1,5 +1,6 @@
 import { h, pikt, data } from '../ui.js';
 import { b, issaugok, pakeisk, sutvarkyk, istrinkViska, saugoma } from '../busena.js';
+import { diegimoKortele, priminimas } from '../diegimas.js';
 import { pamokos, situacijos, kortelesKrizei, SALTINIAI } from '../../turinys/index.js';
 
 export function taikykTema() {
@@ -29,6 +30,7 @@ export function nustatymai(perpiesk) {
     h('div', { class: 'dvi' },
       h('div', { class: 'tarpas' },
         h('section', { class: 'kort tarpas' }, h('h3', 'Spalvos'), seg('tema', [['auto', 'Savaime'], ['sviesi', 'Šviesu'], ['tamsi', 'Tamsu']]), h('h3', 'Raidės'), seg('sriftas', [['vidutinis', 'Įprastos'], ['didelis', 'Didelės']])),
+        priminimas(), diegimoKortele(),
         h('section', { class: 'kort tarpas' }, h('h3', 'Tavo duomenys'), h('p', { class: 'maza' }, saugoma ? 'Viskas lieka tik šiame įrenginyje. Paskyros nėra, tad jei išvalysi naršyklę ar pakeisi telefoną, pažanga dings. Pasidaryk kopiją.' : 'Dėmesio: naršyklė neleidžia saugoti duomenų (gal privatus langas?). Uždarius viskas dings.'),
           h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'sal', onclick: () => {
             const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' })), download: `atrama-${new Date().toISOString().slice(0, 10)}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); zinute('Kopija išsaugota failu.');

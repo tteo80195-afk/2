@@ -21,6 +21,7 @@ export function kartojimas() {
     const rodykV = h('button', { type: 'button', class: 'pag pilnas', onclick: () => {
       veik.replaceChildren();
       po.replaceChildren(variantai(k.v.map((t, j) => ({ t, g: j === 0 ? 2 : 0 })), `${id}${b.korteles[id].kartai}${antras ?? ''}`, { vienas: true, onPirmas: (p) => {
+        gr.atverk();
         const ok = p.g === 2;
         if (!ok) for (const v of po.querySelectorAll('.v')) if (v.textContent.includes(k.v[0].replaceAll('**', ''))) { v.classList.remove('blanki'); v.classList.add('g2'); }
         po.append(h('div', { class: 'ats', role: 'status' }, h('b', { class: 'v1' }, ok ? 'Taip.' : `Ne. Teisingai: ${k.v[0]}`), tekstas(k.kodel)));
@@ -35,7 +36,7 @@ export function kartojimas() {
       } }));
     } }, 'Rodyk variantus');
     veik.append(rodykV);
-    gr.rodyk({ i, n: eile.length, piesinys: pamoka.pies, turinys: [
+    gr.rodyk({ i, n: eile.length, piesinys: pamoka.pies, slepk: true, turinys: [
       h('p', { class: 'zyma' }, pamoka.v), h('h2', { tabindex: '-1' }, tekstas(k.k)),
       h('p', { class: 'blankus' }, antras ? 'Antras bandymas. Šitas jau turėjo įstrigti.' : `Pirma pabandyk atsakyti mintyse. Spėju, kad tikimybė prisiminti – apie ${R} %.`), po,
     ], veiksmai: [veik] });

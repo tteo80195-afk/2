@@ -36,8 +36,9 @@ Programėlė **„Atrama“**: 10–15 min. per dieną, kad tikrame gyvenime bū
 - [x] Faktų tikrinimo sąrašas projekto chatui: TIKRINTI.md (`npm run tikrinti`)
 
 ## 6. Toliau
-- [ ] Atidaryti kasdien: kad diena turėtų pradžią ir pabaigą, o pirmas ekranas kaskart būtų kitoks
-- [ ] Savaitės žvilgsnis atgal: ką išmokai, ką panaudojai
-- [ ] Paieška: „nuoma“, „kraujas“, „alga“
+- [x] Pirmas ekranas kasdien kitoks: plakatas užduoda klausimą, kurį pradedi pamiršti; „Jau žinai“ sakinys
+- [x] Pažangoje: „Kas nori išsprūsti“
+- [x] Įsidėjimas į telefoną ir priminimas per kalendorių
+- [x] Paieška: „nuoma“, „kraujas“, „alga“
 - [ ] Vienas nepriklausomas skaitytojas (kalba, tonas, logika) ir pataisos
 - [ ] Oficialūs šaltiniai: kai projekto chatas patvirtins, žymas pakeisti į „patikrinta“

@@ -20,9 +20,10 @@ export function grotuvas({ sritis, isKur, pavadinimas, zingsniu = 0, vienas = fa
   const isvalyk = () => { valymai.splice(0).forEach((f) => f()); };
   return {
     el, valymas: (f) => valymai.push(f),
-    rodyk({ i, n = zingsniu, piesinys: p, turinys: t, veiksmai: v = [], fokusas = true }) {
+    rodyk({ i, n = zingsniu, piesinys: p, slepk = false, turinys: t, veiksmai: v = [], fokusas = true }) {
       eiga.replaceChildren(...Array.from({ length: n }, (_, j) => h('i', { class: j <= i ? 'yra' : '' })));
       eiga.setAttribute('aria-label', `${Math.min(i + 1, n)} iš ${n}`);
+      pies.classList.toggle('slepk', slepk);
       if (p) { pies.hidden = false; pies.replaceChildren(svg(piesinys(p))); } else if (p === null) pies.replaceChildren();
       turinys.classList.remove('ieina'); void turinys.offsetWidth; turinys.classList.add('ieina');
       turinys.replaceChildren(...t); turinys.scrollTop = 0;
@@ -30,6 +31,8 @@ export function grotuvas({ sritis, isKur, pavadinimas, zingsniu = 0, vienas = fa
       scrollTo({ top: 0, behavior: 'instant' });
       if (fokusas) turinys.querySelector('h2')?.focus({ preventScroll: true });
     },
+    /** Užrašai piešinyje pasirodo tik atsakius – kitaip jie pasako atsakymą. */
+    atverk() { pies.classList.remove('slepk'); },
     isvalyk,
     baik() { tak(); document.removeEventListener('visibilitychange', matom); isvalyk(); if (sek > 3) pridekLaiko(sek); sek = 0; },
   };

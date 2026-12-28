@@ -1,8 +1,9 @@
-import { h, svg, pikt, kiek, savDiena, data } from '../ui.js';
+import { h, svg, pikt, kiek, savDiena, data, tekstas } from '../ui.js';
 import { SRITYS, srZenklas } from '../sritys.js';
-import { pamokos, situacijos, pamokaPagal, situacijaPagal } from '../../turinys/index.js';
+import { pamokos, situacijos, pamokaPagal, situacijaPagal, klausimasPagal } from '../../turinys/index.js';
 import { b } from '../busena.js';
-import { dienosPlanas } from '../planas.js';
+import { diegimoKortele } from '../diegimas.js';
+import { dienosPlanas, dienosPriminimas } from '../planas.js';
 import { piesinys } from '../piesiniai/index.js';
 import { issukioKortele } from './issukis.js';
 
@@ -28,9 +29,12 @@ export function siandien() {
   const dabar = zingsniai.findIndex((z) => !z.yra && !z.nera);
 
   // Didysis plakatas rodo tik vieną dalyką – tą, kurį verta daryti dabar.
-  let pl;
-  if (dabar === 0) pl = { sr: 'mastymas', pies: 'pakartota', zyma: 'Kartojimas · apie 3 min.', v: `${kiek(dp.kartojimas.kiek, 'klausimas', 'klausimai', 'klausimų')} iš to, ką jau matei`, t: 'Dabar kaip tik tas metas, kai galva pradeda išmesti. Trumpas bandymas prisiminti – ir liks ilgam.', m: 'Prisiminti', href: '#/kartojimas' };
-  else if (dabar === 1) pl = { sr: p.sritis, pies: p.pies, zyma: `${SRITYS[p.sritis].v} · ${p.min} min.`, v: p.v, t: p.kabliukas, m: 'Pradėti', href: `#/pamoka/${p.id}` };
+  let pl; const klausia = (x) => x.zingsniai.some((z) => z.tipas === 'spek' && (z.pies ?? x.pies) === x.pies);
+  if (dabar === 0) {
+    const n = dp.kartojimas.kiek, { k, pamoka } = klausimasPagal(dp.kartojimas.pirma);
+    pl = { slepk: true, sr: pamoka.sritis, pies: pamoka.pies, zyma: `Prisimeni? · apie ${Math.max(1, Math.round(n / 3))} min.`, v: k.k.replaceAll('**', ''), t: n > 1 ? `Galva šitą kaip tik ruošiasi išmesti. Ir dar ${kiek(n - 1, 'klausimą', 'klausimus', 'klausimų')}.` : 'Galva šitą kaip tik ruošiasi išmesti. Vienas klausimas, ir viskas.', m: 'Prisiminti', href: '#/kartojimas' };
+  }
+  else if (dabar === 1) pl = { slepk: klausia(p), sr: p.sritis, pies: p.pies, zyma: `${SRITYS[p.sritis].v} · ${p.min} min.`, v: p.v, t: p.kabliukas, m: 'Pradėti', href: `#/pamoka/${p.id}` };
   else if (dabar === 2) pl = { sr: s.sritis, pies: s.pies, zyma: `Situacija · ${SRITYS[s.sritis].v}`, v: s.v, t: s.kabliukas, m: 'Į situaciją', href: `#/situacija/${s.id}` };
   else {
     const kp = pamokos.find((x) => !b.baigtos[x.id] && x.id !== p?.id);
@@ -40,7 +44,7 @@ export function siandien() {
   const el = h('main', { class: 'lapas' },
     h('div', { class: 'virsus' }, h('h1', sveikas(dp)), h('a', { class: 'ikona', href: '#/nustatymai', 'aria-label': 'Nustatymai' }, pikt('nustatymai'))),
     h('div', { class: 'siandien' },
-      h('section', { class: 'plakatas didysis', style: { '--sritis': `var(--${pl.sr})` } }, svg(piesinys(pl.pies)),
+      h('section', { class: `plakatas didysis${pl.slepk ? ' slepk' : ''}`, style: { '--sritis': `var(--${pl.sr})` } }, svg(piesinys(pl.pies)),
         h('div', { class: 'apie' }, h('p', { class: 'zyma' }, pl.zyma), h('h2', pl.v), h('p', pl.t), h('a', { class: 'pag', href: pl.href }, pl.m, pikt('pirmyn', 20)))),
       h('div', { class: 'salia tarpas' },
         h('section', { class: 'kort', style: 'padding:12px' }, h('h2', { class: 'sr' }, 'Šiandienos planas'),
@@ -49,8 +53,15 @@ export function siandien() {
             return z.href ? h('a', { href: z.href }, vid) : h('div', { class: 'neturi' }, vid);
           }))),
         savaite(),
-        issukioKortele())));
+        issukioKortele(),
+        primink(),
+        Object.keys(b.baigtos).length > 0 && diegimoKortele(true))));
   return { el, pavadinimas: 'Šiandien' };
+}
+
+function primink() {
+  const x = dienosPriminimas(b, pamokos, Date.now());
+  return x && h('section', { class: 'kort primink tarpas', style: { '--sritis': `var(--${x.p.sritis})`, gap: '8px' } }, h('h3', { class: 'zyma' }, `Jau žinai · ${x.p.v}`), h('p', tekstas(x.t)));
 }
 
 function savaite() {

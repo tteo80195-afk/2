@@ -56,3 +56,15 @@ test('iššūkiai: iš matytų sričių, nesikartoja, baigiasi', () => {
   for (let id; (id = parinkIssuki(s, issukiai)); ) { assert.ok(!m.has(id)); m.add(id); assert.notEqual(m.size < issukiai.length && parinkIssuki(s, issukiai, id), id); s.issukiai.push({ id, kada: 1 }); }
   assert.equal(m.size, issukiai.length);
 });
+
+test('dienos priminimas: tik iš anksčiau baigtų pamokų, tą pačią dieną nesikeičia, kitą – kitas', async () => {
+  const { dienosPriminimas } = await import('../js/planas.js');
+  const P = [{ id: 'a', sritis: 'pinigai', issinesk: ['1', '2', '3'] }, { id: 'b', sritis: 'kunas', issinesk: ['4', '5'] }];
+  const d = new Date(2026, 11, 28, 12).getTime(), para = 86400000;
+  assert.equal(dienosPriminimas({ baigtos: {} }, P, d), null);
+  assert.equal(dienosPriminimas({ baigtos: { a: { kada: d } } }, P, d), null);
+  const b = { baigtos: { a: { kada: d - 3 * para }, b: { kada: d - 2 * para } } };
+  assert.equal(dienosPriminimas(b, P, d).t, dienosPriminimas(b, P, d + 3600e3).t);
+  const sesios = Array.from({ length: 5 }, (_, i) => dienosPriminimas(b, P, d + i * para).t);
+  assert.equal(new Set(sesios).size, 5);
+});

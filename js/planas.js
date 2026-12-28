@@ -57,10 +57,19 @@ export function dienosPlanas(busena, { pamokos, situacijos }, dabar) {
     .filter(([, b]) => siandien(b.kada)).sort((a, b) => b[1].kada - a[1].kada)[0]?.[0];
   const due = laikasKartoti(busena.korteles, dabar).filter((id) => kort.has(id));
   return {
-    kartojimas: { kiek: Math.min(due.length, KARTOJIMO_RIBA), viso: due.length, atlikta: siandien(busena.kartota) && !due.length },
+    kartojimas: { pirma: due[0] ?? null, kiek: Math.min(due.length, KARTOJIMO_RIBA), viso: due.length, atlikta: siandien(busena.kartota) && !due.length },
     pamoka: { id: pamokaSiandien ?? kitaPamoka(busena, pamokos), atlikta: Boolean(pamokaSiandien) },
     situacija: { id: situacijaSiandien ?? kitaSituacija(busena, situacijos, pamokos), atlikta: Boolean(situacijaSiandien) },
   };
+}
+
+/** Vienas sakinys iš anksčiau baigtos pamokos – kasdien vis kitas. Null, kol nėra iš ko rinktis. */
+export function dienosPriminimas(busena, pamokos, dabar) {
+  const sar = pamokos.filter((p) => busena.baigtos[p.id] && !tosPaciosDienos(busena.baigtos[p.id].kada, dabar))
+    .flatMap((p) => (p.issinesk ?? []).map((t) => ({ t, p })));
+  if (!sar.length) return null;
+  const d = Math.round(dienosPradzia(dabar) / 86400000);
+  return sar[(d * 7919) % sar.length]; // pirminis žingsnis: iš eilės einančios dienos šokinėja per sritis
 }
 
 /** Pažanga pagal sritį: kiek pamokų ir kiek iš to dabar prisimeni. */

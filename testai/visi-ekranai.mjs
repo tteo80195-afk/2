@@ -13,6 +13,7 @@ const darbai = [...pamokos.map((p) => ['pamoka', p]), ...situacijos.map((s) => [
 async function darbininkas(n, is) {
   const p = await nar.newPage({ viewport: { width, height }, locale: 'lt-LT', reducedMotion: 'reduce' });
   p.on('pageerror', (e) => bedos.add(`klaida: ${e.message}`));
+  p.setDefaultTimeout(6000);
   await p.addInitScript((r) => { localStorage['atrama.v1'] = JSON.stringify({ versija: 1, testas: { kada: 1, atsakymai: {}, aktualu: [] }, nustatymai: { tema: 'sviesi', sriftas: r } }); }, raides);
   await p.goto(url);
   const tikrink = async (v, foto = true) => {

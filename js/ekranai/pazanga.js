@@ -3,7 +3,7 @@ import { SRITYS, SRICIU_ID, srZenklas } from '../sritys.js';
 import { pamokos, klausimasPagal, situacijos } from '../../turinys/index.js';
 import { b } from '../busena.js';
 import { sritiesPazanga } from '../planas.js';
-import { prognoze, laikasKartoti, pridekDienu } from '../kartojimas.js';
+import { prognoze, laikasKartoti, pridekDienu, atmintis } from '../kartojimas.js';
 import { issukiuIstorija } from './issukis.js';
 
 export function pazanga() {
@@ -24,5 +24,15 @@ export function pazanga() {
         h('section', { class: 'kort tarpas' }, h('h2', 'Ką kartosi artimiausiu metu'), h('div', { class: 'stulp' }, pr.map((x, i) => h('div', { class: x ? '' : 'nul' }, h('b', x || ''), h('i', { style: `height:${x ? Math.max(8, 80 * x / max) : 4}px` }), i === 0 ? 'šiand.' : savDiena(pridekDienu(dabar, i) + 36e5 * 8).slice(0, 3)))),
           due > 0 && h('a', { class: 'pag', href: '#/kartojimas' }, `Prisiminti dabar (${due})`)),
         h('section', { class: 'kort tarpas' }, h('h2', 'Trumpai apie tave'), h('p', `${kiek(n, 'pamoka', 'pamokos', 'pamokų')}, ${kiek(Object.keys(b.situacijos).filter((id) => situacijos.some((s) => s.id === id)).length, 'situacija', 'situacijos', 'situacijų')}, ${kiek(b.issukiai.length, 'iššūkis', 'iššūkiai', 'iššūkių')} tikrame gyvenime.`), h('p', tvirtos ? `${kiek(tvirtos, 'atsakymas įsitvirtino', 'atsakymai įsitvirtino', 'atsakymų įsitvirtino')} taip, kad kartoti reikės tik po trijų savaičių ar vėliau.` : 'Tvirtai įsiminti dalykai čia atsiras po kelių pakartojimų.'), min > 0 && h('p', { class: 'blankus maza' }, `Iš viso ${kiek(min, 'minutė', 'minutės', 'minučių')}. Tiek pat, kiek ${Math.max(1, Math.round(min / 45))} serialo ${Math.round(min / 45) <= 1 ? 'serija' : 'serijos'}.`)),
+        slysta(sk, dabar),
         issukiuIstorija()))) };
+}
+
+/** Trys klausimai, kurių atsakymai greičiausiai jau slysta iš galvos. */
+function slysta(sk, dabar) {
+  const r = sk.map((id) => ({ id, k: b.korteles[id] })).filter(({ k }) => k.kartai > 0 && (k.klaidos > 0 || atmintis([k], dabar) < 0.9))
+    .sort((x, y) => atmintis([x.k], dabar) - atmintis([y.k], dabar) || y.k.klaidos - x.k.klaidos).slice(0, 3);
+  if (!r.length) return null;
+  return h('section', { class: 'kort' }, h('h2', 'Kas nori išsprūsti'), h('ul', { class: 'slysta', style: 'margin-top:8px' }, r.map(({ id, k }) => { const { k: kl, pamoka } = klausimasPagal(id);
+    return h('li', h('a', { href: `#/pamoka/${pamoka.id}` }, h('b', kl.k), h('br'), h('span', { class: 'maza blankus' }, k.klaidos ? `${kiek(k.klaidos, 'kartą', 'kartus', 'kartų')} suklydai · ` : '', pamoka.v))); })));
 }

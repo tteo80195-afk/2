@@ -32,7 +32,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .blankus{color:var(--blankus)}
 .maza{font-size:.86em}
 .pies{display:block;width:100%;height:auto;overflow:visible}
-.pies text{font-family:Shantell,cursive}
+.pies text{font-family:Shantell,cursive;transition:opacity .4s}
+.slepk .pies text{opacity:0}
 .srz{display:block;flex:none;overflow:visible}
 .pikt{display:block;flex:none}
 
@@ -88,6 +89,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .issukis .zyma .srz{margin:-8px 0}
 
 /* sritys */
+.paieska{width:100%;font:inherit;font-size:1.05em;color:var(--tekstas);background:var(--kortele);border:2px solid transparent;border-radius:18px;padding:13px 18px;min-height:54px;margin-bottom:14px;appearance:none}
+.paieska::placeholder{color:var(--blankus);opacity:1}
+.paieska:focus{outline:none;border-color:var(--tekstas)}
+.sr-kv{width:46px;height:46px;border-radius:14px;background:var(--sritis);display:grid;place-items:center;flex:none}
+.slysta{list-style:none;padding:0;display:grid;gap:4px}
+.slysta a{display:block;padding:9px 0;text-decoration:none;line-height:1.35}
+.slysta li+li{border-top:1px solid var(--linija)}
+.primink p{font-size:1.12em;line-height:1.38}
+.primink{background:color-mix(in srgb,var(--sritis) 30%,var(--kortele))}
+.laikrodis{font:inherit;font-weight:700;font-size:1.1em;color:inherit;background:var(--fonas);border:0;border-radius:14px;padding:9px 14px;min-height:48px}
 .sr-tinklas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sr-tinklas a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:172px;padding:16px;text-decoration:none;border-radius:24px}
 .sr-tinklas a:first-child{grid-column:1/-1;min-height:150px}

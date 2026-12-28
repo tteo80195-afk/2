@@ -24,10 +24,13 @@ export function pamoka(id) {
     gr.isvalyk();
     if (i === n - 1) return pabaiga();
     const z = p.zingsniai[i];
+    // Jei piešinio užrašas pasako skaičių, kurį dar reikės spėti, jo kol kas nerodom.
+    const pz = z.pies ?? p.pies, spes = (x) => x.tipas === 'spek' && (x.pies ?? p.pies) === pz;
+    const veliau = p.zingsniai.slice(i + 1).some(spes);
     const tol = h('button', { type: 'button', class: 'pag pilnas', onclick: () => { i++; rodyk(); } }, i === 0 && z.tipas === 'aiskink' ? 'Pirmyn' : 'Toliau');
-    const t = zingsnis(z, { leisk: (x) => { tol.disabled = !x; tol.hidden = !x; }, sekla: `${p.id}${i}`, valymas: gr.valymas });
+    const t = zingsnis(z, { leisk: (x) => { tol.disabled = !x; tol.hidden = !x; if (x && !veliau) gr.atverk(); }, sekla: `${p.id}${i}`, valymas: gr.valymas });
     if (i === 0) t.unshift(h('p', { class: 'zyma' }, p.v));
-    gr.rodyk({ i, piesinys: z.pies ?? p.pies, turinys: t, veiksmai: [tol] });
+    gr.rodyk({ i, piesinys: pz, slepk: veliau || ['spek', 'eile'].includes(z.tipas), turinys: t, veiksmai: [tol] });
   };
   const pabaiga = () => {
     baikPamoka(p);

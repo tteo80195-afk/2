@@ -24,6 +24,7 @@ export function sutvarkyk(x) {
   for (const k of ['baigtos', 'situacijos']) {
     r[k] = Object.fromEntries(Object.entries(r[k]).filter(([, b]) => arObjektas(b) && Number.isFinite(b.kada)));
   }
+  r.dienos = Object.fromEntries(Object.entries(r.dienos).filter(([, s]) => Number.isFinite(s)));
   r.planas = r.planas.filter((s) => typeof s === 'string');
   r.eile = r.eile.filter((s) => typeof s === 'string');
   r.issukiai = r.issukiai.filter((i) => arObjektas(i) && typeof i.id === 'string' && Number.isFinite(i.kada));
