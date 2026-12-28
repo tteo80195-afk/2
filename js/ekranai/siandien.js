@@ -9,6 +9,7 @@ import { piesinys, slaptas, ISDUODA } from '../piesiniai/index.js';
 import { prognoze } from '../kartojimas.js';
 import { pratybuPriminimas } from './pratybos.js';
 import { issukioKortele } from './issukis.js';
+import { paaiskinkKortele } from './paaiskink.js';
 import { irodymoKortele } from './irodymas.js';
 import { kopijosPriminimas } from './kopija.js';
 import { darbuKorteles } from './darbas.js';
@@ -50,7 +51,7 @@ export function siandien() {
             const vid = [h('span', { class: `zenkl ${z.yra ? 'yra' : i === dabar ? 'dabar' : ''}` }, z.yra ? pikt('varnele', 20) : String(i + 1)), h('span', h('b', z.a, z.yra && h('span', { class: 'sr' }, ' – padaryta')), h('span', { class: 'maza blankus' }, z.t))];
             return z.href ? h('a', { href: z.href }, vid) : h('div', { class: 'neturi' }, vid);
           }))),
-        savaite(), kelioKvietimas(),
+        savaite(), ...keliai.map((k) => paaiskinkKortele(k, true)), kelioKvietimas(),
         dp.forma && h('section', { class: 'kort' }, h('h3', 'Palaikom formą'), h('p', { class: 'maza blankus' }, `Visos ${visosPamokos.length} pamokos baigtos. Dabar kasdien trumpai: keli klausimai ir viena situacija kitu keliu. Kartą per savaitę – sena pamoka, kurią labiausiai pamiršai. Ir vienas iššūkis be telefono.`)),
         issukioKortele(),
         primink(), kopijosPriminimas(),

@@ -132,6 +132,7 @@ export const SALTINIAI = {
   OS_B455: taip('OpenStax „Biology 2e“, kertinės rūšys', 'https://openstax.org/books/biology-2e/pages/45-6-community-ecology'),
   NPS_DUMBLIAI: taip('JAV nacionalinių parkų tarnyba, dumblių miškai', 'https://www.nps.gov/subjects/oceans/kelp-forests.htm'),
   KONST_WIPO: ne('Lietuvos Respublikos Konstitucija, lietuviškas tekstas WIPO bibliotekoje', 'https://www.wipo.int/wipolex/ru/text/496572', 'Straipsniai perskaityti čia, bet tai 2006 m. redakcija, o oficialus lrs.lt iš čia neatsidaro'),
+  VU_MERAS: taip('Jaruševičius, 2025: tiesiogiai renkamas meras (Vilniaus universitetas)', 'https://epublications.vu.lt/object/elaba:238878775/238878775.pdf'),
   KONST_2019: taip('Lietuvos Konstitucija anglų kalba, 2019 m. redakcija (Constitute)', 'https://www.constituteproject.org/constitution/Lithuania_2019'),
   LASTELES: taip('Hatton ir kt., 2023: kiek ląstelių žmoguje', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10523466/'),
   BAKTERIJOS: taip('Sender ir kt., 2016: ląstelės ir bakterijos', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/'),

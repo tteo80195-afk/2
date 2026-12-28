@@ -15,6 +15,7 @@
     "atsparumas": "node testai/atsparumas.mjs",
     "tikrinti": "node irankiai/tikrinti.mjs",
     "savaite": "node testai/savaite.mjs",
+    "paaiskink": "node testai/paaiskink.mjs",
     "rastai": "node testai/rastai.mjs",
     "irankiai": "node testai/irankiai.mjs",
     "pabaigos": "node testai/pabaigos.mjs",

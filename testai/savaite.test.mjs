@@ -5,6 +5,7 @@ import { BAZINE, septynios, dienosPlanas, kartojimoEile, GRIZUS_RIBA, KRUVOS_RIB
 import { sveikinimas, kartojimoTekstas, kartojimoMin } from '../js/sveikinimai.js';
 import { pamokos, visosPamokos, keliai, situacijos, klausimasPagal, TESTAS } from '../turinys/index.js';
 import { IRODYMAS } from '../turinys/irodymas.js';
+import { PAAISKINK } from '../turinys/paaiskink.js';
 import { SRICIU_ID } from '../js/sritys.js';
 import { PIESINIAI } from '../js/piesiniai/index.js';
 import { b, pakeisk, tuscia, sutvarkyk, baikPamoka, baikSituacija, atsakyk } from '../js/busena.js';
@@ -36,13 +37,17 @@ test('kartojimas be variantų: krizė nuo antro karto, kita nuo trečio, suklydu
   assert.equal(beVariantu(k(0), 'krize'), false); assert.equal(beVariantu(k(1), 'krize'), true); assert.equal(beVariantu(k(1), 'pagalba'), true);
   assert.equal(beVariantu(k(1), 'kunas'), false); assert.equal(beVariantu(k(2), 'kunas'), true); assert.equal(beVariantu(k(5, true), 'krize'), false); assert.equal(beVariantu(k(5), 'krize', true), false);
 });
+test('paaiškink draugui: po tris klausimus keliui, kiekviena mintis veda į tikrą pamoką, o pavyzdys kalba apie tą patį', () => {
+  for (const k of keliai) { const q = PAAISKINK[k.id]; assert.equal(q?.length, 3, k.id);
+    for (const x of q) { assert.ok(x.m.length >= 4 && x.t.length > 200, x.k); assert.doesNotMatch(x.t, /partij/i); for (const [t, nr] of x.m) { const p = k.pamokos.find((y) => y.nr === nr); assert.ok(p, t); const sk = t.match(/\((\d+) str/)?.[1]; if (sk) assert.match(JSON.stringify(p), new RegExp(`\\b${sk}\\b`), `${t}: straipsnio nėra ${nr} pamokoje`); } } }
+});
 test('šeimos planas: laukai nesikartoja, dvi susitikimo vietos, vaikas, telefonai', () => {
   const k = PLANAS.flatMap(([, , l]) => l.map(([x]) => x)); assert.equal(new Set(k).size, k.length); for (const x of ['vieta1', 'vieta2', 'atskirai', 'vaikas', 'krepsys', 't1', 't3', 'priedanga', 'ventilis']) assert.ok(k.includes(x), x);
 });
 test('kopija: pilna būsena sugrįžta laukas į lauką, sena be naujų laukų irgi atsidaro', () => {
   pakeisk({ ...tuscia(), pradzia: T, eile: [...BAZINE], planas: septynios(BAZINE, pamokos), testas: { kada: T, atsakymai: { krize: 'gerai' }, aktualu: ['krize'] } });
   for (let d = 0; d < 9; d++) { const t = diena(d), dp = dienosPlanas(b, T3, t); kartojimoEile(b, t, klausimasPagal).eile.slice(0, dp.kartojimas.kiek).forEach((id, i) => atsakyk(id, i % 3 ? 3 : 1, t)); baikPamoka(pamokos.find((p) => p.id === dp.pamoka.id), t); baikSituacija(dienosPlanas(b, T3, t).situacija.id, 'gera', t, 'gera'); }
-  Object.assign(b, { mano: { v1: 'Ona', t1: '+37060000000', vaistai: 'insulinas', vieta1: 'prie ąžuolo' }, darbai: { 'krize-1': { kada: T, b: 'padaryta' } }, issukis: { id: 'krize-i1', nuo: T }, issukiai: [{ id: 'kunas-i1', kada: T, pastaba: 'Sunku, bet gerai' }], dienos: { '2026-12-28': 610 }, grizo: T, pradeta: { id: 'krize-2', i: 2, kada: T }, rastai: { alga: { suma: '350' } }, ritmas: { tempas: 110, pataike: 28, kada: T }, pratybos: [{ kada: T, sek: 48 }], kelias: 'lastele', irodymas: { kada: T, atsakymai: { krize: 'klaida' }, pries: { krize: 'gerai' }, priesKada: T }, kopija: { kada: T }, nustatymai: { tema: 'tamsi', sriftas: 'didelis', variantai: 'visada' } });
+  Object.assign(b, { mano: { v1: 'Ona', t1: '+37060000000', vaistai: 'insulinas', vieta1: 'prie ąžuolo' }, darbai: { 'krize-1': { kada: T, b: 'padaryta' } }, issukis: { id: 'krize-i1', nuo: T }, issukiai: [{ id: 'kunas-i1', kada: T, pastaba: 'Sunku, bet gerai' }], dienos: { '2026-12-28': 610 }, grizo: T, pradeta: { id: 'krize-2', i: 2, kada: T }, rastai: { alga: { suma: '350' } }, ritmas: { tempas: 110, pataike: 28, kada: T }, pratybos: [{ kada: T, sek: 48 }], kelias: 'lastele', irodymas: { kada: T, atsakymai: { krize: 'klaida' }, pries: { krize: 'gerai' }, priesKada: T }, kopija: { kada: T }, paaiskinta: { lastele: { kada: T, ats: [{ t: 'Cukrus tampa ATP', m: [0, 2] }] } }, nustatymai: { tema: 'tamsi', sriftas: 'didelis', variantai: 'visada' } });
   const pilna = structuredClone(b);
   for (const [k, v] of Object.entries(tuscia())) if (k !== 'versija') assert.notDeepEqual(pilna[k], v, `laukas „${k}“ šiame teste tuščias`);
   const failas = JSON.stringify(b, null, 1); pakeisk(tuscia()); assert.deepEqual(b, tuscia());

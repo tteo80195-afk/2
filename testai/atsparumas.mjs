@@ -35,7 +35,7 @@ await Promise.all([
     const p = await naujas(); await p.goto(url); await p.evaluate(([r, x]) => { localStorage[r] = x; }, [R, JSON.stringify(geraBusena)]); await p.goto(`${url}#/mano`); await p.reload();
     await p.getByLabel('Pirmas žmogus').fill('Mama <b>'); await p.getByLabel('Pirmo telefonas').fill('+370 600 00000'); await p.getByLabel('Vandens ventilis').fill('Tualete');
     await p.goto(`${url}#/dabar`); assert.equal(await p.getByRole('link', { name: 'Mama <b>' }).getAttribute('href'), 'tel:+37060000000'); await p.getByText('Tualete').waitFor();
-    await p.goto(`${url}#/spauda`); assert.ok(await p.getByText('Mama <b>').count()); assert.ok(await p.locator('.sp-k').count() > 23); const n = ((await p.pdf({ preferCSSPageSize: true })).toString('latin1').match(/\/Type\s*\/Page\b/g) ?? []).length; console.log('   spaudos lapų:', n); assert.ok(n >= 1 && n <= 5); assert.deepEqual(p.klaidos, []);
+    await p.goto(`${url}#/spauda`); assert.ok(await p.getByText('Mama <b>').count()); assert.ok(await p.locator('.sp-k').count() > 23); const n = ((await p.pdf({ preferCSSPageSize: true, format: 'A4' })).toString('latin1').match(/\/Type\s*\/Page\b/g) ?? []).length; console.log('   spaudos lapų:', n); assert.ok(n >= 1 && n <= 5); assert.deepEqual(p.klaidos, []);
   }),
   seka('be localStorage vis tiek veikia', async () => {
     const p = await naujas(); await p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('ne'); } })); await p.goto(`${url}#/dabar`); await p.locator('.sos-tinklas a').first().waitFor(); assert.ok(await p.locator('.sos-tinklas a').count() > 20); await p.goto(`${url}#/nustatymai`); await p.getByText('neleidžia saugoti').waitFor(); assert.deepEqual(p.klaidos, []);
@@ -43,7 +43,7 @@ await Promise.all([
   seka('vien klaviatūra: pradžia → testas → pamoka iki galo', async () => {
     const p = await naujas(); await p.goto(url); await p.waitForSelector('.pag');
     const fok = async (rx) => { for (let i = 0; i < 40; i++) { await p.keyboard.press('Tab'); const t = await p.evaluate(() => { const e = document.activeElement; return (e?.closest('label') ?? e)?.textContent ?? ''; }); if (rx.test(t.trim())) return t; } throw new Error(`Tab nepasiekia ${rx} (${await p.evaluate(() => location.hash)})`); };
-    await fok(/^Pradedam/); await p.keyboard.press('Enter'); await fok(/Pinigai$/); await p.keyboard.press('Space'); await fok(/^Toliau/); await p.keyboard.press('Enter');
+    await fok(/^Pradedam/); await p.keyboard.press('Enter'); await p.getByText('Kas tau dabar skauda').waitFor(); await fok(/Pinigai$/); await p.keyboard.press('Space'); await fok(/^Toliau/); await p.keyboard.press('Enter');
     for (let i = 0; i < 7; i++) { await fok(/^Nežinau/); await p.keyboard.press('Enter'); await fok(/^(Toliau|Rodyk planą|Mano planas)/); await p.keyboard.press('Enter'); }
     await fok(/^Pirma pamoka/); await p.keyboard.press('Enter');
     for (let i = 0; i < 12; i++) {
