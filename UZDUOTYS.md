@@ -21,7 +21,7 @@ Nuo 17:00 – tik 29, 30, 31 ir rastos klaidos. Kitos lauks.
 
 ### 30. Trūkstami atsakymai: šaudo, astma ir aštuoni trumpi
 - **Kodėl:** „šaudo“, „astma“, „žemas cukrus“, „nupjovė pirštą“, „išprievartavo“ – tuščia. Tai ne retenybės.
-- **Ką padaryti:** `DUOMENYS/trumpi-atsakymai.md`. Kur pažymėta (i), prieš dėdamas atidaryk šaltinį ir sutikrink skaičius. Nepavyko – „nepatikrinta“.
+- **Ką padaryti:** `DUOMENYS/trumpi-atsakymai.md`. Taip pat „jodo tabletės“ ir eilutė kortelei „radinys“ iš `faktu-patikra.md`, „Papildyta 12-28 16:20“. Kur pažymėta (i), prieš dėdamas atidaryk šaltinį ir sutikrink skaičius. Nepavyko – „nepatikrinta“.
 - **Kaip tikrinsiu:** užklausos, 360x640 be slinkimo, „Greitai uždaryti“ veikia po seksualinio smurto atsakymo, pavadinimo naršyklės istorijoje nėra.
 - **Svarba:** kritinė · **Būsena:** laukia
 

@@ -46,7 +46,7 @@ Tikrino projekto vadovas, 2026-12-28. Ką čia rašau, mačiau šaltinyje pats. 
 
 ## Dar netikrinta
 
-POLICIJOS_IST, VDI_ALGA, LT72_KREPSYS, LT72_ATSAKYMAI, LT72_NEGALIA, LT72_AE, KAM_ORO, KAM_DEZ, KAM_MOB, PAGD_ELEKTRA, LRT_DAZNIAI, VAIKAI, SPROGMENYS. Daug oficialių puslapių neatsidaro ir man; jų neapeidinėju, ieškau tos pačios institucijos dokumento kitur.
+POLICIJOS_IST, VDI_ALGA, LT72_KREPSYS, LT72_ATSAKYMAI, LT72_NEGALIA, LT72_AE, KAM_ORO, KAM_DEZ, KAM_MOB, PAGD_ELEKTRA, LRT_DAZNIAI, VAIKAI. Daug oficialių puslapių neatsidaro ir man; jų neapeidinėju, ieškau tos pačios institucijos dokumento kitur.
 
 ## Papildyta 12-28 15:30
 
@@ -62,4 +62,11 @@ POLICIJOS_IST, VDI_ALGA, LT72_KREPSYS, LT72_ATSAKYMAI, LT72_NEGALIA, LT72_AE, KA
 - **Konstitucijos 2 ir 7 str. citatos – sutampa pažodžiui.** 7 str.: https://www.wipo.int/wipolex/ru/text/496572; 2 str.: Seimo dokumentas https://www.lrs.lt/docs2/FHEIMTFP.DOC . Galima žymėti „patikrinta“ (dabartinė redakcija galioja nuo 2022-05-22, https://www.infolex.lt/ta/72720; šių straipsnių pakeitimų nemačiau, bet abu tekstai senesni už ją).
 - **POLICIJOS_IST – tik iš dalies.** Kad pareigūnas turi prisistatyti, o be ženklų ar paprašytas – parodyti pažymėjimą, rašo https://reidasofficial.lt/?p=171706 ir remiasi Policijos įstatymu VIII-2048. Tai spauda. Lieka „nepatikrinta“, bet teiginys sutampa su teises-1.
 - **Apsinuodijimų numeris:** +370 5 236 2052 dabar yra dviejuose šaltiniuose: lrvalstybe.lt ir VVKT gydytojos žodžiuose, kad konsultuoja visą parą (https://suduvosgidas.lt/padaugejo-apsinuodijimu-dezinfekciniais-skysciais, 2020 m.). lrvalstybe.lt nurodo ir antrą: +370 630 06787. VVKT puslapio neatidariau, tad žymė lieka, bet pastabą gali sušvelninti.
+- **SPROGMENYS – sutampa su kortele „radinys“.** Neliesti, atsitraukti tuo pačiu keliu, tada 112: https://www.prienai.lt/wp-content/uploads/2025/11/Veiksmai-radus-itartina-daikta-ar-sprogmeni.pdf (perskaityta; savivaldybės skelbiama, autorius nenurodytas) ir https://www2019.vu.lt/upload/Policijos_rekomendacijos.pdf (policijos rekomendacijos, tik ištrauka). **Pridėk į „Nedaryk“:** „Šalia radinio telefonu neskambink.“ Tavo užrašas „112 – kai atsitrauksi“ dėl to teisingas, tik priežastis nepasakyta.
+- **PAGD_CHEM – iš dalies.** PAGD 2010 m. rekomendacijos (įsakymas Nr. 1-341) sutampa dėl šių dalykų: judėti statmenai vėjui, vengti daubų, nosį ir burną dengti drėgnu audiniu, ten nevalgyti, negerti, nerūkyti: https://naujas.anyksciai.lt/data/public/uploads/2017/12/chemine.docx (tik paieškos ištrauka, failo atidaryti nepavyko). „Aukštyn, ne į rūsį“ ir „15–20 minučių akims“ šioje ištraukoje nėra – lieka „nepatikrinta“.
+- **Jodo tabletės:** programėlėje apie jas nieko nėra, o klausimas po žinių apie Astravą dažnas. Trumpas atsakymas paieškoje („jodas“, „jodo tabletės“, „radiacija“): „Pats negerk. Tik kai nurodys Sveikatos apsaugos ministerija – per LRT ar žinutę. Saugo tik skydliaukę ir tik nuo radioaktyvaus jodo. Dozė – pagal amžių, lapelyje.“ Dozių nerašom. Šaltinis: https://www.visaginas.lt/lt/doclib/ubib0zdfuxdtph78yyfv1tghk8t5rsje (ištrauka), LRT: https://www.lrt.lt/mediateka/irasas/2000120907/klauskite-daktaro-kalio-jodidas-pries-radiacija-vitaminas-d-pries-koronavirusa (ištrauka).
+- **LRT dažniai:** oficialaus sąrašo nepavyko atidaryti, Vikipedijos kopija sena. Skaičių nedėk, palik „susirask savo dažnį dabar ir užsirašyk“.
 
+## Situacijų skaitymas (12-28 16:25)
+
+Perskaičiau 28 antros dalies situacijas nuo pradžios iki galo (kelias eilutes ties mastymas-s6 iškarpė ekranas). Taisyti nieko nereikia: pabaigos atitinka kelią, nė viena nemoko pavojingo dalyko, juokai ne prie mirties. Aštuonis raštus, pratybų ir ritmo tekstus – irgi.
