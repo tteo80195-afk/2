@@ -102,3 +102,14 @@ Vadovo užduotys:
 
 Neišbandyta: tikras telefonas ir „Safari“ (tik Chromium).
 - Patikrų metu rasta ir pataisyta: po naujos „Avarijos“ kortelės „Atsispausdink viską“ ekranas buvo visai tuščias. Dabar visos 36 kortelės telpa į 5 A4 lapus, o testas neleis klaidai sugrįžti.
+
+## 12-28 16:25
+Savininko patikra 15:30 (tikrintas `388575e`; 1, 2, 3 ir 5 atsirado po jo):
+- 1 – padaryta. Šakos „Iki metų“ ir „Vyresnis nei metai“. Pereidamas iš naujo radau du likučius ir pataisiau: įspėjimas „Mažą neškis“ buvo bendras abiem, o vyresnio vaiko įpūtimai rodė suaugusiojo kūną. Dabar kiekvienas amžius turi savo piešinius ir įspėjimus. Saugo testas.
+- 2, 3 – padaryta. Abu kelius iš eilės perskaitė šviežias skaitytojas (irgi modelis, ne žmogus): aštunta biologijos pamoka suprantama iš pirmų septynių, bet kliuvo „liauka“ ir kas išleidžia insuliną – paaiškinta. Iš viso 40 pastabų; beveik visos pritaikytos. Rimčiausios: ATP ir jonai buvo vadinami tuo pačiu žodžiu; niekur nebuvo paaiškinta, kas yra virusas ir bakterija; savivaldybėje trūko mero; „renka visi“ vietoj „renka piliečiai“.
+- 4 – padaryta. „Paaiškink draugui“: trys draugo klausimai keliui, rašai arba pasakai balsu, tada greta – pavyzdys. Ką paminėjai, pasižymi pats žmogus; praleistos mintys veda į savo pamoką. Kviečia paskutinės pamokos galas ir kelio puslapis. Tikrina `npm run paaiskink`.
+- 5 – padaryta: „Šeimos planas“, vienas A4.
+
+- Rasta einant 9 dienas iš eilės: jei daug klysti, vakarykštės pamokos klausimai netilpdavo į dešimtuką, nors pamoka žadėjo „Rytoj paklausiu“, o plakate penkias dienas stovėjo tas pats klausimas. Pataisyta, yra testas.
+- Nepatikrinta: Konstitucijos tekstas – iš 2006 m. redakcijos (WIPO), nes e-seimas.lrs.lt ir lrkt.lt iš čia atmeta (403). Apie tiesiogiai renkamą merą – pagal Vilniaus universiteto darbą, ne pagal įstatymo tekstą.
+- Neišbandyta: tikras telefonas, „Safari“, lietuviškas balsas.

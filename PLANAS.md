@@ -67,3 +67,9 @@ Programėlė **„Atrama“**: 10–15 min. per dieną, kad tikrame gyvenime bū
 - [x] Iššūkis: „Ką pastebėjai? Vienas sakinys sau.“
 - [x] 22–28: vienas failas, 7 kortelės, sąžininga paieška, nerastas puslapis, kartojimas be variantų, kopija, teises-2
 - [ ] Išgirsti lietuvišką balsą tikrame telefone – iš čia neįmanoma
+
+## 10. Savininko patikra 15:30
+- [x] Vaiko kortelė: kiekvienam amžiui savi žingsniai, piešiniai ir įspėjimai
+- [x] Biologijos ir Konstitucijos keliai perskaityti iš eilės svetimomis akimis, pastabos pritaikytos
+- [x] „Paaiškink draugui“ po abiejų kelių
+- [x] Šeimos planas spausdinimui

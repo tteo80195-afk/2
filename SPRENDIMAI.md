@@ -45,3 +45,5 @@
 - **Kai kortelės nėra, paieška taip ir sako**, o erkei, šuns įkandimui, apiplėšimui ir gimdymui duoda trumpą atsakymą vietoj apsimetimo.
 - **Avarijos kortelėje trikampio atstumo nėra**: šaltiniai rašo skirtingai.
 - **teises-2**: bauda iki 500 € per savaitę (DK 232 str.) perskaityta „Infolex“; antstolio dalis – iš vadovo skaitytos VDI atmintinės, todėl „nepatikrinta“.
+- **„Paaiškink draugui“ savęs nevertina.** Programėlė be ryšio negali sąžiningai įvertinti laisvo teksto, todėl neapsimeta: žmogus pats lygina ir pasižymi, ką paminėjo. Galima atidaryti ir nebaigus kelio, tik pasakoma, kad geriausia baigus.
+- **Kartojime iki pusės vietų – vakarykštei pamokai**, nes jos gale žadam „Rytoj paklausiu“.

@@ -35,6 +35,7 @@ Tada atsidaryk `http://localhost:8080`. Kūrimo žingsnio ir priklausomybių nė
 | `npm run krizes`, `npm run pabaigos` | Kortelės ir pamokų pabaigos telpa be slinkimo |
 | `npm run rastai`, `npm run irankiai` | Raštai raidė raidėn; ritmo tempas; pratybos |
 | `npm run savaite` | Savaitės įrodymas, šeimos planas viename A4, kartojimas be variantų, kopija laukas į lauką |
+| `npm run paaiskink` | „Paaiškink draugui“ nuo klausimo iki išvados |
 | `npm run vienas-tikrink` | Vieno failo versija atsidaro iš disko ir nieko nesiunčia |
 | `npm run greitis` | Pirmas vaizdas lėtame telefone ir lėtame ryšyje |
 | `npm run prieinamumas` | axe-core visiems ekranams. Paties įrankio projekte nėra: `AXE=/kelias/axe.min.js` |
