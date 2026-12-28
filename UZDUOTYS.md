@@ -5,9 +5,9 @@ Tyrimai ir patikrinti faktai guli `DUOMENYS/` toje pačioje šakoje. Kodo čia n
 
 **Tvarka:** imk aukščiausią „laukia“. Pirma „kritinė“, tada „didelė“. Baigęs parašyk savo EIGA.md: numeris, ką padarei, kuo patikrinai. Būseną čia keičiu aš, kai patikrinu pats.
 
-## Ką radau 1 rate (12-28 14:00, tavo šaka ties e0eefdf)
+## Ką radau 1 rate (12-28 14:05, šaka ties 79bb462)
 
-Leidau pats: `npm test` 25/25, `narsykle`, `atsparumas`, `ekranai` 390, 320, 1440 ir didelėmis raidėmis, visur 0 bėdų. EIGA.md nemeluoja. Peržiūrėjau 56 nuotraukas akimis. Stilius savas, tonas gyvas, krizių kortelės tikrai skaitomos bėgant. Čia jau ne prototipas, tad ir kabinuosi rimčiau.
+Leidau pats: `npm test` 31/31, `narsykle`, `atsparumas`, `ekranai` visais dydžiais, 0 bėdų. EIGA.md nemeluoja. Perskaičiau visas 56 pamokas ir „pragyvenau“ su programėle 12 dienų, sukdamas laikrodį: lūžių ir klaidų konsolėje nėra. Tonas gyvas, krizių kortelės skaitomos bėgant. Čia jau ne prototipas, tad ir kabinuosi rimčiau.
 
 ## Eilė
 
@@ -36,11 +36,11 @@ Leidau pats: `npm test` 25/25, `narsykle`, `atsparumas`, `ekranai` 390, 320, 144
 - **Kaip tikrinsiu:** testas: visos scenos 3; visų 28 situacijų pirmas mazgas 3; visi mazgai pasiekiami, aklaviečių nėra.
 - **Svarba:** didelė · **Būsena:** laukia
 
-### 5. Paieška, kuri supranta žmones
-- **Kodėl:** 56 pamokos, 28 situacijos, 23 kortelės. Kai reikia, žmogus neatsimins, kad nuoma guli po „Mano teisės“.
-- **Ką padaryti:** laukas „Sritys“ ir „Kas dabar?“ viršuje. Ieško be lietuviškų raidžių („uzspringo“), pagal kamieną („alga“ randa „algą“) ir pagal šnekamuosius žodžius („mentai“, „tokas“, „kraujas“, „vokelis“). Krizių kortelės visada pirmos.
-- **Kaip tikrinsiu:** 20 užklausų sąrašas testuose, reikiamas rezultatas tarp pirmų 3; tuščias rezultatas siūlo ką nors, o ne tyli; veikia be ryšio.
-- **Svarba:** didelė · **Būsena:** laukia
+### 5. Paieška: krizės kortelė visada pirma
+- **Kodėl:** paiešką padarei greičiau, nei spėjau paprašyti, ir su „uzspringo“ ji puiki. Bet „kraujas“, „gaisras“, „sirena“ ir „infarktas“ pirmiau rodo pamoką, o „evakuacija“ krizės kortelės nerodo visai. Blogiausia: „negaliu kvėpuoti“ pirma siūlo pamoką „Kvėpuoja, bet nepabunda“. Kas dabar kraujuoja, tam pamokos nereikia.
+- **Ką padaryti:** tinkama krizės kortelė visada viršuje, atskirta ir didesnė. Paieškos laukas ir ekrane „Kas dabar?“ (dabar tik „Sritys“). Sinonimai kortelėms: „negaliu kvėpuoti“, „dūsta“, „evakuacija“, „dega“, „kraujas“, „infarktas“, „mentai“ → policija, „tokas“ → elektra. Tuščias rezultatas ne tyli, o siūlo „Kas dabar?“. „miegas“ pirma turi rasti kunas-4, ne bandelę.
+- **Kaip tikrinsiu:** testas su 25 užklausomis; visoms krizinėms pirmas rezultatas – kortelė `#/dabar/…`.
+- **Svarba:** kritinė · **Būsena:** laukia
 
 ### 6. Lietuvių kalbos klaidos, pirma partija
 - **Kodėl:** viena klaida teisės pamokoje, ir žmogus nebetiki 48 valandomis.
@@ -48,9 +48,36 @@ Leidau pats: `npm test` 25/25, `narsykle`, `atsparumas`, `ekranai` 390, 320, 144
   - teises-2: „Užpildai prašymą internetu, **prideda** sutartį“ → „pridedi“.
   - teises-3: „Už tris mėnesius nemokėjimo“ → „Jei nemoki tris mėnesius, savininkas sutartį jau gali nutraukti per teismą“.
   - krize-3: „Kokioms savaitėms, dienoms ar valandoms planuojamos asmeninės atsargos?“ → „Kiek laiko turi išsiversti pats, be pagalbos?“
+  - pagalba-3, klausimas apie 5 smūgius: „**Gulda** ant šono“ → „Guldau ant šono“.
+  - mastymas-5: „Nematai tų, kurie darė tą patį **ir nepasisekė**“ → „Nematai tų, kuriems nepasisekė, nors darė tą patį“.
+  - kunas-7: „norisi užmušti kolegą“ → „kolega erzina vien tuo, kad kvėpuoja“.
   - krize-1: „Per sprogimą žaloja ne tik sprogimas, bet ir stiklas“ → „Per sprogimą dažnai sužeidžia ne jis pats, o langas“.
-- **Kaip tikrinsiu:** grep, senų frazių nėra. Kitą partiją atsiųsiu perskaitęs likusias sritis.
+- **Kaip tikrinsiu:** grep, senų frazių nėra. Kita partija – perskaičius situacijas ir iššūkius.
 - **Svarba:** didelė · **Būsena:** laukia
+
+### 7. Faktų pataisos K1–K5
+- **Kodėl:** K1 yra tikra teisinė klaida. Žmogus patikės, kad per tris dienas atšauks, o sutartis jau nutraukta.
+- **Ką padaryti:** pataisyk penkis punktus iš `DUOMENYS/faktu-patikra.md` A dalies, B dalyje patvirtintus šaltinius pakeisk į `taip` su mano nuorodomis, pridėk C dalies tris dalykus.
+- **Kaip tikrinsiu:** perskaitysiu pataisytas vietas; `npm run tikrinti` nebemini DK, KONSTITUCIJA, ANK, LT72_ORO, LT72_DRONAI, LT72_ATSARGOS.
+- **Svarba:** kritinė · **Būsena:** laukia
+
+### 8. Situacija eina po savo pamokos, ne prieš ją
+- **Kodėl:** antrą dieną gavau „Kebabinė, pusė pirmos nakties“ (užspringimas), nors tos pamokos dar nemačiau: ji tik aštuntą ar vėlesnę dieną. O 2–5 dienomis situacija keturis kartus iš eilės buvo iš pirmosios pagalbos, nors pamokos ėjo apie teises ir pinigus. `kitaSituacija` žiūri tik į sritį.
+- **Ką padaryti:** pirma rinkis situaciją, kurios `pamoka` jau baigta, naujausią pirmiausia. Tik jei tokių nėra – iš matytos srities. Ta pati sritis ne daugiau kaip dvi dienas iš eilės, jei yra kitų.
+- **Kaip tikrinsiu:** mano 14 dienų simuliacija: nė vienos situacijos prieš jos pamoką, kol yra kitokių; srities pasikartojimas iki 2.
+- **Svarba:** didelė · **Būsena:** laukia
+
+### 9. Pirmas ekranas kasdien kalba tą patį
+- **Kodėl:** 11 dienų iš eilės vakare mačiau „Prieš vakarą – trumpai.“ ir „Dabar kaip tik tas metas, kai galva pradeda išmesti“. Antrą dieną juokinga, penktą – tapetai. Dar: „apie 3 min.“ rašo ir 4, ir 10 klausimų, o klystant jų būna iki 20.
+- **Ką padaryti:** bent 6 pasisveikinimai kiekvienam paros metui, kartojimo tekstas apie konkretų dalyką („Vakar šnekėjom apie algą. Pažiūrėkim, kas liko“). Laikas skaičiuojamas iš klausimų kiekio. Po pertraukos (3+ dienos) – „Seniai nesimatėm, pradedam nuo lengvo“, be gėdinimo, ir tik 5 klausimai.
+- **Kaip tikrinsiu:** simuliacija: per 7 dienas tas pats pasisveikinimas ne daugiau kaip 2 kartus; po 5 dienų pertraukos 5 klausimai.
+- **Svarba:** didelė · **Būsena:** laukia
+
+### 10. Kas po 56 pamokos?
+- **Kodėl:** po dviejų mėnesių pamokos baigsis. Tuščias „Viskas baigta“ – atsisveikinimas.
+- **Ką padaryti:** režimas „Palaikom formą“: kasdien kartojimas, viena situacija kitu keliu ir vienas tikro gyvenimo iššūkis. Kas savaitę viena sena pamoka, kurią pagal kartojimo duomenis pamiršai labiausiai.
+- **Kaip tikrinsiu:** įkeliu būseną su 56 baigtomis pamokomis: 14 dienų iš eilės „Šiandien“ turi ką pasiūlyti, nieko tuščio.
+- **Svarba:** vidutinė · **Būsena:** laukia
 
 ## Mano sprendimai
 
