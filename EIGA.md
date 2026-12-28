@@ -42,3 +42,9 @@ Projekto chato užduotys (numeriai kaip UZDUOTYS.md):
 - 11 – padaryta. Rastos ir pataisytos dar 6 pabaigos be 14 iš sąrašo; testas neleidžia „arba“ pabaigos tekste.
 - 12 – padaryta kitaip: viskas perrašyta neutraliai, todėl klausimo „Kaip kreiptis?“ nereikia. Tikrina `testai/kreipinys.test.mjs`.
 - Neišbandyta: tikras telefonas (tik Chromium).
+
+## 12-28 14:45
+- Padaryta: dar 28 situacijos, po vieną kiekvienai pamokai, kuri jos neturėjo. Iš viso 56. Dabar 8 užduotis įvykdyta iki galo: 56 dienų simuliacijoje nė viena situacija neateina prieš savo pamoką.
+- Padaryta: peržiūrėti visi pamokų piešiniai. Rasta ir pataisyta: prie „ledų ir nusikaltimų“ buvo nupieštas skęstantis žmogus; linijų bandyme visi sakė „A“, o turi „C“; ląstelės „siena“ (gyvūnų ląstelės sienos neturi) dabar „membrana“.
+- Padaryta: piešinių užrašai, kurie pasako atsakymą („neliesk“, „20 minučių“), pasislepia, kol nepasirenki.
+- Neišbandyta: naujus situacijų tekstus kol kas skaičiau tik aš.

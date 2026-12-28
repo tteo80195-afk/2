@@ -6,13 +6,14 @@ import * as pinigai from './pinigai.js';
 import * as mastymas from './mastymas.js';
 import * as kunas from './kunas.js';
 import * as igudziai from './igudziai.js';
+import * as antra from './situacijos1.js';
 import { SALTINIAI } from './saltiniai.js';
 import { issukiai } from './issukiai.js';
 import { korteles } from './korteles.js';
 import { TESTAS } from './testas.js';
 
 const SRITYS = { pagalba, krize, teises, pinigai, mastymas, kunas, igudziai };
-const papildyk = (raktas) => Object.entries(SRITYS).flatMap(([sritis, m]) => m[raktas].map((x) => {
+const papildyk = (raktas) => Object.entries(SRITYS).flatMap(([sritis, m]) => [...m[raktas], ...(raktas === 'situacijos' ? antra[sritis] : [])].map((x) => {
   const s = x.s ?? m.pamokos.find((p) => p.id === x.pamoka)?.s ?? [];
   return { ...x, sritis, saltiniai: s.map((k) => SALTINIAI[k]) };
 }));

@@ -9,9 +9,9 @@ import { kurk } from '../irankiai/sw-sarasas.mjs';
 
 const visur = (o, f, k = '') => { if (o && typeof o === 'object') for (const [r, x] of Object.entries(o)) visur(x, f, r); else f(o, k); };
 
-test('po 8 pamokas ir 4 situacijas kiekvienai sričiai, ID unikalūs', () => {
+test('po 8 pamokas ir 8 situacijas kiekvienai sričiai, po vieną pamokai, ID unikalūs', () => {
   for (const s of SRICIU_ID) {
-    assert.equal(pamokos.filter((p) => p.sritis === s).length, 8, s); assert.equal(situacijos.filter((p) => p.sritis === s).length, 4, s);
+    assert.equal(pamokos.filter((p) => p.sritis === s).length, 8, s); assert.equal(situacijos.filter((p) => p.sritis === s).length, 8, s); assert.equal(new Set(situacijos.filter((p) => p.sritis === s).map((x) => x.pamoka)).size, 8, s);
     assert.equal(issukiai.filter((p) => p.sritis === s).length, 3, s); assert.equal(TESTAS.filter((p) => p.sritis === s).length, 1, s);
   }
   for (const sar of [pamokos, situacijos, kortelesKrizei, issukiai]) assert.equal(new Set(sar.map((x) => x.id)).size, sar.length);

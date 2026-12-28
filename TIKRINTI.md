@@ -46,6 +46,17 @@ Matyta tik paieškos ištrauka
 - [ ] Padėti gali tiksliai: vienas įrašas, ne visas gyvenimas.
 - [ ] Stumdymasis skundo nepakeičia. Nesutinki – atiduok, prašyk protokolo ir skųsk raštu.
 
+### Situacija `teises-s5`: Klubas, trečia nakties
+
+- [ ] Trys ramūs klausimai ir vienas sakinys apie advokatą. Tylėti – teisė, o ne prisipažinimas.
+- [ ] Be uniformos „policija“ gali pasakyti bet kas. Pažymėjimo paprašyti galima bet kurią akimirką.
+- [ ] Pyktis suprantamas, bet naudingesnis buvo klausimas: „Ar mane sulaikot?“
+- [ ] Kalbėti galima. Tik geriau išsimiegojus ir su advokatu šalia.
+- [ ] Paprasčiau buvo paklausti iškart. Nuo policijos tolstantis žmogus visada atrodo įdomesnis.
+- [ ] Tylėti gali. Meluoti – ne ta pati teisė. Melas tik prideda antrą bėdą prie pirmos.
+- [ ] Fiziškai nesipriešink net tada, kai tiesa tavo pusėje. Ginčytis geriau raštu ir ryte.
+- [ ] Pirma pažymėjimas, tada visa kita. Tikram pareigūnui šis prašymas įprastas.
+
 ### Krizės kortelė `policija`: Sustabdė policija
 
 - [ ] Ramiai. Rankos matomos. Tikslas šiandien – ne laimėti ginčą, o ramiai eiti namo.
@@ -61,7 +72,7 @@ Matyta tik paieškos ištrauka
 https://www.infolex.lt/ta/10708:str140  
 Matyta tik paieškos ištrauka
 
-Taip pat žr. aukščiau: `teises-1`, `teises-7`, `teises-s3`, `policija`
+Taip pat žr. aukščiau: `teises-1`, `teises-7`, `teises-s3`, `teises-s5`, `policija`
 
 ## Valstybinė darbo inspekcija, darbo ginčų komisijos
 
@@ -188,6 +199,16 @@ Taip pat žr. aukščiau: `krize-7`
 - [ ] Navigacija nežino, kas užminuota, uždaryta ar užimta. Nurodytas kelias – žino.
 - [ ] Buvot sutarę vietą. Susitarimas veikia tik tada, kai jo laikosi visi.
 
+### Situacija `krize-s7`: Klausimas iš galinės sėdynės
+
+- [ ] Atsakei į tai, ko klausė, ir parodei, kad yra planas. Garantijų vaikui nereikia.
+- [ ] Pirma jai pasirodė, kad apie tai kalbėti negalima. Bet grįžai ir paklausei, o bendra kuprinė ramina labiau nei „nebijok“.
+- [ ] Pažado, kurio negali tesėti, vaikas neužmiršta. Planas laiko geriau: „žinom, ką daryti“.
+- [ ] Raudonos metu niekur nelekiam. Vaikas turi žinoti: auklėtoja veda, o tu ateini po to.
+- [ ] Vaikui užtenka atsakymo į jo klausimą. Detalės lieka galvoje ilgiau, nei norėtum.
+- [ ] Nutildytas klausimas nedingsta. Jis lieka, tik jau be tavęs.
+- [ ] Klausimas buvo apie katiną. Atsakyk į klausimą ir sustok.
+
 ### Krizės kortelė `evakuacija`: Reikia skubiai išvykti
 
 - [ ] Žmonės. Vaistai. Dokumentai. Tada vanduo, telefonas su krovikliu, grynieji, šilti drabužiai. Viskas kita – daiktai.
@@ -211,6 +232,16 @@ Matyta tik paieškos ištrauka
 - [ ] Sirena nutilo – vadinasi, galima lauk – MITAS. Tyla nėra atšaukimas. Apie pabaigą praneša atskirai. Kol nepranešė – sėdi, kur sėdi.
 - [ ] Ar tavo telefonas perspės?: Tai ne SMS, o atskira telefono funkcija. Patikrink dabar, užtruks minutę. iPhone: Nustatymai → Pranešimai → pačioje apačioje įjunk visus perspėjimus; Android: nustatymų paieškoje įrašyk „įspėjimai“ ir įjunk nepaprastuosius; Telefonas atnaujintas; Dvi SIM? Lietuviška turi būti pirmoji
 
+### Situacija `krize-s5`: Kirpykloje, pusė galvos
+
+- [ ] Telefonas pasakė, kas vyksta, geltona davė laiko rasti vietą, o išėjot tik po baltos.
+- [ ] Geltona skirta rasti vietą čia, o ne lėkti per visą miestą.
+- [ ] Geltona po raudonos reiškia „dar neišeik“. Tyla irgi. Lauk baltos.
+- [ ] Spėjot per plauką. Pavojingiausia vieta kirpykloje buvo gražiausia: prie stiklo.
+- [ ] Gal ir tikrina. Bet sužinoti užtrunka penkias sekundes: žinutė telefone.
+- [ ] Per sprogimą dažnai žeidžia ne jis, o langas. Nuo stiklo traukiamės pirmiausia.
+- [ ] Sirena sako „dėmesio“, žinutė sako, ką daryti. Jos neperskaitei du kartus.
+
 ## LT72, pasirengimas žmonėms su negalia
 
 https://lt72.lt/wp-content/uploads/2023/02/Ar-jus-esate-pasiruose.pdf  
@@ -218,7 +249,7 @@ Matyta tik paieškos ištrauka
 
 ### Pamoka `krize-5`: Kai dingsta internetas
 
-- [ ] Interneto nėra. Ryšio – viena padala, dingsta ir grįžta. Mama kitame mieste nerimauja. → SMS: „Aš saugus, namie. Parašysiu 18 val.“. Taip. Žinutei reikia akimirkos ryšio, o skambučiui – viso pokalbio. Sutartas laikas ramina abu ir taupo bateriją.
+- [ ] Interneto nėra. Ryšio – viena padala, dingsta ir grįžta. Mama kitame mieste nerimauja. → SMS: „Man viskas gerai, namie. Parašysiu 18 val.“. Taip. Žinutei reikia akimirkos ryšio, o skambučiui – viso pokalbio. Sutartas laikas ramina abu ir taupo bateriją.
 - [ ] Į 112 galima parašyti SMS – TIESA. Galima, bet skirta tiems, kurie negali kalbėti. Žinutė lėtesnė. Gali kalbėti – skambink. Rašai? Tada vardas, tikslus adresas, kas nutiko, ko reikia. Veikia tik su lietuviška SIM kortele.
 - [ ] Radijas su baterijomis: Per krizę nurodymus skelbia LRT radijas. Jam nereikia nei interneto, nei mobiliojo ryšio. Susirask savo miesto LRT dažnį ir užrašyk ant paties radijo. Neturi radijo? Jis yra automobilyje. Tik neklausyk uždarytame garaže.
 - [ ] Numeriai ant popieriaus: Telefonas išsikraus, o su juo – ir visa tavo atmintis. Padaryk lapelį į piniginę. Trijų artimų žmonių numeriai; Vienas žmogus kitame mieste; Darbo ar vaiko mokyklos numeris; Šeimos susitikimo vieta; LRT radijo dažnis tavo mieste
@@ -231,6 +262,16 @@ Matyta tik paieškos ištrauka
 - [ ] Močiutės stalčius: Kitą kartą, kai lankysiesi, patikrinkit kartu. Prie arbatos ir be revizoriaus veido. Vaistų – savaitei į priekį; Vaistų sąrašas su dozėmis piniginėje; Atsarginės baterijos klausos aparatui; Tavo numeris dideliais skaitmenimis prie telefono; Žibintuvėlis prie lovos, ne spintoje; Vandens, kurį ji pati pakelia: mažuose buteliuose
 - [ ] Dingus elektrai geriausia – žvakės – MITAS. Žvakė, vyresnis žmogus ir užuolaida – prastas derinys. Žibintuvėlis pigesnis už naują butą. Ir jokių kepsninių ar generatorių viduje: smalkės žudo tyliai.
 - [ ] Reikia eiti į priedangą, o močiutė sako: „Aš niekur neisiu, savo atgyvenau.“ → „Man bus ramiau, kai būsi šalia. Padėk su vaikais“. Veikia dažniau nei argumentai. Žmogus, kuris yra reikalingas, pakyla. Nespėjat? Tada kartu į koridorių.
+
+### Situacija `krize-s8`: Šeštas aukštas, minus dvylika
+
+- [ ] Prašymas padėti veikia geriau nei gailestis. O vienas šiltas kambarys visiems – paprasta fizika.
+- [ ] Žibintuvėlis vietoj žvakės ir sutartas laikas. Tiek dažnai ir užtenka, kad niekas neliktų vienas.
+- [ ] Grupėje linkčioja visi, o lipa vienas. Pati Aldona toje grupėje nesėdi.
+- [ ] Vienas padėjėjas gali būti išvykęs. Todėl vyresniam žmogui reikia kelių, sutartų iš anksto.
+- [ ] „Man nieko nereikia“ dažnai reiškia „nenoriu trukdyti“. Žvakę prie užuolaidos matei.
+- [ ] Taip galvoja visa laiptinė, ir niekas nepasibeldžia. Keli aukštai – dvi minutės.
+- [ ] Žinutė sūnui – geras antras žingsnis. Pirmas buvo laiptai.
 
 ## KAM, oro pavojaus perspėjimų spalvos
 
@@ -277,7 +318,7 @@ Matyta tik paieškos ištrauka
 https://pagd.lrv.lt/lt/naujienos/72-valandos-be-elektros-vandens-ir-rysio-ar-jusu-namai-tam-paruosti-sAc/  
 Matyta tik paieškos ištrauka
 
-Taip pat žr. aukščiau: `krize-5`, `krize-8`
+Taip pat žr. aukščiau: `krize-5`, `krize-8`, `krize-s8`
 
 ### Krizės kortelė `elektra`: Dingo elektra ir ryšys
 
@@ -312,19 +353,29 @@ Matyta tik paieškos ištrauka
 
 Taip pat žr. aukščiau: `krize-5`
 
+### Situacija `krize-s6`: Viena padala
+
+- [ ] Žinutei užtenka akimirkos ryšio, radijui jo nereikia visai, o popierius niekada neišsikrauna.
+- [ ] SMS ramybei, radijas žinioms. O lapelis laiptinėje būtų padėjęs dar dešimčiai žmonių.
+- [ ] Per krizę oficialius nurodymus skelbia LRT radijas. Jis veikia ir tada, kai internetas – ne.
+- [ ] SMS prasprūsta ten, kur skambutis neprasimuša. Pradėk nuo jos ir pusę baterijos pasiliksi.
+- [ ] Kai ryšio mažai, pirma saviškiams viena žinutė. Žinios – per radiją.
+- [ ] Skambučiai ryja bateriją ir užkemša tinklą. Viena SMS su sutartu laiku būtų viską išsprendusi.
+- [ ] Ekranas ir ryšio paieška valgo daugiausia. O svarbiausi numeriai turi būti ir ant popieriaus.
+
 ## LRT radijo dažniai
 
 https://apie.lrt.lt/naudinga-informacija/lrt-radiju-dazniai  
 Matyta tik paieškos ištrauka
 
-Taip pat žr. aukščiau: `krize-5`
+Taip pat žr. aukščiau: `krize-5`, `krize-s6`
 
 ## Vaiko teisės, vaikų saugumas be panikos
 
 https://vaikoteises.lrv.lt/lt/naujienos/vaiku-saugumas-be-panikos-kaip-rasti-pusiausvyra-tarp-budrumo-ir-perdeto-nerimo-QBD/  
 Matyta tik paieškos ištrauka
 
-Taip pat žr. aukščiau: `krize-7`
+Taip pat žr. aukščiau: `krize-7`, `krize-s7`
 
 ## Kariuomenės išminuotojai, radus sprogmenį
 

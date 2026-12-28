@@ -3,6 +3,7 @@ import { grotuvas } from './grotuvas.js';
 import { situacijaPagal, pamokaPagal } from '../../turinys/index.js';
 import { b, baikSituacija, issaugok } from '../busena.js';
 import { saltiniai } from './pamoka.js';
+import { ISDUODA } from '../piesiniai/index.js';
 
 const PAB = { gera: ['g2', 'Gerai išsisukai.'], vidutine: ['g1', 'Praslydai, bet brangiai.'], bloga: ['g0', 'Baigėsi prastai. Gerai, kad čia tik telefonas.'] };
 
@@ -35,7 +36,7 @@ export function situacija(id) {
       ] });
       return;
     }
-    gr.rodyk({ i, n: gylis, piesinys: m.pies ?? s.pies, turinys: [
+    gr.rodyk({ i, n: gylis, piesinys: m.pies ?? s.pies, slepk: ISDUODA.has(m.pies ?? s.pies), turinys: [
       i === 0 && h('p', { class: 'zyma' }, 'Situacija'), i === 0 ? h('h2', { tabindex: '-1' }, s.v) : h('h2', { class: 'sr', tabindex: '-1' }, 'Kas toliau'),
       i === 0 && jau(), ...pastraipos(m.t), h('p', { class: 'kl' }, m.k ?? 'Ką darai?'),
       h('div', { class: 'var' }, maisyk(m.v, `${s.id}${mazgas}${ziedas}`).map((p) => h('div', { class: 'v' }, h('button', { type: 'button', onclick: () => { kelias.push(p.t); eik(p.i); } }, h('span', tekstas(p.t)))))),

@@ -5,7 +5,7 @@ import { b } from '../busena.js';
 import { diegimoKortele } from '../diegimas.js';
 import { dienosPlanas, dienosPriminimas, kitaSituacija } from '../planas.js';
 import { sveikinimas, kartojimoTekstas, kartojimoMin } from '../sveikinimai.js';
-import { piesinys, slaptas } from '../piesiniai/index.js';
+import { piesinys, slaptas, ISDUODA } from '../piesiniai/index.js';
 import { issukioKortele } from './issukis.js';
 import { darbuKorteles } from './darbas.js';
 
@@ -26,7 +26,7 @@ export function siandien() {
     pl = { slepk: true, sr: pamoka.sritis, pies: pamoka.pies, zyma: `Prisimeni? · apie ${kartojimoMin(n)} min.`, v: k.k.replaceAll('**', ''), t: kartojimoTekstas(b, dp, pamoka.id, Date.now()), m: 'Prisiminti', href: '#/kartojimas' };
   }
   else if (kas && kas !== 'Situacija') pl = { slepk: klausia(p), sr: p.sritis, pies: p.pies, zyma: `${SRITYS[p.sritis].v} · ${p.min} min.`, v: p.v, t: dp.forma ? 'Iš visų pamokų šitą dabar atsimeni silpniausiai. Kelios minutės, ir vėl tvarka.' : p.kabliukas, m: dp.forma ? 'Atgaivinti' : 'Pradėti', href: `#/pamoka/${p.id}` };
-  else if (kas) pl = { sr: s.sritis, pies: s.pies, zyma: `Situacija · ${SRITYS[s.sritis].v}`, v: s.v, t: b.situacijos[s.id] ? `${s.kabliukas} Čia jau buvai, tad šįkart eik kitu keliu.` : b.baigtos[s.pamoka] ? s.kabliukas : `${s.kabliukas} Pamokos apie tai dar nebuvo, tad eik nuojauta.`, m: 'Į situaciją', href: `#/situacija/${s.id}` };
+  else if (kas) pl = { slepk: ISDUODA.has(s.pies), sr: s.sritis, pies: s.pies, zyma: `Situacija · ${SRITYS[s.sritis].v}`, v: s.v, t: b.situacijos[s.id] ? `${s.kabliukas} Čia jau buvai, tad šįkart eik kitu keliu.` : b.baigtos[s.pamoka] ? s.kabliukas : `${s.kabliukas} Pamokos apie tai dar nebuvo, tad eik nuojauta.`, m: 'Į situaciją', href: `#/situacija/${s.id}` };
   else {
     const kp = pamokos.find((x) => !b.baigtos[x.id] && x.id !== p?.id);
     pl = { sr: p?.sritis ?? 'pinigai', pies: 'diena', zyma: `${savDiena(Date.now())}, ${data(Date.now())}`, v: 'Diena padaryta', t: 'Grįžk rytoj. Tarp dienų galva pati sudėlioja, ką šiandien matei, tad skubėti nėra kur.', m: kp ? 'Noriu dar vienos pamokos' : 'Noriu dar vienos situacijos', href: kp ? `#/pamoka/${kp.id}` : `#/situacija/${kitaSituacija(b, situacijos, pamokos)}` };
