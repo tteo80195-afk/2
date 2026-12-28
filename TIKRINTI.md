@@ -1,6 +1,6 @@
 # TIKRINTI
 
-Failą kuria `npm run tikrinti`, ranka nekeisk. Čia viskas, kas programėlėje pažymėta „nepatikrinta“: 25 šaltiniai. Mano aplinkoje šių puslapių atidaryti nepavyko (403), o apsaugos neapeidinėjau.
+Failą kuria `npm run tikrinti`, ranka nekeisk. Čia viskas, kas programėlėje pažymėta „nepatikrinta“: 26 šaltiniai. Mano aplinkoje šių puslapių atidaryti nepavyko (403), o apsaugos neapeidinėjau.
 
 **Kaip naudotis.** Atidaryk šaltinį, palygink teiginius. Sutampa – `turinys/saltiniai.js` pakeisk `ne(…)` į `taip(…)` ir datą. Nesutampa – taisyk tekstą nurodytame faile. Tada `npm run sw && npm test`.
 
@@ -68,7 +68,7 @@ Straipsnio, kuriame rašoma apie prisistatymą, pačiame įstatyme atverti nepav
 - [ ] Žmonių kalba: „nes man taip atrodo“ – ne pagrindas. Turi būti įstatymas ir tvarka.
 - [ ] Įtaria nusikaltimu ir sulaiko. Per kiek valandų turi atvežti pas teisėją arba paleisti? – 48 val.. Bet tai nusikaltimo atvejis. Dėl smulkaus nusižengimo laikoma daug trumpiau: paprastai iki 5 valandų, o jei reikia surašyti protokolą – iki 7.
 - [ ] Komisariate sako: „Papasakok, kaip viskas buvo, ir greičiau eisi namo.“ Tave įtaria. → „Noriu advokato. Iki tol parodymų neduosiu“. Tai ne prisipažinimas, o tavo teisė. Advokatas – nuo sulaikymo arba pirmos apklausos. Neturi pinigų – skiria valstybė.
-- [ ] Jei tyli, vadinasi, kaltas – MITAS. Konstitucija draudžia versti liudyti prieš save, šeimą ir artimus giminaičius. Tik nesupainiok: pasakyti savo vardą – ne tas pats, kas liudyti prieš save.
+- [ ] Tylėjimas dar nieko neįrodo: gali neliudyti prieš save – TIESA. Konstitucija draudžia versti liudyti prieš save, šeimą ir artimus giminaičius. Tik nesupainiok: pasakyti savo vardą – ne tas pats, kas liudyti prieš save.
 
 ### Pamoka `teises-7`: Mano durys, mano žinutės
 
@@ -119,10 +119,10 @@ Skaitė projekto vadovas; iš čia neatsidaro
 - [ ] Alga vėluoja. Vadovas: „Klientas nesumokėjo, palauk dar savaitėlę, mes gi šeima.“ → Parašau el. laišką: kiek skolingi, už kokį mėnesį, iki kada prašau sumokėti. Taip. Pokalbis virtuvėje išgaruoja, laiškas lieka. Rašai mandagiai, bet su skaičiais ir data.
 - [ ] Kada alga jau vėluoja: Mokėti turi ne rečiau kaip du kartus per mėnesį, nebent prašei mokėti kartą. Jei sutartyje neparašyta kitaip, už praėjusį mėnesį – ne vėliau kaip per 10 darbo dienų jam pasibaigus. Todėl pirma atsidaryk savo sutartį.
 - [ ] Jei klientas nesumokėjo įmonei, įmonė gali nemokėti tau – MITAS. Verslo rizika – savininko. Jis ir pelnu su tavim nesidalija, kai klientas sumoka laiku. Už kiekvieną pavėluotą dieną dar priklauso delspinigiai. Jų dydis 2026 m. lapkritį keitėsi, tad pasitikrink vdi.lrv.lt.
-- [ ] Darbo ginčų komisija: nemokama: Tai ne teismas, togų nebus. Užpildai prašymą internetu, pridedi sutartį, laiškus, banko išrašą. Advokato nereikia. Turi išspręsti per mėnesį. Kartais pratęsia dar vienu.
+- [ ] Darbo ginčų komisija: nemokama: Tai ne teismas, togų nebus. Prašymą rasi Darbo inspekcijos puslapyje vdi.lrv.lt. Pridedi sutartį, laiškus, banko išrašą. Advokato nereikia. Turi išspręsti per mėnesį. Kartais pratęsia dar vienu.
 - [ ] Laimėjai, o pinigų vis tiek nėra?: Sprendimas įsiteisėja po mėnesio, jei niekas nepadavė į teismą. Tada tu neši jį antstoliui: pats jis neateis. Dar gali prašyti komisijos skirti darbdaviui baudą: iki 500 eurų už kiekvieną praleistą savaitę, ne ilgiau kaip už 6 mėnesius. Ji atitenka tau.
 - [ ] Per kiek mėnesių turi kreiptis dėl nesumokėtos algos? – 3 mėn.. Trys mėnesiai nuo tada, kai sužinojai. O jei ginčiji atleidimą – tik vienas mėnuo. Čia nemažai kas ir pavėluoja.
-- [ ] Kreipsiuosi į komisiją – iškart atleis – MITAS. Atleisti dėl to, kad gyniesi, negalima. Žinoma, visko pasitaiko. Todėl laiškų apie algą kopijas laikyk ir asmeniniame pašte, ne tik darbo.
+- [ ] Atleisti už tai, kad kreipeisi į darbo ginčų komisiją, negalima – TIESA. Negalima. Žinoma, visko pasitaiko. Todėl laiškų apie algą kopijas laikyk ir asmeniniame pašte, ne tik darbo.
 
 ### Situacija `teises-s1`: „Pasirašyk savo noru“
 
@@ -134,21 +134,21 @@ Skaitė projekto vadovas; iš čia neatsidaro
 ## Valstybinė darbo inspekcija, darbo ginčų komisijos
 
 https://vdi.lrv.lt/lt/darbo-gincai/apie-dgk/apie-darbo-gincu-komisijas/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 Taip pat žr. aukščiau: `teises-2`, `teises-s1`
 
 ## Valstybinė darbo inspekcija, darbo apmokėjimas
 
 https://vdi.lrv.lt/lt/administracine-informacija/darbo-apmokejimas/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 Taip pat žr. aukščiau: `teises-2`, `teises-s1`
 
 ## Civilinis kodeksas, 6.583, 6.609–6.618 str.
 
 https://www.infolex.lt/ta/12755:str6.610  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 ### Pamoka `teises-3`: Šeimininkas nori, kad išsikraustytum
 
@@ -169,7 +169,7 @@ Matyta tik paieškos ištrauka
 ## LT72, priedangos ir kolektyvinės apsaugos statiniai
 
 https://lt72.lt/kolektyvines-apsaugos-statiniai-priedangos-ir-rusiai-3/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 ### Pamoka `krize-2`: Kur slėptis, jei neturi bunkerio
 
@@ -191,7 +191,7 @@ Matyta tik paieškos ištrauka
 ## LT72, išvykimo krepšys
 
 https://lt72.lt/isvykimo-krepsys-5/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 ### Pamoka `krize-3`: Trys dienos be parduotuvės
 
@@ -199,7 +199,7 @@ Matyta tik paieškos ištrauka
 - [ ] Kiek litrų vandens vienam žmogui trims dienoms namuose? – 12 l. Taip rašoma LT72 ir KAM leidiniuose: gerti, virti, praustis. Kituose oficialiuose tekstuose rasi ir mažiau, nuo 3 iki 6 litrų. Namie laikyk 12, o kuprinėje – kiek paneši.
 - [ ] Namų lentyna: Pažymėk, ką jau turi. Likusį pirk po vieną daiktą per savaitę, kai ir taip būni parduotuvėje. Vanduo: 12 litrų žmogui; Maistas, kurio nereikia virti, ir rankinis atidarytuvas; Vaistai, kuriuos geri nuolat, – savaitei; Žibintuvėlis, radijas ir baterijos; Grynieji smulkiais; Išorinė baterija telefonui; Pirmosios pagalbos rinkinys; Šiukšlių maišai, tualetinis popierius, drėgnos servetėlės
 - [ ] Kuprinė prie durų: Jei tektų išeiti per dešimt minučių. Dokumentai ir jų kopijos, vaistai, vanduo, užkandžiai, šilti drabužiai, radijas, baterija. Ir popierinis lapelis su artimųjų numeriais. Prisipažink: kiek jų moki mintinai?
-- [ ] Susikrovei vieną kartą – ramu dešimčiai metų – MITAS. LT72 pataria peržiūrėti du kartus per metus, prieš žiemą ir prieš vasarą. Paprastas triukas: kai suki laikrodį ar keiti padangas, patikrink ir kuprinę.
+- [ ] Krizės kuprinę reikia peržiūrėti du kartus per metus – TIESA. LT72 pataria: prieš žiemą ir prieš vasarą. Paprastas triukas: kai suki laikrodį ar keiti padangas, patikrink ir kuprinę.
 
 ### Pamoka `krize-7`: Kaip apie tai kalbėti su vaiku
 
@@ -221,7 +221,7 @@ Matyta tik paieškos ištrauka
 ## LT72, atsakymai į klausimus
 
 https://lt72.lt/atsakymai/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 Taip pat žr. aukščiau: `krize-7`
 
@@ -264,7 +264,7 @@ Taip pat žr. aukščiau: `krize-7`
 ## LT72, perspėjimai telefone
 
 https://lt72.lt/kaip-aktyvinti-perspejimo-funkcija-telefonuose-kad-gautumete-perspejimo-pranesimus/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 ### Pamoka `krize-1`: Kaukia sirena. Kas dabar?
 
@@ -272,7 +272,7 @@ Matyta tik paieškos ištrauka
 - [ ] „Dėmesio visiems“: Pulsuojantis signalas, trunka 3 minutes. Reiškia: įsijunk radiją ar televizorių ir klausyk. Kartais tai tik patikrinimas, dažniausiai du kartus per metus. Apie jį praneša iš anksto.
 - [ ] Trys oro pavojaus spalvos: Geltona – pavojus tikėtinas. Nusimatyk, kur eisi. Raudona – pavojus čia. Slėpkis dabar. Balta – viskas, galima išeiti. Geltona po raudonos? Dar neišeik. Lauk baltos. Kur priedanga, kaip evakuotis? 1856, visą parą. O 112 – kai yra sužeistų arba tikras pavojus.
 - [ ] Kiek iš šimto Lietuvos gyventojų išgirstų sireną? – 69 iš 100. Maždaug kas trečias neišgirs. Todėl perspėjimas telefone – ne papildymas, o pagrindinis planas.
-- [ ] Sirena nutilo – vadinasi, galima lauk – MITAS. Tyla nėra atšaukimas. Apie pabaigą praneša atskirai. Kol nepranešė – sėdi, kur sėdi.
+- [ ] Sirena nutilo, bet į lauką dar negalima – TIESA. Tyla nėra atšaukimas. Apie pabaigą praneša atskirai. Kol nepranešė – sėdi, kur sėdi.
 - [ ] Ar tavo telefonas perspės?: Tai ne SMS, o atskira telefono funkcija. Patikrink dabar, užtruks minutę. Nerandi? lt72.lt turi atskirą puslapį tavo telefono markei. iPhone: Nustatymai → Pranešimai → pačioje apačioje įjunk visus perspėjimus; Android: nustatymų paieškoje įrašyk „įspėjimai“ ir įjunk nepaprastuosius; Telefonas atnaujintas; Dvi SIM? Lietuviška turi būti pirmoji
 
 ### Situacija `krize-s5`: Kirpykloje, pusė galvos
@@ -288,7 +288,7 @@ Matyta tik paieškos ištrauka
 ## LT72, pasirengimas žmonėms su negalia
 
 https://lt72.lt/wp-content/uploads/2023/02/Ar-jus-esate-pasiruose.pdf  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 ### Pamoka `krize-5`: Kai dingsta internetas
 
@@ -303,7 +303,7 @@ Matyta tik paieškos ištrauka
 - [ ] Dingo elektra ir šildymas. Virš tavęs vienas gyvena 82 metų ponas Antanas. Liftas neveikia. → Užlipu ir pasibeldžiu: „Kaip laikotės?“. Penktas aukštas be lifto jam – tas pats, kas sala. Tau – dvi minutės.
 - [ ] Pagalbos ratas: Kiekvienam vyresniam ar sunkiau judančiam žmogui reikia kelių padėjėjų, ne vieno. Vienas gali būti išvykęs. Sutarkit iš anksto: kas užlipa, kas neša vandenį, kas turi raktą.
 - [ ] Močiutės stalčius: Kitą kartą, kai lankysiesi, patikrinkit kartu. Prie arbatos ir be revizoriaus veido. Vaistų atsarga savaitei; Vaistų sąrašas su dozėmis piniginėje; Atsarginės baterijos klausos aparatui; Tavo numeris dideliais skaitmenimis prie telefono; Žibintuvėlis prie lovos, ne spintoje; Vandens, kurį ji pati pakelia: mažuose buteliuose
-- [ ] Dingus elektrai geriausia – žvakės – MITAS. Žvakė, vyresnis žmogus ir užuolaida – prastas derinys. Žibintuvėlis pigesnis už naują butą. Ir jokių kepsninių ar generatorių viduje: smalkės žudo tyliai.
+- [ ] Dingus elektrai žibintuvėlis geriau nei žvakė – TIESA. Žvakė, vyresnis žmogus ir užuolaida – prastas derinys. Žibintuvėlis pigesnis už naują butą. Ir jokių kepsninių ar generatorių viduje: smalkės žudo tyliai.
 - [ ] Reikia eiti į priedangą, o močiutė sako: „Aš niekur neisiu, savo atgyvenau.“ → „Man bus ramiau, kai būsi šalia. Padėk su vaikais“. Veikia dažniau nei argumentai. Žmogus, kuris yra reikalingas, pakyla. Nespėjat? Tada kartu į koridorių.
 
 ### Situacija `krize-s8`: Šeštas aukštas, minus dvylika
@@ -319,7 +319,7 @@ Matyta tik paieškos ištrauka
 ## KAM, oro pavojaus perspėjimų spalvos
 
 https://kam.lt/ka-butina-zinoti-ir-kaip-suprasti-informacija-apie-oro-pavojaus-perspejimus/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 Taip pat žr. aukščiau: `krize-1`
 
@@ -338,7 +338,7 @@ Taip pat žr. aukščiau: `krize-1`
 ## KAM, ką reikia žinoti apie dezinformaciją
 
 https://kam.lt/duk/ka-reikia-zinoti-apie-dezinformacija/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 ### Pamoka `krize-6`: „Skubiai! Persiųsk visiems!“
 
@@ -359,7 +359,7 @@ Matyta tik paieškos ištrauka
 ## PAGD, 72 valandos be elektros, vandens ir ryšio
 
 https://pagd.lrv.lt/lt/naujienos/72-valandos-be-elektros-vandens-ir-rysio-ar-jusu-namai-tam-paruosti-sAc/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 Taip pat žr. aukščiau: `krize-5`, `krize-8`, `krize-s8`
 
@@ -376,7 +376,7 @@ Taip pat žr. aukščiau: `krize-5`, `krize-8`, `krize-s8`
 ## PAGD, kaip elgtis esant cheminei taršai
 
 https://pagd.lrv.lt/lt/ugniagesiai-pataria/kaip-elgtis-esant-cheminei-tarsai/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 Taip pat žr. aukščiau: `krize-2`, `krize-s1`
 
@@ -392,7 +392,7 @@ Taip pat žr. aukščiau: `krize-2`, `krize-s1`
 ## Bendrasis pagalbos centras, SMS į 112
 
 https://bpc.lrv.lt/lt/pagalbos-iskvietimas/sms-zinute/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 Taip pat žr. aukščiau: `krize-5`
 
@@ -406,30 +406,40 @@ Taip pat žr. aukščiau: `krize-5`
 - [ ] Skambučiai ryja bateriją ir užkemša tinklą. Viena SMS su sutartu laiku būtų viską išsprendusi.
 - [ ] Ekranas ir ryšio paieška valgo daugiausia. O svarbiausi numeriai turi būti ir ant popieriaus.
 
+### Krizės kortelė `saudo`: Šaudo ar puola
+
+- [ ] Bėk. Daiktus palik. Jei kelias saugus. Nefilmuok. Kviesk kitus kartu, bet jų nelauk.
+- [ ] Negali bėgti? Slėpkis. Kad tavęs nematytų. Už tvirtos sienos: stiklas ir plonos durys kulkos nesulaiko. Užsirakink, užstumk, atsitrauk nuo durų.
+- [ ] Telefoną nutildyk. Ir vibraciją. Neskambink tiems, kurie gali būti viduje: garsas juos išduos.
+- [ ] Saugu? Skambink 112. Kur, kas vyksta, kiek jų, kur matei paskutinį kartą. Kalbėti negali – rašyk SMS į 112.
+- [ ] Nedaryk: Negrįžk daiktų.
+- [ ] Nedaryk: Neskelbk internete, kur slepiesi.
+
 ## LRT radijo dažniai
 
 https://apie.lrt.lt/naudinga-informacija/lrt-radiju-dazniai  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 Taip pat žr. aukščiau: `krize-5`, `krize-s6`
 
 ## Vaiko teisės, vaikų saugumas be panikos
 
 https://vaikoteises.lrv.lt/lt/naujienos/vaiku-saugumas-be-panikos-kaip-rasti-pusiausvyra-tarp-budrumo-ir-perdeto-nerimo-QBD/  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 Taip pat žr. aukščiau: `krize-7`, `krize-s7`
 
 ## Kariuomenės išminuotojai, radus sprogmenį
 
 https://kariuomene.lt/kas-mes-esame/naujienos/kariuomenes-isminuotojai-praso-gyventojus-radus-sprogmeni-elgtis-atsakingai/2074  
-Matyta tik paieškos ištrauka
+Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 ### Krizės kortelė `radinys`: Radau sprogmenį ar droną
 
 - [ ] Sustok. Neliesk. Surūdijęs ar sulūžęs vis tiek gali sprogti.
 - [ ] Grįžk tuo pačiu keliu, kuriuo atėjai. Sustabdyk kitus, ypač vaikus.
 - [ ] Saugiai atsitraukei? Skambink 112. Kur, kaip atrodo, kas šalia. Lauk pareigūnų saugiu atstumu.
+- [ ] Nedaryk: Šalia radinio telefonu neskambink. Pirma atsitrauk.
 - [ ] Nedaryk: Nejudink, neardyk ir nenešk į policiją.
 - [ ] Nedaryk: Nuotraukų nekelk į internetą.
 

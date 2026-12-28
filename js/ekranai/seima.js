@@ -28,16 +28,34 @@ export function seima() {
     saltiniai({ saltiniai: [SALTINIAI.KAM_2024, SALTINIAI.KAM_2014, SALTINIAI.LT72_ORO] })) };
 }
 
+/** Kiek A4 lapų išeis ir kokia raide: nuo 12 iki 9 pt. Mažesnės nespausdinam – ant šaldytuvo turi matytis. */
+function sutalpink(lapas) {
+  const m = lapas.cloneNode(true); m.classList.add('sp-matas'); m.setAttribute('aria-hidden', 'true'); document.body.append(m);
+  const aukstis = 275 * 96 / 25.4 * 0.97; let lapu = 1;
+  for (const [d, t] of [[12, 1], [11.5, 0.8], [11, 0.7], [10.5, 0.6], [10, 0.5], [9.5, 0.4], [9, 0.3]]) {
+    for (const x of [m, lapas]) { x.style.setProperty('--sp-d', `${d}pt`); x.style.setProperty('--sp-t', t); }
+    lapu = Math.max(1, Math.ceil(m.offsetHeight / aukstis)); if (lapu === 1) break;
+  }
+  m.remove(); return lapu;
+}
+
 /** Vienas A4 lapas ant šaldytuvo. Tušti laukai – linija, kad būtų galima įrašyti ranka. */
 export function seimosLapas() {
-  return { pavadinimas: 'Šeimos planas popieriuje', pilnas: true, el: h('main', { class: 'spauda' },
+  const kiekLapu = h('p');
+  const el = h('main', { class: 'spauda' },
     h('div', { class: 'neprint tarpas' }, h('div', { class: 'virsus' }, h('h1', 'Lapas ant šaldytuvo'), h('a', { class: 'ikona', href: '#/seima', 'aria-label': 'Atgal į planą' }, pikt('uzdaryti'))),
-      h('p', planoUzpildyta() ? 'Vienas A4 lapas. Ko neįrašei čia, įrašysit ranka. Antrą egzempliorių – į krepšį.' : 'Planas dar tuščias, bet lapą gali spausdinti ir tokį: linijas užpildysit ranka prie stalo.'),
+      kiekLapu,
       h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'pag', onclick: () => print() }, 'Spausdinti'), h('a', { class: 'sal', href: '#/seima' }, 'Pataisyti planą'))),
     h('div', { class: 'lapai sp-seima' },
       h('p', { class: 'sp-112' }, h('b', 'Mūsų planas'), h('span', 'Bėda – ', h('b', '112'), '. Kur priedanga, kaip evakuotis – ', h('b', '1856'), ', visą parą.')),
       PLANAS.map(([v, , l]) => h('section', { class: 'sp-k' }, h('h2', v), h('dl', { class: 'mano-dl' }, l.map(([k, vardas]) => [h('dt', vardas), h('dd', { class: b.mano[k] ? '' : 'sp-tus' }, b.mano[k] ?? '')])))),
-      h('p', { class: 'sp-pab' }, `Sirena – įsijungiam LRT. Raudona – slepiamės. Išeinam tik po baltos. Tinklas perkrautas – rašom žinutę, neskambinam. „Atrama“, ${dataM(Date.now())}`))) };
+      h('p', { class: 'sp-pab' }, `Sirena – įsijungiam LRT. Raudona – slepiamės. Išeinam tik po baltos. Tinklas perkrautas – rašom žinutę, neskambinam. „Atrama“, ${dataM(Date.now())}`)));
+  const lapas = el.querySelector('.sp-seima'), matuok = () => {
+    const n = sutalpink(lapas);
+    kiekLapu.textContent = n > 1 ? `Prirašyta daug: išeis ${n} A4 lapai. Spausdink ant abiejų pusių arba patrumpink įrašus.` : planoUzpildyta() ? 'Vienas A4 lapas. Ko neįrašei čia, įrašysit ranka. Antrą egzempliorių – į krepšį.' : 'Vienas A4 lapas. Planas dar tuščias, bet gali spausdinti ir tokį: linijas užpildysit ranka prie stalo.';
+  };
+  matuok(); document.fonts?.ready.then(matuok);
+  return { pavadinimas: 'Šeimos planas popieriuje', pilnas: true, el };
 }
 
 /** Nuoroda „Kas dabar?“ ekrane. */

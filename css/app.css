@@ -95,9 +95,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* sritys */
 .paieska{width:100%;font:inherit;font-size:1.05em;color:var(--tekstas);background:var(--kortele);border:2px solid transparent;border-radius:18px;padding:13px 18px;min-height:54px;margin-bottom:14px;appearance:none}
 .sos .paieska{margin-top:14px;margin-bottom:0}
-.rad-kr{display:grid;gap:10px;margin-bottom:14px}.sos .rad-kr{margin-top:14px}
+.rad-kr{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:14px}.sos .rad-kr{margin-top:14px}
 .sos .rad>.kort{margin-top:14px}
-.rad-kr a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:var(--sritis);color:var(--tusas);border-radius:20px;padding:10px 16px;text-decoration:none}
+.rad-kr a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;overflow-wrap:break-word;align-items:center;gap:14px;background:var(--sritis);color:var(--tusas);border-radius:20px;padding:10px 16px;text-decoration:none}
 .rad-kr .pies{width:84px;height:58px}.rad-kr b{display:block;font-size:1.15em;line-height:1.15}.rad-kr small{font-size:.86em;font-weight:560}
 .rad-kr .pirma{padding:14px 18px}.rad-kr .pirma .pies{width:122px;height:84px}.rad-kr .pirma b{font-size:1.45em;font-weight:760}
 .paieska::placeholder{color:var(--blankus);opacity:1}
@@ -120,7 +120,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sr-tinklas h2{font-size:1.18em}
 .juosta{height:9px;border-radius:9px;background:color-mix(in srgb,var(--tusas) 16%,transparent);overflow:hidden}
 .juosta i{display:block;height:100%;background:var(--tusas);border-radius:9px}
-.sarasas{display:grid;gap:2px;list-style:none;padding:0}
+.sarasas{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;list-style:none;padding:0}
+.sarasas a>span:last-of-type{min-width:0;overflow-wrap:break-word}
 .sarasas a{display:flex;gap:14px;align-items:center;padding:13px 10px;border-radius:15px;text-decoration:none;min-height:60px;line-height:1.28}
 .sarasas a:hover,.eiga3 a:hover{background:color-mix(in srgb,var(--tekstas) 5%,transparent)}
 .sarasas b{font-weight:650}
@@ -134,7 +135,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .zing i{flex:1;height:7px;border-radius:7px;background:color-mix(in srgb,var(--tusas) 17%,transparent)}
 .zing i.yra{background:var(--tusas)}
 .grot-p{padding:2px 14px 12px;display:grid;place-items:center;min-height:0}
-.grot-p .pies{max-width:560px;max-height:33dvh}
+.grot-p .pies{max-width:560px;max-height:var(--ph,33dvh)}
 /* Pamokos gale svarbiausia – ką išsinešti ir ką padaryti šiandien, tad piešinys mažas. */
 @media(max-width:899px){.gale .grot-p .pies{max-height:15dvh}.gale .grot-a>div:has(a+a){grid-template-columns:3fr 2fr}.gale .grot-a :is(.pag,.sal){padding-inline:10px;min-height:54px}}
 @media(max-width:899px) and (max-height:720px){.gale .grot-p{display:none}.gale .grot-t{padding-top:14px;margin-top:4px;gap:10px}.gale .issinesk{gap:7px}.gale .issinesk li{font-size:1em;line-height:1.28;grid-template-columns:26px 1fr;gap:9px}.gale .issinesk li>span:first-child{width:24px;height:24px}.gale .darbas{padding:11px 14px;gap:8px}.gale .darbas .ka{font-size:1em;line-height:1.3}.gale .darbas .sal{min-height:44px;padding-block:8px}.gale h2{font-size:1.35em}}
@@ -387,7 +388,7 @@ details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;fo
 .sp-k{break-inside:avoid;border-top:2.5px solid;padding:7px 0 12px}.sp-k h2{font-size:1.2em;margin-bottom:4px}.sp-k h3{font-size:1em;margin:6px 0 3px}.sp-k ol{padding-left:1.35em}.sp-k li{margin:2px 0}.sp-ne{margin-top:4px}
 .sp-mano{border:2.5px solid;border-radius:14px;padding:10px 14px;margin-bottom:12px}.sp-pab{column-span:all;font-size:.85em;margin-top:10px}
 @page{size:A4;margin:11mm}
-@media print{.nav,.neprint,.zinute{display:none!important}body{background:#fff}.spauda{padding:0;max-width:none}.lapai{margin:0;padding:0;border-radius:0;columns:2;font-size:9.1pt;line-height:1.32}.lapai:not(.sp-seima) .sp-k{padding:5px 0 8px}}
+@media print{.nav,.neprint,.zinute{display:none!important}body{background:#fff}.spauda{padding:0;max-width:none}.lapai{margin:0;padding:0;border-radius:0;columns:2;font-size:9.1pt;line-height:1.32}.lapai:not(.sp-seima) .sp-k{padding:5px 0 8px}.lapai:not(.sp-seima) .sp-pab{column-span:none;break-inside:avoid}}
 
 /* „iPhone“ priartina ekraną, jei laukelio raidės mažesnės nei 16px; datos laukelis ten savaip platus */
 .laukai input,.laukai textarea{font-size:max(16px,1.06em)}.laukai input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}.laukai input::-webkit-date-and-time-value{text-align:left}
@@ -413,7 +414,11 @@ details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;fo
 .sp-seima .sp-112{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px;font-size:1.05em}.sp-tus{border-bottom:1.5px dotted #1b1a2b;min-height:1.5em}
 @media(max-width:899px){.ir-galas .grot-p{display:none}.ir-galas .grot-t{margin-top:6px}}
 .seima{columns:2 340px;column-gap:16px}.seima>fieldset{break-inside:avoid;margin-bottom:16px;width:100%}
-@media print{.sp-seima{font-size:12pt!important}.sp-seima .sp-k{padding:10px 0 16px}.sp-seima .mano-dl{gap:11px 14px}}
+/* Raidė mažėja tiek, kiek reikia, kad tilptų į vieną lapą: matuoja seima.js (.sp-matas), spausdinam lygiai taip pat. */
+.sp-seima .mano-dl dt{font-size:max(9pt,.9em)}
+.sp-matas{position:absolute;left:-9999px;top:0;width:188mm;box-sizing:border-box;margin:0;padding:0;border-radius:0;columns:2;line-height:1.32;font-size:var(--sp-d,12pt);visibility:hidden}
+.sp-matas .sp-k{padding:calc(10px*var(--sp-t,1)) 0 calc(16px*var(--sp-t,1))}.sp-matas .mano-dl{gap:calc(11px*var(--sp-t,1)) 14px}
+@media print{.sp-matas{display:none}.sp-seima{font-size:var(--sp-d,12pt)!important}.sp-seima .sp-k{padding:calc(10px*var(--sp-t,1)) 0 calc(16px*var(--sp-t,1))}.sp-seima .mano-dl{gap:calc(11px*var(--sp-t,1)) 14px}}
 /* Paaiškink draugui */
 .pd-ta{width:100%;font:inherit;font-size:max(16px,1em);line-height:1.4;padding:14px;border-radius:16px;border:2px solid var(--linija);background:var(--fonas);color:var(--tekstas);resize:vertical}
 .pd-dvi{display:grid;gap:10px}.pd-dvi .ats{display:grid;gap:6px;overflow-wrap:anywhere}.pd-dvi p{white-space:pre-line}
@@ -432,3 +437,8 @@ details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;fo
 [data-sriftas=didziausias] :is(.sr-tinklas,.sos-tinklas,.pasir,.planas7,.tn){grid-template-columns:1fr}[data-sriftas=didziausias] .sr-tinklas a{min-height:0;grid-column:auto}[data-sriftas=didziausias] .sos-tinklas a{grid-template-columns:104px 1fr;align-items:center}}
 .pradzia .raides{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;background:var(--popierius);border-radius:16px;text-decoration:none;font-weight:650;z-index:1}
 [data-sriftas=didziausias] .pradzia{padding-top:64px;grid-template-rows:auto auto}[data-sriftas=didziausias] .pradzia .pies{max-height:19dvh}[data-sriftas=didziausias] .pradzia h1{font-size:min(2em,10vw)}
+/* Žemas ekranas: žaislo mygtukai svarbiau už įžangą */
+@media(max-width:899px){.ankstai .grot-t{padding:14px 18px 8px;gap:8px}.ankstai .grot-t .kviecia{display:none}.ankstai .grot-t h2{font-size:1.15em}.ankstai .zaisl-t{font-size:1em;line-height:1.3;min-height:2.6em}.ankstai .zaisl-m{gap:6px}.ankstai .zaisl-m .sal{padding:6px 10px;min-height:46px}.ankstai .grot-a{padding:6px 18px calc(8px + env(safe-area-inset-bottom))}.ankstai .grot-p{padding-block:0 6px}.ankstai .grot-v{padding-block:calc(6px + env(safe-area-inset-top)) 4px}.ankstai.zaidzia :is(.izanga,.grot-t h2){display:none}
+.grot-p.be-pies{display:none}.grot-p.be-pies+.grot-t{margin-top:4px}
+[data-sriftas=didziausias] .grot-t{padding:18px 16px 14px;gap:11px}[data-sriftas=didziausias] .didysis .pies{max-height:22dvh}}
+@media(max-width:899px) and (max-height:700px){[data-sriftas=didziausias] .didysis .pies{max-height:96px}[data-sriftas=didziausias] .didysis h2{font-size:1.4em}[data-sriftas=didziausias] .didysis .apie{padding:8px 18px 16px;gap:8px}[data-sriftas=didziausias] .grot-t h2{font-size:1.3em}[data-sriftas=didziausias] .grot-a{padding:6px 16px calc(8px + env(safe-area-inset-bottom))}}

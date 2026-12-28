@@ -17,6 +17,20 @@ export function grotuvas({ sritis, isKur, pavadinimas, zingsniu = 0, vienas = fa
   const tak = () => { const d = Date.now(); sek += Math.min(90, (d - paskut) / 1000); paskut = d; };
   const matom = () => { if (document.hidden) tak(); else paskut = Date.now(); };
   el.addEventListener('click', tak, true); document.addEventListener('visibilitychange', matom);
+  // Mažame ekrane vietos reikia tam, ką spausi: jei atsakymas lenda po apačia, mažėja piešinys. Žaislo piešinio visai neslepiam – jį ir žaidžiam.
+  const SVARBU = '.zaisl-m,.pd-ta,.var button,.tn button,input[type=range]';
+  const telpa = (tik = false) => {
+    if (!el.isConnected || innerWidth > 899 || el.classList.contains('gale') || pies.hidden || !pies.firstChild) return;
+    if (!tik) { el.classList.remove('ankstai'); pies.classList.remove('be-pies'); pies.style.removeProperty('--ph'); }
+    const e = turinys.querySelector(SVARBU), sv = pies.querySelector('svg'); if (!e || !sv) return;
+    const zaidzia = e.matches('.zaisl-m'), per = () => (e.matches('.pd-ta') ? e.getBoundingClientRect().top + 90 : e.getBoundingClientRect().bottom + 10) + scrollY - (innerHeight - el.lastChild.offsetHeight);
+    if (per() <= 0) return;
+    if (zaidzia) el.classList.add('ankstai');
+    const h0 = sv.getBoundingClientRect().height, h1 = h0 - Math.max(0, per());
+    if (!zaidzia && h1 < 80) pies.classList.add('be-pies'); else pies.style.setProperty('--ph', `${Math.floor(Math.max(80, h1))}px`);
+  };
+  const perziurek = () => telpa(); addEventListener('resize', perziurek); el.addEventListener('zaista', () => telpa(true));
+  document.fonts?.ready.then(perziurek);
   const isvalyk = () => { valymai.splice(0).forEach((f) => f()); };
   return {
     el, valymas: (f) => valymai.push(f),
@@ -33,11 +47,12 @@ export function grotuvas({ sritis, isKur, pavadinimas, zingsniu = 0, vienas = fa
       // Pamokos gale svarbiausia – ką daryti šiandien. Jei netelpa, užleidžia vietą piešinys.
       pies.classList.remove('be-pies');
       if (gale) { const e = turinys.querySelector('.salt-d summary'); if (e && e.getBoundingClientRect().bottom > innerHeight - el.lastChild.offsetHeight) pies.classList.add('be-pies'); }
+      telpa();
       if (fokusas) turinys.querySelector('h2')?.focus({ preventScroll: true });
     },
     /** Užrašai piešinyje pasirodo tik atsakius – kitaip jie pasako atsakymą. */
     atverk() { pies.classList.remove('slepk'); },
     isvalyk,
-    baik() { tak(); document.removeEventListener('visibilitychange', matom); isvalyk(); if (sek > 3) pridekLaiko(sek); sek = 0; },
+    baik() { tak(); document.removeEventListener('visibilitychange', matom); removeEventListener('resize', perziurek); isvalyk(); if (sek > 3) pridekLaiko(sek); sek = 0; },
   };
 }

@@ -113,7 +113,7 @@ const Z = {
     return [h('p', { class: 'blankus' }, 'Spėk iš akies'), antr(z.k), h('div', { class: 'spek' }, out, r, h('div', { class: 'skale maza blankus' }, h('span', f(z.min)), h('span', f(z.max)))), b, ats];
   },
   /** Žaislas: jo piešinys eina į viršutinę pamokos dalį vietoj įprasto. */
-  zaisk(z, ap) { const { scena, turinys } = zaislas(z.kas, ap); ap.scena?.(scena); return [h('p', { class: 'blankus' }, 'Pajudink ir pažiūrėk'), antr(z.a), z.t && h('p', tekstas(z.t)), ...turinys]; },
+  zaisk(z, ap) { const { scena, turinys } = zaislas(z.kas, ap); ap.scena?.(scena); return [h('p', { class: 'blankus kviecia' }, 'Pajudink ir pažiūrėk'), antr(z.a), z.t && h('p', { class: 'izanga' }, tekstas(z.t)), ...turinys]; },
   daryk(z, ap) { return [h('p', { class: 'blankus' }, 'Pabandyk dabar'), antr(z.a), ...pastraipos(z.t), IRANKIAI[z.kas](z, ap)]; },
 };
 const pikt2 = (d) => { const p = pikt('atgal'); p.firstElementChild.setAttribute('d', d); return p; };

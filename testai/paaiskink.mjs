@@ -11,7 +11,7 @@ try {
     await p.addInitScript(() => { localStorage['atrama.v1'] ??= JSON.stringify({ versija: 1, testas: { kada: 1 } }); });
     for (const k of keliai) {
       // Paskutinės kelio pamokos gale kviečia pats kelias.
-      const gal = k.pamokos.at(-1); await p.goto(url); await p.evaluate(async ([id, i]) => { const { zymekZingsni } = await import('./js/busena.js'); zymekZingsni(id, i); location.hash = `#/pamoka/${id}`; }, [gal.id, gal.zingsniai.length - 1]);
+      const gal = k.pamokos.at(-1); await p.goto(url); await p.evaluate(async ([id, i, kiti]) => { const { b, zymekZingsni } = await import('./js/busena.js'); for (const x of kiti) b.baigtos[x] = { kada: Date.now() - 864e5, kartai: 1 }; zymekZingsni(id, i); location.hash = `#/pamoka/${id}`; }, [gal.id, gal.zingsniai.length - 1, k.pamokos.slice(0, -1).map((x) => x.id)]);
       await p.locator('.grot-a .pag').waitFor({ state: 'attached' }); await p.evaluate(() => { document.querySelector('.grot-t .var button, .grot-t .tn button')?.click(); [...document.querySelectorAll('.grot-t button')].find((b) => /^Tikrinu$/.test(b.textContent))?.click(); document.querySelector('.grot-a .pag').click(); });
       await foto(`${k.id}-galas`); await p.getByRole('link', { name: 'Paaiškink draugui' }).click(); await p.waitForURL(/#\/paaiskink\//);
       const kl = PAAISKINK[k.id], viso = kl.reduce((s, q) => s + q.m.length, 0);

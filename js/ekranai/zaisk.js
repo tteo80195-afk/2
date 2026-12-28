@@ -10,6 +10,7 @@ export function zaislas(kas, { leisk }) {
     const m = z.mygt(b).find((x) => x.k === k); if (!m || m.iks) return;
     z.daryk(b, k); perpiesk(k); pranesk(z.sako(b));
     if (z.gana(b)) leisk(true);
+    mygt.closest('.grot')?.classList.add('zaidzia'); mygt.dispatchEvent(new CustomEvent('zaista', { bubbles: true }));
   };
   const perpiesk = (fok) => {
     scena.replaceChildren(svg(pies(z.pies(b))));
