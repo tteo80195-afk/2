@@ -1,10 +1,11 @@
 // Visi duomenys gyvena tik šiame įrenginyje (localStorage). Niekur nesiunčiam.
 import { nauja, ivertink, dienosPradzia } from './kartojimas.js';
+import { pertrauka, PERTRAUKA } from './planas.js';
 
 const RAKTAS = 'atrama.v1';
 export const tuscia = () => ({
   versija: 1, pradzia: null, testas: null, eile: [], planas: [], baigtos: {}, situacijos: {}, korteles: {},
-  kartota: null, issukis: null, issukiai: [], dienos: {}, mano: {}, darbai: {}, nustatymai: { tema: 'auto', sriftas: 'vidutinis' },
+  kartota: null, issukis: null, issukiai: [], dienos: {}, mano: {}, darbai: {}, grizo: null, nustatymai: { tema: 'auto', sriftas: 'vidutinis' },
 });
 
 const arObjektas = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -65,7 +66,11 @@ export function pridekLaiko(sek, dabar = Date.now()) {
   b.dienos[k] = Math.round((b.dienos[k] ?? 0) + sek);
 }
 
+/** Prisimenam dieną, kai grįžta po pertraukos: tą dieną krūvis mažesnis. */
+const grizk = (dabar) => { if (pertrauka(b, dabar) >= PERTRAUKA) b.grizo = dabar; };
+
 export function baikPamoka(p, dabar = Date.now()) {
+  grizk(dabar);
   const buvo = b.baigtos[p.id];
   b.baigtos[p.id] = { kada: dabar, kartai: (buvo?.kartai ?? 0) + 1 };
   p.klausimai.forEach((_, i) => { b.korteles[`${p.id}.${i}`] ??= nauja(dabar); });
@@ -73,13 +78,16 @@ export function baikPamoka(p, dabar = Date.now()) {
 }
 
 export function atsakyk(id, g, dabar = Date.now()) {
+  grizk(dabar);
   b.korteles[id] = ivertink(b.korteles[id] ?? nauja(dabar), g, dabar);
   b.kartota = dabar;
   issaugok();
 }
 
-export function baikSituacija(id, pabaiga, dabar = Date.now()) {
-  b.situacijos[id] = { kada: dabar, pabaiga, kartai: (b.situacijos[id]?.kartai ?? 0) + 1 };
+export function baikSituacija(id, pabaiga, dabar = Date.now(), mazgas = null) {
+  grizk(dabar);
+  const buvo = b.situacijos[id], rasta = [...new Set([...(Array.isArray(buvo?.rasta) ? buvo.rasta : []), ...(mazgas ? [mazgas] : [])])];
+  b.situacijos[id] = { kada: dabar, pabaiga, kartai: (buvo?.kartai ?? 0) + 1, rasta };
   issaugok();
 }
 

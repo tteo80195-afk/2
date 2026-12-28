@@ -12,11 +12,14 @@ export function situacija(id) {
   const gr = grotuvas({ sritis: s.sritis, isKur: '#/', pavadinimas: s.v });
   let kelias = [], ziedas = 0;
   const gylis = ilgiausias(s);
+  const visos = Object.values(s.mazgai).filter((m) => m.pabaiga).length;
+  const jau = () => { const n = (b.situacijos[s.id]?.rasta ?? []).filter((k) => s.mazgai[k]?.pabaiga).length;
+    return n > 0 && h('p', { class: 'maza blankus' }, n < visos ? `Čia jau buvai. Radai ${n} iš ${visos} pabaigų, tad šįkart eik kitaip. Galima ir blogai, čia nieko neskauda.` : `Radai visas ${visos} pabaigas. Dabar pabandyk iš karto pataikyti į gerą.`); };
   const eik = (mazgas) => {
     const m = s.mazgai[mazgas];
     const i = kelias.length;
     if (m.pabaiga) {
-      baikSituacija(s.id, m.pabaiga);
+      baikSituacija(s.id, m.pabaiga, Date.now(), mazgas);
       const [kl, antr] = PAB[m.pabaiga], p = pamokaPagal(s.pamoka);
       gr.rodyk({ i: gylis - 1, n: gylis, piesinys: m.pies ?? s.pies, turinys: [
         h('h2', { tabindex: '-1' }, m.a ?? antr),
@@ -34,7 +37,7 @@ export function situacija(id) {
     }
     gr.rodyk({ i, n: gylis, piesinys: m.pies ?? s.pies, turinys: [
       i === 0 && h('p', { class: 'zyma' }, 'Situacija'), i === 0 ? h('h2', { tabindex: '-1' }, s.v) : h('h2', { class: 'sr', tabindex: '-1' }, 'Kas toliau'),
-      ...pastraipos(m.t), h('p', { class: 'kl' }, m.k ?? 'Ką darai?'),
+      i === 0 && jau(), ...pastraipos(m.t), h('p', { class: 'kl' }, m.k ?? 'Ką darai?'),
       h('div', { class: 'var' }, maisyk(m.v, `${s.id}${mazgas}${ziedas}`).map((p) => h('div', { class: 'v' }, h('button', { type: 'button', onclick: () => { kelias.push(p.t); eik(p.i); } }, h('span', tekstas(p.t)))))),
     ].filter(Boolean) });
   };

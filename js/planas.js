@@ -1,5 +1,5 @@
 // Kas šiandien: pradinio testo rezultatas, 7 dienų planas ir dienos sudėtis.
-import { laikasKartoti, dienosPradzia, atmintis } from './kartojimas.js';
+import { laikasKartoti, dienosPradzia, atmintis, dienuTarp } from './kartojimas.js';
 
 /** Bazinė eilė, kai testas nieko nepasako: pirma tai, kas gelbsti, paskui visa kita. */
 export const BAZINE = ['pagalba', 'krize', 'teises', 'pinigai', 'mastymas', 'kunas', 'igudziai'];
@@ -34,18 +34,63 @@ export function kitaPamoka(busena, pamokos) {
   return pamokos.find((p) => p.sritis === s && !baigta(p.id)).id;
 }
 
-/** Situacija šiai dienai: iš srities, kurios pamokų jau esi matęs, dar nežaista; jei visos žaistos – seniausia. */
-export function kitaSituacija(busena, situacijos, pamokos) {
+/**
+ * Situacija šiai dienai. Pirma dar nežaista, kurios pamoka jau baigta (naujausia pamoka – pirma),
+ * tada nežaista iš matytos srities, paskui seniausiai žaista: tą pačią galima nueiti kitu keliu.
+ * Ta pati sritis – daugiausia dvi dienas iš eilės, jei tik yra iš ko rinktis.
+ */
+export function kitaSituacija(busena, situacijos, pamokos, dabar = Date.now()) {
   const matytos = new Set(pamokos.filter((p) => busena.baigtos[p.id]).map((p) => p.sritis));
   const tinka = situacijos.filter((s) => matytos.has(s.sritis));
   if (!tinka.length) return null;
-  const kada = (s) => busena.situacijos[s.id]?.kada ?? 0;
-  return tinka.reduce((m, x) => (kada(x) < kada(m) ? x : m)).id;
+  const kada = (s) => busena.situacijos[s.id]?.kada ?? 0, baigta = (s) => busena.baigtos[s.pamoka]?.kada ?? 0;
+  const zaistos = situacijos.filter((s) => kada(s) && !tosPaciosDienos(kada(s), dabar)).sort((a, b) => kada(b) - kada(a));
+  const dienos = []; // paskutinių dviejų žaistų dienų sritys
+  for (const s of zaistos) { const d = dienosPradzia(kada(s)); if (dienos.at(-1)?.d !== d) dienos.push({ d, s: s.sritis }); if (dienos.length === 2) break; }
+  const pabodo = dienos.length === 2 && dienos[0].s === dienos[1].s ? dienos[0].s : null;
+  const paeiliui = (sar) => sar.find((s) => s.sritis !== pabodo);
+  const naujos = tinka.filter((s) => !kada(s));
+  const mokytos = naujos.filter(baigta).sort((a, b) => baigta(b) - baigta(a));
+  const srNaujausia = (s) => Math.max(...pamokos.filter((p) => p.sritis === s.sritis).map((p) => busena.baigtos[p.id]?.kada ?? 0));
+  const srities = naujos.filter((s) => !baigta(s)).sort((a, b) => srNaujausia(b) - srNaujausia(a));
+  const senos = tinka.filter((s) => kada(s)).sort((a, b) => kada(a) - kada(b));
+  return (paeiliui(mokytos) ?? paeiliui(srities) ?? paeiliui(senos) ?? mokytos[0] ?? srities[0] ?? senos[0]).id;
 }
 
-export const KARTOJIMO_RIBA = 10;
+export const KARTOJIMO_RIBA = 10, GRIZUS_RIBA = 5, PERTRAUKA = 3;
 
-/** Dienos sudėtis: kartojimas → pamoka → situacija. Apie 10–15 min. */
+/** Kiek dienų nieko nedaryta (0 – šiandien jau kažkas daryta arba dar niekada). */
+export function pertrauka(busena, dabar) {
+  const k = Math.max(0, busena.kartota ?? 0, ...Object.values(busena.baigtos).map((x) => x.kada), ...Object.values(busena.situacijos).map((x) => x.kada));
+  return k ? Math.max(0, dienuTarp(k, dabar)) : 0;
+}
+/** Ar šiandien ta diena, kai žmogus grįžo po ilgesnės pertraukos. */
+export const griztama = (busena, dabar) => pertrauka(busena, dabar) >= PERTRAUKA || Boolean(busena.grizo && tosPaciosDienos(busena.grizo, dabar));
+
+/** Šios dienos kartojimo eilė. Grįžus po pertraukos – tik penki, ir pradedam nuo lengviausių. */
+export function kartojimoEile(busena, dabar, tinka = () => true, forma = false) {
+  const due = laikasKartoti(busena.korteles, dabar).filter(tinka), grizta = griztama(busena, dabar);
+  const siandien = Object.values(busena.korteles).filter((k) => k.kartai > 0 && tosPaciosDienos(k.paskut, dabar)).length;
+  const riba = grizta ? GRIZUS_RIBA : KARTOJIMO_RIBA, eile = grizta ? [...due].reverse() : due;
+  // Visos pamokos baigtos, o laukiančių nėra: trys, kurios arčiausiai pamiršimo, kad diena neliktų tuščia.
+  if (forma && !due.length && !siandien) {
+    const arti = Object.keys(busena.korteles).filter(tinka).sort((a, b) => atmintis([busena.korteles[a]], dabar) - atmintis([busena.korteles[b]], dabar)).slice(0, 3);
+    return { eile: arti, riba, kiek: arti.length, viso: arti.length };
+  }
+  return { eile, riba, kiek: Math.min(due.length, Math.max(0, riba - siandien)), viso: due.length };
+}
+
+export const PAMOKA_KAS = 7;
+/** Visos pamokos baigtos: kas savaitę viena sena – ta, iš kurios dabar atsimeni mažiausiai. */
+export function senaPamoka(busena, pamokos, dabar) {
+  const kada = pamokos.map((p) => busena.baigtos[p.id]?.kada ?? 0);
+  if (!pamokos.length || dienuTarp(Math.max(...kada), dabar) < PAMOKA_KAS) return null;
+  const seniai = pamokos.filter((p) => dienuTarp(busena.baigtos[p.id]?.kada ?? 0, dabar) >= 28); // kad ta pati negrįžtų kas savaitę
+  const R = (p) => atmintis(p.klausimai.map((_, i) => busena.korteles[`${p.id}.${i}`]).filter(Boolean), dabar) ?? 0;
+  return (seniai.length ? seniai : pamokos).reduce((m, p) => (R(p) < R(m) ? p : m)).id;
+}
+
+/** Dienos sudėtis: kartojimas → pamoka → situacija. Apie 10–15 min. Baigus visas pamokas – „Palaikom formą“. */
 export function dienosPlanas(busena, { pamokos, situacijos }, dabar) {
   const siandien = (k) => k && tosPaciosDienos(k, dabar);
   // Kopijoje iš kitos versijos gali būti pamokų ar kortelių, kurių čia nebėra – jų nerodom.
@@ -55,11 +100,13 @@ export function dienosPlanas(busena, { pamokos, situacijos }, dabar) {
     .filter(([, b]) => siandien(b.kada)).sort((a, b) => b[1].kada - a[1].kada)[0]?.[0];
   const situacijaSiandien = Object.entries(busena.situacijos).filter(yra(situacijos))
     .filter(([, b]) => siandien(b.kada)).sort((a, b) => b[1].kada - a[1].kada)[0]?.[0];
-  const due = laikasKartoti(busena.korteles, dabar).filter((id) => kort.has(id));
+  const nauja = kitaPamoka(busena, pamokos), forma = !nauja && pamokos.length > 0;
+  const k = kartojimoEile(busena, dabar, (id) => kort.has(id), forma);
   return {
-    kartojimas: { pirma: due[0] ?? null, kiek: Math.min(due.length, KARTOJIMO_RIBA), viso: due.length, atlikta: siandien(busena.kartota) && !due.length },
-    pamoka: { id: pamokaSiandien ?? kitaPamoka(busena, pamokos), atlikta: Boolean(pamokaSiandien) },
-    situacija: { id: situacijaSiandien ?? kitaSituacija(busena, situacijos, pamokos), atlikta: Boolean(situacijaSiandien) },
+    forma, grizta: griztama(busena, dabar),
+    kartojimas: { pirma: k.eile[0] ?? null, kiek: k.kiek, viso: k.viso, atlikta: Boolean(siandien(busena.kartota)) && !k.kiek },
+    pamoka: { id: pamokaSiandien ?? nauja ?? senaPamoka(busena, pamokos, dabar), atlikta: Boolean(pamokaSiandien), sena: forma },
+    situacija: { id: situacijaSiandien ?? kitaSituacija(busena, situacijos, pamokos, dabar), atlikta: Boolean(situacijaSiandien) },
   };
 }
 

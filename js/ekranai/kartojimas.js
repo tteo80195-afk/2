@@ -1,13 +1,13 @@
 import { h, tekstas, kiek, dienomis } from '../ui.js';
 import { grotuvas } from './grotuvas.js';
 import { variantai } from './zingsniai.js';
-import { klausimasPagal } from '../../turinys/index.js';
+import { klausimasPagal, pamokos } from '../../turinys/index.js';
 import { b, atsakyk, issaugok } from '../busena.js';
 import { laikasKartoti, ivertink, dienuTarp, tikimybe, KLYDAU, SPEJAU, PRISIMINIAU, LENGVA } from '../kartojimas.js';
-import { KARTOJIMO_RIBA } from '../planas.js';
+import { kartojimoEile, kitaPamoka } from '../planas.js';
 
 export function kartojimas() {
-  const eile = laikasKartoti(b.korteles, Date.now()).filter(klausimasPagal).slice(0, KARTOJIMO_RIBA).map((id) => ({ id }));
+  const ke = kartojimoEile(b, Date.now(), klausimasPagal, !kitaPamoka(b, pamokos)), eile = ke.eile.slice(0, ke.kiek || ke.riba).map((id) => ({ id }));
   const viso = eile.length;
   const gr = grotuvas({ sritis: eile[0] ? klausimasPagal(eile[0].id).pamoka.sritis : 'pinigai', isKur: '#/', pavadinimas: 'Kartojimas', zingsniu: viso });
   let i = 0, atsiminta = 0; const pamirsta = [];

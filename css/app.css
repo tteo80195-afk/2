@@ -90,6 +90,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* sritys */
 .paieska{width:100%;font:inherit;font-size:1.05em;color:var(--tekstas);background:var(--kortele);border:2px solid transparent;border-radius:18px;padding:13px 18px;min-height:54px;margin-bottom:14px;appearance:none}
+.sos .paieska{margin-top:14px;margin-bottom:0}
+.rad-kr{display:grid;gap:10px;margin-bottom:14px}.sos .rad-kr{margin-top:14px}
+.sos .rad>.kort{margin-top:14px}
+.rad-kr a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:var(--sritis);color:var(--tusas);border-radius:20px;padding:10px 16px;text-decoration:none}
+.rad-kr .pies{width:84px;height:58px}.rad-kr b{display:block;font-size:1.15em;line-height:1.15}.rad-kr small{font-size:.86em;font-weight:560}
+.rad-kr .pirma{padding:14px 18px}.rad-kr .pirma .pies{width:122px;height:84px}.rad-kr .pirma b{font-size:1.45em;font-weight:760}
 .paieska::placeholder{color:var(--blankus);opacity:1}
 .paieska:focus{outline:none;border-color:var(--tekstas)}
 .sr-kv{width:46px;height:46px;border-radius:14px;background:var(--sritis);display:grid;place-items:center;flex:none}

@@ -13,8 +13,17 @@ const pirmi = (q, n = 4) => ieskok(ind, q).slice(0, n).map((x) => x.id);
 test('randa pagal kitą galūnę ir be lietuviškų raidžių', () => {
   for (const q of ['nuoma', 'nuomos', 'nuomotojas', 'NUOMA ']) assert.ok(pirmi(q).some((id) => id.startsWith('teises')), `${q}: ${pirmi(q)}`);
   assert.deepEqual(pirmi('kūdikis'), pirmi('kudikis'));
-  for (const [q, id] of [['alga', 'teises-2'], ['kraujas', 'kraujas'], ['sirena', 'krize-1'], ['insultas', 'insultas'], ['kava', 'kunas'], ['smalkės', 'smalkes'], ['policija', 'teises-1'], ['mazgas', 'igudziai'], ['nudegimas', 'nudeg'], ['nuomotojas', 'teises-3'], ['infarktas', 'krutine'], ['sukčiai', 'skambutis'], ['darbdavys nemoka', 'teises-2'], ['imunitetas', 'kunas-2']]) assert.ok(pirmi(q).some((x) => x.startsWith(id)), `${q}: ${pirmi(q)}`);
+  for (const [q, id] of [['alga', 'teises-2'], ['kraujas', 'kraujas'], ['sirena', 'sirena'], ['insultas', 'insultas'], ['kava', 'kunas'], ['smalkės', 'smalkes'], ['policija', 'policija'], ['mazgas', 'igudziai'], ['nudegimas', 'nudeg'], ['nuomotojas', 'teises-3'], ['infarktas', 'krutine'], ['sukčiai', 'skambutis'], ['darbdavys nemoka', 'teises-2'], ['imunitetas', 'kunas-2']]) assert.ok(pirmi(q).some((x) => x.startsWith(id)), `${q}: ${pirmi(q)}`);
 });
 test('visi žodžiai turi tikti, o tuščia užklausa nieko negrąžina', () => {
   assert.deepEqual(ieskok(ind, ''), []); assert.deepEqual(ieskok(ind, ' ? '), []); assert.deepEqual(ieskok(ind, 'kraujas zzzzqq'), []);
+});
+
+test('krizė: pirma visada tinkama „Kas dabar?“ kortelė', () => {
+  const KRIZES = { kraujas: 'kraujas', gaisras: 'gaisras', dega: 'gaisras', sirena: 'sirena', dronas: null, infarktas: 'krutine', evakuacija: 'evakuacija', 'negaliu kvėpuoti': null, dūsta: null, mentai: 'policija', policija: 'policija', tokas: 'elektra', uzspringo: 'uzspringo', nudegiau: 'nudege', 'nėra elektros': 'elektra', smalkes: 'smalkes', insultas: 'insultas', nualpo: 'samone', bite: 'alergija', traukuliai: 'traukuliai', paklydau: 'miskas', sukciai: 'skambutis', panika: 'panika', potvynis: 'vanduo', bomba: 'radinys', 'ką daryti, jei nekvėpuoja': 'nekvepuoja', 'skauda sirdi': 'krutine' };
+  for (const [q, id] of Object.entries(KRIZES)) { const x = ieskok(ind, q)[0]; assert.equal(x?.rusis, 'dabar', `${q}: ${pirmi(q)}`); if (id) assert.equal(x.id, id, `${q}: ${pirmi(q)}`); }
+});
+test('kasdieniai žodžiai randa savo pamoką tarp pirmų trijų', () => {
+  for (const [q, id] of Object.entries({ alga: 'teises-2', vokelis: 'pinigai-6', miegas: 'kunas-4', nuoma: 'teises-3', kreditas: 'pinigai-2', antibiotikai: 'kunas-2', seimas: 'teises-4', prezidentas: 'teises-5', garantija: 'pinigai-8', infliacija: 'pinigai-4', padanga: 'igudziai-5', radijas: 'krize-5' })) assert.ok(pirmi(q, 3).includes(id), `${q}: ${pirmi(q)}`);
+  assert.equal(pirmi('miegas')[0], 'kunas-4');
 });

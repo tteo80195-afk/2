@@ -51,10 +51,11 @@ test('kopija: tinkama grįžta, sugadinta nesprogdina', () => {
   const s = sutvarkyk({ versija: 1, korteles: { a: { S: 'x' }, b: null }, baigtos: { c: 5 }, planas: [1, 'pagalba-1'], issukiai: ['x', { id: 'i', kada: 1 }], nustatymai: null, dienos: [] });
   assert.deepEqual([s.korteles, s.baigtos, s.planas, s.issukiai.length, s.nustatymai.tema], [{}, {}, ['pagalba-1'], 1, 'auto']);
 });
-test('iššūkiai: iš matytų sričių, nesikartoja, baigiasi', () => {
+test('iššūkiai: iš matytų sričių, nesikartoja, paskui grįžta seniausias', () => {
   const s = { ...tuscia(), baigtos: { 'kunas-1': { kada: 1 } } }, m = new Set();
   assert.ok(parinkIssuki(s, issukiai).startsWith('i-kun'));
-  for (let id; (id = parinkIssuki(s, issukiai)); ) { assert.ok(!m.has(id)); m.add(id); assert.notEqual(m.size < issukiai.length && parinkIssuki(s, issukiai, id), id); s.issukiai.push({ id, kada: 1 }); }
+  for (let i = 0; i < issukiai.length; i++) { const id = parinkIssuki(s, issukiai); assert.ok(!m.has(id)); m.add(id); assert.notEqual(parinkIssuki(s, issukiai, id), id); s.issukiai.push({ id, kada: i + 1 }); }
+  assert.equal(parinkIssuki(s, issukiai), s.issukiai[0].id, 'visi padaryti – grįžta seniausias');
   assert.equal(m.size, issukiai.length);
 });
 

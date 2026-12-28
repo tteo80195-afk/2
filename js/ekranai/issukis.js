@@ -10,7 +10,10 @@ export function parinkIssuki(busena, visi, praleisk) {
   const daryti = new Set(busena.issukiai.map((i) => i.id));
   const matytos = new Set(Object.keys(busena.baigtos).map((id) => id.split('-')[0]));
   const eile = [...visi.filter((i) => matytos.has(i.sritis)), ...visi.filter((i) => !matytos.has(i.sritis))].filter((i) => !daryti.has(i.id));
-  if (!eile.length) return null;
+  if (!eile.some((i) => i.id !== praleisk)) { // visi padaryti: grįžta tas, kurį darei seniausiai
+    const kada = (id) => Math.max(0, ...busena.issukiai.filter((i) => i.id === id).map((i) => i.kada));
+    return visi.filter((i) => i.id !== praleisk).sort((a, b) => kada(a.id) - kada(b.id))[0]?.id ?? null;
+  }
   if (!praleisk) return eile[0].id;
   const visoEil = visi.filter((i) => !daryti.has(i.id));
   const k = visoEil.findIndex((i) => i.id === praleisk);
@@ -19,8 +22,8 @@ export function parinkIssuki(busena, visi, praleisk) {
 
 export function issukioKortele() {
   if (!b.issukis || !issukisPagal(b.issukis.id)) { const id = parinkIssuki(b, issukiai); b.issukis = id ? { id, nuo: Date.now() } : null; issaugok(); }
-  if (!b.issukis) return h('section', { class: 'kort' }, h('h3', 'Visi iššūkiai įveikti'), h('p', { class: 'maza blankus' }, 'Rimtai. Tai daugiau, nei padaro dauguma.'));
-  const dez = h('section', { class: 'kort issukis tarpas' });
+  if (!b.issukis) return null;
+  const dez = h('section', { class: 'kort issukis tarpas', id: 'issukis' });
   const pies = (rasau) => {
     const i = issukisPagal(b.issukis.id), d = dienuTarp(b.issukis.nuo, Date.now());
     dez.style.setProperty('--sritis', `var(--${i.sritis})`);

@@ -1,6 +1,8 @@
 // Paieška po pamokas, situacijas ir krizių korteles. Be lietuviškų raidžių ir su kitokia galūne irgi randa.
 const be = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const zodziai = (t) => be(t).split(/[^a-z0-9]+/).filter(Boolean);
+/** Žodžiai, be kurių klausimo prasmė nesikeičia: „ką daryti, jei dega“ → „dega“. */
+const TUSTI = new Set(['ka', 'kas', 'daryti', 'darau', 'jei', 'jeigu', 'kai', 'kaip', 'man', 'mane', 'yra', 'ar', 'su', 'is', 'del', 'labai', 'dabar', 'padekit', 'gelbekit']);
 /** Galūnė lietuviškai keičiasi, tad lyginam pradžią: „nuomos“ → „nuom“, „kraujuoja“ → „krauju“. */
 export const kamienas = (z) => (z.length >= 8 ? z.slice(0, -3) : z.length >= 6 ? z.slice(0, -2) : z.length >= 4 ? z.slice(0, -1) : z);
 
@@ -20,7 +22,7 @@ export function ieskok(ind, uzklausa, kiek = 12) {
 }
 
 function rask(ind, uzklausa, kiek, trumpink) {
-  const q = zodziai(uzklausa).filter((z) => z.length > 1);
+  const visi = zodziai(uzklausa).filter((z) => z.length > 1), svarbus = visi.filter((z) => !TUSTI.has(z)), q = svarbus.length ? svarbus : visi;
   if (!q.length) return [];
   const r = [];
   for (const x of ind) {
@@ -37,6 +39,9 @@ function rask(ind, uzklausa, kiek, trumpink) {
     if (viso) r.push([viso, x]);
   }
   r.sort((a, b) => b[0] - a[0]);
+  // Kas dabar kraujuoja, tam pamokos nereikia: krizės kortelė, tinkanti pagal pavadinimą ar raktažodžius, visada pirma.
+  const kortele = ([, x]) => x.rusis === 'dabar' && q.every((z) => x.laukai.some(([svoris, zz]) => svoris >= 6 && zz.some((w) => w.startsWith(trumpink(z)))));
+  const [pirmos, kitos] = [r.filter(kortele), r.filter((x) => !kortele(x))];
   // Atsitiktinis paminėjimas tekste neverta vietos šalia tikro radinio.
-  return r.filter(([v]) => v >= r[0][0] * 0.12).slice(0, kiek).map(([, x]) => x);
+  return [...pirmos, ...kitos.filter(([v]) => v >= kitos[0][0] * 0.2)].slice(0, kiek).map(([, x]) => x);
 }

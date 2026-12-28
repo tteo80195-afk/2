@@ -3,47 +3,37 @@ import { SRITYS, srZenklas } from '../sritys.js';
 import { pamokos, situacijos, pamokaPagal, situacijaPagal, klausimasPagal } from '../../turinys/index.js';
 import { b } from '../busena.js';
 import { diegimoKortele } from '../diegimas.js';
-import { dienosPlanas, dienosPriminimas } from '../planas.js';
+import { dienosPlanas, dienosPriminimas, kitaSituacija } from '../planas.js';
+import { sveikinimas, kartojimoTekstas, kartojimoMin } from '../sveikinimai.js';
 import { piesinys } from '../piesiniai/index.js';
 import { issukioKortele } from './issukis.js';
 import { darbuKorteles } from './darbas.js';
-
-const VALANDA = () => new Date().getHours();
-function sveikas(dp) {
-  const v = VALANDA(), n = Object.keys(b.baigtos).length;
-  if (dp.pamoka.atlikta && (dp.situacija.atlikta || !dp.situacija.id) && !dp.kartojimas.kiek) return v >= 21 ? 'Viskas. Eik miegoti.' : 'Šiandienai užtenka.';
-  if (n === 0) return 'Na, pradedam.';
-  if (v < 5) return 'Dar nemiegi?';
-  if (v < 11) return 'Labas rytas.';
-  if (v < 18) return 'Labas. Turi 10 minučių?';
-  return 'Prieš vakarą – trumpai.';
-}
 
 export function siandien() {
   const dp = dienosPlanas(b, { pamokos, situacijos }, Date.now());
   const p = pamokaPagal(dp.pamoka.id), s = situacijaPagal(dp.situacija.id);
   const zingsniai = [
     { a: 'Prisimink', t: dp.kartojimas.kiek ? kiek(dp.kartojimas.kiek, 'klausimas, kurį', 'klausimai, kuriuos', 'klausimų, kuriuos') + ' pradedi pamiršti' : Object.keys(b.korteles).length ? (dp.kartojimas.atlikta ? 'Padaryta' : 'Šiandien nėra ko kartoti') : 'Rytoj paklausiu, ką atsimeni', href: dp.kartojimas.kiek && '#/kartojimas', yra: dp.kartojimas.atlikta, nera: !dp.kartojimas.kiek },
-    { a: 'Pamoka', t: p ? p.v : 'Visos pamokos baigtos', href: p && `#/pamoka/${p.id}`, yra: dp.pamoka.atlikta, nera: !p },
+    (p || !dp.forma) && { a: dp.forma ? 'Sena pamoka' : 'Pamoka', t: p ? p.v : 'Visos pamokos baigtos', href: p && `#/pamoka/${p.id}`, yra: dp.pamoka.atlikta, nera: !p },
     { a: 'Situacija', t: s ? s.v : 'Atsiras po pirmos pamokos', href: s && `#/situacija/${s.id}`, yra: dp.situacija.atlikta, nera: !s },
-  ];
-  const dabar = zingsniai.findIndex((z) => !z.yra && !z.nera);
+  ].filter(Boolean);
+  const dabar = zingsniai.findIndex((z) => !z.yra && !z.nera), kas = zingsniai[dabar]?.a;
 
   // Didysis plakatas rodo tik vieną dalyką – tą, kurį verta daryti dabar.
   let pl; const klausia = (x) => x.zingsniai.some((z) => z.tipas === 'spek' && (z.pies ?? x.pies) === x.pies);
-  if (dabar === 0) {
+  if (kas === 'Prisimink') {
     const n = dp.kartojimas.kiek, { k, pamoka } = klausimasPagal(dp.kartojimas.pirma);
-    pl = { slepk: true, sr: pamoka.sritis, pies: pamoka.pies, zyma: `Prisimeni? · apie ${Math.max(1, Math.round(n / 3))} min.`, v: k.k.replaceAll('**', ''), t: n > 1 ? `Galva šitą kaip tik ruošiasi išmesti. Ir dar ${kiek(n - 1, 'klausimą', 'klausimus', 'klausimų')}.` : 'Galva šitą kaip tik ruošiasi išmesti. Vienas klausimas, ir viskas.', m: 'Prisiminti', href: '#/kartojimas' };
+    pl = { slepk: true, sr: pamoka.sritis, pies: pamoka.pies, zyma: `Prisimeni? · apie ${kartojimoMin(n)} min.`, v: k.k.replaceAll('**', ''), t: kartojimoTekstas(b, dp, pamoka.id, Date.now()), m: 'Prisiminti', href: '#/kartojimas' };
   }
-  else if (dabar === 1) pl = { slepk: klausia(p), sr: p.sritis, pies: p.pies, zyma: `${SRITYS[p.sritis].v} · ${p.min} min.`, v: p.v, t: p.kabliukas, m: 'Pradėti', href: `#/pamoka/${p.id}` };
-  else if (dabar === 2) pl = { sr: s.sritis, pies: s.pies, zyma: `Situacija · ${SRITYS[s.sritis].v}`, v: s.v, t: s.kabliukas, m: 'Į situaciją', href: `#/situacija/${s.id}` };
+  else if (kas && kas !== 'Situacija') pl = { slepk: klausia(p), sr: p.sritis, pies: p.pies, zyma: `${SRITYS[p.sritis].v} · ${p.min} min.`, v: p.v, t: dp.forma ? 'Iš visų pamokų šitą dabar atsimeni silpniausiai. Kelios minutės, ir vėl tvarka.' : p.kabliukas, m: dp.forma ? 'Atgaivinti' : 'Pradėti', href: `#/pamoka/${p.id}` };
+  else if (kas) pl = { sr: s.sritis, pies: s.pies, zyma: `Situacija · ${SRITYS[s.sritis].v}`, v: s.v, t: b.situacijos[s.id] ? `${s.kabliukas} Čia jau buvai, tad šįkart eik kitu keliu.` : b.baigtos[s.pamoka] ? s.kabliukas : `${s.kabliukas} Pamokos apie tai dar nebuvo, tad eik nuojauta.`, m: 'Į situaciją', href: `#/situacija/${s.id}` };
   else {
     const kp = pamokos.find((x) => !b.baigtos[x.id] && x.id !== p?.id);
-    pl = { sr: p?.sritis ?? 'pinigai', pies: 'diena', zyma: `${savDiena(Date.now())}, ${data(Date.now())}`, v: 'Diena padaryta', t: 'Grįžk rytoj. Tarp dienų galva pati sudėlioja, ką šiandien matei, tad skubėti nėra kur.', m: kp ? 'Noriu dar vienos pamokos' : 'Peržiūrėti sritis', href: kp ? `#/pamoka/${kp.id}` : '#/sritys' };
+    pl = { sr: p?.sritis ?? 'pinigai', pies: 'diena', zyma: `${savDiena(Date.now())}, ${data(Date.now())}`, v: 'Diena padaryta', t: 'Grįžk rytoj. Tarp dienų galva pati sudėlioja, ką šiandien matei, tad skubėti nėra kur.', m: kp ? 'Noriu dar vienos pamokos' : 'Noriu dar vienos situacijos', href: kp ? `#/pamoka/${kp.id}` : `#/situacija/${kitaSituacija(b, situacijos, pamokos)}` };
   }
 
   const el = h('main', { class: 'lapas' },
-    h('div', { class: 'virsus' }, h('h1', sveikas(dp)), h('a', { class: 'ikona', href: '#/nustatymai', 'aria-label': 'Nustatymai' }, pikt('nustatymai'))),
+    h('div', { class: 'virsus' }, h('h1', sveikinimas(b, dp, Date.now())), h('a', { class: 'ikona', href: '#/nustatymai', 'aria-label': 'Nustatymai' }, pikt('nustatymai'))),
     h('div', { class: 'siandien' },
       h('section', { class: `plakatas didysis${pl.slepk ? ' slepk' : ''}`, style: { '--sritis': `var(--${pl.sr})` } }, svg(piesinys(pl.pies)),
         h('div', { class: 'apie' }, h('p', { class: 'zyma' }, pl.zyma), h('h2', pl.v), h('p', pl.t), h('a', { class: 'pag', href: pl.href }, pl.m, pikt('pirmyn', 20)))),
@@ -55,6 +45,7 @@ export function siandien() {
             return z.href ? h('a', { href: z.href }, vid) : h('div', { class: 'neturi' }, vid);
           }))),
         savaite(),
+        dp.forma && h('section', { class: 'kort' }, h('h3', 'Palaikom formą'), h('p', { class: 'maza blankus' }, `Visos ${pamokos.length} pamokos baigtos. Dabar kasdien trumpai: keli klausimai ir viena situacija kitu keliu. Kartą per savaitę – sena pamoka, kurią labiausiai pamiršai. Ir vienas iššūkis be telefono.`)),
         issukioKortele(),
         primink(),
         Object.keys(b.baigtos).length > 0 && diegimoKortele(true))));
