@@ -26,11 +26,30 @@ export function pridek(t, { dienos = 0, darbo = 0 }) {
   return iso(d);
 }
 
+const VARD = ['sausis', 'vasaris', 'kovas', 'balandis', 'gegužė', 'birželis', 'liepa', 'rugpjūtis', 'rugsėjis', 'spalis', 'lapkritis', 'gruodis'];
+/** Žmogus rašo kaip moka, o raštas turi likti raštu: „1250 eurų“, „Lapkritis“, „nr. 55“, „Neveikia žibintai!“. */
+function sutvarkytas(l, x) {
+  if (l.skaicius) x = x.replace(/^€\s*/, '').replace(/\s*(€|eur\p{L}*)\.?$/iu, '');
+  if (l.menesiai) { x = x.toLowerCase(); const i = VARD.indexOf(x); if (i >= 0) x = MENESIAI[i]; }
+  if (l.nr) x = x.replace(/^(nr|numeris)\b\.?\s*/i, '');
+  if (l.be) x = x.replace(/[„“”"]/g, '');
+  if (l.ilgas) x = x.replace(/[\s.!?]+$/, '');
+  if (l.mazaja && /^\p{Lu}\p{Ll}/u.test(x)) x = x[0].toLowerCase() + x.slice(1);
+  return x;
+}
+/** Kas lauke negerai – žmogaus žodžiais. Null, jei viskas tvarkoj arba dar tuščia. */
+export function klaida(l, r, siandien) {
+  const x = (r[l.k] ?? '').trim(); if (!x) return null;
+  if (l.skaicius) { const n = Number(sutvarkytas(l, x).replace(/\s/g, '').replace(',', '.')); return n > 0 ? null : 'Čia reikia skaičiaus, pvz., 1250.'; }
+  if (l.data && arData(x)) { const ateis = l.data.dienos || l.data.darbo; if (!ateis && x > siandien) return 'Ši data dar neatėjo. Patikrink metus.'; if (ateis && x < siandien) return 'Ši data jau praėjo. Duok bent kelias darbo dienas.'; }
+  return null;
+}
+
 /** Lauko reikšmė: įrašyta, apskaičiuota arba nieko. */
 export const reiksme = (l, r, siandien) => {
   const x = (r[l.k] ?? '').trim();
-  if (l.data) return arData(x) ? x : l.data.dienos || l.data.darbo ? pridek(siandien, l.data) : '';
-  return l.skaicius ? x.replace(/\s*(€|eur\w*)\.?$/i, '') : x;
+  if (l.data) return arData(x) && !klaida(l, r, siandien) ? x : l.data.dienos || l.data.darbo ? pridek(siandien, l.data) : '';
+  return klaida(l, r, siandien) ? '' : sutvarkytas(l, x);
 };
 
 /** Raštas gabalais: [{ t, tuscia? }]. Tuščias laukas lieka matomas, kad niekas neišsiųstų pusės rašto. */
@@ -40,6 +59,7 @@ export function gabalai(rastas, r, siandien) {
     if (!k) return { t: d };
     if (k === 'ar') return { t: r[rastas.ar.k] === 'taip' ? rastas.ar.t : '' };
     const l = rastas.laukai.find((x) => x.k === k), v = reiksme(l, r, siandien);
+    if (l.apgaubk) return { t: v ? l.apgaubk[0] + v + l.apgaubk[1] : '', laukas: k };
     return v ? { t: l.data ? zodziais(v) : v.replace(/\s+/g, ' '), laukas: k } : { t: `[įrašyk ${l.tuscia}]`, laukas: k, tuscia: true };
   }).filter((x) => x.t);
   // Šalia šablono taško nereikia antro: nei po „d.“, nei kai žmogus savo sakinį baigė pats.
@@ -47,12 +67,15 @@ export function gabalai(rastas, r, siandien) {
   return g;
 }
 export const tekstu = (rastas, r, siandien) => gabalai(rastas, r, siandien).map((x) => x.t).join('');
-export const trukstaLauku = (rastas, r, siandien) => rastas.laukai.filter((l) => !reiksme(l, r, siandien));
+export const trukstaLauku = (rastas, r, siandien) => rastas.laukai.filter((l) => !l.apgaubk && !reiksme(l, r, siandien));
 
 /** Terminas pagal įrašytą datą: null, kol jos nėra. */
 export function terminas(rastas, r, siandien) {
   const t = rastas.terminas;
   if (!t || !arData(r[t.nuo])) return null;
   const iki = pridek(r[t.nuo], t);
-  return { iki, praejo: iki < siandien, t: iki < siandien ? t.praejo : `${t.spek(zodziais(iki))}` };
+  // Paskutinė diena – savaitgalis ar šventė? ES taisyklė (Reglamentas 1182/71) terminą pratęsia iki kitos darbo dienos. Rodom ankstesnę, bet durų neuždarom.
+  let gale = iki; while (!darboDiena(vid(gale))) gale = pridek(gale, { dienos: 1 });
+  const praejo = gale < siandien;
+  return { iki, praejo, t: praejo ? t.praejo : `${t.spek(zodziais(iki))}` };
 }

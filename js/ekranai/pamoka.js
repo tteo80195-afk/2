@@ -10,12 +10,16 @@ import { dienosPlanas } from '../planas.js';
 import { slaptas } from '../piesiniai/index.js';
 import { situacijos } from '../../turinys/index.js';
 
+/** Pamoka, iš kurios pabaigos žmogus išėjo į įrankį: grįžęs jis turi rasti pabaigą, o ne pirmą žingsnį. */
+let isejo = null;
+
 export function pamoka(id) {
   const p = pamokaPagal(id);
   if (!p) return null;
   const n = p.zingsniai.length + 1;
   const gr = grotuvas({ sritis: p.sritis, isKur: b.testas ? '#/' : '#/pradzia', pavadinimas: p.v, zingsniu: n });
   let i = Math.min(pradetaPamoka(id), n - 2), testi = i > 0;
+  let grizo = isejo?.id === id && Date.now() - isejo.kada < 1800000; isejo = null; if (grizo) i = n - 1;
   const rodyk = () => {
     gr.isvalyk();
     if (i === n - 1) return pabaiga();
@@ -31,7 +35,7 @@ export function pamoka(id) {
     gr.rodyk({ i, piesinys: pz, slepk: veliau || slaptas(z, pz), turinys: t, veiksmai: [tol] });
   };
   const pabaiga = () => {
-    baikPamoka(p);
+    if (!grizo) baikPamoka(p); grizo = false;
     const dp = dienosPlanas(b, { pamokos, situacijos }, Date.now());
     const sit = dp.situacija.id && !dp.situacija.atlikta ? dp.situacija.id : null;
     gr.rodyk({ i, gale: true, piesinys: p.pies, turinys: [
@@ -39,7 +43,7 @@ export function pamoka(id) {
       h('ul', { class: 'issinesk' }, p.issinesk.map((x, j) => h('li', h('span', { 'aria-hidden': 'true' }, j + 1), h('span', tekstas(x))))),
       darboKortele(p),
       saltiniaiTrumpai(p),
-      irankisPo(p.id),
+      (() => { const x = irankisPo(p.id); x?.addEventListener('click', () => { isejo = { id: p.id, kada: Date.now() }; }); return x; })(),
       h('p', { class: 'maza blankus' }, b.baigtos[p.id].kartai > 1 ? 'Klausimai iš šitos pamokos ateis patys, kai pradėsi pamiršti.' : `Rytoj paklausiu ${kiek(p.klausimai.length, 'klausimo', 'klausimų', 'klausimų')} iš šitos pamokos. Atsimeni – kitą kartą klausiu vėliau, pamiršai – greičiau.`),
     ].filter(Boolean), veiksmai: [
       sit && h('a', { class: 'pag pilnas', href: `#/situacija/${sit}` }, 'Dabar į situaciją'),

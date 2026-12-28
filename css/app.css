@@ -207,7 +207,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--tekstas);flex:non
 .sos-tinklas a{padding:0 0 13px;overflow:hidden;gap:4px}.sos-tinklas a span{padding:0 14px}.sos-tinklas .pies{width:100%;height:92px;margin-top:6px;pointer-events:none}.sos-tinklas .pies *{animation:none!important}
 .sos h2{margin:24px 0 12px}
 .k112{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;border-radius:20px;background:#c4161f;color:#fff;font-size:1.35em;font-weight:780;text-decoration:none}
-.krk{min-height:100vh;min-height:100dvh;background:var(--sritis);color:var(--tusas);display:grid;grid-template-rows:auto 1fr auto}
+.krk{grid-template-columns:minmax(0,1fr);min-height:100vh;min-height:100dvh;background:var(--sritis);color:var(--tusas);display:grid;grid-template-rows:auto 1fr auto}
 .krk-v{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 6px}
 .krk-v h1{font-size:1.25em;flex:1;min-width:0;overflow-wrap:anywhere}@media(max-width:380px){.krk-v h1{font-size:1.08em}.krk-v .sal{padding-inline:12px}}@media(max-width:359px){.krk-v{gap:8px;padding-inline:12px}.krk-v h1{font-size:1.02em}.krk-v .sal{padding:8px 10px;font-size:.85em!important}}
 .krk .ikona{background:color-mix(in srgb,var(--tusas) 12%,transparent)}
@@ -227,9 +227,9 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--tekstas);flex:non
 .sp-geltona{background:#ffd43b}.sp-raudona{background:#c8232c;color:#fff}.sp-geltona2{background:linear-gradient(90deg,#c8232c 0 30px,var(--tusas) 30px 33px,#ffd43b 33px);padding-left:48px}
 .k112.palauk{background:color-mix(in srgb,var(--tusas) 14%,transparent);color:var(--tusas);font-size:1.12em;font-weight:680;text-align:center;line-height:1.2;padding:8px 14px}
 .palauk-e{font-weight:720!important}
-.numeriai{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.numeriai{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);gap:8px}.numeriai:has(a:nth-child(3)){gap:6px}.numeriai:has(a:nth-child(3)) a{padding-inline:3px;border-width:2.5px;font-size:min(.86em,3.6vw)}.visi .numeriai{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6em),1fr));margin-top:8px;font-size:.8em}
 .numeriai a{display:grid;align-content:center;justify-items:center;gap:1px;min-height:64px;padding:7px 6px;border-radius:18px;background:var(--popierius);color:var(--tusas);border:3px solid var(--tusas);text-decoration:none;text-align:center;font-size:.92em;line-height:1.15}
-.numeriai b{font-size:1.22em;font-weight:780;white-space:nowrap}@media(max-width:359px){.numeriai{gap:6px}.numeriai a{padding-inline:2px;border-width:2px}.numeriai b{font-size:1.02em}}
+.numeriai b{font-size:min(1.22em,4.7vw);font-weight:780;white-space:nowrap}@media(max-width:359px){.numeriai{gap:6px}.numeriai a{padding-inline:2px;border-width:2px}.numeriai b{font-size:1.02em}}
 .krk .i-kita{min-height:54px;justify-content:center}
 .krk .uzdaryk{order:-1;flex-basis:100%;min-height:52px;border-radius:16px;background:var(--tusas);color:#fff;font-weight:720;font-size:1.08em;text-align:center}
 .krk-v:has(.uzdaryk){flex-wrap:wrap}
@@ -237,10 +237,13 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--tekstas);flex:non
 .krk .pag{background:var(--tusas);color:#fff;min-height:68px;font-size:1.3em}
 .krk .sal{background:color-mix(in srgb,var(--tusas) 12%,transparent);min-height:68px}
 .visi{padding:0;list-style:none;display:grid;gap:18px}
-.visi li{display:grid;grid-template-columns:1.6em 1fr;font-size:clamp(20px,5.6vw,28px);font-weight:700;line-height:1.2}
+.visi li{display:grid;grid-template-columns:1.6em minmax(0,1fr);font-size:clamp(20px,5.6vw,28px);font-weight:700;line-height:1.2}
 .visi li p{font-size:.8em;font-weight:500;line-height:1.35;margin-top:4px}
 .ritmas{display:flex;align-items:center;gap:16px;background:var(--popierius);border-radius:22px;padding:12px 16px;color:var(--tusas);width:100%}
-.ritmas i{width:58px;height:58px;border-radius:50%;background:var(--raudona);flex:none}
+.ritmas i{width:68px;height:68px;border-radius:50%;background:var(--raudona);color:#fff;flex:none;display:grid;place-items:center;font:780 38px/1 inherit;font-family:inherit;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.ritmas.pusk i{background:#1456b8}.ritmas small{font-size:.9em}
+.balsas-k{margin-left:auto}.balsas-m{min-height:44px;padding:6px 14px;border-radius:14px;background:color-mix(in srgb,var(--tusas) 12%,transparent);color:inherit;font-weight:680}.balsas-m[aria-pressed=true]{background:var(--tusas);color:#fff}
+.is-kur{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-self:start;text-align:left;font-size:.86em;color:inherit;min-height:32px;padding:4px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;align-self:start}
+.nepatikr{border:2.5px dashed var(--tusas);border-radius:14px;padding:8px 12px;font-size:.95em}
 .ritmas b{font-size:1.1em;line-height:1.2;display:block}
 
 /* pažanga */
@@ -278,6 +281,7 @@ textarea:focus{outline:none;border-color:var(--tekstas)}
 .laiskas mark.tuscia{background:var(--pusiau-f);color:var(--pusiau);font-weight:650}
 .laukai textarea{font:inherit;font-weight:500;font-size:1.06em;color:var(--tekstas);background:var(--fonas);border:2px solid transparent;border-radius:14px;padding:10px 14px;width:100%;min-width:0;resize:vertical}
 .laukai textarea:focus{outline:none;border-color:var(--tekstas)}.laukai textarea::placeholder{color:var(--blankus);opacity:.85}
+.lauko-kl:empty{display:none}.lauko-kl{font-weight:650;color:var(--klaida,#b3151b)}[data-tema=tamsi] .lauko-kl{color:#ff9a9a}
 .laukai .varn{grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:1em;font-weight:500}.laukai .varn input{width:26px;height:26px;min-height:0;accent-color:var(--tekstas)}
 .nuor{background:none;border:0;padding:6px 2px;text-decoration:underline;font:inherit;font-weight:650;color:inherit;min-height:0}
 details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;font-weight:500}
@@ -387,3 +391,4 @@ details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;fo
 .laukai input,.laukai textarea{font-size:max(16px,1.06em)}.laukai input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}.laukai input::-webkit-date-and-time-value{text-align:left}
 /* Ant spalvoto fono pilkas tekstas dingsta – ten viskas tušu */
 .krk{--blankus:var(--tusas);--linija:color-mix(in srgb,var(--tusas) 30%,transparent)}
+.krk.ankstai .krk-t{gap:7px;padding-block:2px 6px}.krk.ankstai .ats{padding:8px 12px}.krk.ankstai .ats :is(p,ul,li,b){margin-block:0;line-height:1.25}.krk.ankstai .did{line-height:1.02}.krk.ankstai .krk-a{padding-top:6px;gap:7px}

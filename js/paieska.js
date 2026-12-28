@@ -15,10 +15,10 @@ export const kamienas = (z) => (z.length >= 8 ? z.slice(0, -3) : z.length >= 6 ?
 const eilutes = (x) => typeof x === 'string' ? [x] : Array.isArray(x) ? x.flatMap(eilutes)
   : x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => (['pies', 'i', 'id', 'sritis', 'pamoka', 'url', 'saltiniai', 's', 'gr', 'tipas', 'data'].includes(k) ? [] : eilutes(v))) : [];
 
-export function indeksas({ pamokos, situacijos, korteles, rastai = [], raktazodziai = {} }) {
+export function indeksas({ pamokos, situacijos, korteles, rastai = [], irankiai = [], raktazodziai = {} }) {
   const d = (rusis, x) => ({ rusis, id: x.id, sritis: x.sritis, v: x.v, apie: x.kabliukas ?? x.apie ?? x.z?.[0]?.d ?? '',
     laukai: [[12, zodziai(x.v)], [6, zodziai([x.kabliukas ?? '', ...(x.issinesk ?? []), x.zodziai ?? '', raktazodziai[x.id] ?? ''].join(' '))], [1, zodziai(eilutes(x).join(' '))]] });
-  return [...korteles.map((x) => d('dabar', x)), ...pamokos.map((x) => d('pamoka', x)), ...situacijos.map((x) => d('situacija', x)), ...rastai.map((x) => d('rastai', x))];
+  return [...korteles.map((x) => d('dabar', x)), ...pamokos.map((x) => d('pamoka', x)), ...situacijos.map((x) => d('situacija', x)), ...rastai.map((x) => d('rastai', x)), ...irankiai.map((x) => d('irankis', x))];
 }
 
 /** Randa tuos, kuriuose yra visi užklausos žodžiai; geriausi – pirmi. Neradus – bando trumpesnę žodžio pradžią. */
@@ -51,7 +51,7 @@ function rask(ind, uzklausa, kiek, trumpink) {
   const tinka = (x, z) => x.laukai.some(([svoris, zz]) => svoris >= 6 && zz.some((w) => w.startsWith(trumpink(z))));
   const kortele = ([, x]) => x.rusis === 'dabar' && (q.every((z) => tinka(x, z)) || q.some((z) => stiprus(z) && tinka(x, z)));
   // Kai žmogus rašo „nenoriu gyventi“, jokių pamokų šalia: tik ši kortelė.
-  const sunku = r.find((x) => x[1].id === 'sunku' && kortele(x));
+  const sunku = !visi.includes('noru') && r.find((x) => x[1].id === 'sunku' && kortele(x));
   if (sunku) return [sunku[1]];
   const [pirmos, kitos] = [r.filter(kortele), r.filter((x) => !kortele(x) && !x[2])];
   // Atsitiktinis paminėjimas tekste neverta vietos šalia tikro radinio.

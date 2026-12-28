@@ -10,7 +10,8 @@ export const dabartinis = (laikai) => tempas(laikai.slice(-5));
 /** Viso bandymo rezultatas. Tarpų vienu mažiau nei paspaudimų. */
 export function rezultatas(laikai) {
   const tarpai = laikai.slice(1).map((t, i) => 60000 / (t - laikai[i])), v = Math.round(tempas(laikai));
-  return { tempas: v, kaip: vertink(v), pataike: tarpai.filter((t) => vertink(t) === 'gerai').length, is: tarpai.length };
+  const pataike = tarpai.filter((t) => vertink(t) === 'gerai').length, kaip = vertink(v);
+  return { tempas: v, kaip: kaip === 'gerai' && pataike < tarpai.length / 2 ? 'netolygu' : kaip, pataike, is: tarpai.length };
 }
 /** Ar naujas bandymas geresnis: daugiau pataikymų, paskui be garso, paskui arčiau 110. */
 export function geresnis(n, s) {

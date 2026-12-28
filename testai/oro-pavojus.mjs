@@ -15,15 +15,15 @@ try {
     const zingsniai = async (sak, kur) => { for (let i = 0; i < sak.z.length; i++) { assert.equal((await p.locator('.did').innerText()).replace(/\s+/g, ' '), sak.z[i].d); await telpa(`${kur}-${i + 1}`); if (i < sak.z.length - 1) await p.getByRole('button', { name: 'Toliau' }).click(); } };
     const rink = (v) => p.locator('.saka').filter({ has: p.locator('b', { hasText: new RegExp(`^${v}$`) }) }).click();
     const k = kortelePagal('sirena');
-    for (const s of k.sakos.v) {
+    for (const s of k.sakos.v.filter((x) => !x.nerodyk)) {
       await pradeti(); await telpa('spalva');
       await rink(s.v); // 2 paspaudimas
       if (s.z) { await zingsniai(s, s.id); continue; }
       await telpa('kur');
       for (const [i, v] of s.sakos.v.entries()) { if (i) { await pradeti(); await rink(s.v); } await rink(v.v); /* 3 */ await zingsniai(v, `${s.id}-${v.id}`); }
     }
-    await pradeti(); await p.getByRole('button', { name: 'Kaukia sirena, o žinutės nėra' }).click(); assert.match(await p.locator('.did').innerText(), /Kur esi/);
-    await p.getByRole('button', { name: 'Atgal, pasirinkti kitaip' }).click(); assert.equal(await p.locator('.did').innerText(), 'Kokia spalva?');
+    await pradeti(); await p.getByRole('button', { name: 'Kaukia sirena, o žinutės nėra' }).click(); assert.match(await p.locator('.did').innerText(), /LRT/); await p.getByRole('button', { name: 'Oro pavojus arba sprogimai' }).click(); assert.match(await p.locator('.did').innerText(), /Kur esi/);
+    await p.getByRole('button', { name: 'Atgal, pasirinkti kitaip' }).click(); assert.match(await p.locator('.did').innerText(), /LRT/); await p.getByRole('button', { name: 'Atgal, pasirinkti kitaip' }).click(); assert.equal(await p.locator('.did').innerText(), 'Kokia spalva?');
     assert.deepEqual(klaidos, []); await c.close();
   }));
   console.log('Oro pavojus: gerai');

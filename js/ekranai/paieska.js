@@ -4,15 +4,16 @@ import { srZenklas } from '../sritys.js';
 import { kortelesKrizei } from '../../turinys/krizes.js';
 import { RAKTAZODZIAI } from '../../turinys/raktazodziai.js';
 import { indeksas, ieskok } from '../paieska.js';
+import { IRANKIAI } from './irankiai.js';
 import { piesinys } from '../piesiniai/index.js';
 
-const RUSYS = { dabar: 'Krizės kortelė', pamoka: 'Pamoka', situacija: 'Situacija', rastai: 'Gatavas raštas' };
+const RUSYS = { dabar: 'Krizės kortelė', pamoka: 'Pamoka', situacija: 'Situacija', rastai: 'Gatavas raštas', irankis: 'Įrankis' };
 const uzklausos = {}; // prisimenam tik tam, kad grįžus iš ką tik atidaryto radinio nereikėtų rašyti iš naujo
 let atidaryta = 0;
 export const pamirskPaieska = () => { for (const k of Object.keys(uzklausos)) delete uzklausos[k]; };
 // Kol pamokos dar kraunasi, ieškom bent tarp krizių kortelių: jų reikia pirmiausia.
 let ind = null, viskas = false;
-const visas = () => Promise.all([import('../../turinys/index.js'), import('../../turinys/rastai.js')]).then(([m, { rastai }]) => { if (viskas) return; viskas = true; ind = indeksas({ pamokos: m.pamokos, situacijos: m.situacijos, rastai, korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI }); });
+const visas = () => Promise.all([import('../../turinys/index.js'), import('../../turinys/rastai.js')]).then(([m, { rastai }]) => { if (viskas) return; viskas = true; ind = indeksas({ pamokos: m.pamokos, situacijos: m.situacijos, rastai, irankiai: Object.entries(IRANKIAI).map(([id, x]) => ({ id, v: x.v, apie: x.t, zodziai: x.zodziai ?? '', sritis: x.sritys[0] })), korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI }); });
 
 function radiniai(q, kur) {
   ind ??= indeksas({ pamokos: [], situacijos: [], korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI });
@@ -27,7 +28,7 @@ function radiniai(q, kur) {
   const kr = r.slice(0, n), kiti = r.slice(n), kortele = (id) => kortelesKrizei.find((k) => k.id === id);
   return [
     nera, kr.length > 0 && h('div', { class: 'rad-kr' }, kr.map((x, i) => { const k = kortele(x.id); return h('a', { href: `#/dabar/${x.id}`, class: i ? '' : 'pirma', style: { '--sritis': `var(--${x.sritis})` } }, svg(piesinys(k.ik ?? k.z[0].pies)), h('span', h('small', 'Jei tai vyksta dabar'), h('b', x.v)), pikt('pirmyn')); })),
-    kiti.length > 0 && h('section', { class: 'kort', style: 'padding:12px' }, h('ul', { class: 'sarasas' }, kiti.map((x) => h('li', h('a', { href: `#/${x.rusis}/${x.id}` },
+    kiti.length > 0 && h('section', { class: 'kort', style: 'padding:12px' }, h('ul', { class: 'sarasas' }, kiti.map((x) => h('li', h('a', { href: x.rusis === 'irankis' ? `#/${x.id}` : `#/${x.rusis}/${x.id}` },
       h('span', { class: 'sr-kv', style: { '--sritis': `var(--${x.sritis})` } }, svg(srZenklas(x.sritis, 30))), h('span', h('b', x.v), h('br'), h('span', { class: 'maza blankus' }, RUSYS[x.rusis], x.rusis !== 'dabar' && ` · ${x.apie}`))))))),
   ].filter(Boolean);
 }

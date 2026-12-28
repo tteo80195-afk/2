@@ -5,19 +5,19 @@ import { b, issaugok } from '../busena.js';
 import { taktas } from '../garsas.js';
 import { KIEK, vertink, dabartinis, rezultatas, geresnis } from '../ritmas.js';
 
-const ZODIS = { letai: 'Per lėtai', gerai: 'Gerai', greitai: 'Per greitai' };
-const PATARK = { letai: 'Greičiau. Širdžiai reikia bent 100 kartų per minutę.', gerai: 'Toks ritmas ir varo kraują į smegenis.', greitai: 'Lėčiau. Krūtinė turi spėti pakilti, kitaip širdis neprisipildo.' };
+const ZODIS = { letai: 'Per lėtai', gerai: 'Gerai', greitai: 'Per greitai', netolygu: 'Netolygu' };
+const PATARK = { letai: 'Greičiau. Širdžiai reikia bent 100 kartų per minutę.', gerai: 'Toks ritmas ir varo kraują į smegenis.', greitai: 'Lėčiau. Krūtinė turi spėti pakilti, kitaip širdis neprisipildo.', netolygu: 'Vidurkis geras, bet tarpai šokinėja. Klausyk takto ir laikykis jo.' };
 
 export function ritmas() {
   let tylu = () => {}, klaus = () => {};
   const t = h('div', { class: 'krk-t' }), a = h('div', { class: 'krk-a' });
   const el = h('main', { class: 'krk', style: { '--sritis': 'var(--pagalba)' } },
-    h('div', { class: 'krk-v' }, h('a', { class: 'ikona', href: '#/sritis/igudziai', 'aria-label': 'Uždaryti' }, pikt('uzdaryti')), h('h1', 'Gaivinimo ritmas')), t, a);
+    h('div', { class: 'krk-v' }, h('a', { class: 'ikona', href: '#/sritis/pagalba', 'aria-label': 'Uždaryti' }, pikt('uzdaryti')), h('h1', 'Gaivinimo ritmas')), t, a);
   const valyk = () => { tylu(); tylu = () => {}; klaus(); klaus = () => {}; };
   const rodyk = (turinys, veiksmai) => { valyk(); t.replaceChildren(...turinys.filter(Boolean)); a.replaceChildren(...veiksmai.filter(Boolean)); t.querySelector('.did')?.focus({ preventScroll: true }); scrollTo(0, 0); };
   const myg = (x, onclick, kl = 'pag') => h('button', { type: 'button', class: kl, onclick }, x);
 
-  const pradzia = () => rodyk([svg(piesinys('gaivinimas')), h('h2', { class: 'did', tabindex: '-1' }, 'Paspausk 30 kartų ritmu.'), h('p', { class: 'pap' }, 'Telefonas moko ritmo, ne gylio. Gyliui – kursai su manekenu.'),
+  const pradzia = () => rodyk([svg(piesinys('gaivinimas')), h('h2', { class: 'did', tabindex: '-1' }, 'Paspausk 30 kartų. Į taktą.'), h('p', { class: 'pap' }, 'Telefonas moko ritmo, ne gylio. Gyliui – kursai su manekenu.'),
     b.ritmas && h('p', `Geriausias bandymas: ${geriausias()}`)], [myg('Pradėti su garsu', () => spausk(false)), myg('Iškart be garso', () => spausk(true), 'sal')]);
 
   function spausk(be) {
@@ -46,10 +46,10 @@ export function ritmas() {
 
   function pabaiga(laikai, be) {
     const r = rezultatas(laikai), n = { ...r, be, kada: Date.now() };
-    const rek = geresnis(n, b.ritmas) > 0 || !b.ritmas;
+    const rek = n.pataike > 0 && (geresnis(n, b.ritmas) > 0 || !b.ritmas);
     if (rek) { b.ritmas = { tempas: n.tempas, pataike: n.pataike, is: n.is, be, kada: n.kada }; issaugok(); }
-    rodyk([h('h2', { class: 'did', tabindex: '-1' }, `${ZODIS[r.kaip]}. ${r.tempas} per minutę.`), h('p', { class: 'pap' }, `Pataikei ${r.pataike} iš ${r.is} kartų. Reikia 100–120 per minutę.`), h('p', { class: 'pap' }, PATARK[r.kaip]),
-      h('p', rek ? (be ? 'Tai geriausias tavo bandymas.' : 'Geriausias kol kas. Dabar svarbiausia: be garso.') : `Geriausias lieka: ${geriausias()}`),
+    rodyk([h('h2', { class: 'did', tabindex: '-1' }, `${ZODIS[r.kaip]}. ${r.tempas} per minutę.`), h('p', { class: 'pap' }, `Į ritmą pataikė ${r.pataike} iš ${r.is} tarpų. Reikia 100–120 per minutę.`), h('p', { class: 'pap' }, PATARK[r.kaip]),
+      h('p', rek ? (be ? 'Tai geriausias tavo bandymas.' : 'Geriausias kol kas. Dabar svarbiausia: be garso.') : b.ritmas ? `Geriausias lieka: ${geriausias()}` : 'Šito dar nesaugau: pabandyk su garsu.'),
       h('p', { class: 'maza' }, 'Telefonas moko ritmo, ne gylio. Gyliui – kursai su manekenu.')],
     [be ? myg('Dar kartą be garso', () => spausk(true)) : myg('Dabar be garso', () => spausk(true)), myg('Su garsu', () => spausk(false), 'sal')]);
     // Trisdešimt pirmas paspaudimas iš įpročio neturi paspausti mygtuko.

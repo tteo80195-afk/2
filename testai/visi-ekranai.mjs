@@ -20,7 +20,7 @@ async function darbininkas(n, is) {
     ekranu++;
     const b = await p.evaluate(() => {
       const r = []; if (document.documentElement.scrollWidth > innerWidth) r.push(`platesnis ${document.documentElement.scrollWidth - innerWidth}px`);
-      for (const e of document.querySelectorAll('button,a,h1,h2,p,li')) if (!e.classList.contains('sr') && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline') r.push(`išlipa: ${e.textContent.slice(0, 40)}`);
+      for (const e of document.querySelectorAll('button,a,h1,h2,p,li')) if (!e.classList.contains('sr') && !e.classList.contains('is-kur') && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline') r.push(`išlipa: ${e.textContent.slice(0, 40)}`);
       for (const t of document.querySelectorAll('.pies text')) { const x = t.getBBox(); if (x.width && !t.getAttribute('transform') && !t.parentElement.closest('g[transform]') && (x.x < 1 || x.x + x.width > 319)) r.push(`piešinio tekstas: ${t.textContent}`); }
       return r;
     });

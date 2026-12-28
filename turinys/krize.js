@@ -4,7 +4,7 @@ export const pamokos = [
   kabliukas: 'Trys spalvos, vienas radijas ir jokio bėgimo prie lango.',
   zingsniai: [
     { tipas: 'scena', t: 'Antradienis, 14:20. Lauke pradeda kaukti: garsas kyla, nutyla, vėl kyla.', v: [
-      { t: 'Skaitau perspėjimą ir įsijungiu LRT', g: 2, p: 'Taip. Sirena sako tik „dėmesio“. O **ką** daryti, pasako žinutė telefone ir nacionalinis transliuotojas.' },
+      { t: 'Skaitau perspėjimą ir įsijungiu LRT', g: 2, p: 'Sirena sako tik „dėmesio“. O **ką** daryti, pasako žinutė telefone ir nacionalinis transliuotojas.' },
       { t: 'Einu prie lango pasižiūrėti', g: 0, p: 'Langas – pati blogiausia vieta bute. Per sprogimą dažnai sužeidžia ne jis pats, o langas.' },
       { t: 'Skambinu visiems giminaičiams, ar girdi ir jie', g: 0, p: 'Kai skambina visi, neprisiskambina niekas. Net į 112. Pirma tu, paskui trumpa žinutė.' }] },
     { tipas: 'aiskink', pies: 'signalas', a: '„Dėmesio visiems“', t: 'Pulsuojantis signalas, trunka **3 minutes**. Reiškia: įsijunk radiją ar televizorių ir klausyk.\nKartais tai tik patikrinimas, dažniausiai du kartus per metus. Apie jį praneša iš anksto.' },
@@ -26,19 +26,19 @@ export const pamokos = [
   kabliukas: 'Dvi sienos, jokių langų. Dažniausiai tai tavo koridorius.',
   zingsniai: [
     { tipas: 'scena', t: 'Telefonas rėkia: oro pavojus, raudona. Tu ketvirtame aukšte. Priedanga už dešimties minučių kelio.', v: [
-      { t: 'Einu į koridorių ar vonią, kur tarp manęs ir lauko dvi sienos', g: 2, p: 'Taip. Pirma siena sustabdo smūgį, antra – tai, kas pralėkė pro pirmą. Priedanga geriau, bet tik jei spėji. O jei tavo aukštas paskutinis – pirma nulipk laiptais žemiau.' },
+      { t: 'Einu į koridorių ar vonią, kur tarp manęs ir lauko dvi sienos', g: 2, p: 'Pirma siena sustabdo smūgį, antra – tai, kas pralėkė pro pirmą. Priedanga geriau, bet tik jei spėji. O jei tavo aukštas paskutinis – pirma nulipk laiptais žemiau.' },
       { t: 'Bėgu dešimt minučių iki priedangos', g: 1, p: 'Geriausia vieta, bet blogiausias laikas. Kelyje tavęs nesaugo niekas. Kitąkart eik jau per geltoną.' },
       { t: 'Lipu į liftą ir leidžiuosi', g: 0, p: 'Dings elektra – ir sėdėsi metalinėje dėžėje tarp aukštų.' }] },
-    { tipas: 'aiskink', a: 'Dviejų sienų taisyklė', t: 'Nuo lauko tave turi skirti **bent dvi sienos**. Koridorius, vonia, sandėliukas. Be langų.\nGyveni **paskutiniame aukšte**? Jis netinka. Nulipk laiptais žemiau.\nAtsistok dabar ir pasirodyk pirštu: kuri vieta tavo namuose tokia? Štai ir viskas, planą jau turi.' },
+    { tipas: 'aiskink', a: 'Dviejų sienų taisyklė', t: 'Nuo lauko tave turi skirti **bent dvi sienos**. Koridorius, vonia, sandėliukas. Be langų.\nGyveni **paskutiniame aukšte**? Jis netinka. Nulipk laiptais žemiau.\nAtsistok dabar ir parodyk pirštu: kuri vieta tavo namuose tokia? Štai ir viskas, planą jau turi.' },
     { tipas: 'aiskink', pies: 'zenklai', a: 'Du ženklai, dvi reikšmės', t: '**Geltonas „Priedanga“** – trumpam, kelioms valandoms. Rūsys, požeminė aikštelė.\n**Oranžinis su mėlynu trikampiu** – kolektyvinės apsaugos statinys. Čia ilgiau: mokykla ar sporto salė, kur duos maisto ir vandens.\n„Slėptuvės“ skirtos tarnyboms, tad jų neieškok.' },
     { tipas: 'scena', pies: 'automobilis', t: 'Važiuoji užmiestyje. Raudona. Aplink laukai.', v: [
-      { t: 'Sustoju, guluosi griovyje, dengiu galvą', g: 2, p: 'Taip. Skeveldros lekia į šonus ir aukštyn. Griovys tau geriau nei skarda.' },
+      { t: 'Sustoju, guluosi griovyje, dengiu galvą', g: 2, p: 'Taip. Skeveldros lekia į šonus ir aukštyn. Griovys saugo geriau nei skarda.' },
       { t: 'Lieku automobilyje: čia bent stogas ir galiu nuvažiuoti', g: 0, p: 'Automobilis skeveldrų nestabdo ir dar gali užsidegti. Tai ne priedanga.' },
       { t: 'Stoju po estakada', g: 0, p: 'LT72 siūlo nestoti nei ant tiltų, nei po estakadomis, nei prie degalinių.' }] },
     { tipas: 'mitas', pies: 'rusys', t: 'Rūsys tinka nuo bet kokio pavojaus', tiesa: false, p: 'Svarbiausia šios pamokos išimtis. Nuo oro pavojaus – tinka. O jei pasklido **chemikalai**, daug jų kaupiasi žemai, tad eini **aukštyn**, uždarai langus ir išjungi ventiliaciją.' },
     { tipas: 'scena', pies: 'dronas', t: 'Pievoje guli nukritęs dronas. Draugas jau traukia telefoną.', v: [
-      { t: 'Traukiuosi, atitraukiu draugą, skambinu 112', g: 2, p: 'Taip. Gali sprogti. O nuotraukos internete padeda tam, kas jį paleido.' },
-      { t: 'Prieinu pažiūrėti, ar tikras', g: 0, p: 'Tikrinti jį yra išminuotojų darbas. Jie turi robotą, tu – smalsumą.' },
+      { t: 'Traukiuosi, atitraukiu draugą, skambinu 112', g: 2, p: 'Jis gali sprogti. O nuotraukos internete padeda tam, kas jį paleido.' },
+      { t: 'Prieinu pažiūrėti, ar tikras', g: 0, p: 'Tikrinti – išminuotojų darbas. Jie turi robotą, tu – smalsumą.' },
       { t: 'Saugom kitus už kelių metrų ir laukiam', g: 1, p: 'Saugoti kitus – gera mintis, bet keli metrai yra per arti. Pasitraukit toliau ir 112 skambinkit iš ten.' }] },
   ],
   siandien: 'Apeik namus ir rask vietą be langų, kur tarp tavęs ir gatvės dvi sienos. Pavadink ją šeimai vardu.',
@@ -52,10 +52,10 @@ export const pamokos = [
 },
 {
   id: 'krize-3', v: 'Trys dienos be parduotuvės', min: 6, pies: 'atsargos',
-  kabliukas: 'Ne bunkeris, o viena lentyna ir viena kuprinė.',
+  kabliukas: 'Užteks vienos lentynos ir vienos kuprinės.',
   zingsniai: [
-    { tipas: 'scena', t: 'Dingo elektra visame mieste. Kortelės neveikia, parduotuvės uždarytos, iš krano – nieko. Kas namie svarbiausia?', k: 'Ko pasigesi pirmiausia?', v: [
-      { t: 'Vandens', g: 2, p: 'Taip. Be maisto iškęsi ilgai, be vandens – ne. Todėl atsargos prasideda nuo butelių.' },
+    { tipas: 'scena', t: 'Dingo elektra visame mieste. Kortelės neveikia, parduotuvės uždarytos, iš krano – nieko.', k: 'Ko pasigesi pirmiausia?', v: [
+      { t: 'Vandens', g: 2, p: 'Be maisto iškęsi ilgai, be vandens – ne. Todėl atsargos prasideda nuo butelių.' },
       { t: 'Maisto', g: 1, p: 'Antroje vietoje. Dauguma namų trims dienoms jo turi, tik keisto: makaronai, agurkai ir trys rūšys garstyčių.' },
       { t: 'Interneto', g: 1, p: 'Psichologiškai – taip. Todėl į sąrašą įeina radijas su baterijomis.' }] },
     { tipas: 'spek', pies: 'vanduo', k: 'Kiek litrų vandens vienam žmogui trims dienoms namuose?', min: 1, max: 24, zing: 1, ats: 12, vnt: 'l', paklaida: 2, p: 'Taip rašoma LT72 ir KAM leidiniuose: gerti, virti, praustis. Kituose oficialiuose tekstuose rasi ir mažiau, nuo 3 iki 6 litrų. Namie laikyk 12, o kuprinėje – kiek paneši.' },
@@ -76,23 +76,23 @@ export const pamokos = [
   id: 'krize-4', v: 'Reikia išvykti. Per valandą', min: 5, pies: 'evakuacija',
   kabliukas: 'Ką imi, ką išjungi ir kur susitinkat, jei telefonai tyli.',
   zingsniai: [
-    { tipas: 'scena', t: 'Pranešimas: tavo rajonas evakuojamas. Turi valandą. Automobilis yra, bako – ketvirtis.', v: [
-      { t: 'Imu dokumentus, vaistus ir važiuoju nurodytu keliu', g: 2, p: 'Taip. Nurodytas maršrutas parinktas ne šiaip: kitas gali būti užtvertas arba pavojingas.' },
+    { tipas: 'scena', t: 'Pranešimas: tavo rajonas evakuojamas. Turi valandą. Automobilis yra, kuro – ketvirtis bako.', v: [
+      { t: 'Imu dokumentus, vaistus ir važiuoju nurodytu keliu', g: 2, p: 'Nurodytas maršrutas parinktas ne šiaip: kitas gali būti užtvertas arba pavojingas.' },
       { t: 'Važiuoju keleliu, kurį žinau tik aš', g: 0, p: 'Jį žino visi. Ir niekas nežinos, kur tavęs ieškoti.' },
-      { t: 'Kraunu televizorių ir servizą', g: 0, p: 'Daiktus nusipirksi, laiko – ne. Servizas palauks, jo ir taip niekas nenaudoja.' }] },
+      { t: 'Kraunu televizorių ir servizą', g: 0, p: 'Daiktus dar nusipirksi, o valanda baigsis. Servizo ir taip niekas nenaudoja.' }] },
     { tipas: 'eile', k: 'Išeini iš namų. Kokia tvarka?', v: ['Žmonės, gyvūnai ir kuprinė prie durų', 'Išjungti elektrą', 'Užsukti dujas ir vandenį', 'Uždaryti langus', 'Užrakinti duris'], p: 'Elektra, dujos, vanduo, langai, durys. Užsirašyk ir priklijuok prie skydinės: tą dieną galva dirbs prasčiau.' },
     { tipas: 'mitas', t: 'Neturi automobilio – lauk namie, kol kas nors atvažiuos', tiesa: false, p: 'Eini į savivaldybės nurodytą surinkimo punktą. Ten registruoja ir veža. Kur jis tavo rajone – LT72 žemėlapyje. Pasižiūrėk šiandien.' },
     { tipas: 'aiskink', pies: 'susitikimas', a: 'Dvi susitikimo vietos', t: 'Viena **šalia namų** – prie to didelio ąžuolo, ne „kažkur kieme“.\nKita **toliau** – pas tetą kitame mieste. Jei telefonai tyli, visi ten ir važiuoja. Susitarti užtenka vienos vakarienės, ir jokios programėlės nereikia.' },
     { tipas: 'scena', pies: 'suo', t: 'O šuo?', v: [
       { t: 'Važiuoja kartu: pavadėlis, narvas, ėdalas, vanduo', g: 2, p: 'Taip ir rekomenduojama. Ant antkaklio – vardas ir du telefono numeriai.' },
-      { t: 'Palieku pririštą kieme su dubeniu', g: 0, p: 'Niekada. Pririštas gyvūnas neturi jokios galimybės. Tikrai negali pasiimti – skambink savivaldybei.' },
+      { t: 'Palieku pririštą kieme su dubeniu', g: 0, p: 'Niekada. Pririštas gyvūnas neturi kaip pabėgti. Tikrai negali pasiimti – skambink savivaldybei.' },
       { t: 'Palieku kaimynui, kuris sako niekur nevažiuosiantis', g: 1, p: 'Geriau nei kieme. Bet jei evakuoja visą rajoną, išvažiuos ir kaimynas, o šuo liks. Vežkis kartu.' }] },
   ],
   siandien: 'Susitark su savais dėl dviejų vietų: viena prie namų, kita toliau. Užteks vienos žinutės.',
   issinesk: ['**Elektra, dujos, vanduo, langai, durys.** Tokia tvarka.', '**Tik nurodytu maršrutu.** Be automobilio – į surinkimo punktą.', '**Dvi susitikimo vietos**: arti ir toli. Sutark šįvakar.'],
   klausimai: [
     { k: 'Ką išjungi ir užsuki prieš išvykstant iš namų?', v: ['Elektrą, dujas ir vandenį', 'Nieko, svarbiausia greitis', 'Tik viryklę ir lygintuvą', 'Tik šaldytuvą'], kodel: 'Kad sugrįžus lauktų namai, o ne baseinas ar gaisravietė.' },
-    { k: 'Kiek susitikimo vietų sutarti šeimoje?', v: ['Dvi: prie namų ir toliau', 'Vieną, kad niekas nesupainiotų', 'Penkias, kad būtų iš ko rinktis', 'Nė vienos, juk yra telefonai'], kodel: 'Telefonai gali tylėti. Ąžuolas – ne.' },
+    { k: 'Kiek susitikimo vietų sutarti šeimoje?', v: ['Dvi: prie namų ir toliau', 'Vieną, kad niekas nesupainiotų', 'Penkias, kad būtų iš ko rinktis', 'Nė vienos, juk yra telefonai'], kodel: 'Telefonai gali tylėti, o ąžuolas niekur nepabėgs.' },
     { k: 'Kuriuo keliu važiuoti evakuojantis?', v: ['Tik nurodytu', 'Trumpiausiu pagal navigaciją', 'Miško keliuku', 'Tuo, kur mažiausiai mašinų'], kodel: 'Kiti keliai gali būti užimti kariuomenės arba nesaugūs.' }],
   s: ['LT72_ATSAKYMAI', 'KAM_LEIDINYS'],
 },
@@ -101,13 +101,13 @@ export const pamokos = [
   kabliukas: 'Radijas už dvidešimt eurų gali pranokti telefoną už tūkstantį.',
   zingsniai: [
     { tipas: 'scena', t: 'Interneto nėra. Ryšio – viena padala, dingsta ir grįžta. Mama kitame mieste nerimauja.', v: [
-      { t: 'SMS: „Man viskas gerai, namie. Parašysiu 18 val.“', g: 2, p: 'Taip. Žinutei reikia akimirkos ryšio, o skambučiui – viso pokalbio. Sutartas laikas ramina abu ir taupo bateriją.' },
+      { t: 'SMS: „Man viskas gerai, namie. Parašysiu 18 val.“', g: 2, p: 'Žinutei reikia akimirkos ryšio, o skambučiui – viso pokalbio. Sutartas laikas ramina abu ir taupo bateriją.' },
       { t: 'Skambinu tol, kol prisiskambinsiu: jai svarbu išgirsti balsą', g: 0, p: 'Išsikrausi per valandą ir kartu su visais kitais užkimši tinklą.' },
       { t: 'Laukiu, kol grįš internetas', g: 1, p: 'Gali grįžti po valandos arba po trijų dienų. SMS eina ir be jo.' }] },
-    { tipas: 'mitas', pies: 'telefonas112', t: 'Į 112 galima parašyti SMS', tiesa: true, p: 'Galima, bet skirta tiems, kurie negali kalbėti. Žinutė lėtesnė. Gali kalbėti – skambink. Rašai? Tada vardas, tikslus adresas, kas nutiko, ko reikia. Veikia tik su **lietuviška SIM** kortele.' },
-    { tipas: 'aiskink', a: 'Radijas su baterijomis', t: 'Per krizę nurodymus skelbia **LRT radijas**. Jam nereikia nei interneto, nei mobiliojo ryšio.\nSusirask savo miesto LRT dažnį ir užrašyk **ant paties radijo**. Neturi radijo? Jis yra automobilyje. Tik neklausyk uždarytame garaže.' },
+    { tipas: 'mitas', pies: 'telefonas112', t: 'Į 112 galima parašyti SMS', tiesa: true, p: 'Galima, bet SMS skirta tiems, kurie negali kalbėti. Žinutė lėtesnė. Gali kalbėti – skambink. Rašai? Tada vardas, tikslus adresas, kas nutiko, ko reikia. Veikia tik su **lietuviška SIM** kortele.' },
+    { tipas: 'aiskink', a: 'Radijas su baterijomis', t: 'Per krizę nurodymus skelbia **LRT radijas**. Jam nereikia nei interneto, nei mobiliojo ryšio.\nSusirask savo miesto LRT dažnį ir užrašyk **ant paties radijo**. Neturi radijo? Jis yra automobilyje. Tik garaže variklio nejunk, net atvirais vartais.' },
     { tipas: 'daryk', pies: 'lapelis', a: 'Numeriai ant popieriaus', t: 'Telefonas išsikraus, o su juo – ir visa tavo atmintis. Padaryk lapelį į piniginę.', kas: 'sarasas', v: ['Trijų artimų žmonių numeriai', 'Vienas žmogus kitame mieste', 'Darbo ar vaiko mokyklos numeris', 'Šeimos susitikimo vieta', 'LRT radijo dažnis tavo mieste'] },
-    { tipas: 'aiskink', pies: 'baterija', a: 'Kad telefonas gyventų tris dienas', t: 'Skrydžio režimas – tik jei šalia veikia radijas: perspėjimų tada telefonas negauna. Ekranas tamsus. Vaizdo įrašai – kitam gyvenimui.\nTikrini **sutartu laiku**, pavyzdžiui, kas tris valandas. Čia ne oficialus nurodymas, o paprasta fizika: daugiausia ryja ekranas ir ryšio paieška.' },
+    { tipas: 'aiskink', pies: 'baterija', a: 'Kad telefonas gyventų tris dienas', t: 'Skrydžio režimas – tik jei šalia veikia radijas: perspėjimų tada telefonas negauna. Ekranas tamsus. Vaizdo įrašai – kai grįš elektra.\nTikrini **sutartu laiku**, pavyzdžiui, kas tris valandas. Čia ne oficialus nurodymas, o paprasta fizika: daugiausia ryja ekranas ir ryšio paieška.' },
   ],
   siandien: 'Ant popieriaus užrašyk penkis svarbiausius numerius ir įsidėk į piniginę.',
   issinesk: ['**SMS vietoj skambučio** ir sutartas kitas laikas.', '**Radijas + užrašytas LRT dažnis.**', '**Numeriai ant popieriaus** piniginėje.'],
@@ -122,7 +122,7 @@ export const pamokos = [
   kabliukas: 'Kaip per 30 sekundžių suprasti, kad tave ką tik panaudojo.',
   zingsniai: [
     { tipas: 'scena', t: 'Šeimos grupėje: „SKUBIAI!!! Pusbrolio žmona dirba ministerijoje – vanduo užnuodytas, valdžia slepia. PERSIŲSK VISIEMS!“', v: [
-      { t: 'Nepersiunčiu. Tikrinu oficialiuose puslapiuose', g: 2, p: 'Taip. Jei vanduo tikrai užnuodytas, tai skelbs visi: savivaldybė, LRT, perspėjimas telefone. Ne pusbrolio žmona.' },
+      { t: 'Nepersiunčiu. Tikrinu oficialiuose puslapiuose', g: 2, p: 'Jei vanduo tikrai užnuodytas, tai skelbs visi: savivaldybė, LRT, perspėjimas telefone. Ne pusbrolio žmona.' },
       { t: 'Persiunčiu su prierašu „gal netiesa, bet dėl viso pikto“', g: 0, p: 'Prierašą perskaitys vienas iš dešimties, o išsigąs visi dešimt. KAM pataria nesidalyti net su prierašu.' },
       { t: 'Bėgu pirkti vandens', g: 0, p: 'Dabar parduotuvėje eilė ir tuščios lentynos. Melagiena ką tik tapo tikrove.' }] },
     { tipas: 'aiskink', pies: 'pozymiai', a: 'Keturi pavojaus signalai', t: '**Skuba:** „kol neištrynė“.\n**Pyktis ar siaubas** jau pirmame sakinyje.\n**Šaltinis – pažįstamo pažįstamas.**\n**Prašymas persiųsti.** Tikroms žinioms tavo pagalbos nereikia.' },
@@ -137,7 +137,7 @@ export const pamokos = [
   issinesk: ['**Skuba + siaubas + „persiųsk“** = palygink bent tris skirtingus šaltinius.', '**Nesidalyk net su prierašu** „gal netiesa“.', '**Pirma jausmas, tada faktai.** Ypač su artimais.'],
   klausimai: [
     { k: 'Abejoji žinute, bet bijai, kad tiesa. Ar persiųsti su prierašu „gal netiesa“?', v: ['Ne, nesidalyti visai', 'Taip, dėl viso pikto', 'Taip, bet tik šeimai', 'Taip, jei daug šauktukų'], kodel: 'Prierašas pasimeta, o baimė lieka.' },
-    { k: 'Kiek šaltinių verta palyginti?', v: ['Bent tris skirtingus', 'Vieną, jei jis patinka', 'Dešimt komentarų', 'Nė vieno, užtenka nuojautos'], kodel: 'KAM prašo daugiau nei vieno, trys – mūsų atsarga. Ir skirtingus: trys puslapiai, nurašę vienas nuo kito, yra vienas šaltinis.' },
+    { k: 'Kiek šaltinių verta palyginti?', v: ['Bent tris skirtingus', 'Vieną, jei jis patinka', 'Dešimt komentarų', 'Nė vieno, užtenka nuojautos'], kodel: 'KAM prašo daugiau nei vieno, trys – mūsų atsarga. Ir skirtingų: trys puslapiai, nurašę vienas nuo kito, yra vienas šaltinis.' },
     { k: 'Koks ženklas dažniausiai išduoda melagieną?', v: ['Prašymas skubiai persiųsti visiems', 'Nurodytas autorius, data ir šaltinis', 'Nėra rašybos klaidų', 'Ilgas tekstas be nuotraukų'], kodel: 'Tikra žinia nesirūpina, ar ją persiųsi.' }],
   s: ['KAM_DEZ', 'KAM_LEIDINYS'],
 },
@@ -151,14 +151,14 @@ export const pamokos = [
       { t: 'Papasakoju viską, kaip yra, dar ir žemėlapį parodau', g: 0, p: 'Jai šešeri. Atsakyk į tai, ko klausė, ir sustok. Baisių detalių nereikia.' }] },
     { tipas: 'aiskink', a: 'Sakinys, kuris ramina', t: '„**Mes tai aptarėme ir žinome, ką daryti.**“\nVaikui nereikia garantijų. Jam reikia matyti, kad suaugęs turi planą ir nekelia balso.\nIr išjunk foninį televizorių: tą patį sprogimą vaikas palaiko dešimčia skirtingų.' },
     { tipas: 'scena', pies: 'mokykla', t: 'Oro pavojus. Vaikas mokykloje, tu darbe, už penkių kilometrų.', v: [
-      { t: 'Lieku saugioje vietoje ir laukiu pranešimo', g: 2, p: 'Sunkiausias teisingas atsakymas visoje programėlėje. Mokykla veda vaikus į priedangą. Tu kelyje tik pavojingai blaškaisi.' },
+      { t: 'Lieku saugioje vietoje ir laukiu pranešimo', g: 2, p: 'Sunkiausias teisingas atsakymas visoje programėlėje. Mokykla veda vaikus į priedangą, o tu kelyje liktum be jos.' },
       { t: 'Lekiu pasiimti: su manimi jam bus saugiau nei ten', g: 0, p: 'Suprantu. Bet gatvėje pavojinga tau, o prie mokyklos susidaro kamštis, ir mokytojams tenka rūpintis dar ir tavimi.' },
-      { t: 'Skambinu mokytojai, kol galų gale atsiliepia', g: 1, p: 'Nerimas suprantamas. Bet ji tuo metu veda trisdešimt vaikų į rūsį. Parašyk vieną žinutę, atsakys, kai galės.' }] },
+      { t: 'Skambinu mokytojai, kol galų gale atsiliepia', g: 1, p: 'Ji tuo metu veda trisdešimt vaikų į rūsį ir ragelio nepakels. Parašyk vieną žinutę, atsakys, kai galės.' }] },
     { tipas: 'aiskink', pies: 'kortele', a: 'Vaiko kortelė', t: 'Ant jos **vaiko vardas ir pavardė, tėvų vardai ir telefonai**. Laminuota, kuprinėje ar kišenėje.\nPasimetęs vaikas dažnai pamiršta net savo pavardę. Kortelė – ne.' },
     { tipas: 'daryk', pies: 'vaikasK', a: 'Pratybos kaip žaidimas', t: 'Vieną kartą, šeštadienį, be rimtų veidų.', kas: 'sarasas', v: ['Kas greičiau ras vietą namuose be langų?', 'Vaikas pats susideda savo kuprinėlę (taip, su meškiuku)', 'Išmoksta tavo telefono numerį kaip dainelę', 'Žino, prie kokio medžio susitinkat'] },
   ],
   siandien: 'Paklausk vaiko: „Ką apie tai girdėjai?“ Neturi vaikų – pasiūlyk šį klausimą tiems, kurie turi.',
-  issinesk: ['**„Kas tau baisiausia?“** vietoj „nebijok“.', '**Per pavojų vaiko iš mokyklos nevežk.** Ten jį slepia.', '**Kortelė su vardais ir numeriais** kuprinėje.'],
+  issinesk: ['**„Kas tau baisiausia?“** vietoj „nebijok“.', '**Per pavojų vaiko iš mokyklos nevežk.** Ten jį nuves į priedangą.', '**Kortelė su vardais ir numeriais** kuprinėje.'],
   klausimai: [
     { k: 'Vaikas klausia apie karą. Su kuo pradėti?', v: ['Paklausti, kas jam baisiausia, ir išklausyti', 'Pasakyti „nebijok“ ir pakeisti temą', 'Išaiškinti, kas su kuo kariauja ir kodėl', 'Kartu pažiūrėti vakaro žinias'], kodel: 'Atsakai į jo baimę, o ne į savo.' },
     { k: 'Oro pavojus, vaikas mokykloje. Ką darai?', v: ['Lieku saugiai ir laukiu pavojaus pabaigos', 'Važiuoju pasiimti, kol keliai dar tušti', 'Skambinu mokytojai, kol kas nors atsilieps', 'Rašau vaikui, kad bėgtų namo'], kodel: 'Taip pataria LT72: mokykla veda vaikus į saugią vietą, o tu nerizikuoji kelyje.' },
@@ -170,11 +170,11 @@ export const pamokos = [
   kabliukas: 'Pirmas pagalbą dažniausiai suteikia ne gelbėtojas, o kaimynas.',
   zingsniai: [
     { tipas: 'scena', t: 'Dingo elektra ir šildymas. Virš tavęs vienas gyvena 82 metų ponas Antanas. Liftas neveikia.', v: [
-      { t: 'Užlipu ir pasibeldžiu: „Kaip laikotės?“', g: 2, p: 'Taip. Penktas aukštas be lifto jam – tas pats, kas sala. Tau – dvi minutės.' },
+      { t: 'Užlipu ir pasibeldžiu: „Kaip laikotės?“', g: 2, p: 'Penktas aukštas be lifto jam – tas pats, kas sala. Tau – dvi minutės.' },
       { t: 'Turbūt juo kas nors rūpinasi', g: 0, p: 'Taip galvoja visa laiptinė. Todėl jau antra diena niekas nepasibeldė.' },
-      { t: 'Parašau į namo grupę: „Gal kas aplankytų Antaną?“', g: 1, p: 'Geriau nei nieko, bet jis pats toje grupėje nesėdi. Užlipk.' }] },
+      { t: 'Parašau į namo grupę: „Gal kas aplankytų Antaną?“', g: 1, p: 'Pradžia gera, bet Antano toje grupėje nėra. Užlipk.' }] },
     { tipas: 'aiskink', a: 'Pagalbos ratas', t: 'Kiekvienam vyresniam ar sunkiau judančiam žmogui reikia **kelių** padėjėjų, ne vieno. Vienas gali būti išvykęs.\nSutarkit iš anksto: kas užlipa, kas neša vandenį, kas turi raktą.' },
-    { tipas: 'daryk', pies: 'vaistai', a: 'Močiutės stalčius', t: 'Kitą kartą, kai lankysiesi, patikrinkit kartu. Prie arbatos ir be revizoriaus veido.', kas: 'sarasas', v: ['Vaistų – savaitei į priekį', 'Vaistų sąrašas su dozėmis piniginėje', 'Atsarginės baterijos klausos aparatui', 'Tavo numeris **dideliais skaitmenimis** prie telefono', 'Žibintuvėlis prie lovos, ne spintoje', 'Vandens, kurį ji pati pakelia: mažuose buteliuose'] },
+    { tipas: 'daryk', pies: 'vaistai', a: 'Močiutės stalčius', t: 'Kitą kartą, kai lankysiesi, patikrinkit kartu. Prie arbatos ir be revizoriaus veido.', kas: 'sarasas', v: ['Vaistų atsarga savaitei', 'Vaistų sąrašas su dozėmis piniginėje', 'Atsarginės baterijos klausos aparatui', 'Tavo numeris **dideliais skaitmenimis** prie telefono', 'Žibintuvėlis prie lovos, ne spintoje', 'Vandens, kurį ji pati pakelia: mažuose buteliuose'] },
     { tipas: 'mitas', pies: 'zvake', t: 'Dingus elektrai geriausia – žvakės', tiesa: false, p: 'Žvakė, vyresnis žmogus ir užuolaida – prastas derinys. Žibintuvėlis pigesnis už naują butą. Ir jokių kepsninių ar generatorių viduje: smalkės žudo tyliai.' },
     { tipas: 'scena', pies: 'kaimynai', t: 'Reikia eiti į priedangą, o močiutė sako: „Aš niekur neisiu, savo atgyvenau.“', v: [
       { t: '„Man bus ramiau, kai būsi šalia. Padėk su vaikais“', g: 2, p: 'Veikia dažniau nei argumentai. Žmogus, kuris yra reikalingas, pakyla. Nespėjat? Tada kartu į koridorių.' },
@@ -185,7 +185,7 @@ export const pamokos = [
   issinesk: ['**Pasibelsk.** Tau tai dvi minutės, jiems – visa pagalba.', '**Keli padėjėjai**, ne vienas. Sutarta iš anksto.', '**Vaistai savaitei ir numeris dideliais skaitmenimis.**'],
   klausimai: [
     { k: 'Kodėl vyresniam žmogui reikia kelių padėjėjų?', v: ['Vienas gali būti nepasiekiamas', 'Įstatymas reikalauja bent dviejų', 'Vienas nepaneš močiutės laiptais', 'Kad niekas nesijaustų skolingas'], kodel: 'Jei tas vienintelis išvykęs, pagalbos nebėra.' },
-    { k: 'Kiek vaistų į priekį laikyti namuose?', v: ['Savaitei', 'Vienai dienai', 'Metams', 'Nelaikyti'], kodel: 'Vaistinė gali neveikti taip pat kaip ir parduotuvė.' },
+    { k: 'Kuriam laikui turėti vaistų atsargą namuose?', v: ['Savaitei', 'Vienai dienai', 'Metams', 'Atsargos nereikia'], kodel: 'Vaistinė gali neveikti taip pat kaip ir parduotuvė.' },
     { k: 'Kuo šviesti dingus elektrai?', v: ['Žibintuvėliu', 'Žvakėmis', 'Kepsnine', 'Dujine virykle'], kodel: 'Žvakės sukelia gaisrus, o liepsna viduje – dar ir smalkes.' }],
   s: ['LT72_NEGALIA', 'PAGD_ELEKTRA', 'LT72_ORO'],
 },

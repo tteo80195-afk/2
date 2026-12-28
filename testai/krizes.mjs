@@ -19,6 +19,16 @@ try {
     for (const id of ['dujos', 'smalkes', 'radinys', 'gaisras', 'skesta', 'srove', 'nuodai', 'namai']) { const k = kortelesKrizei.find((x) => x.id === id); await eik(id); await zingsniai(k, k.z, id); }
     const sunku = kortelesKrizei.find((x) => x.id === 'sunku');
     for (const s of sunku.sakos.v) { await eik('sunku'); await telpa('sunku'); await p.locator('.saka', { hasText: s.v }).click(); await zingsniai(sunku, s.z, s.id); }
+    const vaikas = kortelesKrizei.find((x) => x.id === 'vaikas');
+    for (const s of vaikas.sakos.v) { await eik('vaikas'); await telpa('vaikas'); await p.locator('.saka', { hasText: s.v }).click();
+      const vietos = new Set(); for (let i = 0; i < s.z.length; i++) { const r = await p.locator('.krk-a .du .pag').boundingBox(); vietos.add([r.x, r.y, r.width].map(Math.round).join()); assert.match((await p.locator('.is-kur').innerText()).replace(/\u2060/g, ''), /^Pagal: .+ · \d{4}-\d\d-\d\d/); await telpa(`${s.id}-${i + 1}`); if (i < s.z.length - 1) await p.locator('.krk-a .du .pag').click(); }
+      assert.equal(vietos.size, 1, `„Toliau“ šokinėja: ${[...vietos]}`);
+      await p.getByRole('button', { name: 'Kartoti' }).click(); assert.equal((await p.locator('.did').innerText()).replace(/\s+/g, ' '), s.z[3].d); }
+    // Ritmas: skaičiuoja, vibruoja, perėjus į kitą žingsnį nenutrūksta. Be lietuviško balso – aiškus užrašas, jokio svetimo balso.
+    await p.evaluate(() => { window.vib = 0; navigator.vibrate = () => { window.vib++; return true; }; window.sakyta = []; });
+    await p.locator('.ritmas').click(); await p.waitForFunction(() => Number(document.querySelector('.ritmas i').textContent) >= 3); assert.ok(await p.evaluate(() => window.vib) >= 3);
+    await p.getByRole('button', { name: 'Toliau' }).click(); assert.ok(await p.locator('.ritmas.eina').isVisible()); await p.locator('.ritmas').click();
+    assert.match(await p.locator('.balsas-k').innerText(), /Lietuviško balso čia nėra|garsiai/);
     // „Visi žingsniai“ – jokio skambučio viduje
     await eik('dujos'); await p.getByRole('button', { name: 'Visi žingsniai' }).click(); assert.equal(await p.locator('.krk-a a[href="tel:112"]').count(), 0); if (out) await p.screenshot({ path: `${out}/kr-${width}-dujos-visi.png`, fullPage: true });
     // Greitai uždaryti ir „atgal“

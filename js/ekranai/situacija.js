@@ -27,7 +27,7 @@ export function situacija(id) {
         h('h2', { tabindex: '-1' }, m.a ?? antr),
         h('div', { class: `ats ${kl}` }, pastraipos(m.t)),
         h('p', { class: 'kl' }, 'Kas lėmė'), h('p', tekstas(m.kodel)),
-        irankisPo(s.id),
+        irankisPo(s.id, mazgas),
         kelias.length > 0 && h('details', h('summary', { style: 'cursor:pointer;font-weight:650;padding:8px 0' }, 'Tavo kelias'), h('div', { class: 'kelias' }, kelias.map((k) => h('p', tekstas(k))))),
         s.saltiniai && saltiniai(s),
       ].filter(Boolean), veiksmai: [

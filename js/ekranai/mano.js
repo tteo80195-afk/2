@@ -34,6 +34,8 @@ export function manoSantrauka() {
     kita.length > 0 && h('dl', { class: 'mano-dl' }, kita.map(([k, v]) => [h('dt', v), h('dd', b.mano[k])])));
 }
 
+const zingsniai = (Z) => h('ol', Z.map((z) => h('li', h('b', tekstas(z.d)), z.t && [' ', tekstas(z.t)], z.palauk && [' ', h('b', `(${z.palauk.split('. ')[0]}.)`)], z.tel && [' ', h('b', z.tel.map((x) => `${x.v} ${x.r}`).join(', '), '.')])));
+
 /** Popierinė versija: viskas, ko reikia, kai telefonas išsikrovęs. */
 export function spauda() {
   const turi = LAUKAI.map(([v, l]) => [v, l.filter(([k]) => b.mano[k])]).filter(([, l]) => l.length);
@@ -45,6 +47,6 @@ export function spauda() {
       h('p', { class: 'sp-112' }, 'Bėda? ', h('b', '112'), '. Pasakyk: kur, kas nutiko, kiek žmonių. Nepadėk ragelio pirmas.'),
       turi.length > 0 && h('section', { class: 'sp-k sp-mano' }, h('h2', 'Mano kortelė'), turi.map(([v, l]) => h('div', h('h3', v), h('dl', { class: 'mano-dl' }, l.map(([k, vardas]) => [h('dt', vardas), h('dd', b.mano[k])]))))),
       // Slaptos kortelės ant šaldytuvo nekabinam.
-      kortelesKrizei.filter((k) => !k.slapta).map((k) => h('section', { class: 'sp-k' }, h('h2', k.v), h('ol', k.z.map((z) => h('li', h('b', tekstas(z.d)), z.t && [' ', tekstas(z.t)], z.palauk && [' ', h('b', `(${z.palauk.split('. ')[0]}.)`)], z.tel && [' ', h('b', z.tel.map((x) => `${x.v} ${x.r}`).join(', '), '.')]))), k.ne && h('p', { class: 'sp-ne' }, h('b', 'Atsargiai: '), k.ne.map((x, i) => [i > 0 && ' ', tekstas(x)])))),
+      kortelesKrizei.filter((k) => !k.slapta).map((k) => h('section', { class: 'sp-k' }, h('h2', k.v), k.atskirai ? k.atskirai.map((x) => [h('h3', x.v), zingsniai(x.z)]) : zingsniai(k.z), k.ne && h('p', { class: 'sp-ne' }, h('b', 'Atsargiai: '), k.ne.map((x, i) => [i > 0 && ' ', tekstas(x)])))),
       h('p', { class: 'sp-pab' }, `„Atrama“, ${dataM(Date.now())}. Dalis patarimų dar laukia sutikrinimo su oficialiais šaltiniais – žr. programėlėje. Mokytis geriausia gyvai, pirmosios pagalbos kursuose.`))) };
 }

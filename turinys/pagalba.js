@@ -1,7 +1,7 @@
 export const pamokos = [
 {
   id: 'pagalba-1', v: 'Žmogus krito ir nejuda', min: 6, pies: 'gaivinimas',
-  kabliukas: 'Trys veiksmai, kuriuos gali atlikti bet kas. Net tu. Net su paltu.',
+  kabliukas: 'Trys veiksmai, kuriuos gali atlikti bet kas. Net su paltu.',
   zingsniai: [
     { tipas: 'scena', pies: 'krito', t: 'Stovi eilėje prie kasos. Vyras priešais susvyruoja ir griūva. Guli ant nugaros, akys pusiau praviros. Visi žiūri vieni į kitus.', v: [
       { t: 'Papurtau už pečių ir garsiai klausiu: „Ar viskas gerai?“', g: 2, p: 'Taip. Tai trunka dvi sekundes ir viską pasako. Reaguoja – kalbiesi. Nereaguoja – iškart 112.' },
@@ -14,14 +14,14 @@ export const pamokos = [
       { t: 'Spaudžiu toliau', g: 2, p: 'Šonkaulis sugis. O be tavo rankų į smegenis kraujas neteka. Blogiau už nieko nedarymą padaryti neįmanoma.' },
       { t: 'Sustoju, kad nepakenkčiau', g: 0, p: 'Suprantama, bet dabar tu ir esi jo širdis. Sustoji tu – sustoja ir kraujas.' },
       { t: 'Spaudžiu švelniau', g: 1, p: 'Geriau nei nieko, bet 2 cm kraujo nepastumia. Reikia tų 5–6 cm. Pavargai – keiskis su kitu.' }] },
-    { tipas: 'aiskink', pies: 'vaikas', a: 'O jei vaikas?', t: 'Vaikams širdis dažniausiai sustoja dėl oro trūkumo. Todėl **pirma 5 įpūtimai**, tada 30 paspaudimų ir 2 įpūtimai.\nSpaudi trečdalį krūtinės gylio. Kūdikiui – dviem nykščiais, delnais apėmus krūtinę. Bijai pūsti? Vis tiek spausk.' },
+    { tipas: 'aiskink', pies: 'vaikas', a: 'O jei vaikas?', t: 'Vaikams širdis dažniausiai sustoja dėl oro trūkumo. Todėl **pirma 5 įpūtimai**, tada 30 paspaudimų ir 2 įpūtimai.\nĮspaudi per trečdalį krūtinės gylio. Kūdikiui – dviem nykščiais, delnais apėmus krūtinę. Bijai pūsti? Vis tiek spausk.' },
   ],
   siandien: 'Pusę minutės belsk delnu į stalą „Stayin’ Alive“ ritmu. Tai ir yra tas greitis.',
   issinesk: ['**Nereaguoja – 112 ir garsiakalbis.** Kvėpavimą tikrini per skambutį.', '**Gargia – ne kvėpuoja.** Spausk.', '**5–6 cm, 100–120 per minutę**, kol atvažiuos greitoji arba žmogus pabus.'],
   klausimai: [
-    { k: 'Žmogus nereaguoja. Ką darai pirmiausia?', v: ['Skambinu 112 ir įjungiu garsiakalbį', 'Minutę klausausi, ar jis dar kvėpuoja', 'Dvi minutes ieškau pulso ant riešo', 'Verčiu ant šono ir laukiu, kol atsigaus'], kodel: 'Nuo 2025 m. pirma skambini, o kvėpavimą tikrini kol laukiam atsakymo.' },
+    { k: 'Žmogus nereaguoja. Ką darai pirmiausia?', v: ['Skambinu 112 ir įjungiu garsiakalbį', 'Minutę klausausi, ar jis dar kvėpuoja', 'Dvi minutes ieškau pulso ant riešo', 'Verčiu ant šono ir laukiu, kol atsigaus'], kodel: 'Nuo 2025 m. pirma skambini, o kvėpavimą tikrini, kol lauki atsakymo.' },
     { k: 'Kokiu greičiu spausti krūtinę?', v: ['100–120 kartų per minutę', '60 kartų per minutę', '80 kartų per minutę', 'Taip greitai, kaip tik galiu'], kodel: 'Maždaug du paspaudimai per sekundę. Per greitai – širdis nespėja prisipildyti.' },
-    { k: 'Žmogus be sąmonės retai ir garsiai žiopčioja. Ką tai reiškia?', v: ['Širdis greičiausiai sustojo, gaivinu', 'Kvėpuoja, tik labai giliai miega', 'Atsigauna, reikia minutę palaukti', 'Užspringo, reikia trenkti tarp menčių'], kodel: 'Tai agoninis kvėpavimas. Jis apgauna daugumą žmonių, todėl dabar esi žingsniu priekyje.' },
+    { k: 'Žmogus be sąmonės retai ir garsiai žiopčioja. Ką tai reiškia?', v: ['Širdis greičiausiai sustojo, gaivinu', 'Kvėpuoja, tik labai giliai miega', 'Atsigauna, reikia minutę palaukti', 'Užspringo, reikia trenkti tarp menčių'], kodel: 'Tai agoninis kvėpavimas. Jis apgauna daugumą žmonių, o tavęs jau nebe.' },
     { k: 'Kuo skiriasi vaiko gaivinimo pradžia?', v: ['Pradedi nuo 5 įpūtimų', 'Vaiko krūtinės spausti negalima', 'Pradedi nuo 30 paspaudimų', 'Pirma paguldai ant šono'], kodel: 'Vaikui dažniausiai pirma pritrūksta oro, tik tada sustoja širdis.' }],
   s: ['ERC', 'RCUK_BLS', 'RCUK_PLS'],
 },
@@ -41,7 +41,7 @@ export const pamokos = [
   siandien: 'Rask, kur artimiausias defibriliatorius prie namų ar darbo, ir vienu sakiniu pasakyk kam nors iš savų.',
   issinesk: ['**Įjunk ir klausyk.** Aparatas be reikalo netrenks.', '**Dešinys raktikaulis ir kairė pažastis.** Oda nuoga ir sausa.', '**Po smūgio iškart spausk.** Nelauk, kol kas nors pasikeis.'],
   klausimai: [
-    { k: 'Kur klijuoti AED lipdukus suaugusiam?', v: ['Po dešiniu raktikauliu ir po kaire pažastimi', 'Abu šalia vienas kito, krūtinės viduryje', 'Po kairiu raktikauliu ir po dešine pažastimi', 'Vieną ant pilvo, kitą ant nugaros'], kodel: 'Srovė turi pereiti per širdį, todėl lipdukai eina įstrižai.' },
+    { k: 'Kur klijuoti AED lipdukus suaugusiajam?', v: ['Po dešiniu raktikauliu ir po kaire pažastimi', 'Abu šalia vienas kito, krūtinės viduryje', 'Po kairiu raktikauliu ir po dešine pažastimi', 'Vieną ant pilvo, kitą ant nugaros'], kodel: 'Srovė turi pereiti per širdį, todėl lipdukai eina įstrižai.' },
     { k: 'AED ką tik davė smūgį. Ką darai?', v: ['Iškart vėl spaudžiu krūtinę', 'Minutę stebiu, ar žmogus atsigavo', 'Ieškau pulso ant kaklo', 'Nuimu lipdukus ir verčiu ant šono'], kodel: 'Širdžiai dar reikia pagalbos. Aparatas pats pasakys, kada stabtelėti.' },
     { k: 'Ar AED gali nutrenkti žmogų, kuriam to nereikia?', v: ['Ne, jis pats patikrina širdies ritmą', 'Taip, dėl to jį liečia medikai', 'Taip, jei lipdukai šlapi', 'Tik jei žmogus sunkesnis nei 100 kg'], kodel: 'Todėl jį ir kabina viešose vietose: sugalvotas tam, kuris mato pirmą kartą.' }],
   s: ['ERC', 'RCUK_BLS'],
@@ -51,15 +51,15 @@ export const pamokos = [
   kabliukas: 'Tyla prie stalo kartais blogiau už kosulį.',
   zingsniai: [
     { tipas: 'scena', t: 'Pietaujat. Draugas staiga nutyla, griebiasi už kaklo, akys didelės. Garso – jokio.', v: [
-      { t: 'Klausiu: „Užspringai?“ Linksi. Palenkiu į priekį ir trenkiu tarp menčių', g: 2, p: 'Taip. Nekosti ir nekalba – oro nėra. Iki 5 stiprių smūgių delno pamatu.' },
+      { t: 'Klausiu: „Užspringai?“ Linksi. Palenkiu į priekį ir trenkiu tarp menčių', g: 2, p: 'Nekosti ir nekalba – oro nėra. Iki 5 stiprių smūgių delno pamatu.' },
       { t: 'Duodu vandens', g: 0, p: 'Vandeniui ten nėra kur tekėti. Tik dar labiau užkimš.' },
       { t: 'Kišu pirštus į burną ir ieškau kąsnio', g: 0, p: 'Taip gali įstumti kąsnį dar giliau. Imk tik tai, ką aiškiai matai.' }] },
     { tipas: 'mitas', pies: 'kosti', t: 'Žmogus kosti garsiai. Reikia skubiai daužyti per nugarą', tiesa: false, p: 'Kol kosti – oras eina, ir kosulys stipresnis už tavo ranką. Sakyk „kosėk, kosėk“ ir būk šalia. Veiki tada, kai kosulys nutyla.' },
-    { tipas: 'aiskink', pies: 'heimlich', a: '5 ir 5', t: 'Iki **5 smūgių tarp menčių**. Nepadėjo – iki **5 pilvo paspaudimų**: stovi už nugaros, kumštis tarp bambos ir krūtinkaulio, trauki į save ir aukštyn.\nVis dar užstrigę? 112 ir kaitalioji: 5 ir 5. Neteko sąmonės – guldai ir gaivini.' },
+    { tipas: 'aiskink', pies: 'heimlich', a: '5 ir 5', t: 'Iki **5 smūgių tarp menčių**. Nepadėjo – iki **5 pilvo paspaudimų**: stovi už nugaros, kumštis tarp bambos ir krūtinkaulio, trauki į save ir aukštyn.\nKąsnis vis dar ten? 112 ir kaitalioji: 5 ir 5. Neteko sąmonės – guldai ir gaivini.' },
     { tipas: 'scena', pies: 'kudikis', t: 'Užspringo sesers 8 mėnesių kūdikis. Nekosti, nerėkia.', v: [
       { t: 'Veidu žemyn ant dilbio ir 5 smūgiai tarp menčių', g: 2, p: 'Taip. Galva žemiau už krūtinę, prilaikai ją ranka. Tada apverti ir spaudi krūtinę dviem nykščiais.' },
-      { t: 'Darau pilvo paspaudimus kaip suaugusiam, tik švelniau', g: 0, p: 'Iki metų – niekada. Mažų vidaus organų nieko nesaugo. Kūdikiui spaudžiam tik krūtinę.' },
-      { t: 'Imu už kojų ir purtau', g: 0, p: 'Močiučių klasika. Purtymas pavojingas, o kąsnio nepajudina.' }] },
+      { t: 'Darau pilvo paspaudimus kaip suaugusiajam, tik švelniau', g: 0, p: 'Iki metų – niekada. Mažų vidaus organų nieko nesaugo. Kūdikiui spaudžiam tik krūtinę.' },
+      { t: 'Imu už kojų ir purtau', g: 0, p: 'Taip darydavo anksčiau. Purtyti kūdikį pavojinga, o kąsnio tai nepajudina.' }] },
     { tipas: 'mitas', pies: 'heimlich', t: 'Jei kąsnis išlėkė po pilvo paspaudimų, viskas baigta', tiesa: false, p: 'Pas gydytoją vis tiek reikia. Pilvo paspaudimai kartais pažeidžia vidų, o tai pasimato ne iškart.' },
   ],
   siandien: 'Parodyk vienam savo žmogui ore: 5 smūgiai tarp menčių, 5 pilvo paspaudimai. Netrenk, tik parodyk.',
@@ -75,16 +75,16 @@ export const pamokos = [
   kabliukas: 'Tavo delnas stabdo geriau nei visa vaistinėlė.',
   zingsniai: [
     { tipas: 'scena', t: 'Kaimynas pjovė lentą, praslydo ranka. Iš dilbio kraujas ne laša, o bėga. Jis pabalęs, tu irgi.', v: [
-      { t: 'Spaudžiu žaizdą rankšluosčiu ir skambinu 112', g: 2, p: 'Taip. Spaudi tiesiai ant žaizdos ir neatleidi. Rankšluostis, marškinėliai – tiks bet kas, kas švaru.' },
+      { t: 'Spaudžiu žaizdą rankšluosčiu ir skambinu 112', g: 2, p: 'Spaudi tiesiai ant žaizdos ir neatleidi. Rankšluostis, marškinėliai – tiks bet kas, kas švaru.' },
       { t: 'Bėgu ieškoti jodo', g: 0, p: 'Mikrobai palauks. Kraujas – ne. Pirma sustabdai, dezinfekuos ligoninėje.' },
       { t: 'Plaunu po kranu, kad matyčiau, kaip giliai įpjauta', g: 0, p: 'Taip tik nuplausi besiformuojantį krešulį. Pamatys chirurgas.' }] },
     { tipas: 'aiskink', a: 'Spausk ir nekilnok', t: 'Didžiausia pagunda – pakelti ir pažiūrėti, ar dar bėga. Nežiūrėk. Kiekvienas žvilgsnis nuplėšia krešulį.\nPermirko? Dėk dar vieną sluoksnį ant viršaus ir spausk stipriau.' },
     { tipas: 'aiskink', pies: 'turniketas', a: 'Kada reikia turniketo', t: 'Kai ranka ar koja kraujuoja taip, kad gresia mirtis, o spaudimas nestabdo. Tada negaišk.\n**5–7 cm virš žaizdos**, arčiau liemens, ne ant sąnario. Veržk, kol sustos. Skaudės žiauriai – taip ir turi būti. **Užrašyk laiką** ir neatleisk iki medikų.' },
     { tipas: 'mitas', pies: 'turniketas', t: 'Turniketą kas pusvalandį reikia atleisti, kad ranka „pakvėpuotų“', tiesa: false, p: 'Senas patarimas. Atleidus kraujavimas prasideda iš naujo. Nuima tik medikai.' },
     { tipas: 'scena', pies: 'nosis', t: 'O čia lengvesnis atvejis. Vaikui iš nosies bėga kraujas. Kaip laikyti galvą?', k: 'Kaip?', v: [
-      { t: 'Palenkti į priekį ir suspausti minkštą nosies dalį 10–15 minučių', g: 2, p: 'Taip. Kvėpuoja per burną, o tu žiūri laikrodį. Nesibaigia po 15 minučių – pas medikus.' },
+      { t: 'Palenkti į priekį ir suspausti minkštą nosies dalį 10–15 minučių', g: 2, p: 'Kvėpuoja per burną, o tu žiūri laikrodį. Nesibaigia po 15 minučių – pas medikus.' },
       { t: 'Atlošti atgal', g: 0, p: 'Visi taip darė mokykloje, ir visi rijo kraują. Nuo jo pykina, o kraujavimas nesustoja.' },
-      { t: 'Palenkti į priekį ir prikimšti į nosį vatos', g: 1, p: 'Palenkei teisingai. Bet vata prilimpa, ir ištraukus viskas bėga iš naujo. Geriau tiesiog spausk ir žiūrėk į laikrodį.' }] },
+      { t: 'Palenkti į priekį ir prikimšti į nosį vatos', g: 1, p: 'Palenkei teisingai. Bet vata prilimpa, ir ištraukus viskas bėga iš naujo. Geriau tiesiog spausk.' }] },
   ],
   siandien: 'Paimk rankšluostį ir minutę visu svoriu spausk juo stalą. Pajusi, kiek jėgos iš tiesų reikia.',
   issinesk: ['**Spausk tiesiai ant žaizdos** ir nekilnok pažiūrėti.', '**Nestabdo spaudimas?** Turniketas 5–7 cm virš žaizdos, užrašyk laiką, neatleisk.', '**Nosis:** galva į priekį, 10–15 minučių.'],
@@ -100,7 +100,7 @@ export const pamokos = [
   kabliukas: 'Sviestas – ant duonos, ne ant nudegimo.',
   zingsniai: [
     { tipas: 'scena', t: 'Pylei arbatą ir užsipylei ant rankos. Skauda siaubingai. Mama šaukia: „Sviesto!“', v: [
-      { t: 'Ranką po vėsiu vandeniu. Ilgam', g: 2, p: 'Taip. Oda dar kepa iš vidaus, net kai vandens nebėra. Vanduo tą kepimą išjungia.' },
+      { t: 'Ranką po vėsiu vandeniu. Ilgam', g: 2, p: 'Oda dar kepa iš vidaus, net kai vandens nebėra. Vanduo tą kepimą išjungia.' },
       { t: 'Klausau mamos: ji visus taip gydė, ir visi gyvi', g: 0, p: 'Riebalai užrakina karštį viduje. Paskui gydytojui dar reikės tą sviestą nugramdyti.' },
       { t: 'Dedu ledą: kuo šalčiau, tuo geriau', g: 0, p: 'Per šalta: ant nudegimo gausi dar ir nušalimą. Vėsu – gerai, ledas – ne.' }] },
     { tipas: 'spek', k: 'Kiek minučių laikyti po vandeniu?', min: 1, max: 40, zing: 1, ats: 20, vnt: 'min.', paklaida: 3, p: 'Taip, dvidešimt. Tai viena serialo serija. Dauguma ištveria dvi minutes ir mano, kad užteko. Vėsinti verta net praėjus kelioms valandoms, iki trijų.' },
@@ -111,26 +111,26 @@ export const pamokos = [
   siandien: 'Atsuk virtuvės čiaupą ir rask vėsų, bet ne ledinį vandenį. Pažiūrėk, ar namie yra maistinės plėvelės.',
   issinesk: ['**20 minučių** vėsaus tekančio vandens. Pagal laikrodį.', '**Jokio sviesto, ledo ar dantų pastos.**', '**Plėvelę uždėk**, neapvyniok. Pūslių neliesk.'],
   klausimai: [
-    { k: 'Kiek laiko vėsinti nudegimą po tekančiu vandeniu?', v: ['Apie 20 minučių', '2 minutes', '5 minutes', 'Kol nustoja skaudėti'], kodel: 'Įprastas NHS ir PSO patarimas mažesniems nudegimams. Skausmas nurimsta anksčiau, nei atvėsta oda.' },
+    { k: 'Kiek laiko vėsinti nudegimą po tekančiu vandeniu?', v: ['Apie 20 minučių', '2 minutes', '5 minutes', 'Kol nustoja skaudėti'], kodel: 'Įprastas NHS ir PSO patarimas dėl mažesnių nudegimų. Skausmas nurimsta anksčiau, nei atvėsta oda.' },
     { k: 'Kuo uždengti atvėsintą nudegimą?', v: ['Maistinės plėvelės lapu', 'Riebiu kremu ir tvarsčiu', 'Vata, kad sugertų skysčius', 'Pleistru, kad nepatektų oro'], kodel: 'Neprilimpa, saugo nuo purvo, o per ją gydytojas mato žaizdą.' },
     { k: 'Kodėl netinka ledas?', v: ['Papildomai pažeidžia odą', 'Per greitai ištirpsta ir nebešaldo', 'Nuo šalčio trūksta pūslės', 'Tinka, tik reikia daug'], kodel: 'Reikia vėsaus, ne ledinio.' }],
   s: ['NHS_NUDEGIMAI', 'PSO_NUDEGIMAI'],
 },
 {
   id: 'pagalba-6', v: 'Šypsena nusviro į šoną', min: 5, pies: 'insultas',
-  kabliukas: 'Trys klausimai, kuriuos užduoti užtrunka 20 sekundžių.',
+  kabliukas: 'Trys prašymai, kuriems užtenka 20 sekundžių.',
   zingsniai: [
     { tipas: 'scena', t: 'Per gimtadienį teta staiga ima kalbėti neaiškiai, lyg būtų išgėrusi. Bet ji gėrė sultis. Vienas burnos kampas nusviręs.', v: [
       { t: 'Prašau nusišypsoti, pakelti rankas, pasakyti sakinį', g: 2, p: 'Tiksliai. Veidas, rankos, kalba. Bent vienas dalykas ne taip – 112.' },
-      { t: 'Paguldau numigti, gal pavargo', g: 0, p: 'Per insultą kas minutę žūsta smegenų ląstelės. Brangesnio miego nebūna.' },
+      { t: 'Paguldau numigti, gal pavargo', g: 0, p: 'Per insultą kas minutę žūsta smegenų ląstelės. Ji nepailsės, tik praras laiką.' },
       { t: 'Duodu aspirino', g: 0, p: 'Insultas gali būti ir kraujavimas galvoje. Tada kraują skystinantis vaistas tik pakenks. Aspirinas – ne čia.' }] },
     { tipas: 'aiskink', a: 'Veidas. Ranka. Kalba. Laikas.', t: '**Veidas** – nusišypsok: ar vienodai?\n**Ranka** – pakelk abi: ar viena nekrinta?\n**Kalba** – pasakyk sakinį: ar aišku?\n**Laikas** – jei kas ne taip, skambini. Ir įsidėmi, kada prasidėjo: ligoninėje to paklaus pirmiausia.' },
-    { tipas: 'mitas', t: 'Po dešimties minučių viskas praėjo. Galima neskambinti', tiesa: false, p: 'Tai gali būti trumpas insultas – perspėjimas prieš didelį. Skambini net jei žmogus jau juokiasi iš savęs.' },
-    { tipas: 'scena', pies: 'krutine', t: 'Kita istorija. Darbe kolegai spaudžia krūtinę, lyg kas būtų atsisėdęs. Skausmas eina į žandikaulį ir kairę ranką. „Nieko tokio, čia nuo kebabo.“', v: [
+    { tipas: 'mitas', t: 'Po dešimties minučių viskas praėjo. Galima neskambinti', tiesa: false, p: 'Tai gali būti trumpas insultas – perspėjimas prieš didelį. Skambini, net jei žmogus jau juokiasi iš savęs.' },
+    { tipas: 'scena', pies: 'krutine', t: 'Kita istorija. Darbe kolegai spaudžia krūtinę, lyg kas būtų atsisėdęs. Skausmas eina į žandikaulį ir kairę ranką. „Nieko rimto, čia nuo kebabo.“', v: [
       { t: 'Skambinu 112, pasodinu patogiai ir lieku šalia', g: 2, p: 'Taip. Gali būti infarktas. Dispečeris paklaus apie alergiją ir gali liepti sukramtyti aspirino – daryk, ką sako.' },
       { t: 'Vežu savo mašina, bus greičiau: iki ligoninės dešimt minučių', g: 1, p: 'Jei širdis sustos sankryžoje, vienu metu nei vairuosi, nei gaivinsi. Greitojoje viskas yra vietoje.' },
       { t: 'Patariu pasivaikščioti', g: 0, p: 'Širdžiai trūksta deguonies, o tu jai pasiūlei papildomo darbo. Tegul sėdi.' }] },
-    { tipas: 'mitas', pies: 'krutine', t: 'Įtariant infarktą ir žmogui nealergiškam gairės siūlo sukramtyti aspirino', tiesa: true, p: 'Taip, būtent sukramtyti, kad greičiau veiktų. Dozė skirtingose šalyse skiriasi, tad dėl jos klausk 112. Tik neduok, jei įtari insultą.' },
+    { tipas: 'mitas', pies: 'krutine', t: 'Įtariant infarktą gairės siūlo nealergiškam žmogui sukramtyti aspirino', tiesa: true, p: 'Taip, būtent sukramtyti, kad greičiau veiktų. Dozė skirtingose šalyse skiriasi, tad dėl jos klausk 112. Tik neduok, jei įtari insultą.' },
   ],
   siandien: 'Pasakyk mamai ar tėčiui tris žodžius: veidas, rankos, kalba. Ir numerį 112.',
   issinesk: ['**Veidas, ranka, kalba.** Bent vienas ne taip – 112.', '**Praėjo savaime?** Vis tiek 112.', '**Spaudžia krūtinę** – sėdėti, skambinti, nevairuoti.'],
@@ -142,16 +142,16 @@ export const pamokos = [
 },
 {
   id: 'pagalba-7', v: 'Kvėpuoja, bet nepabunda', min: 5, pies: 'sonas',
-  kabliukas: 'Kodėl negalima palikti miegoti ant nugaros.',
+  kabliukas: 'Kodėl žmogaus be sąmonės nepaliekam ant nugaros.',
   zingsniai: [
     { tipas: 'scena', pies: 'vakarelis', t: 'Vakarėlis baigiasi. Vienas svečias guli ant sofos, purtomas nereaguoja, bet kvėpuoja ramiai. „Tegul miega“, – sako visi.', v: [
-      { t: 'Verčiu ant šono, skambinu 112 ir lieku šalia', g: 2, p: 'Taip. Žmogus, kurio neįmanoma pažadinti, nemiega. Ant šono jis neužsprings vėmalais.' },
+      { t: 'Verčiu ant šono, skambinu 112 ir lieku šalia', g: 2, p: 'Žmogus, kurio neįmanoma pažadinti, nemiega. Ant šono jis neužsprings vėmalais.' },
       { t: 'Uždengiu antklode, palieku stiklinę vandens ir einu namo', g: 0, p: 'Ant nugaros liežuvis atkrenta ir užkemša gerklę. O jei dar pykins… Būtent taip ir miršta „tiesiog miegantys“.' },
       { t: 'Pilu ant veido šaltą vandenį', g: 0, p: 'Kine veikia. Čia tik gausi šlapią žmogų be sąmonės.' }] },
     { tipas: 'aiskink', pies: 'sonas', a: 'Šoninė padėtis: ką ji daro', t: 'Galva atlošta, burna žemyn. Kas turi ištekėti – išteka laukan, o ne suteka į plaučius.\nTai tinka tik tam, kas **kvėpuoja normaliai**. Gargia ar žiopčioja – guldai ant nugaros ir gaivini.' },
     { tipas: 'eile', k: 'Kaip paversti? Sudėk eilę', v: ['Arčiau esančią ranką padėk stačiu kampu', 'Kitos rankos plaštaką priglausk jam prie skruosto', 'Sulenk tolimesnį kelį', 'Trauk už kelio į save', 'Atlošk galvą ir tikrink kvėpavimą'], p: 'Kelis veikia kaip svertas: dviem pirštais apversi ir šimto kilogramų dėdę. Rimtai, išbandyk ant draugo.' },
     { tipas: 'daryk', a: 'Išbandyk ant gyvo žmogaus', t: 'Paprašyk ko nors namie pabūti „be sąmonės“. Pažymėk, kai pavyko.', kas: 'sarasas', v: ['Pavertei be skubos', 'Galva atlošta, burna žemyn', 'Viršutinė koja sulenkta ir laiko', 'Susikeitėt vietomis'] },
-    { tipas: 'mitas', pies: 'sonas', t: 'Nukritusį nuo stogo žmogų irgi reikia iškart versti ant šono', tiesa: false, p: 'Po kritimo ar avarijos gali būti pažeistas stuburas. Nejudink be reikalo, prilaikyk galvą ir lauk pagalbos. Bet jei nekvėpuoja – kvėpavimas svarbiau už kaklą.' },
+    { tipas: 'mitas', pies: 'sonas', t: 'Nukritusį nuo stogo žmogų irgi reikia iškart versti ant šono', tiesa: false, p: 'Po kritimo ar avarijos gali būti pažeistas stuburas. Nejudink be reikalo, prilaikyk galvą ir lauk pagalbos. Bet jei nekvėpuoja – kvėpavimas svarbesnis už kaklą.' },
   ],
   siandien: 'Paguldyk ką nors ant kilimo ir paversk ant šono už sulenkto kelio. Dvi minutės ir daug juoko.',
   issinesk: ['**Nepabunda, bet kvėpuoja** – ant šono ir 112.', '**Tikrink kvėpavimą** visą laiką. Dingo – ant nugaros ir gaivink.', '**Po traumos** be reikalo nejudink.'],
@@ -177,13 +177,13 @@ export const pamokos = [
     { tipas: 'aiskink', pies: 'cukrus', a: 'Diabetas ir keistas elgesys', t: 'Diabetu sergantis kolega prakaituoja, dreba, kalba nesąmones. Tikriausiai per mažai cukraus.\nJei **budrus ir ryja**: gliukozės tabletės, saldainiai ar pusė stiklinės sulčių. Po 15 minučių negeriau – dar kartą. **Be sąmonės – nieko į burną**, ant šono ir 112.' },
     { tipas: 'mitas', pies: 'cukrus', t: 'Tinka ir „Cola Zero“', tiesa: false, p: 'Ten nulis cukraus, o reikia būtent cukraus. Vienas iš retų kartų, kai cukrus etiketėje – gera žinia.' },
   ],
-  siandien: 'Paklausk trijų artimų žmonių: „Ar tu kam nors alergiškas?“ Atsakymus užsirašyk telefone.',
+  siandien: 'Paklausk trijų artimų žmonių: „Ar turi kam nors alergiją?“ Atsakymus užsirašyk telefone.',
   issinesk: ['**Švokščia ir tinsta** – adrenalinas į šlaunį, 112, neleisk stotis.', '**Traukuliai** – saugok galvą, nieko į burną. Ilgiau nei 5 minutes ar pirmą kartą – 112.', '**Mažas cukrus** – saldžiai, bet tik jei ryja.'],
   klausimai: [
     { k: 'Kur duriamas adrenalino švirkštukas?', v: ['Į išorinę šlaunies pusę', 'Į petį, kaip skiepą', 'Į pilvą, šalia bambos', 'Kuo arčiau įgėlimo vietos'], kodel: 'Ten didelis raumuo, vaistas greitai pasklinda. Tinka ir per drabužius.' },
     { k: 'Žmogų tampo traukuliai. Ką kišti į burną?', v: ['Nieko', 'Šaukštą', 'Diržą', 'Savo pirštus, kad neprarytų liežuvio'], kodel: 'Liežuvio praryti neįmanoma, o susilaužyti dantis – dar ir kaip.' },
     { k: 'Diabetu sergantis žmogus be sąmonės. Ar duoti sulčių?', v: ['Ne. Ant šono ir 112', 'Taip, bet po truputį, šaukšteliu', 'Taip, kuo daugiau ir kuo greičiau', 'Tik jei sultys be cukraus'], kodel: 'Be sąmonės žmogus neryja, ir sultys nubėgs į plaučius.' },
-    { k: 'Kiek turi trukti traukuliai, kad kviestum 112, net jei jų buvo ir anksčiau?', v: ['Ilgiau nei 5 minutes', 'Ilgiau nei 30 sekundžių', 'Ilgiau nei 20 minučių', 'Niekada, praeina savaime'], kodel: 'Todėl pirmas dalykas po striukės po galva – laikrodis. Pirmą kartą gyvenime – skambini iškart.' }],
+    { k: 'Kiek turi trukti traukuliai, kad kviestum 112, net jei jų buvo ir anksčiau?', v: ['Ilgiau nei 5 minutes', 'Ilgiau nei 30 sekundžių', 'Ilgiau nei 20 minučių', 'Niekada, praeina savaime'], kodel: 'Todėl vos pakišai ką nors minkšto po galva, žiūrėk į laikrodį. Pirmą kartą gyvenime – skambini iškart.' }],
   s: ['RCUK_FA', 'NHS_ANAFILAKSIJA', 'NHS_TRAUKULIAI'],
 },
 ];

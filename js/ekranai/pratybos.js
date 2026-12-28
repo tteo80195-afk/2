@@ -8,7 +8,7 @@ export const PUSMETIS = 182;
 export const laikas = (s) => (s < 60 ? `${s} sek.` : `${Math.floor(s / 60)} min.${s % 60 ? ` ${s % 60} sek.` : ''}`);
 const paskutines = () => b.pratybos.at(-1);
 const KLAUSIMAI = [
-  ['rado', 'Ar visi rado vietą?', true, 'Nueikit ten dar kartą ramiai, kartu. Kojos įsimena geriau nei ausys.'],
+  ['rado', 'Ar visi iškart žinojo, kur eiti?', true, 'Nueikit ten dar kartą ramiai, kartu. Kojos įsimena geriau nei ausys.'],
   ['telefonas', 'Ar kas nors paėmė telefoną?', true, 'Sutarkit, kas visada ima telefoną. Be jo nesužinosit, kada jau galima išeiti.'],
   ['langas', 'Ar kas nors buvo prie lango?', false, 'Rinkitės vietą be langų, tarp dviejų sienų. Dažniausiai tai koridorius.'],
 ];
@@ -18,6 +18,7 @@ export function pratybos() {
   const t = h('div', { class: 'krk-t' }), a = h('div', { class: 'krk-a' });
   const el = h('main', { class: 'krk', style: { '--sritis': 'var(--krize)' } },
     h('div', { class: 'krk-v' }, h('a', { class: 'ikona', href: '#/sritis/krize', 'aria-label': 'Baigti pratybas' }, pikt('uzdaryti')), h('h1', { class: 'prat' }, 'Čia pratybos')), t, a);
+  let uzr = null; navigator.wakeLock?.request('screen').then((x) => { uzr = x; }, () => {}); // užgesęs ekranas nutildytų signalą
   const valyk = () => { tylu(); tylu = () => {}; clearInterval(laik); laik = null; };
   const rodyk = (turinys, veiksmai) => { valyk(); t.replaceChildren(...turinys.flat().filter(Boolean)); a.replaceChildren(...veiksmai.filter(Boolean)); t.querySelector('.did')?.focus({ preventScroll: true }); scrollTo(0, 0); };
   const myg = (x, onclick, kl = 'pag') => h('button', { type: 'button', class: kl, onclick }, x);
@@ -32,7 +33,7 @@ export function pratybos() {
   function eina(garsas) {
     const nuo = Date.now(), sek = () => Math.floor((Date.now() - nuo) / 1000), rodo = () => { const s = sek(); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
     const sk = h('p', { class: 'laikm', role: 'timer' }, '0:00');
-    rodyk([h('h2', { class: 'did', tabindex: '-1' }, 'Visi į saugią vietą.'), sk, h('p', { class: 'pap' }, 'Nebėkit laiptais galvotrūkčiais. Greitis ateis su antru kartu.')], [myg('Visi vietoje', () => klausk(Math.max(1, sek()))), myg('Nutraukti', pradzia, 'sal')]);
+    rodyk([h('h2', { class: 'did', tabindex: '-1' }, 'Visi į saugią vietą.'), sk, h('p', { class: 'pap' }, 'Nebėkit laiptais galvotrūkčiais. Antrą kartą bus greičiau.')], [myg('Visi vietoje', () => klausk(Math.max(1, sek()))), myg('Nutraukti', pradzia, 'sal')]);
     laik = setInterval(() => { sk.textContent = rodo(); }, 250);
     if (garsas) tylu = varpeliai();
   }
@@ -50,7 +51,7 @@ export function pratybos() {
     [h('a', { class: 'pag', href: '#/' }, 'Į šiandieną'), myg('Dar kartą', pradzia, 'sal')]);
   }
   pradzia();
-  return { pavadinimas: 'Šeimos pratybos', pilnas: true, el, baik: valyk };
+  return { pavadinimas: 'Šeimos pratybos', pilnas: true, el, baik: () => { valyk(); uzr?.release?.().catch?.(() => {}); } };
 }
 
 /** „Šiandien“ ekrane: tik jei pratybos jau buvo ir praėjo pusė metų. */

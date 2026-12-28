@@ -5,16 +5,31 @@ const VANDUO = '#8fd0ff';
 /** Gulinčio vaiko galva iš šono ir gelbėtojo galva virš jos. */
 const burna = () => zeme(196) + plot('M126 156Q180 142 244 154Q252 172 242 190H126Z', G) + lin('M244 180H300', { st: 9 }) + galva(98, 170, { r: 25, veidas: 'o' })
   + plot('M20 196Q16 128 52 104L88 112L96 196Z', R) + galva(92, 106, { r: 25, veidas: 'tiesus', plauk: 'kuodas' }) + lin('M126 140q10 -8 6 -20', { k: 'sv-mirk' }) + lin('M62 146L84 166', { st: 8 });
+/** Kūdikis ant nugaros iš šono: didelė galva, trumpas kūnas. (x, y) – galvos centras. */
+const maziukas = (x, y, { veidas = 'o', r = 0 } = {}) => g(plot('M20 -8Q58 -18 92 -4Q100 10 90 20Q56 26 22 18Z', G) + lin('M90 2L112 -8M92 14L116 16', { st: 8 }) + lin('M44 -10Q52 -26 66 -26', { st: 7 }) + g(ap(0, 0, 27, B) + lin('M-2 -27q6 -8 10 0', { st: 3 }) + g((veidas === 'o' ? el(0, 9, 4, 5, T, { st: 0 }) : lin('M-5 9q5 4 10 0', { st: 3 })) + `<circle cx="-8" cy="-3" r="2.6" fill="${T}" stroke="none"/><circle cx="8" cy="-3" r="2.6" fill="${T}" stroke="none"/>`, { r: 0 }), { r }), { x, y });
+/** Suaugusiojo galva apžioja ir burną, ir nosį. */
+const apzioja = () => zeme(196) + maziukas(104, 166) + plot('M14 196Q6 118 40 92L84 96L84 150L70 196Z', R) + galva(88, 104, { r: 31, veidas: 'tiesus', plauk: 'kuodas' }) + lin('M112 138q14 -4 12 -18', { k: 'sv-mirk' });
+/** Rankos apima kūdikio krūtinę, spaudžia nykščiai. */
+const apimta = (virs) => plot('M84 178Q160 200 262 168Q276 150 262 142Q160 160 84 138Z', B) + g(plot('M-58 -22Q0 -34 48 -20Q58 0 48 20Q0 30 -58 20Z', G) + lin('M-58 -10L-84 -18M-58 10L-86 14', { st: 8 }) + lin('M20 -24Q26 -42 44 -44', { st: 7 }) + galva(74, 0, { r: 25, veidas: 'o' }), { x: 156, y: 136, r: 6 })
+  + `<g class="sv-spaud">${plot('M96 44L148 108Q152 122 162 120Q170 116 164 104L126 34Z', B)}${plot('M224 40L178 106Q170 118 162 114Q154 106 162 94L196 30Z', B)}</g>` + virs;
+
 /** Gulintis žmogus iš viršaus, galva kairėje. */
 const virsus = ({ arti, toli, koja = 'M206 124H296' }) => lin('M206 96H296', { st: 12 }) + lin(koja, { st: 12 }) + lin(toli, { st: 9 }) + plot('M104 78Q160 68 214 82V138Q160 152 104 142Z', G) + galva(74, 110, { r: 26, veidas: 'miega', plauk: 'trumpi' }) + lin(arti, { st: 9 });
 
 export default {
+  jungiklisP: () => st(40, 26, 170, 160, B, { r: 10 }) + st(54, 42, 142, 128, F, { r: 5, st: 2.5 }) + st(62, 54, 40, 58, B, { r: 3, st: 5, sp: R }) + `<g class="sv-mirk">${st(74, 82, 16, 22, R, { r: 2, st: 0 })}</g>` + [0, 1, 2].map((i) => st(110 + i * 27, 58, 22, 46, B, { r: 3 }) + st(116 + i * 27, 64, 10, 14, T, { r: 2, st: 0 })).join('') + lin('M64 130H186M64 146H150', { st: 3 }) + rod(256, 30, 108, 62, { lank: 0.22 }) + tx(262, 60, 'šitą,', { d: 22, sv: 700 }) + tx(262, 84, 'didžiausią', { d: 17 }) + tx(262, 108, 'žemyn', { d: 17 }),
   ipusk5: () => burna() + ap(236, 72, 40, B) + tx(236, 88, '5', { d: 46, sv: 700 }) + tx(236, 134, 'įpūtimai', { d: 18 }),
   ipusk2: () => burna() + tx(236, 66, '2 įpūtimai', { d: 24, sv: 700 }) + rod(236, 78, 236, 104, { p: false }) + tx(236, 128, 'vėl 30', { d: 24, sv: 700 }),
   spausk30: () => zeme(196) + `<g class="sv-spaud">${zm(122, 154, { f: R, plauk: 'garbanos', veidas: 'tiesus', kr: [-2, 14], dr: [4, 14], kk: [-14, 24], dk: [14, 24], ties: true })}</g>` + g(guli(0, 0, { f: G }), { x: 102, y: 182, s: 0.72 })
     + ap(246, 84, 42, B) + tx(246, 99, '30', { d: 42, sv: 700 }) + tx(246, 148, 'paspaudimų', { d: 17 }),
-  kudikisKrutine: () => plot('M84 178Q160 200 262 168Q276 150 262 142Q160 160 84 138Z', B) + g(plot('M-58 -22Q0 -34 48 -20Q58 0 48 20Q0 30 -58 20Z', G) + lin('M-58 -10L-84 -18M-58 10L-86 14', { st: 8 }) + lin('M20 -24Q26 -42 44 -44', { st: 7 }) + galva(74, 0, { r: 25, veidas: 'o' }), { x: 156, y: 136, r: 6 })
-    + `<g class="sv-spaud">${plot('M96 44L148 108Q152 122 162 120Q170 116 164 104L126 34Z', B)}${plot('M224 40L178 106Q170 118 162 114Q154 106 162 94L196 30Z', B)}</g>` + tx(48, 70, '×5', { d: 34, sv: 700 }) + tx(252, 84, 'dviem', { d: 16 }) + tx(252, 104, 'nykščiais', { d: 16 }),
+  kudikisKrutine: () => apimta(tx(48, 70, '×5', { d: 34, sv: 700 }) + tx(252, 84, 'dviem', { d: 16 }) + tx(252, 104, 'nykščiais', { d: 16 })),
+  kudikis30: () => apimta(ap(50, 60, 40, B) + tx(50, 75, '30', { d: 42, sv: 700 }) + tx(262, 84, 'dviem', { d: 17 }) + tx(262, 105, 'nykščiais', { d: 17 })),
+  kudikisPusk5: () => apzioja() + ap(246, 66, 40, B) + tx(246, 82, '5', { d: 46, sv: 700 }) + tx(246, 126, 'burna + nosis', { d: 17 }),
+  kudikisPusk2: () => apzioja() + ap(246, 66, 40, B) + tx(246, 82, '2', { d: 46, sv: 700 }) + tx(246, 126, 'ir vėl 30', { d: 20, sv: 700 }),
+  kudikisGalva: () => zeme(196) + maziukas(120, 160, { veidas: 'tiesus' }) + lin('M120 122V54', { sp: G, st: 5, p: true }) + lin('M110 66L120 52L130 66', { sp: G, st: 5 }) + tx(226, 74, 'nosis į lubas', { d: 21, sv: 700 }) + tx(226, 100, 'neatlošk', { d: 18 }),
+  vaikasGalva: () => zeme(196) + plot('M126 156Q180 142 244 154Q252 172 242 190H126Z', G) + lin('M244 180H300', { st: 9 }) + g(galva(0, 0, { r: 27, veidas: 'o', plauk: 'trumpi' }), { x: 98, y: 164, r: -24 }) + lin('M34 128Q48 112 74 122', { st: 9 }) + lin('M128 176Q142 168 138 148', { sp: G, st: 5, p: true }) + lin('M130 156L138 145L147 156', { sp: G, st: 5 }) + tx(210, 76, 'atlošk galvą', { d: 21, sv: 700 }) + tx(210, 102, 'pakelk smakrą', { d: 18 }),
+  ikiMetu: () => g(maziukas(0, 0, { veidas: 'tiesus' }), { x: 96, y: 118, s: 1.5 }),
+  vyresnis: () => zeme(204, 90, 230) + zm(160, 150, { s: 1.25, f: G, plauk: 'garbanos', veidas: 'ramus' }),
   paguldyk: () => zeme(100) + g(guli(0, 0, { f: G, kojos: 'M58 0L122 -30' }), { x: 74, y: 84 }) + st(176, 58, 46, 40, B) + tx(266, 60, 'silpna?', { d: 17 }) + tx(266, 80, 'gulk', { d: 17 }) + zeme(200)
     + lin('M100 192H182', { st: 7 }) + plot('M74 152Q92 146 106 154L108 192H78Z', G) + lin('M94 164L130 182', { st: 6 }) + galva(90, 134, { r: 17, veidas: 'o', plauk: 'trumpi' }) + st(48, 126, 18, 70, B, { r: 4 }) + tx(240, 160, 'dūsti?', { d: 17 }) + tx(240, 180, 'sėdėk', { d: 17 }),
   pasodink: () => zeme(196) + lin('M66 24V194', { st: 7 }) + plot('M76 118Q92 104 112 114L120 188H78Z', G) + lin('M112 186L150 140L182 190H196', { st: 8 }) + lin('M100 128Q124 146 146 146', { st: 6 }) + galva(96, 88, { r: 22, veidas: 'liudnas', plauk: 'zili' }) + tx(238, 96, 'sėdom,', { d: 20 }) + tx(238, 120, 'nugara į sieną', { d: 16 }),
