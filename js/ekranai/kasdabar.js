@@ -38,7 +38,7 @@ export function krizesKortele(adr) {
   // Kortelė su šakomis (oro pavojus): kelias – ką žmogus jau pasirinko.
   const kelias = [k.sakos?.v.find((x) => x.id === sk0)].filter(Boolean), nuo = /^\d$/.test(sk0 ?? '') ? Number(sk0) : 0; // „nekvepuoja.2“ – iškart prie paspaudimų
   const saka = () => kelias.at(-1) ?? k, nes = () => kelias.findLast((x) => x.ne)?.ne ?? k.ne;
-  const jautri = k.slapta || k.rimta, buvo = kaTikIkrauta && !jautri ? vieta.imk(id) : null; kaTikIkrauta = false;
+  const adresas = location.hash, jautri = k.slapta || k.rimta, buvo = kaTikIkrauta && !jautri ? vieta.imk(id) : null; kaTikIkrauta = false;
   if (buvo?.kelias?.length) { kelias.length = 0; for (const x of buvo.kelias) { const s = (kelias.at(-1) ?? k).sakos?.v.find((y) => y.id === x || y.v === x); if (!s) break; kelias.push(s); } }
   let i = saka().z?.[buvo?.i ?? -1] ? buvo.i : k.z[nuo] ? nuo : 0, visi = false, rit = null; const valymai = [], pabaigai = [];
   // Ritmas vienas visai kortelei: perėjus į kitą žingsnį neišsijungia.
@@ -112,7 +112,7 @@ export function krizesKortele(adr) {
     talpink(); skaityk();
   };
   pies();
-  return { el, pavadinimas: k.slapta ? 'Kas dabar?' : k.v, pilnas: true, baik: () => { vieta.trink(); isvalyk(); pabaigai.forEach((f) => f()); removeEventListener('resize', talpink); removeEventListener('popstate', atgalN); document.removeEventListener('visibilitychange', matom); uzraktas?.release?.().catch?.(() => {}); } };
+  return { el, pavadinimas: k.slapta ? 'Kas dabar?' : k.v, pilnas: true, baik: () => { if (location.hash !== adresas) vieta.trink(); isvalyk(); pabaigai.forEach((f) => f()); removeEventListener('resize', talpink); removeEventListener('popstate', atgalN); document.removeEventListener('visibilitychange', matom); uzraktas?.release?.().catch?.(() => {}); } };
 }
 
 /** Klausimas su dideliais mygtukais: spalva arba vieta. Spalva niekada nėra vienintelis ženklas – šalia visada žodis. */

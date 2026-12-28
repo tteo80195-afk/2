@@ -46,7 +46,7 @@ const Z = {
     leisk(false);
     // Jei pasakojimas baigiasi savo klausimu, antro „Ką darai?“ nebereikia.
     const [, t = z.t, kl] = (!z.k && z.t.match(/^(.+[.!…“])\s+([^.!?…\n]{4,}\?)$/s)) || [];
-    const dar = h('p', { class: 'maza blankus', hidden: true }, 'Paspausk ir kitus, jei smalsu, kuo baigtųsi.');
+    const dar = h('p', { class: 'maza blankus', hidden: true }, 'Smalsu, kuo baigtųsi kitaip? Paspausk.');
     return [z.a ? antr(z.a) : h('h2', { class: 'sr', tabindex: '-1' }, 'Istorija'), ...pastraipos(t), h('p', { class: 'kl' }, z.k ?? kl ?? 'Ką darai?'),
       variantai(z.v, sekla, { teisinga: true, onPirmas: () => { dar.hidden = z.v.length < 3; leisk(true); } }), dar];
   },
@@ -64,7 +64,7 @@ const Z = {
         const ok = reiksme === z.tiesa;
         for (const x of dez.children) x.firstChild.disabled = true;
         b.parentElement.classList.add(ok ? 'g2' : 'g0');
-        ats.append(h('div', { class: `ats g${ok ? 2 : 0}` }, h('b', { class: 'v1' }, ok ? 'Taip, pagavai.' : z.tiesa ? 'Ne, tai tiesa.' : 'Ne, tai mitas.'), tekstas(z.p)));
+        ats.append(h('div', { class: `ats g${ok ? 2 : 0}` }, h('b', { class: 'v1' }, ok ? (z.tiesa ? 'Taip, tai tiesa.' : 'Teisingai, tai mitas.') : z.tiesa ? 'Ne, tai tiesa.' : 'Ne, tai mitas.'), tekstas(z.p)));
         leisk(true); parodyk(ats); toliau();
       } }, t);
       return h('div', { class: 'v' }, b);

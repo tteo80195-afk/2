@@ -3,13 +3,13 @@ export const pamokos = [
   id: 'pinigai-1', v: 'Pagalvė, ant kurios miegama ramiai', min: 5, pies: 'pagalve',
   kabliukas: 'Kas nors visada sugenda tada, kai sąskaitoje 60 eurų.',
   zingsniai: [
-    { tipas: 'scena', t: 'Sudužo telefonas. Taisyti – 180 eurų. Sąskaitoje 60, o kitų pinigų bus tik po dviejų savaičių.', v: [
+    { tipas: 'scena', t: 'Sudužo telefonas. Taisyti – 180 eurų. Kortelėje 60, kiti pinigai tik po dviejų savaičių. Dar 200 atidėta juodai dienai.', v: [
       { t: 'Imu iš atidėtų juodai dienai', g: 2, p: 'Taip. Su atsargomis tai tik nemalonus antradienis. Be atsargų – finansinė krizė.' },
       { t: 'Greitasis kreditas, juk tik trys mygtukai', g: 0, p: 'Trys mygtukai šiandien, vienuolika įmokų paskui. Telefonas kainuos gerokai brangiau.' },
       { t: 'Skolinuosi iš draugo ir sutariam datą', g: 1, p: 'Geriau nei kreditas, jei data tikra. Bet draugystė irgi turi limitą.' }] },
     { tipas: 'aiskink', a: 'Pirmas tikslas: 500 eurų', t: 'Ne „pusės metų išlaidos“ – nuo tokio skaičiaus visi iškart pasiduoda.\n**500 eurų** uždengia dantį, padangą arba skalbyklę. Pinigų mažai? Pradėk nuo 100. Paskui – vieno mėnesio išlaidos. Paskui – trijų. Po truputį.' },
     { tipas: 'mitas', t: 'Atidėti reikia tai, kas lieka mėnesio gale', tiesa: false, p: 'Mėnesio gale nelieka niekada, niekam. Atidėk **iškart, kai gauni**: algą, stipendiją ar kišenpinigius. Kad ir 5 eurus.' },
-    { tipas: 'scena', pies: 'stalcius', t: 'Kur tą pagalvę laikyti?', k: 'Kur?', v: [
+    { tipas: 'scena', pies: 'stalcius', t: 'Pagalvę jau turi.', k: 'Kur ją laikai?', v: [
       { t: 'Atskiroje taupomojoje sąskaitoje', g: 2, p: 'Pasiekiama per dieną, bet ne kiekvieną kartą, kai atsidarai banko programėlę. Viename banke apdrausta iki 100 000 eurų vienam žmogui.' },
       { t: 'Akcijose, tegul auga, kol bėdos nėra', g: 0, p: 'Akcijos mėgsta kristi tą pačią savaitę, kai kas nors sugenda. Pagalvė turi būti nuobodi.' },
       { t: 'Kojinėje', g: 1, p: 'Šiek tiek grynųjų namie – gerai. Visus – ne: vagis, gaisras ir infliacija jos adresą žino.' }] },

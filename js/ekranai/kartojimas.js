@@ -12,8 +12,8 @@ export function kartojimas() {
   const gr = grotuvas({ sritis: eile[0] ? klausimasPagal(eile[0].id).pamoka.sritis : 'pinigai', isKur: '#/', pavadinimas: 'Kartojimas', zingsniu: viso });
   let i = 0, atsiminta = 0; const pamirsta = [];
 
-  // Antras bandymas tą pačią dieną – ne daugiau kaip trims: kita vis tiek grįš rytoj, o trisdešimt paspaudimų prieš pamoką niekam nereikia.
-  const neprisiminiau = (id, zymek = true) => { if (zymek) atsakyk(id, KLYDAU); pamirsta.push(id); if (pamirsta.length <= 3) eile.push({ id, antras: 1 }); };
+  // Antras bandymas tą pačią dieną – ne daugiau kaip dviem: kita vis tiek grįš rytoj, o trisdešimt paspaudimų prieš pamoką niekam nereikia.
+  const neprisiminiau = (id, zymek = true) => { if (zymek) atsakyk(id, KLYDAU); pamirsta.push(id); if (pamirsta.length <= 2) eile.push({ id, antras: 1 }); };
   const kitas = () => { i++; i < eile.length ? klausk() : pabaiga(); };
   const klausk = () => {
     const { id, antras } = eile[i], { k, pamoka } = klausimasPagal(id);
@@ -58,16 +58,16 @@ export function kartojimas() {
     veik.append(...(sunkiai ? [rodykA] : antras ? [rodykV] : [rodykV, nezinau]));
     gr.rodyk({ i, n: eile.length, piesinys: pamoka.pies, slepk: true, turinys: [
       h('p', { class: 'zyma' }, pamoka.v), h('h2', { tabindex: '-1' }, tekstas(k.k)),
-      h('p', { class: 'blankus' }, antras ? 'Dar kartą tas pats. Dabar bus lengviau.' : sunkiai ? 'Dabar be variantų. Pasakyk mintyse ar balsu, tada pažiūrėk.' : `Pirma pabandyk atsakyti mintyse.${b.korteles[id].kartai > 1 && !b.korteles[id].klaidos ? ` Pagal tai, kaip sekėsi iki šiol, prisimeni apie ${R} % tikimybe.` : ''}`), po,
+      h('p', { class: 'blankus' }, antras ? 'Tas pats klausimas dar kartą.' : sunkiai ? 'Dabar be variantų. Pasakyk mintyse ar balsu, tada pažiūrėk.' : `Pirma pabandyk atsakyti mintyse.${b.korteles[id].kartai > 1 && !b.korteles[id].klaidos ? ` Pagal tai, kaip sekėsi iki šiol, prisimeni apie ${R} % tikimybe.` : ''}`), po,
     ], veiksmai: [veik] });
   };
   const pabaiga = () => {
     const liko = laikasKartoti(b.korteles, Date.now()).filter(klausimasPagal).length;
     gr.rodyk({ i: eile.length, n: Math.max(1, eile.length), piesinys: 'pakartota', turinys: [
-      h('h2', { tabindex: '-1' }, !viso ? 'Šiandien nėra ko kartoti' : pamirsta.length === 0 ? 'Viskas dar galvoje' : 'Galva pravėdinta'),
+      h('h2', { tabindex: '-1' }, !viso ? 'Šiandien nėra ko kartoti' : pamirsta.length === 0 ? 'Viskas dar galvoje' : atsiminta ? 'Pakartota' : 'Šiandien nė vieno. Būna.'),
       h('p', !viso ? 'Dar per anksti: kartoti verta tada, kai jau truputį pradedi pamiršti. Tada ir įstringa stipriausiai.'
         : pamirsta.length === 0 ? `${kiek(viso, 'klausimas', 'klausimai', 'klausimų')}, nė vieno pro šalį. Kitą kartą paklausiu vėliau.`
-          : `Prisiminei ${atsiminta} iš ${viso}. Tai, ką pamiršai, sugrįš rytoj – ir tai normalu: būtent po klaidos įsimena geriausiai.`),
+          : `Prisiminei ${atsiminta} iš ${viso}. Kitų paklausiu rytoj: po klaidos įsimena geriausiai.`),
       pamirsta.length > 0 && h('ul', { class: 'issinesk' }, pamirsta.map((id) => { const { k } = klausimasPagal(id); return h('li', h('span', '↺'), h('span', h('b', k.v[0]), h('br'), h('span', { class: 'blankus maza' }, k.k))); })),
     ].filter(Boolean), veiksmai: [liko ? h('a', { class: griztama(b, Date.now()) ? 'sal pilnas' : 'pag pilnas', href: '#/kartojimas', onclick: () => dispatchEvent(new HashChangeEvent('hashchange')) }, `Dar ${kiek(liko, 'klausimas', 'klausimai', 'klausimų')}`) : null, h('a', { class: liko && !griztama(b, Date.now()) ? 'sal pilnas' : 'pag pilnas', href: '#/' }, 'Į šiandieną')].filter(Boolean) });
   };

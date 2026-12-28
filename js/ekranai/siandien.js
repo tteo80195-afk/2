@@ -34,7 +34,7 @@ export function siandien() {
   else if (kas) pl = { slepk: ISDUODA.has(s.pies), sr: s.sritis, pies: s.pies, zyma: `Situacija · ${SRITYS[s.sritis].v}`, v: s.v, t: b.situacijos[s.id] ? `${s.kabliukas} Čia jau buvai, tad šįkart eik kitu keliu.` : b.baigtos[s.pamoka] ? s.kabliukas : `${s.kabliukas} Pamokos apie tai dar nebuvo, tad eik nuojauta.`, m: 'Į situaciją', href: `#/situacija/${s.id}` };
   else {
     const kp = pamokaPagal(kitaPamoka(b, pamokos, keliai));
-    pl = { sr: p?.sritis ?? 'pinigai', pies: 'diena', zyma: `${savDiena(Date.now())}, ${data(Date.now())}`, v: 'Diena padaryta', t: `Grįžk rytoj. Tarp dienų galva pati sudėlioja, ką šiandien matei, tad skubėti nėra kur.${kp ? ` Kita pamoka – ${kab(kp.v)}.` : ''}`, m: kp ? 'Noriu dar vienos pamokos' : 'Noriu dar vienos situacijos', href: kp ? `#/pamoka/${kp.id}` : `#/situacija/${kitaSituacija(b, situacijos, pamokos)}` };
+    pl = { sr: p?.sritis ?? 'pinigai', pies: 'diena', zyma: `${savDiena(Date.now())}, ${data(Date.now())}`, v: 'Diena padaryta', t: `Šiandienai viskas.${kp ? ` Kita pamoka – ${kab(kp.v)}.` : ''}`, m: kp ? 'Noriu dar vienos pamokos' : 'Noriu dar vienos situacijos', href: kp ? `#/pamoka/${kp.id}` : `#/situacija/${kitaSituacija(b, situacijos, pamokos)}` };
   }
 
   const el = h('main', { class: 'lapas' },

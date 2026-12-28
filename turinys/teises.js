@@ -17,7 +17,7 @@ export const pamokos = [
     { tipas: 'mitas', t: 'Tylėjimas dar nieko neįrodo: gali neliudyti prieš save', tiesa: true, p: 'Konstitucija draudžia versti liudyti prieš save, šeimą ir artimus giminaičius. Tik nesupainiok: pasakyti savo vardą – ne tas pats, kas liudyti prieš save.' },
   ],
   siandien: 'Įsirašyk telefone tris klausimus: „Kas jūs? Kodėl sustabdėt? Ar mane sulaikot?“',
-  issinesk: ['**Pažymėjimas, priežastis, „ar mane sulaikot?“** Ramiu balsu.', '**Prieš save liudyti neprivalai.** Advokatas – nuo pirmos apklausos.', '**Ginčykis raštu, ne kelkraštyje.** Skundas veikia, stumdymasis – ne.'],
+  issinesk: ['**Pažymėjimas, priežastis, „ar mane sulaikot?“** Ramiu balsu.', '**Prieš save liudyti neprivalai.** Advokatas – nuo sulaikymo ar pirmos apklausos.', '**Ginčykis raštu, ne kelkraštyje.** Skundas veikia, stumdymasis – ne.'],
   klausimai: [
     { k: 'Pareigūnas be uniformos prašo dokumento. Ko pirma paprašyti?', v: ['Prisistatyti ir parodyti pažymėjimą', 'Parodyti teismo leidimą mane tikrinti', 'Pakviesti du liudytojus', 'Nieko, prašyti tokių dalykų negaliu'], kodel: 'Prisistatyti – jo pareiga. O tau tai apsauga nuo apsimetėlių.' },
     { k: 'Koks klausimas parodo, kokioje padėtyje esi?', v: ['„Ar mane sulaikot, ar galiu eiti?“', '„Ar žinot, kad aš viską filmuoju?“', '„Kur jūsų viršininkas ir kokia jo pavardė?“', '„Kiek man dabar kainuos bauda?“'], kodel: 'Nuo sulaikymo skaičiuojamas laikas ir įsijungia teisės.' },
@@ -30,7 +30,7 @@ export const pamokos = [
   kabliukas: '„Rytoj tikrai pervesim“ galiojimo laikas baigėsi vakar.',
   zingsniai: [
     { tipas: 'scena', t: 'Alga vėluoja. Vadovas: „Klientas nesumokėjo, palauk dar savaitėlę, mes gi šeima.“', v: [
-      { t: 'Parašau el. laišką: kiek skolingi, už kokį mėnesį, iki kada prašau sumokėti', g: 2, p: 'Taip. Pokalbis virtuvėje išgaruoja, laiškas lieka. Rašai mandagiai, bet su skaičiais ir data.' },
+      { t: 'Parašau laišką su suma ir data', g: 2, p: 'Taip. Pokalbis virtuvėje išgaruoja, laiškas lieka. Rašai mandagiai, bet su skaičiais ir data.' },
       { t: 'Laukiu, nenoriu gadinti santykių', g: 0, p: 'Kol lauki, bėga terminas skųstis. O santykius gadina tas, kuris nemoka.' },
       { t: 'Nebeinu į darbą, kol nesumokės', g: 0, p: 'Pavojinga: gali pavirsti tavo pravaikšta. Pirma raštas, paskui komisija.' }] },
     { tipas: 'aiskink', pies: 'kalendorius', a: 'Kada alga jau vėluoja', t: 'Mokėti turi ne rečiau kaip **du kartus per mėnesį**, nebent prašei mokėti kartą.\nJei sutartyje neparašyta kitaip, už praėjusį mėnesį – **ne vėliau kaip per 10 darbo dienų** jam pasibaigus. Todėl pirma atsidaryk savo sutartį.' },

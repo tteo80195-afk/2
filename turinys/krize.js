@@ -5,7 +5,7 @@ export const pamokos = [
   zingsniai: [
     { tipas: 'scena', t: 'Antradienis, 14:20. Lauke pradeda kaukti: garsas kyla, nutyla, vėl kyla.', v: [
       { t: 'Skaitau perspėjimą ir įsijungiu LRT', g: 2, p: 'Sirena sako tik „dėmesio“. O **ką** daryti, pasako žinutė telefone ir nacionalinis transliuotojas.' },
-      { t: 'Einu prie lango pasižiūrėti', g: 0, p: 'Langas – pati blogiausia vieta bute. Per sprogimą dažnai sužeidžia ne jis pats, o langas.' },
+      { t: 'Einu prie lango pasižiūrėti', g: 0, p: 'Langas – pati blogiausia vieta bute. Sprogus dažnai sužeidžia ne pats sprogimas, o lango šukės.' },
       { t: 'Skambinu visiems giminaičiams, ar girdi ir jie', g: 0, p: 'Kai skambina visi, neprisiskambina niekas. Net į 112. Pirma tu, paskui trumpa žinutė.' }] },
     { tipas: 'aiskink', pies: 'signalas', a: '„Dėmesio visiems“', t: 'Pulsuojantis signalas, trunka **3 minutes**. Reiškia: įsijunk radiją ar televizorių ir klausyk.\nKartais tai tik patikrinimas, dažniausiai du kartus per metus. Apie jį praneša iš anksto.' },
     { tipas: 'aiskink', pies: 'spalvos', a: 'Trys oro pavojaus spalvos', t: '**Geltona** – pavojus tikėtinas. Nusimatyk, kur eisi.\n**Raudona** – pavojus čia. Slėpkis dabar.\n**Balta** – viskas, galima išeiti.\nGeltona po raudonos? Dar neišeik. Lauk baltos.\nKur priedanga, kaip evakuotis? **1856**, visą parą. O 112 – kai yra sužeistų arba tikras pavojus.' },
@@ -25,8 +25,8 @@ export const pamokos = [
   id: 'krize-2', v: 'Kur slėptis, jei neturi bunkerio', min: 6, pies: 'sienos',
   kabliukas: 'Dvi sienos, jokių langų. Dažniausiai tai tavo koridorius.',
   zingsniai: [
-    { tipas: 'scena', t: 'Telefonas rėkia: oro pavojus, raudona. Tu ketvirtame aukšte. Priedanga už dešimties minučių kelio.', v: [
-      { t: 'Einu į koridorių ar vonią, kur tarp manęs ir lauko dvi sienos', g: 2, p: 'Pirma siena sustabdo smūgį, antra – tai, kas pralėkė pro pirmą. Priedanga geriau, bet tik jei spėji. O jei tavo aukštas paskutinis – pirma nulipk laiptais žemiau.' },
+    { tipas: 'scena', pies: 'sirena', t: 'Telefonas rėkia: oro pavojus, raudona. Tu ketvirtame aukšte. Priedanga už dešimties minučių kelio.', v: [
+      { t: 'Einu į koridorių ar vonią', g: 2, p: 'Pirma siena sustabdo smūgį, antra – tai, kas pralėkė pro pirmą. Priedanga geriau, bet tik jei spėji. O jei tavo aukštas paskutinis – pirma nulipk laiptais žemiau.' },
       { t: 'Bėgu dešimt minučių iki priedangos', g: 1, p: 'Geriausia vieta, bet blogiausias laikas. Kelyje tavęs nesaugo niekas. Kitąkart eik jau per geltoną.' },
       { t: 'Lipu į liftą ir leidžiuosi', g: 0, p: 'Dings elektra – ir sėdėsi metalinėje dėžėje tarp aukštų.' }] },
     { tipas: 'aiskink', a: 'Dviejų sienų taisyklė', t: 'Nuo lauko tave turi skirti **bent dvi sienos**. Koridorius, vonia, sandėliukas. Be langų.\nGyveni **paskutiniame aukšte**? Jis netinka. Nulipk laiptais žemiau.\nAtsistok dabar ir parodyk pirštu: kuri vieta tavo namuose tokia? Štai ir viskas, planą jau turi.' },

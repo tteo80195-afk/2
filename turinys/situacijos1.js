@@ -110,7 +110,7 @@ export const krize = [
     vidutine2: { pabaiga: 'vidutine', t: 'Po dešimties minučių vėl raudona. Atgal į sandėliuką bėgat šlapiomis galvomis, su pelerinomis ant pečių.', kodel: 'Geltona po raudonos reiškia „dar neišeik“. Tyla irgi. Lauk baltos.' },
     vidutine3: { pabaiga: 'vidutine', t: 'Dunksteli kažkur toli. Vitrina suskyla. Jūs jau sandėliuke, ir pabyra tik ant tuščių kėdžių.', kodel: 'Spėjot per plauką. Pavojingiausia vieta kirpykloje buvo gražiausia: prie stiklo.' },
     vidutine4: { pabaiga: 'vidutine', t: 'Dvi žinutės: „Geltona“ ir „Raudona“. Į sandėliuką įgriūvat paskutinę sekundę, kirpėja – vis dar su žirklėmis rankoje.', kodel: 'Gal ir tikrina. Bet sužinoti užtrunka penkias sekundes: žinutė telefone.' },
-    bloga: { pabaiga: 'bloga', t: 'Vaizdo įrašas gavosi trumpas. Stiklas sužeidė veidą ir rankas.', kodel: 'Per sprogimą dažnai žeidžia ne jis, o langas. Nuo stiklo traukiamės pirmiausia.' },
+    bloga: { pabaiga: 'bloga', t: 'Vaizdo įrašas išėjo trumpas. Stiklas sužeidė veidą ir rankas.', kodel: 'Likai prie vitrinos. Per raudoną pirmas darbas – toliau nuo stiklo.' },
     bloga2: { pabaiga: 'bloga', t: 'Trečią kartą vibruoja jau kartu su stiklais. Kirpėja sužeista, tu po kėde.', kodel: 'Sirena sako „dėmesio“, žinutė sako, ką daryti. Jos neperskaitei du kartus.' },
   },
   s: ['LT72_SIGNALAI', 'LT72_ORO', 'LT72_ZINUTES'],
