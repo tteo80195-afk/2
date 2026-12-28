@@ -6,7 +6,7 @@ const leisk = (v, c, a) => new Promise((r) => { const t0 = Date.now(), p = spawn
 const N = 'node', blogi = [];
 for (const f of ['sw-sarasas', 'vienas']) blogi.push(await leisk(f, N, [`irankiai/${f}.mjs`]));
 const eile = [['test', N, ['--test', ...(await import('node:fs')).readdirSync('testai').filter((f) => f.endsWith('.test.mjs')).map((f) => `testai/${f}`)]], ['tikrinti', N, ['irankiai/tikrinti.mjs']],
-  ...['marsrutai', 'klaidos', 'krizes', 'telpa', 'zodziai', 'plotis', 'rankoms', 'dideles', 'atsparumas', 'narsykle', 'dienos', 'oro-pavojus', 'savaite', 'paaiskink', 'rastai', 'irankiai', 'pabaigos', 'vienas'].map((v) => [v, N, [`testai/${v}.mjs`]]),
+  ...['marsrutai', 'klaidos', 'krizes', 'telpa', 'zodziai', 'plotis', 'pradzia320', 'rankoms', 'dideles', 'atsparumas', 'narsykle', 'dienos', 'oro-pavojus', 'savaite', 'paaiskink', 'rastai', 'irankiai', 'pabaigos', 'vienas'].map((v) => [v, N, [`testai/${v}.mjs`]]),
   ...(process.env.AXE ? [['prieinamumas', N, ['testai/prieinamumas.mjs']]] : [])];
 const krito = [], viena = async () => { for (let x; (x = eile.shift());) if (await leisk(...x)) krito.push(x); };
 await Promise.all(Array.from({ length: Math.max(2, Math.min(4, cpus().length)) }, viena));

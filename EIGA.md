@@ -188,3 +188,26 @@ Savininko patikra 16:55:
 - Neperžiūrėta pagal šaltinį: sirenos, chemijos, evakuacijos ir drono kortelės (lt72.lt iš čia neatsidaro), telefonų numeriai, administracinių bylų tvarka.
 - Visos šešios raidžių ir temos poros, po 823 pamokų, situacijų, atvejų ir kortelių vaizdus 320 px ekrane: bėdų 0. `npm run viskas` iš švarios kopijos (`f644468`): 24 iš 24 žali.
 - Naujų atvejų ir išbandymų žmogus dar nebandė. Ar po savaitės tikrai mokama daugiau, parodys tik žmogus: programėlėje tam yra „Savaitės įrodymas“.
+
+## 12-28 17:55 – galas
+Savininko patikra 17:40:
+- 320 px `#/pradzia` ir „Aa“: pataisyta 17:39 (tikrintas buvo senesnis commit'as). Dabar tai saugo atskiras testas `npm run pradzia320`: „Aa“ spaudžiamas kiekviename pradžios žingsnyje, 320 ir 360 px, šviesi ir tamsi tema.
+- Sudurtiniai atvejai palikti: visi šeši baigti, robotas nuėjo iki visų 36 pabaigų, tekstą perskaitė antras skaitytojas (modelis) ir 20 vietų pataisyta. Žmogus jų dar neskaitė.
+
+### Kas veikia
+- Pradžia, 7 dienų planas, 76 pamokos, 56 situacijos, kartojimas, du keliai, savaitės įrodymas.
+- 6 sudurtiniai atvejai, 5 išbandymai rankoms, „Ko šita programėlė nepakeis“.
+- „Kas dabar?“: 38 krizių kortelės, paieška, spausdinimas (5 lapai), šeimos planas. Be ryšio.
+
+### Ką prieš rodant kitiems turi patvirtinti tikras specialistas
+- **Paramedikas ar gydytojas:** visos pirmosios pagalbos kortelės ir pamokos. Pirmiausia šiandien keistos: vertimas ant šono po kritimo, užspringusi nėščioji, pilvo spaudimas sau, vaikiški defibriliatoriaus lipdukai, įsmigęs daiktas akyje, pagalba po seksualinio smurto. Taip pat atvejai 1, 2, 3 ir 6.
+- **Teisininkas:** sulaikymas ir krata, alga ir atleidimas, nuoma, kredito atsisakymas, gatavi raštai. Taip pat atvejai 4 ir 5.
+- **Biologijos mokytojas:** 12 kelio „Nuo ląstelės iki žmogaus“ ir 8 „Mano kūnas“ pamokų, ypač energija be deguonies, miegas ir atmintis, evoliucija.
+- **Civilinės saugos specialistas:** sirenos, chemijos, evakuacijos, drono ir šaudymo kortelės. Jų su lt72.lt nesulyginau.
+
+### 5 svarbiausi kiti darbai
+1. Medikas peržiūri krizių kortelių lapą (5 psl.).
+2. Išbandyti tikrame „Android“ ir „iPhone“: garsas, vibracija, darbas be ryšio, didelės raidės.
+3. Trys tikri žmonės, bent vienas vyresnis nei 60, po dešimt minučių be pagalbos.
+4. Žmogus su paprasta naršykle pereina TIKRINTI.md (lt72.lt, kam.lt, pagd.lrv.lt, vdi.lrv.lt).
+5. Po savaitės pažiūrėti tikro žmogaus „Savaitės įrodymą“: ar moka daugiau nei pirmą dieną.
