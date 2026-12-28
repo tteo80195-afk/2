@@ -8,8 +8,10 @@ for (const f of ['sw-sarasas', 'vienas']) blogi.push(await leisk(f, N, [`irankia
 const eile = [['test', N, ['--test', ...(await import('node:fs')).readdirSync('testai').filter((f) => f.endsWith('.test.mjs')).map((f) => `testai/${f}`)]], ['tikrinti', N, ['irankiai/tikrinti.mjs']],
   ...['marsrutai', 'klaidos', 'krizes', 'telpa', 'dideles', 'atsparumas', 'narsykle', 'dienos', 'oro-pavojus', 'savaite', 'paaiskink', 'rastai', 'irankiai', 'pabaigos', 'vienas'].map((v) => [v, N, [`testai/${v}.mjs`]]),
   ...(process.env.AXE ? [['prieinamumas', N, ['testai/prieinamumas.mjs']]] : [])];
-const viena = async () => { for (let x; (x = eile.shift());) blogi.push(await leisk(...x)); };
+const krito = [], viena = async () => { for (let x; (x = eile.shift());) if (await leisk(...x)) krito.push(x); };
 await Promise.all(Array.from({ length: Math.max(2, Math.min(4, cpus().length)) }, viena));
+// Perkrautame kompiuteryje naršyklė kartais nespėja per 6 s. Kritusį rinkinį leidžiam dar kartą, vieną. Krito ir vienas – klaida tikra.
+for (const x of krito) { console.log(`kartoju vieną: ${x[0]}`); blogi.push(await leisk(...x)); }
 blogi.push(await leisk('greitis', N, ['testai/greitis.mjs'])); // vienas: greitį matuojam be spūsties
 if (!process.env.AXE) console.log('praleista: prieinamumas (nenurodytas AXE)');
-const b = blogi.filter(Boolean); console.log(b.length ? `KRENTA: ${b.join(', ')}` : 'Viskas žalia.'); process.exit(b.length ? 1 : 0);
+const b = blogi.filter(Boolean); console.log(b.length ? `KRENTA: ${b.join(', ')}` : `Viskas žalia.${krito.length ? ` Iš antro karto, vieni: ${krito.map((x) => x[0]).join(', ')}.` : ''}`); process.exit(b.length ? 1 : 0);

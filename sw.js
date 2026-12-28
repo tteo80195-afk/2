@@ -1,5 +1,5 @@
 // Sugeneruota iš irankiai/sw-sablonas.js (npm run sw). Ranka netaisyk.
-const VERSIJA = 'atrama-42bf10573b7c';
+const VERSIJA = 'atrama-5955cc902b4d';
 const FAILAI = [
  "./",
  "css/app.css",

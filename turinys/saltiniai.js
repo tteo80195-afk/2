@@ -67,7 +67,7 @@ export const SALTINIAI = {
   POLICIJOS_IST: taip('Policijos įstatymas, 25 str.: pareigūnas prisistato ir parodo pažymėjimą (Infolex)', 'https://www.infolex.lt/ta/100125:str25'),
   ANK: taip('Administracinių nusižengimų kodeksas, 597 str.', 'https://lrvalstybe.lt/istatymai/straipsnis/597-straipsnis-administracinis-sulaikymas'),
   BPK_147: taip('Baudžiamojo proceso kodeksas, 147 str., poėmis', 'https://lrvalstybe.lt/index.php/istatymai/straipsnis/147-straipsnis-poemis'),
-  BPK: taip('Baudžiamojo proceso kodeksas, 21 str. (Infolex)', 'https://www.infolex.lt/ta/10708:str21', 'Apie sulaikymo terminus (140 str.) – tik paieškos ištrauka'),
+  BPK: taip('Baudžiamojo proceso kodeksas, 21 str. (Infolex)', 'https://www.infolex.lt/ta/10708:str21', 'Perskaityti ir 140, 147 bei 160-1 straipsniai: sulaikymas, poėmis, trys dienos teisėjo patvirtinimui'),
   DK: taip('Darbo kodeksas, 54, 55, 146, 147 ir 220 str. (Infolex)', 'https://www.infolex.lt/ta/368200:str55'),
   DK_228: taip('Darbo kodeksas, 228 str.: komisijos terminas – mėnuo, galima pratęsti dar vienu', 'https://www.lrvalstybe.lt/index.php/istatymai/straipsnis/228-straipsnis-darbo-gincu-komisijos-sprendimo-priemimas', 'Siūloma šį terminą keisti, tad 2027 m. pasitikrink iš naujo'),
   DK_232: taip('Darbo kodeksas, 232 str.: bauda darbdaviui, kuris nevykdo sprendimo (Infolex)', 'https://www.infolex.lt/ta/368200:str232'),
