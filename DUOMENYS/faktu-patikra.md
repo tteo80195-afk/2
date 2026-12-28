@@ -56,3 +56,10 @@ POLICIJOS_IST, VDI_ALGA, LT72_KREPSYS, LT72_ATSAKYMAI, LT72_NEGALIA, LT72_AE, KA
 - **LT72_ZINUTES – iš dalies.** „Tai atskira telefono funkcija“ ir „lietuviška SIM pirma“ – sutampa (https://lt72.lt/trumpieji-perspejimo-pranesimai/). Meniu kelio „iPhone: Nustatymai → Pranešimai → apačioje“ LT72 puslapyje neradau, o pats puslapis keistas 2022 m. Kelią palik, bet pridėk: „Nerandi? lt72.lt turi atskirą puslapį tavo telefono markei.“
 - **Seimui siūloma keisti komisijos terminą** (ministerijos skaidrės, 2026-06: 40 darbo dienų). Tai tik siūlymas. Prie šios pamokos dėk „pasitikrink“ datą.
 - **Lūžio kortelė:** nejudinti, paremti pagalve ar drabužiais – Britanijos Raudonasis Kryžius, https://www.redcross.org.uk/first-aid/learn-first-aid/broken-bone; nevalgyti ir negerti, kyšantis kaulas, tirpimas, kreiva galūnė, stiprus kraujavimas – greitoji ar priėmimo skyrius, NHS, https://www.nhs.uk/conditions/broken-arm/. „Šaltis iki 20 min.“ šaltinio neturi – skaičių išmesk, palik „Šaltis per rankšluostį“ tik jei rasi šaltinį.
+
+## Papildyta 12-28 16:20
+
+- **Konstitucijos 2 ir 7 str. citatos – sutampa pažodžiui.** 7 str.: https://www.wipo.int/wipolex/ru/text/496572; 2 str.: Seimo dokumentas https://www.lrs.lt/docs2/FHEIMTFP.DOC . Galima žymėti „patikrinta“ (dabartinė redakcija galioja nuo 2022-05-22, https://www.infolex.lt/ta/72720; šių straipsnių pakeitimų nemačiau, bet abu tekstai senesni už ją).
+- **POLICIJOS_IST – tik iš dalies.** Kad pareigūnas turi prisistatyti, o be ženklų ar paprašytas – parodyti pažymėjimą, rašo https://reidasofficial.lt/?p=171706 ir remiasi Policijos įstatymu VIII-2048. Tai spauda. Lieka „nepatikrinta“, bet teiginys sutampa su teises-1.
+- **Apsinuodijimų numeris:** +370 5 236 2052 dabar yra dviejuose šaltiniuose: lrvalstybe.lt ir VVKT gydytojos žodžiuose, kad konsultuoja visą parą (https://suduvosgidas.lt/padaugejo-apsinuodijimu-dezinfekciniais-skysciais, 2020 m.). lrvalstybe.lt nurodo ir antrą: +370 630 06787. VVKT puslapio neatidariau, tad žymė lieka, bet pastabą gali sušvelninti.
+

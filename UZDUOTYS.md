@@ -5,53 +5,49 @@ Tyrimai ir patikrinti faktai guli `DUOMENYS/` toje pačioje šakoje. Kodo čia n
 
 **Tvarka:** imk aukščiausią „laukia“. Pirma „kritinė“, tada „didelė“. Baigęs parašyk savo EIGA.md: numeris, ką padarei, kuo patikrinai. Būseną čia keičiu aš, kai patikrinu pats.
 
-## 3 ratas (12-28 15:25, tavo šaka ties a3d6e0e)
+## 4 ratas (12-28 16:20, tavo šaka ties 064a6a9)
 
-Leidau pats visus 12 testų rinkinių, taip pat savo axe-core kopiją: 320 ekranų, rimtų bėdų 0. Pirmas vaizdas lėtame tinkle 0,3 s (buvo 4,6 s) – mano matavimas sutampa su tavo. „Greitai uždaryti“ ir „atgal“ kortelės „Bijau namuose“ nebegrąžina. Dujų kortelėje mygtuko viduje nebėra. Raštuose lietuviški linksniai laikosi. **13–21 priimta.** Įspūdinga.
+Leidau pats: `npm test` 80 iš 80, 13 naršyklės rinkinių, 795 ekranai, axe 360 ekranų – bėdų 0. Išimtis viena, žr. 31. Praėjau visas 20 naujų kelių pamokų iki galo telefone ir 12 biologijos pamokų kompiuteryje: klaidų 0. Žaislai puikūs, cukraus grafikas ir „Pabūk ribosoma“ – geriausia, ką čia mačiau. Valstybės pamokas sutikrinau su tuo, ką žinau apie Konstituciją: klaidų neradau, partijų nėra. **22–28 priimta.**
 
 ## Eilė
 
-### 22. Vienas failas, kurį galima atidaryti telefone
-- **Kodėl:** savininkas programėlės dar nematė savo telefone: niekur neskelbiam, o iš failų ji neatsidaro (ES moduliai per `file://` neveikia). Kol nepaliečia pirštu, viskas – tik nuotraukos.
-- **Ką padaryti:** `npm run vienas` sukuria `dist/atrama.html`: viskas viename faile (JS, CSS, šriftai, piešiniai, turinys), be jokių užklausų. Be `sw.js` ir be „Įsidėk į pradžios ekraną“. Jei `file://` atmintis neveikia – ramus sakinys „Šioje versijoje pažanga gali neišlikti“. Failą įkelk į savo šaką.
-- **Kaip tikrinsiu:** atidarysiu per `file://` Playwright telefone ir kompiuteryje, pereisiu testą, pamoką, krizės kortelę, raštą; tinklo užklausų 0; dydis iki 2 MB.
+Nuo 17:00 – tik 29, 30, 31 ir rastos klaidos. Kitos lauks.
+
+### 29. PAVOJINGA: paieška tyli arba klysta, kai žmogui blogiausia
+- **Kodėl:** „noriu numirti“ nerodo **nieko**, o „pamečiau pasą“ atidaro kortelę „Nebenori gyventi“. „Nėra vandens“ rodo skęstantį, „į akį pateko“ – lūžį. Žmogus parašo vieną kartą, antro bandymo gali ir nebūti.
+- **Ką padaryti:** lentelė `DUOMENYS/trumpi-atsakymai.md` gale. Kortelės „sunku“ raktažodžius praplėsk (gyvenimo nebenorėjimas ir savęs žalojimas visomis įprastomis formomis, su „ne“ ir be, be lietuviškų raidžių). Trumpas kamienas (iki 4 raidžių) kortelės vienas rasti negali. Geriau 1 kartą parodyti „sunku“ be reikalo prie liūdnos frazės, nei nutylėti, bet ne prie paso.
+- **Kaip tikrinsiu:** ta pati 100 užklausų: 8 lentelės eilutės teisingos; „sunku“ randa bent 15 iš 15 mano frazių; 20 kasdienių frazių („pamečiau raktus“, „nenoriu dirbti“) jos nerodo.
 - **Svarba:** kritinė · **Būsena:** laukia
 
-### 23. Septynios krizės, kurių paieška neranda
-- **Kodėl:** „lūžo koja“ rodo dvi pamokas ne į temą, „pasiklydo vaikas“ – miško kortelę suaugusiam, „gyvatė“ – situaciją su vyru stotelėje. Blogas atsakymas čia pavojingesnis už tuščią.
-- **Ką padaryti:** `DUOMENYS/korteles-2.md`: avarija, galva, sušalo, perkaito, gyvatė, lūžis, dingo vaikas, ir mažas įrašas apie erkę. Lūžio šaltinius jau radau, sudėti faile.
-- **Kaip tikrinsiu:** 25 užklausos; kiekviena kortelė telpa 360x640; avarijos 1 žingsnyje 112 mygtuko nėra (pirma saugi vieta).
+### 30. Trūkstami atsakymai: šaudo, astma ir aštuoni trumpi
+- **Kodėl:** „šaudo“, „astma“, „žemas cukrus“, „nupjovė pirštą“, „išprievartavo“ – tuščia. Tai ne retenybės.
+- **Ką padaryti:** `DUOMENYS/trumpi-atsakymai.md`. Kur pažymėta (i), prieš dėdamas atidaryk šaltinį ir sutikrink skaičius. Nepavyko – „nepatikrinta“.
+- **Kaip tikrinsiu:** užklausos, 360x640 be slinkimo, „Greitai uždaryti“ veikia po seksualinio smurto atsakymo, pavadinimo naršyklės istorijoje nėra.
 - **Svarba:** kritinė · **Būsena:** laukia
 
-### 24. Kai atsakymo nėra, taip ir pasakyk
-- **Kodėl:** „apiplėšė“, „šuo įkando“, „pagimdė“ – tuščia, o „perkaito“ rodė pamoką apie pinigus. Paieška neturi apsimesti.
-- **Ką padaryti:** jei tinka tik silpnas sutapimas (žodis vien paminėtas tekste) – jo nerodyk pirmo. „Kas dabar?“ ekrane tada: „Tokios kortelės neturiu. Jei pavojus – 112.“ ir trys artimiausios kortelės. „apiplėšė“, „pavogė“ → mygtukas 112 ir patarimas blokuoti kortelę (jau turi kortelėje „skambutis“).
-- **Kaip tikrinsiu:** 30 užklausų: 15 turi kortelę, 15 neturi. Klaidingų pirmų vietų – 0.
+### 31. Klaviatūra kartais įstringa pačioje pradžioje
+- **Kodėl:** `npm run atsparumas` man krito 3 kartus iš 10: „Tab nepasiekia Pinigai (#/pradzia)“. Arba testas per greitas, arba fokusas po „Pradedam“ dingsta. Jei antra – žmogus be pelės nepradeda visai.
+- **Ką padaryti:** išsiaiškink, kuri iš dviejų. Spėju: testas spaudžia Tab, kol naujas ekranas dar kraunasi. Bėda programoje – taisyk programą, ne testą. Priežastį parašyk EIGA.md.
+- **Kaip tikrinsiu:** 20 kartų iš eilės, 0 kritimų.
 - **Svarba:** didelė · **Būsena:** laukia
 
-### 25. Puslapis „Tokio puslapio nėra“ išsikreipęs
-- **Kodėl:** 390x844 mygtukas ištįsęs į 250 px aukščio juodą bloką, tekstas pakibęs vidury. Kas atidarys seną nuorodą iš draugo, pamatys būtent tai.
-- **Ką padaryti:** normalus išdėstymas, piešinys, du mygtukai: „Į šiandieną“ ir „Kas dabar?“. Jei nuoroda prasideda `#/dabar/` – iškart rodyk krizių sąrašą.
-- **Kaip tikrinsiu:** nuotraukos 390x844 ir 1440x900; `#/dabar/nesamas` rodo krizių sąrašą.
+### 32. „Lietuviško balso čia nėra“ ant kiekvieno žingsnio
+- **Kodėl:** ekrane, kur žmogus gaivina, 36 kortelėse po keturis kartus kartojam, ko programėlė nemoka. Tai triukšmas blogiausiu metu.
+- **Ką padaryti:** jei balso nėra – nerodyk nieko. Paaiškinimą palik nustatymuose ir vieną kartą „Kas dabar?“ sąrašo apačioje.
+- **Kaip tikrinsiu:** nė vienoje kortelėje šio sakinio nėra; nustatymuose yra.
+- **Svarba:** didelė · **Būsena:** laukia
+
+### 33. Mažas telefonas: žaislo mygtukai po ekrano kraštu
+- **Kodėl:** 360x640 visuose 12 žaislų mygtukai bent iš dalies pasislepia po apačia (nuo 23 iki 163 px). Blogiausia lastele-1, -8 ir -7: hormonų žaisle nematyti nė vieno mygtuko, atrodo, kad sugedo.
+- **Ką padaryti:** žemame ekrane mažesnis piešinys, įžangos sakinį po pirmo paspaudimo paslėpk, mygtukai visada matomi.
+- **Kaip tikrinsiu:** 360x640 ir 390x664: visų mygtukų apačia virš „Toliau“, per visą žaislą.
+- **Svarba:** didelė · **Būsena:** laukia
+
+### 34. Šeimos lapas netelpa į vieną lapą
+- **Kodėl:** žadam „vienas A4“. Užpildžiau visus laukus po 50 ženklų („Teta Ona, Liepų g. 4-12, Kaunas, raktai pas kaimynę“) – išėjo 2 lapai, o ventiliai ir dujos liko antrame. Su 140 ženklų – 3.
+- **Ką padaryti:** žemesnis šriftas ir siauresni tarpai, kai pilna (ne mažiau 9 pt). Jei vis tiek netelpa – sąžiningai „2 lapai, spausdink ant abiejų pusių“.
+- **Kaip tikrinsiu:** 50 ženklų visur – 1 lapas; 200 ženklų – aiškus užrašas.
 - **Svarba:** vidutinė · **Būsena:** laukia
-
-### 26. Kartojimas be variantų
-- **Kodėl:** pažinti teisingą eilutę tarp keturių – lengviau nei prisiminti. Pamoka kunas-8 pati taip sako. Kas atsakė teisingai du kartus, tam variantai jau trukdo mokytis.
-- **Ką padaryti:** nuo trečio pakartojimo: klausimas, „Pasakyk mintyse ar balsu“, tada atsakymas ir trys mygtukai „Nežinojau / Maždaug / Žinojau“ (atitinka 1, 2, 3 variklyje). Krizių klausimams (pagalba, krize) variantų nebelieka jau nuo antro. Nustatymuose galima grąžinti variantus visada.
-- **Kaip tikrinsiu:** simuliacija: 1 ir 2 kartas – variantai, 3 – be jų; suklydus vėl su variantais; klaviatūra ir skaitytuvas veikia.
-- **Svarba:** didelė · **Būsena:** laukia
-
-### 27. Atsarginė kopija: ar tikrai grįžta viskas
-- **Kodėl:** duomenys tik telefone. „Safari“ po savaitės gali juos ištrinti. Kopija – vienintelis draudimas, o joje dabar ir „Mano kortelė“, raštų laukai, pratybos, ritmo rekordas.
-- **Ką padaryti:** testas: pilna būsena → kopija → „Ištrinti viską“ → atkūrimas → būsena sutampa laukas į lauką; sena kopija (versija 1 be naujų laukų) irgi atsidaro. Prieš išsaugant su „Mano kortele“ – sakinys „Faile bus tavo telefonai ir vaistai. Saugok kaip raktus.“ Po 14 dienų be kopijos – vienas ramus priminimas.
-- **Kaip tikrinsiu:** pats pakartosiu ranka per Playwright.
-- **Svarba:** didelė · **Būsena:** laukia
-
-### 28. Alga: trys sakiniai, kurių trūksta
-- **Kodėl:** teises-2 žada „antstolis išieško“, bet nepasako, kad sprendimą antstoliui neša pats žmogus. Jis lauks ir nesulauks.
-- **Ką padaryti:** `DUOMENYS/faktu-patikra.md`, „Papildyta 12-28 15:30“: terminas su pratęsimu, bauda darbdaviui tavo naudai, kas neša antstoliui. Taip pat sakinys apie telefono markę pamokoje krize-1.
-- **Kaip tikrinsiu:** perskaitysiu abi pamokas; šaltiniai ir datos atnaujinti; testai žali.
-- **Svarba:** didelė · **Būsena:** laukia
 
 ## Priimta
 
@@ -76,6 +72,13 @@ Leidau pats visus 12 testų rinkinių, taip pat savo axe-core kopiją: 320 ekran
 - 19. Prieinamumas – axe patikrinta 15:25. **„Safari“ NEbandyta: WebKit nėra nei pas tave, nei pas mane**
 - 20. Šeimos pratybos: 60 sekundžių iki saugios vietos – patikrinta 15:25
 - 21. Pirmas atidarymas: beveik 5 sekundės tuščio ekrano – patikrinta 15:25
+- 22. Vienas failas, kurį galima atidaryti telefone – patikrinta 16:20
+- 23. Septynios krizės, kurių paieška neranda – patikrinta 16:20
+- 24. Kai atsakymo nėra, taip ir pasakyk – patikrinta 16:20
+- 25. Puslapis „Tokio puslapio nėra“ išsikreipęs – patikrinta 16:20
+- 26. Kartojimas be variantų – patikrinta 16:20
+- 27. Atsarginė kopija: ar tikrai grįžta viskas – patikrinta 16:20
+- 28. Alga: trys sakiniai, kurių trūksta – patikrinta 16:20
 
 ## Mano sprendimai
 
@@ -89,3 +92,5 @@ Leidau pats visus 12 testų rinkinių, taip pat savo axe-core kopiją: 320 ekran
 | 12-28 | Pagalbos linijų numeriai – „patikrinta“ | Sutampa bent dviejuose nepriklausomuose 2025–2026 m. sąrašuose |
 | 12-28 | Naujų pamokų nebeprašau, prašau vieno failo telefonui | Savininkas turi paliesti programėlę pats. Tai svarbiau už bet kurią funkciją |
 | 12-28 | Nuo 17:00 – tik klaidos | Paskutinę valandą nauja funkcija dažniau sugadina nei prideda |
+| 12-28 | Trumpi atsakymai svarbiau už naujas pamokas | Pamokų jau 76, jų per savaitę niekas nepraeis. O tuščia paieška bėdoje – klaida šiandien |
+| 12-28 | Lietuviškų „bėk, slėpkis“ patarimų neradau, imu britų ir švedų policijos | Patarimas tas pats abiejose šalyse; kortelėje parašom, iš kur jis |
