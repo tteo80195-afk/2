@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .maza{font-size:.86em}
 .pies{display:block;width:100%;height:auto;overflow:visible}
 .pies text{font-family:Shantell,cursive;transition:opacity .4s}
-.slepk .pies text{opacity:0}
+.slepk .pies text,.slepk .pies .zym{opacity:0}
 .srz{display:block;flex:none;overflow:visible}
 .pikt{display:block;flex:none}
 

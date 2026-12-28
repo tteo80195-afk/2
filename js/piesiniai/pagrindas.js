@@ -90,8 +90,8 @@ export const laikrodis = (x, y, r = 26, { k = 'sv-suk' } = {}) =>
   ap(x, y, r) + g(lin(`M0 0V${-r * .62}`), { x, y, k }) + lin(`M${x} ${y}h${r * .4}`) + lin(`M${x} ${y - r + 3}v3M${x} ${y + r - 3}v-3M${x - r + 3} ${y}h3M${x + r - 3} ${y}h-3`, { st: 2.5 });
 export const liepsna = (x, y, s = 1, k = 'sv-liepsna') => g(plot('M0 0C-22 0 -24 -20 -12 -32C-12 -22 -6 -22 -5 -28C-4 -40 4 -46 8 -54C10 -40 24 -34 20 -14C18 -4 10 0 0 0Z', R) + plot('M1 -2C-9 -2 -9 -12 -2 -19C2 -13 11 -14 8 -5C7 -2 4 -2 1 -2Z', B, { st: 2.5 }), { x, y, s, k });
 export const kryzius = (x, y, s = 1, f = R) => g(plot('M-6 -18H6V-6H18V6H6V18H-6V6H-18V-6H-6Z', f), { x, y, s });
-export const varnele = (x, y, s = 1, sp = G) => g(lin('M-12 0L-3 10L14 -12', { sp, st: 6, p: true }), { x, y, s });
-export const iksas = (x, y, s = 1, sp = R) => g(lin('M-10 -10L10 10M10 -10L-10 10', { sp, st: 6, p: true }), { x, y, s });
+export const varnele = (x, y, s = 1, sp = G) => g(lin('M-12 0L-3 10L14 -12', { sp, st: 6, p: true }), { x, y, s, k: 'zym' });
+export const iksas = (x, y, s = 1, sp = R) => g(lin('M-10 -10L10 10M10 -10L-10 10', { sp, st: 6, p: true }), { x, y, s, k: 'zym' });
 
 /** Klūpantis žmogus iš šono, žiūri į dešinę (kr = -1 – į kairę). (x, y) – klubai, keliai 26 žemiau. */
 export const klup = (x, y, { f = B, veidas, plauk, ranka = [44, 4], ranka2, kr = 1, s = 1, k } = {}) =>

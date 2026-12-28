@@ -18,7 +18,7 @@ export const pamokos = [
   klausimai: [
     { k: 'Išgirdai „Dėmesio visiems“. Ką darai pirmiausia?', v: ['Skaitau perspėjimą ir įsijungiu LRT', 'Skambinu 112 paklausti, kas čia vyksta', 'Einu prie lango pažiūrėti, ar kas matyti', 'Sėdu į automobilį ir važiuoju iš miesto'], kodel: 'Sirena tik pažadina. Nurodymai ateina per žinias ir telefoną.' },
     { k: 'Po raudonos paskelbė geltoną. Ar jau galima išeiti?', v: ['Dar ne, laukiu baltos', 'Taip, pavojus baigėsi', 'Taip, bet tik bėgte', 'Tik su šalmu'], kodel: 'Geltona reiškia, kad pavojus vis dar tikėtinas.' },
-    { k: 'Kodėl per pavojų nereikia visiems skambinti?', v: ['Perkrautame tinkle stringa pagalbos skambučiai', 'Pagal telefoną gali nusitaikyti dronas', 'Per pavojų operatoriai išjungia balso ryšį', 'Reikia, ir kuo daugiau'], kodel: 'Trumpa žinutė „aš saugus“ pasiekia greičiau ir neužima linijos.' }],
+    { k: 'Kodėl per pavojų nereikia visiems skambinti?', v: ['Perkrautame tinkle stringa pagalbos skambučiai', 'Pagal telefoną gali nusitaikyti dronas', 'Per pavojų operatoriai išjungia balso ryšį', 'Reikia, ir kuo daugiau'], kodel: 'Trumpa žinutė „man viskas gerai“ pasiekia greičiau ir neužima linijos.' }],
   s: ['LT72_SIGNALAI', 'LT72_ORO', 'SIRENU_TYRIMAS', 'KAM_ORO', 'LT72_ZINUTES'],
 },
 {
@@ -101,7 +101,7 @@ export const pamokos = [
   kabliukas: 'Radijas už dvidešimt eurų gali pranokti telefoną už tūkstantį.',
   zingsniai: [
     { tipas: 'scena', t: 'Interneto nėra. Ryšio – viena padala, dingsta ir grįžta. Mama kitame mieste nerimauja.', v: [
-      { t: 'SMS: „Aš saugus, namie. Parašysiu 18 val.“', g: 2, p: 'Taip. Žinutei reikia akimirkos ryšio, o skambučiui – viso pokalbio. Sutartas laikas ramina abu ir taupo bateriją.' },
+      { t: 'SMS: „Man viskas gerai, namie. Parašysiu 18 val.“', g: 2, p: 'Taip. Žinutei reikia akimirkos ryšio, o skambučiui – viso pokalbio. Sutartas laikas ramina abu ir taupo bateriją.' },
       { t: 'Skambinu tol, kol prisiskambinsiu: jai svarbu išgirsti balsą', g: 0, p: 'Išsikrausi per valandą ir kartu su visais kitais užkimši tinklą.' },
       { t: 'Laukiu, kol grįš internetas', g: 1, p: 'Gali grįžti po valandos arba po trijų dienų. SMS eina ir be jo.' }] },
     { tipas: 'mitas', pies: 'telefonas112', t: 'Į 112 galima parašyti SMS', tiesa: true, p: 'Galima, bet skirta tiems, kurie negali kalbėti. Žinutė lėtesnė. Gali kalbėti – skambink. Rašai? Tada vardas, tikslus adresas, kas nutiko, ko reikia. Veikia tik su **lietuviška SIM** kortele.' },

@@ -6,7 +6,7 @@ import { SVEIKINIMAI } from '../turinys/apie.js';
 
 const tekstai = (x, kelias = '') => typeof x === 'string' ? [[kelias, x]] : x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => ['pies', 'ik', 'sritis', 'tipas', 'kas', 'irankis', 'id', 'i', 's', 'is'].includes(k) ? [] : tekstai(v, `${kelias}.${k}`)) : [];
 const visi = [...pamokos, ...situacijos, ...kortelesKrizei, ...issukiai].flatMap((x) => tekstai(x, x.id)).concat(tekstai(TESTAS, 'testas'), tekstai(SVEIKINIMAI, 'sveikinimai'));
-const BUDV = 'tikras|ramus|teisus|šlapias|pavargęs|pasiruošęs|nepatikrinęs|sulaikytas|nesulaikytas|liudytojas|įtariamasis|kaltinamasis|protingas|silpnas|stiprus|tuščias|užimtas|pasiklydęs|laisvas|kaltas|piktas|alkanas|sotus|blaivus|girtas|išsigandęs|įsitikinęs|priverstas|privalus|atsakingas|vienas|pats|gimęs|draugas|atvykęs|savanaudis|dėkingas|laimingas|pirmas|budrus|atsargus|kantrus';
+const BUDV = 'tikras|saugus|sveikas|ramus|teisus|šlapias|pavargęs|pasiruošęs|nepatikrinęs|sulaikytas|nesulaikytas|liudytojas|įtariamasis|kaltinamasis|protingas|silpnas|stiprus|tuščias|užimtas|pasiklydęs|laisvas|kaltas|piktas|alkanas|sotus|blaivus|girtas|išsigandęs|įsitikinęs|priverstas|privalus|atsakingas|vienas|pats|gimęs|draugas|atvykęs|savanaudis|dėkingas|laimingas|pirmas|budrus|atsargus|kantrus';
 const NELIMPA = [
   new RegExp(`(?<![\\p{L}])(?:esi|nesi|esu|nesu|buvai|buvau|būsi|būsiu|būtum|būčiau|jautiesi|jaučiuosi|tampi|likai|lieki|liksi|būk|tu –|aš) (?:tik |jau |tikrai |labai |toks |visai |dar )*(?:${BUDV})(?![\\p{L}])`, 'iu'),
   /(?<![\p{L}])\p{L}+damas(?:is)?(?![\p{L}])/u, // „skambindamas“ → „per skambutį“

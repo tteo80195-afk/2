@@ -11,6 +11,13 @@ import bendri from './bendri.js';
 import korteles from './korteles.js';
 
 export const PIESINIAI = { ...pagalba, ...krize, ...teises, ...pinigai, ...mastymas, ...kunas, ...igudziai, ...bendri, ...korteles };
+/** Piešiniai, kurių užrašai pasako atsakymą į klausimą. Rodom juos be raidžių, kol žmogus pasirenka pats. */
+export const ISDUODA = new Set(('gargia gaivinimas uzspringo kosti kudikis heimlich spaudimas turniketas nosis kranas plevele insultas sonas bite traukuliai cukrus aed '
+  + 'sienos automobilis rusys dronas vanduo suo telefonas112 mociuteT vaikasK mokykla tyliu durys telefonasS skundas stalcius du sniegas antra vokelis kreive deze telefonasG '
+  + 'skuba lupaG proc ledai trys3 arbata kinas mitochondrija bakterijos karstis antibiotikai imunitetas spaudimas2 kava panika bandele skaidulos smegenys '
+  + 'ventilis lasa keptuve dumai langas krosnis mazgas2 tiltelis miskas saltis').split(' '));
+/** Ar šitam žingsniui piešinį rodyti be užrašų, kol neatsakyta. */
+export const slaptas = (z, vardas) => ['spek', 'eile'].includes(z.tipas) || (['scena', 'mitas'].includes(z.tipas) && ISDUODA.has(vardas));
 const talpykla = new Map();
 export function piesinys(vardas) {
   if (!talpykla.has(vardas)) talpykla.set(vardas, pies(PIESINIAI[vardas]?.() ?? g(zvaigzdute(160, 110, 40))));

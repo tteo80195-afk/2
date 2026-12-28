@@ -5,6 +5,7 @@ import { pamokos, pamokaPagal } from '../../turinys/index.js';
 import { b, baikPamoka, issaugok } from '../busena.js';
 import { darboKortele } from './darbas.js';
 import { dienosPlanas } from '../planas.js';
+import { slaptas } from '../piesiniai/index.js';
 import { situacijos } from '../../turinys/index.js';
 
 export function saltiniai(p) {
@@ -31,7 +32,7 @@ export function pamoka(id) {
     const tol = h('button', { type: 'button', class: 'pag pilnas', onclick: () => { i++; rodyk(); } }, i === 0 && z.tipas === 'aiskink' ? 'Pirmyn' : 'Toliau');
     const t = zingsnis(z, { leisk: (x) => { tol.disabled = !x; tol.hidden = !x; if (x && !veliau) gr.atverk(); }, sekla: `${p.id}${i}`, valymas: gr.valymas });
     if (i === 0) t.unshift(h('p', { class: 'zyma' }, p.v));
-    gr.rodyk({ i, piesinys: pz, slepk: veliau || ['spek', 'eile'].includes(z.tipas), turinys: t, veiksmai: [tol] });
+    gr.rodyk({ i, piesinys: pz, slepk: veliau || slaptas(z, pz), turinys: t, veiksmai: [tol] });
   };
   const pabaiga = () => {
     baikPamoka(p);

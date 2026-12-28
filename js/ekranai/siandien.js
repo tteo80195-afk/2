@@ -5,7 +5,7 @@ import { b } from '../busena.js';
 import { diegimoKortele } from '../diegimas.js';
 import { dienosPlanas, dienosPriminimas, kitaSituacija } from '../planas.js';
 import { sveikinimas, kartojimoTekstas, kartojimoMin } from '../sveikinimai.js';
-import { piesinys } from '../piesiniai/index.js';
+import { piesinys, slaptas } from '../piesiniai/index.js';
 import { issukioKortele } from './issukis.js';
 import { darbuKorteles } from './darbas.js';
 
@@ -20,7 +20,7 @@ export function siandien() {
   const dabar = zingsniai.findIndex((z) => !z.yra && !z.nera), kas = zingsniai[dabar]?.a;
 
   // Didysis plakatas rodo tik vieną dalyką – tą, kurį verta daryti dabar.
-  let pl; const klausia = (x) => x.zingsniai.some((z) => z.tipas === 'spek' && (z.pies ?? x.pies) === x.pies);
+  let pl; const klausia = (x) => x.zingsniai.some((z) => z.tipas !== 'eile' && (z.pies ?? x.pies) === x.pies && slaptas(z, x.pies));
   if (kas === 'Prisimink') {
     const n = dp.kartojimas.kiek, { k, pamoka } = klausimasPagal(dp.kartojimas.pirma);
     pl = { slepk: true, sr: pamoka.sritis, pies: pamoka.pies, zyma: `Prisimeni? · apie ${kartojimoMin(n)} min.`, v: k.k.replaceAll('**', ''), t: kartojimoTekstas(b, dp, pamoka.id, Date.now()), m: 'Prisiminti', href: '#/kartojimas' };
