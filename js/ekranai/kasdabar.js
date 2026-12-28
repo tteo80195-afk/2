@@ -26,6 +26,15 @@ export function krizesKortele(id) {
   const matom = () => { if (!document.hidden) laikyk(); };
   document.addEventListener('visibilitychange', matom);
   const isvalyk = () => valymai.splice(0).forEach((f) => f());
+  // Krizės metu niekas neslenka žemyn ieškoti teksto: jei netelpa, traukiasi piešinys.
+  const talpink = () => {
+    const p = el.querySelector('.krk-t>.pies'); if (!p) return;
+    p.style.maxHeight = ''; p.hidden = false; p.style.display = '';
+    const per = document.documentElement.scrollHeight - innerHeight; if (per <= 0) return;
+    const liks = p.getBoundingClientRect().height - per;
+    if (liks >= 80) p.style.maxHeight = `${Math.floor(liks)}px`; else p.style.display = 'none';
+  };
+  addEventListener('resize', talpink); document.fonts?.ready.then(talpink);
   const pies = () => {
     isvalyk();
     const z = k.z[i], pask = i === k.z.length - 1;
@@ -43,9 +52,10 @@ export function krizesKortele(id) {
         i > 0 && h('button', { type: 'button', class: 'sal', 'aria-label': 'Ankstesnis žingsnis', onclick: () => { i--; pies(); } }, pikt('atgal', 30)),
         pask ? (k.ciklas !== undefined ? h('button', { type: 'button', class: 'pag pilnas', onclick: () => { i = k.ciklas; pies(); } }, 'Kartoti') : h('a', { class: 'pag pilnas', href: b.testas ? '#/dabar' : '#/pradzia' }, 'Baigta')) : h('button', { type: 'button', class: 'pag pilnas', onclick: () => { i++; pies(); } }, 'Toliau'))));
     scrollTo(0, 0); did.focus({ preventScroll: true });
+    talpink();
   };
   pies();
-  return { el, pavadinimas: k.v, pilnas: true, baik: () => { isvalyk(); document.removeEventListener('visibilitychange', matom); uzraktas?.release?.().catch?.(() => {}); } };
+  return { el, pavadinimas: k.v, pilnas: true, baik: () => { isvalyk(); removeEventListener('resize', talpink); document.removeEventListener('visibilitychange', matom); uzraktas?.release?.().catch?.(() => {}); } };
 }
 
 const nedaryk = (k) => h('div', { class: 'ats', style: 'background:var(--popierius);color:var(--tusas)' }, h('b', { class: 'v1' }, 'Tik nedaryk šito'), h('ul', { style: 'padding-left:1.1em' }, k.ne.map((x) => h('li', tekstas(x)))));

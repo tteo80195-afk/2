@@ -16,7 +16,7 @@ const KELIAI = { '': siandien, sritys, sritis, dabar: (id) => (id ? krizesKortel
 let ekranas = null;
 
 function piesk() {
-  const [vardas = '', id] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  const [vardas = '', id] = location.hash.replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
   // Be pradinio testo pasiekiamos tik krizių kortelės, nustatymai ir tiesiogiai atidaryta pamoka ar situacija.
   if (!b.testas && ['', 'sritys', 'sritis', 'pazanga', 'kartojimas'].includes(vardas)) { location.replace('#/pradzia'); return; }
   ekranas?.baik?.();

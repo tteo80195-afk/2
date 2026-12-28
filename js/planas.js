@@ -48,11 +48,14 @@ export const KARTOJIMO_RIBA = 10;
 /** Dienos sudėtis: kartojimas → pamoka → situacija. Apie 10–15 min. */
 export function dienosPlanas(busena, { pamokos, situacijos }, dabar) {
   const siandien = (k) => k && tosPaciosDienos(k, dabar);
-  const pamokaSiandien = Object.entries(busena.baigtos)
+  // Kopijoje iš kitos versijos gali būti pamokų ar kortelių, kurių čia nebėra – jų nerodom.
+  const yra = (sar) => { const ids = new Set(sar.map((x) => x.id)); return ([id]) => ids.has(id); };
+  const kort = new Set(pamokos.flatMap((p) => (p.klausimai ?? []).map((_, i) => `${p.id}.${i}`)));
+  const pamokaSiandien = Object.entries(busena.baigtos).filter(yra(pamokos))
     .filter(([, b]) => siandien(b.kada)).sort((a, b) => b[1].kada - a[1].kada)[0]?.[0];
-  const situacijaSiandien = Object.entries(busena.situacijos)
+  const situacijaSiandien = Object.entries(busena.situacijos).filter(yra(situacijos))
     .filter(([, b]) => siandien(b.kada)).sort((a, b) => b[1].kada - a[1].kada)[0]?.[0];
-  const due = laikasKartoti(busena.korteles, dabar);
+  const due = laikasKartoti(busena.korteles, dabar).filter((id) => kort.has(id));
   return {
     kartojimas: { kiek: Math.min(due.length, KARTOJIMO_RIBA), viso: due.length, atlikta: siandien(busena.kartota) && !due.length },
     pamoka: { id: pamokaSiandien ?? kitaPamoka(busena, pamokos), atlikta: Boolean(pamokaSiandien) },

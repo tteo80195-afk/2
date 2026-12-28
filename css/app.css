@@ -130,7 +130,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .v.g2{background:var(--gerai-f)}.v.g2 .taskas{background:var(--gerai);border-color:var(--gerai);color:var(--kortele)}
 .v.g1{background:var(--pusiau-f)}.v.g1 .taskas{background:var(--pusiau);border-color:var(--pusiau);color:var(--kortele)}
 .v.g0{background:var(--blogai-f)}.v.g0 .taskas{background:var(--blogai);border-color:var(--blogai);color:var(--kortele)}
-.v.blanki{opacity:.55}
+.v.blanki{opacity:.72}
 .tn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tn .v>button{justify-content:center;font-weight:700;min-height:64px}
 .ats{border-radius:18px;padding:15px 17px;line-height:1.45;background:var(--fonas)}
@@ -300,5 +300,7 @@ textarea:focus{outline:none;border-color:var(--tekstas)}
   .krk-t .did{font-size:clamp(40px,4.6vw,68px)}
   .planas7{grid-template-columns:1fr 1fr;gap:12px 20px}
 }
+/* Žemas telefono ekranas krizės metu: viskas glausčiau, kad žingsnis tilptų be slinkimo. */
+@media(max-height:720px) and (max-width:700px){.krk-t{padding:4px 18px 10px;gap:11px}.krk-t .did{font-size:clamp(25px,calc(7.4vw*var(--d)),44px)}.krk-t .pap{font-size:clamp(17px,calc(4.7vw*var(--d)),24px);line-height:1.28}.krk-t .pies{max-height:22dvh}.krk-a{gap:8px;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}.krk .pag,.krk .k112,.krk-a .sal{min-height:56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pais{stroke-dashoffset:0;stroke-dasharray:none}}
 @media print{.nav{display:none}}

@@ -11,3 +11,9 @@
 
 ## 12-28 13:49
 - Padaryta: nupiešti visi piešiniai (apie 175), visi testai žali. Kilpinio mazgo piešinys pirmą kartą buvo neteisingas – perpieštas keturiais žingsniais.
+
+## 12-28 13:53
+- Padaryta: nauja patikra pereina visus 535 ekranus (4 dydžiai: 320, 390, 1440 ir didelės raidės) – niekas neišlipa už krašto.
+- Padaryta: atsparumo patikra (sugadinti duomenys, atsarginė kopija, klaviatūra, kontrastas, ar krizės žingsnis telpa be slinkimo). Ji rado ir pataisyta: programėlę griovė nuoroda su sugadintu kodavimu; neryškus tekstas ant nepasirinktų atsakymų; gaivinimo žingsnis netilpo mažame telefone.
+- Padaryta: TIKRINTI.md – viskas, ką turi patvirtinti projekto chatas.
+- Neveikia / neaišku: 32 šaltiniai „nepatikrinta“ (oficialūs LT puslapiai iš čia neatsidaro). Tikrame telefone nebandyta, tik Chromium. Su „didelėmis“ raidėmis mažame ekrane dviejų gaivinimo kortelių paskutinį žingsnį reikia truputį paslinkti.

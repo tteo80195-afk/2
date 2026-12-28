@@ -18,7 +18,7 @@ export function sritys() {
 }
 
 export function sritis(id) {
-  const s = SRITYS[id];
+  const s = Object.hasOwn(SRITYS, id) && SRITYS[id];
   if (!s) return null;
   const P = pamokos.filter((p) => p.sritis === id), S = situacijos.filter((x) => x.sritis === id), pz = sritiesPazanga(b, id, pamokos, Date.now());
   const zenkl = (yra, n) => h('span', { class: `zenkl ${yra ? 'yra' : ''}` }, yra ? pikt('varnele', 20) : n);

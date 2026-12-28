@@ -8,7 +8,7 @@ Programėlė **„Atrama“**: 10–15 min. per dieną, kad tikrame gyvenime bū
 - [x] 7 dienų planas pagal testo rezultatą
 - [x] 7 tikros pamokos (po vieną iš srities)
 - [x] Piešiniai visoms pamokoms, situacijoms ir kortelėms (~170)
-- [ ] Testai, nuotraukos 390x844 ir 1440x900, push
+- [x] Testai, nuotraukos 390x844 ir 1440x900, push
 
 ## 2. Kartojimas
 - [x] Išskirstyto kartojimo variklis + vienetų testai
@@ -31,6 +31,13 @@ Programėlė **„Atrama“**: 10–15 min. per dieną, kad tikrame gyvenime bū
 
 ## 5. Dizainas ir patikimumas
 - [x] Šviesi ir tamsi tema, kompiuterio išdėstymas
-- [ ] Prieinamumas: klaviatūra, kontrastas, sumažintas judesys
+- [x] Prieinamumas: klaviatūra, kontrastas, sumažintas judesys
 - [x] Duomenų atsarginė kopija (failu), ištrynimas
-- [ ] Faktų tikrinimo sąrašas projekto chatui (kas „nepatikrinta“)
+- [x] Faktų tikrinimo sąrašas projekto chatui: TIKRINTI.md (`npm run tikrinti`)
+
+## 6. Toliau
+- [ ] Atidaryti kasdien: kad diena turėtų pradžią ir pabaigą, o pirmas ekranas kaskart būtų kitoks
+- [ ] Savaitės žvilgsnis atgal: ką išmokai, ką panaudojai
+- [ ] Paieška: „nuoma“, „kraujas“, „alga“
+- [ ] Vienas nepriklausomas skaitytojas (kalba, tonas, logika) ir pataisos
+- [ ] Oficialūs šaltiniai: kai projekto chatas patvirtins, žymas pakeisti į „patikrinta“

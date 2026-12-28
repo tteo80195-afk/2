@@ -6,6 +6,9 @@
     "start": "python3 -m http.server 8080",
     "sw": "node irankiai/sw-sarasas.mjs",
     "test": "node --test testai/*.test.mjs",
-    "narsykle": "node testai/narsykle.mjs"
+    "narsykle": "node testai/narsykle.mjs",
+    "ekranai": "node testai/visi-ekranai.mjs",
+    "atsparumas": "node testai/atsparumas.mjs",
+    "tikrinti": "node irankiai/tikrinti.mjs"
   }
 }
