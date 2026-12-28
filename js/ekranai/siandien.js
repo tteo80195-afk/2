@@ -18,7 +18,7 @@ export function siandien() {
   const dp = dienosPlanas(b, { pamokos, situacijos, keliai }, Date.now());
   const p = pamokaPagal(dp.pamoka.id), s = situacijaPagal(dp.situacija.id);
   const zingsniai = [
-    { a: 'Prisimink', t: dp.kartojimas.kiek ? kiek(dp.kartojimas.kiek, 'klausimas, kurį', 'klausimai, kuriuos', 'klausimų, kuriuos') + ' pradedi pamiršti' : Object.keys(b.korteles).length ? rytojKartosi() : 'Rytoj paklausiu, ką atsimeni', href: dp.kartojimas.kiek && '#/kartojimas', yra: dp.kartojimas.atlikta, nera: !dp.kartojimas.kiek },
+    { a: 'Prisimink', t: dp.kartojimas.kiek ? kiek(dp.kartojimas.kiek, 'klausimas', 'klausimai', 'klausimų') + ' iš ankstesnių pamokų' : Object.keys(b.korteles).length ? rytojKartosi() : 'Rytoj paklausiu, ką atsimeni', href: dp.kartojimas.kiek && '#/kartojimas', yra: dp.kartojimas.atlikta, nera: !dp.kartojimas.kiek },
     (p || !dp.forma) && { a: dp.forma ? 'Sena pamoka' : 'Pamoka', t: p ? p.v : dp.pamoka.atidek ? 'Šiandien be naujos: pirma sutvirtinam tai, ką jau žinai' : 'Visos pamokos baigtos', href: p && `#/pamoka/${p.id}`, yra: dp.pamoka.atlikta, nera: !p },
     { a: 'Situacija', t: s ? (dp.situacija.poPamokos && !dp.situacija.atlikta ? `${s.v} – po pamokos` : s.v) : 'Atsiras po pirmos pamokos', href: s && (!dp.situacija.poPamokos || dp.situacija.atlikta) && `#/situacija/${s.id}`, yra: dp.situacija.atlikta, nera: !s },
   ].filter(Boolean);
@@ -38,7 +38,7 @@ export function siandien() {
   }
 
   const el = h('main', { class: 'lapas' },
-    h('div', { class: 'virsus' }, h('h1', sveikinimas(b, dp, Date.now())), h('a', { class: 'ikona', href: '#/nustatymai', 'aria-label': 'Nustatymai' }, pikt('nustatymai'))),
+    h('div', { class: 'virsus' }, h('h1', sveikinimas(b, dp, Date.now())), h('a', { class: 'ikona', href: '#/nustatymai', 'aria-label': 'Nustatymai' }, b.nustatymai.sriftas === 'didziausias' ? h('b', 'Aa') : pikt('nustatymai'))),
     h('div', { class: 'siandien' },
       h('section', { class: `plakatas didysis${pl.slepk ? ' slepk' : ''}`, style: { '--sritis': `var(--${pl.sr})` } }, svg(piesinys(pl.pies)),
         h('div', { class: 'apie' }, h('p', { class: 'zyma' }, pl.zyma), h('h2', pl.v), h('p', pl.t), h('div', { class: 'eilute' }, h('a', { class: 'pag', href: pl.href }, pl.m, pikt('pirmyn', 20)), kas === 'Prisimink' && p && !dp.pamoka.atlikta && h('a', { class: 'sal', href: `#/pamoka/${p.id}` }, 'Pradėti nuo pamokos')))),

@@ -4,7 +4,7 @@ import { b, issaugok, pakeisk, sutvarkyk, istrinkViska, saugoma } from '../busen
 import { taikykTema, zinute } from '../tema.js';
 import { lietuviskas } from '../balsas.js';
 import { diegimoKortele, priminimas } from '../diegimas.js';
-import { pamokos, situacijos, kortelesKrizei, SALTINIAI } from '../../turinys/index.js';
+import { visosPamokos as pamokos, situacijos, kortelesKrizei, SALTINIAI } from '../../turinys/index.js';
 
 export function nustatymai(perpiesk) {
   const seg = (k, v) => h('div', { class: 'seg', role: 'group' }, v.map(([id, t]) => h('button', { type: 'button', 'aria-pressed': String(b.nustatymai[k] === id), onclick: () => { b.nustatymai[k] = id; issaugok(); taikykTema(); perpiesk(); } }, t)));
@@ -24,7 +24,7 @@ export function nustatymai(perpiesk) {
           kopijosIspejimas(), h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'sal', onclick: saugokKopija }, 'Išsaugoti kopiją'), h('button', { type: 'button', class: 'sal', onclick: () => failas.click() }, 'Atkurti iš failo'), failas),
           trinti())),
       h('div', { class: 'tarpas' },
-        h('section', { class: 'kort tarpas' }, h('h2', { class: 'maz' }, 'Kuo čia tikėti'), h('p', { class: 'maza' }, `Prie kiekvienos pamokos parašyta, iš kur ji ir kada tikrinta. „Patikrinta“ reiškia, kad šaltinis atidarytas ir perskaitytas. „Nepatikrinta“ – kad tekstas dar laukia palyginimo su originalu.`), h('p', { class: 'maza' }, `Dabar: ${taip} iš ${viso.length} šaltinių patikrinti. ${pamokos.length} pamokos, ${situacijos.length} situacijos, ${kortelesKrizei.length} krizių kortelės.`), h('p', { class: 'maza blankus' }, `Naujausias tikrinimas: ${dataM(viso.map((s) => s.data).sort().at(-1))}`)),
+        h('section', { class: 'kort tarpas' }, h('h2', { class: 'maz' }, 'Kuo čia tikėti'), h('p', { class: 'maza' }, `Prie kiekvienos pamokos parašyta, iš kur ji ir kada tikrinta. „Patikrinta“ reiškia, kad šaltinis atidarytas ir perskaitytas. „Nepatikrinta“ – kad tekstas dar laukia palyginimo su originalu.`), h('p', { class: 'maza' }, `Dabar: ${taip} iš ${viso.length} šaltinių patikrinti. ${kiek(pamokos.length, 'pamoka', 'pamokos', 'pamokų')}, ${situacijos.length} situacijos, ${kortelesKrizei.length} krizių kortelės.`), h('p', { class: 'maza blankus' }, `Naujausias tikrinimas: ${dataM(viso.map((s) => s.data).sort().at(-1))}`)),
         h('section', { class: 'kort tarpas' }, h('h2', { class: 'maz' }, 'Sąžiningai'), h('p', { class: 'maza' }, 'Tai ne gydytojas ir ne advokatas. Pirmąją pagalbą išmok gyvai: kursai trunka dieną, o rankos prisimena geriau nei akys. Kai bėda didelė – 112, teisininkas arba žmogus, kuris tuo užsiima.'), h('a', { class: 'sal', style: 'justify-self:start', href: 'https://redcross.lt/pirmosios-pagalbos-mokymai-gyventojams-nemokamai/', target: '_blank', rel: 'noopener noreferrer' }, 'Raudonojo Kryžiaus mokymai', pikt('nuoroda', 18)), h('a', { class: 'sal', style: 'justify-self:start', href: '#/pradzia' }, 'Perdaryti pradinį testą'))))) };
 }
 

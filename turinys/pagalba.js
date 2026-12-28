@@ -16,7 +16,7 @@ export const pamokos = [
       { t: 'Spaudžiu švelniau', g: 1, p: 'Geriau nei nieko, bet 2 cm kraujo nepastumia. Reikia tų 5–6 cm. Pavargai – keiskis su kitu.' }] },
     { tipas: 'aiskink', pies: 'vaikas', a: 'O jei vaikas?', t: 'Vaikams širdis dažniausiai sustoja dėl oro trūkumo. Todėl **pirma 5 įpūtimai**, tada 30 paspaudimų ir 2 įpūtimai.\nĮspaudi per trečdalį krūtinės gylio. Kūdikiui – dviem nykščiais, delnais apėmus krūtinę. Bijai pūsti? Vis tiek spausk.' },
   ],
-  siandien: 'Pusę minutės belsk delnu į stalą „Stayin’ Alive“ ritmu. Tai ir yra tas greitis.',
+  siandien: 'Pusę minutės belsk delnu į stalą: beveik dukart per sekundę, kaip „Stayin’ Alive“. Tai ir yra tas greitis.',
   issinesk: ['**Nereaguoja – 112 ir garsiakalbis.** Kvėpavimą tikrini per skambutį.', '**Gargia – ne kvėpuoja.** Spausk.', '**5–6 cm, 100–120 per minutę**, kol atvažiuos greitoji arba žmogus pabus.'],
   klausimai: [
     { k: 'Žmogus nereaguoja. Ką darai pirmiausia?', v: ['Skambinu 112 ir įjungiu garsiakalbį', 'Minutę klausausi, ar jis dar kvėpuoja', 'Dvi minutes ieškau pulso ant riešo', 'Verčiu ant šono ir laukiu, kol atsigaus'], kodel: 'Nuo 2025 m. pirma skambini, o kvėpavimą tikrini, kol lauki atsakymo.' },

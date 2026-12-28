@@ -43,7 +43,7 @@ await Promise.all([
   seka('vien klaviatūra: pradžia → testas → pamoka iki galo', async () => {
     const p = await naujas(); await p.goto(url); await p.waitForSelector('.pag');
     const fok = async (rx) => { for (let i = 0; i < 40; i++) { await p.keyboard.press('Tab'); const t = await p.evaluate(() => { const e = document.activeElement; return (e?.closest('label') ?? e)?.textContent ?? ''; }); if (rx.test(t.trim())) return t; } throw new Error(`Tab nepasiekia ${rx} (${await p.evaluate(() => location.hash)})`); };
-    await fok(/^Pradedam/); await p.keyboard.press('Enter'); await p.getByText('Kas tau dabar skauda').waitFor(); await fok(/Pinigai$/); await p.keyboard.press('Space'); await fok(/^Toliau/); await p.keyboard.press('Enter');
+    await fok(/^Pradedam/); await p.keyboard.press('Enter'); await p.getByText('Kas tau dabar rūpi').waitFor(); await fok(/Pinigai$/); await p.keyboard.press('Space'); await fok(/^Toliau/); await p.keyboard.press('Enter');
     for (let i = 0; i < 7; i++) { await fok(/^Nežinau/); await p.keyboard.press('Enter'); await fok(/^(Toliau|Rodyk planą|Mano planas)/); await p.keyboard.press('Enter'); }
     await fok(/^Pirma pamoka/); await p.keyboard.press('Enter');
     for (let i = 0; i < 12; i++) {

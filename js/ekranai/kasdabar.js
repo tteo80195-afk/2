@@ -134,7 +134,7 @@ const skelbk = (t) => h('blockquote', { style: '--kortele:#fff;background:var(--
 /** Kas ir kada tikrinta – prie kiekvieno žingsnio, ne tik sąrašo gale. Paspaudus – visi šaltiniai. */
 const isKur = (k, rodyk) => {
   const ne = k.saltiniai.filter((x) => !x.patikrinta).length, vardas = (x) => x.v.split(/[,(]/)[0].trim(), pirmas = k.saltiniai.find((x) => x.patikrinta) ?? k.saltiniai[0];
-  return h('button', { type: 'button', class: 'is-kur', onclick: rodyk }, ne === k.saltiniai.length ? `Nepatikrinta. Turėtų būti: ${vardas(pirmas)}` : `Pagal: ${vardas(pirmas)} · ${pirmas.data}${ne ? ` · ${ne} nepatikr.` : ''}`);
+  return h('button', { type: 'button', class: 'is-kur', onclick: rodyk }, ne === k.saltiniai.length ? `Nepatikrinta. Turėtų būti: ${vardas(pirmas)}` : `Pagal: ${vardas(pirmas)} · ${pirmas.data}${ne ? ' · ne viskas patikrinta' : ''}`);
 };
 const nepatikrinta = (z) => z.nepatikrinta && h('p', { class: 'nepatikr' }, h('b', 'Nepatikrinta. '), z.nepatikrinta === true ? 'Šito žingsnio šaltinio atverti nepavyko.' : z.nepatikrinta);
 

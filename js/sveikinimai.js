@@ -21,9 +21,9 @@ export const kartojimoMin = (n) => Math.max(1, Math.ceil(n * 25 / 60));
 const KADA = [[1, 'Vakar'], [2, 'Užvakar'], [6, 'Prieš kelias dienas'], [10, 'Prieš savaitę'], [45, 'Prieš kelias savaites'], [Infinity, 'Seniai']];
 const SABLONAI = [
   (k, a) => `${k} šnekėjom apie ${a}. Pažiūrėkim, kas liko.`,
-  (k, a) => `${k} buvo apie ${a}. Galva jau tikrina, ar to dar reikia.`,
+  (k, a) => `${k} buvo apie ${a}. Pažiūrim, kas įstrigo.`,
   (k, a) => `Pameni, ${k.toLowerCase()} šnekėjom apie ${a}? Patikrinam.`,
-  (k, a) => `${k} – apie ${a}. Kol dar neišgaravo.`,
+  (k, a) => `${k} – apie ${a}. Pakartokim.`,
   (k, a) => `Grįžtam prie to, ką ${k.toLowerCase()} matei apie ${a}.`,
 ];
 /** @param {string} pamoka  pirmo klausimo pamokos ID */

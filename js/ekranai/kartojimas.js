@@ -1,6 +1,6 @@
 import { h, tekstas, tarpai, kiek, dienomis, pranesk } from '../ui.js';
 import { grotuvas } from './grotuvas.js';
-import { variantai } from './zingsniai.js';
+import { variantai, parodyk } from './zingsniai.js';
 import { klausimasPagal, pamokos, keliai } from '../../turinys/index.js';
 import { b, atsakyk, issaugok } from '../busena.js';
 import { beVariantu, laikasKartoti, ivertink, dienuTarp, tikimybe, KLYDAU, SPEJAU, PRISIMINIAU, LENGVA } from '../kartojimas.js';
@@ -48,7 +48,7 @@ export function kartojimas() {
         atsakyk(id, v); if (v === KLYDAU) neprisiminiau(id, false); else atsiminta++;
         kitas(); } }, t, h('small', dienomis(po2))); };
       veik.replaceChildren(h('p', { class: 'maza blankus', style: 'text-align:center' }, 'Sąžiningai: ar tai ir galvojai?'), h('div', { class: 'vert' }, g(KLYDAU, 'Nežinojau'), g(SPEJAU, 'Maždaug'), g(PRISIMINIAU, 'Žinojau')));
-      ats.focus({ preventScroll: true });
+      ats.focus({ preventScroll: true }); parodyk(ats);
     } }, 'Rodyk atsakymą');
     const nezinau = h('button', { type: 'button', class: 'sal pilnas', onclick: () => {
       gr.atverk(); neprisiminiau(id);

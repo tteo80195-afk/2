@@ -5,7 +5,7 @@ import { h, dataM, kiek } from '../ui.js';
 export function saltiniaiTrumpai(p) {
   const n = p.saltiniai.length, ne = p.saltiniai.filter((s) => !s.patikrinta).length, s = saltiniai(p);
   s.firstChild.remove();
-  return h('details', { class: 'salt-d' }, h('summary', h('b', 'Iš kur tai žinau'), ` · ${kiek(n, 'šaltinis', 'šaltiniai', 'šaltinių')}${ne ? (ne === n ? ', dar nepatikrinta' : `, ${ne} dar nepatikr.`) : ''}`), s);
+  return h('details', { class: 'salt-d' }, h('summary', h('b', 'Iš kur tai žinau'), ` · ${kiek(n, 'šaltinis', 'šaltiniai', 'šaltinių')}${ne ? (ne === n ? ', dar nepatikrinta' : `, ${ne} nepatikrinta`) : ''}`), s);
 }
 
 export function saltiniai(p) {

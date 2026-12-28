@@ -36,7 +36,7 @@ export function testas(el, sveiki) {
     gr.el.querySelector('header a').addEventListener('click', (e) => { if (location.hash === '#/pradzia') { e.preventDefault(); sveiki(); } });
     el.replaceChildren(gr.el);
     gr.rodyk({ i: 0, piesinys: 'kryzkele', turinys: [
-      h('h2', { tabindex: '-1' }, 'Kas tau dabar skauda?'), h('p', { class: 'blankus' }, 'Pasirink iki trijų. Nuo jų ir pradėsim. Toliau – 7 klausimai, trys minutės.'),
+      h('h2', { tabindex: '-1' }, 'Kas tau dabar rūpi?'), h('p', { class: 'blankus' }, 'Pasirink iki trijų. Nuo jų ir pradėsim. Toliau – 7 klausimai, trys minutės.'),
       h('div', { class: 'pasir' }, BAZINE.map((id) => { const m = h('button', { type: 'button', 'aria-pressed': String(aktualu.has(id)), style: { '--sritis': `var(--${id})` }, onclick: () => { const per = !aktualu.has(id) && aktualu.size >= 3; if (aktualu.has(id)) aktualu.delete(id); else if (!per) aktualu.add(id); m.setAttribute('aria-pressed', String(aktualu.has(id))); jau.textContent = per ? 'Jau trys. Vieną atleisk, ir tilps ši.' : ''; if (per) jau.scrollIntoView({ block: 'nearest' }); } }, svg(srZenklas(id)), SRITYS[id].v); return m; })), jau,
     ], veiksmai: [h('button', { type: 'button', class: 'pag pilnas', onclick: () => { sauk(); klausk(0); } }, 'Toliau'), h('button', { type: 'button', class: 'sal pilnas', onclick: () => { be = true; planas(); } }, 'Be testo, iškart į pamokas')] });
   };

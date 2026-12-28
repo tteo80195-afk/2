@@ -17,13 +17,23 @@ export const PLANAS = [
 const visi = PLANAS.flatMap(([, , l]) => l.map(([k]) => k));
 export const planoUzpildyta = () => visi.filter((k) => b.mano[k]?.trim()).length;
 
+/** Tekstui – laukelis, kuris auga: adresą ir vaistus reikia matyti visus. Telefonui – paprasta eilutė su skaičių klaviatūra. */
+function laukas(k, pvz, tipas, rasyk) {
+  const x = { maxlength: '200', autocomplete: 'off', placeholder: pvz };
+  if (tipas) return h('input', { type: tipas, ...x, value: b.mano[k] ?? '', oninput: rasyk });
+  const ta = h('textarea', { rows: '1', ...x, oninput: (e) => { if (ta.value.includes('\n')) ta.value = ta.value.replace(/\n+/g, ' '); auk(); rasyk(e); } });
+  const auk = () => { ta.style.height = 'auto'; if (ta.scrollHeight) ta.style.height = `${ta.scrollHeight + 4}px`; };
+  ta.value = b.mano[k] ?? ''; requestAnimationFrame(auk); document.fonts?.ready.then(auk);
+  return ta;
+}
+
 export function seima() {
   const eiga = h('p', { class: 'maza blankus', role: 'status' }, `Užpildyta ${planoUzpildyta()} iš ${visi.length}. Išsisaugo savaime.`);
   const rasyk = (k) => (e) => { const t = e.target.value.trim(); if (t) b.mano[k] = t.slice(0, 200); else delete b.mano[k]; issaugok(); eiga.textContent = `Išsaugota. Užpildyta ${planoUzpildyta()} iš ${visi.length}.`; };
   return { pavadinimas: 'Šeimos planas', el: h('main', { class: 'lapas', style: { '--sritis': 'var(--krize)' } },
     h('div', { class: 'virsus' }, h('h1', 'Šeimos planas'), h('a', { class: 'ikona', href: '#/dabar', 'aria-label': 'Atgal į „Kas dabar?“' }, pikt('uzdaryti'))),
     h('p', { style: 'max-width:60ch;margin-bottom:14px' }, 'Arbata, visi prie stalo, dvidešimt minučių. Pildykit tik tai, kas jums tinka: ko neturit, palikit tuščią. Viskas lieka šiame įrenginyje, niekas nieko nesiunčia.'),
-    h('div', { class: 'seima' }, PLANAS.map(([v, pat, l]) => h('fieldset', { class: 'kort tarpas laukai' }, h('legend', v), h('p', { class: 'maza blankus' }, pat), l.map(([k, vardas, pvz, tipas]) => h('label', h('span', vardas), h('input', { type: tipas ?? 'text', maxlength: '200', autocomplete: 'off', placeholder: pvz, value: b.mano[k] ?? '', oninput: rasyk(k) })))))),
+    h('div', { class: 'seima' }, PLANAS.map(([v, pat, l]) => h('fieldset', { class: 'kort tarpas laukai' }, h('legend', v), h('p', { class: 'maza blankus' }, pat), l.map(([k, vardas, pvz, tipas]) => h('label', h('span', vardas), laukas(k, pvz, tipas, rasyk(k))))))),
     h('div', { class: 'eilute', style: 'margin:16px 0' }, h('a', { class: 'pag', href: '#/spauda/seima' }, 'Peržiūrėti lapą'), h('a', { class: 'sal', href: '#/pratybos' }, 'Pasitikrinti pratybom'), eiga),
     saltiniai({ saltiniai: [SALTINIAI.KAM_2024, SALTINIAI.KAM_2014, SALTINIAI.LT72_ORO] })) };
 }
