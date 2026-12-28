@@ -35,7 +35,7 @@ export const pamokos = [
       { t: 'Prašau raštu nurodyti, kokiu įstatymu remiasi', g: 2, p: '7 straipsnis: galioja tik tai, kas paskelbta. Dažnai jau šitas klausimas atšildo pokalbį: arba atsiranda numeris, arba dingsta reikalavimas.' },
       { t: 'Vykdau, juk įstaiga geriau žino', g: 1, p: 'Gal ir žino. Bet paklausti nieko nekainuoja, o „vidinė taisyklė“ tau pareigų paprastai nesukuria.' },
       { t: 'Trenkiu durimis: nieko aš neprivalau', g: 0, p: 'O jei įstatymas yra? 7 straipsnis turi ir trečią sakinį: įstatymo nežinojimas nuo atsakomybės neatleidžia.' }] },
-    { tipas: 'mitas', pies: 'knyga', t: 'Konstitucija – politikams ir teisininkams, paprastas žmogus ja remtis negali', tiesa: false, p: '6 straipsnis sako priešingai: savo teises Konstitucija gali ginti kiekvienas. Kiekvienas – tai ir tu, net jei skunde trys rašybos klaidos.' },
+    { tipas: 'mitas', pies: 'knyga', t: 'Ginti savo teises Konstitucija gali ir žmogus be jokio teisinio išsilavinimo', tiesa: true, p: '6 straipsnis: savo teises Konstitucija gali ginti kiekvienas. Kiekvienas – tai ir tu, net jei skunde trys rašybos klaidos.' },
     { tipas: 'spek', pies: 'knyga', k: 'Kiek mažiausiai mėnesių turi praeiti tarp dviejų Seimo balsavimų dėl Konstitucijos pataisos?', min: 0, max: 24, zing: 1, ats: 3, vnt: 'mėn.', paklaida: 2, p: '148 straipsnis: du balsavimai, tarp jų – bent trys mėnesiai, ir abu kartus „už“ turi būti du trečdaliai visų Seimo narių. Pirmo skirsnio apskritai nepakeisi be referendumo. Lėta tyčia.' },
   ],
   siandien: 'Atsiversk Konstituciją ir perskaityk vieną straipsnį. Dauguma jų trumpesni už žinutę mamai.',
@@ -51,7 +51,7 @@ export const pamokos = [
   kabliukas: '141 darbo vieta. O į darbą priimi ir tu.',
   zingsniai: [
     { tipas: 'aiskink', a: 'Atstovai', t: 'Pirmoje pamokoje buvo antras kelias: spręsti **per atstovus**. Tie atstovai ir yra Seimas.\n**141 narys, ketveriems metams** (55 straipsnis). Dalis jų renkama apygardose – šalies dalyse. Renka Lietuvos piliečiai, kuriems rinkimų dieną jau 18 (34 straipsnis). Balsas slaptas.' },
-    { tipas: 'mitas', pies: 'seimas', t: 'Seimo narys privalo balsuoti taip, kaip liepia jo rinkėjai', tiesa: false, p: '59 straipsnis: jis vadovaujasi Konstitucija, valstybės interesais ir savo sąžine, o įpareigojimų varžyti jo negali. Tu gali rašyti, prašyti, gėdyti. Ir kitą kartą balsuoti kitaip.' },
+    { tipas: 'mitas', pies: 'seimas', t: 'Rinkėjai negali įsakyti Seimo nariui, kaip balsuoti', tiesa: true, p: '59 straipsnis: jis vadovaujasi Konstitucija, valstybės interesais ir savo sąžine, o įpareigojimų varžyti jo negali. Tu gali rašyti, prašyti, gėdyti. Ir kitą kartą balsuoti kitaip.' },
     { tipas: 'aiskink', pies: 'seimoDarbai', a: 'Ką Seimas daro', t: '**Leidžia įstatymus.** Tvirtina **biudžetą**. **Prižiūri Vyriausybę** ir gali pareikšti nepasitikėjimą. Pritaria arba ne Ministro Pirmininko kandidatūrai.\nVisas sąrašas – 67 straipsnyje. Asfalto lyginimo ten nėra.' },
     { tipas: 'scena', pies: 'laiskas', t: '**Ką gali?** Įstatymas verčia tavo močiutę kas mėnesį važiuoti šimtą kilometrų dėl popieriaus.', v: [
       { t: 'Rašau savo apygardos Seimo nariui: kas blogai ir ką keisti', g: 2, p: 'Jis turi teisę teikti įstatymo pataisą (68 straipsnis). Trumpas laiškas su konkrečiu pavyzdžiu dirba geriau nei trys puslapiai pykčio.' },
@@ -148,7 +148,7 @@ export const pamokos = [
       { t: 'Seimo narys, kurį čia išrinkom', g: 1, p: 'Jis kuria taisykles visai šaliai. Dėl lemputės persiųs laišką… savivaldybei.' },
       { t: 'Kaimynas, kuris viską žino', g: 0, p: 'Žino jis viską, bet kopėčių neturi.' }] },
     { tipas: 'aiskink', pies: 'savivaldybe', a: 'Atskira valdžia', t: '**Savivaldybės taryba** renkama ketveriems metams (119 straipsnis) ir sprendžia. **Meras** renkamas tiesiogiai ir rūpinasi, kad sprendimai virstų darbais. Balsuoja **visi nuolatiniai gyventojai**, ne tik piliečiai.\nTai ne ministerijos skyrius: pagal savo kompetenciją savivaldybė veikia **laisvai ir savarankiškai** (120 straipsnis) ir turi savo biudžetą (127).' },
-    { tipas: 'mitas', pies: 'balsadeze', t: 'Savivaldybės tarybos rinkimuose balsuoja tik Lietuvos piliečiai', tiesa: false, p: 'Balsuoja ir kiti nuolatiniai gyventojai. Seimas – valstybės reikalas, o šaligatviu vaikšto visi.' },
+    { tipas: 'mitas', pies: 'balsadeze', t: 'Savivaldybės tarybos rinkimuose balsuoti gali ir ne Lietuvos piliečiai', tiesa: true, p: 'Taip, jei čia nuolat gyvena. Seimas – valstybės reikalas, o šaligatviu vaikšto visi.' },
     { tipas: 'scena', pies: 'laiskas', t: '**Ką gali?** Savivaldybė nusprendė iškirsti alėją ir, tavo manymu, pažeidė tavo teises. Į laiškus neatsako.', v: [
       { t: 'Skundžiu sprendimą teismui, žiūriu termino', g: 2, p: '124 straipsnis: savivaldybės aktai ir veiksmai, pažeidžiantys žmonių teises, gali būti skundžiami teisme. Terminai trumpi, tad pirma – data.' },
       { t: 'Skundžiuosi Prezidentui, kad jis atšauktų', g: 0, p: 'Savivaldybės sprendimų jis neatšaukia. Prisimeni jo sąrašą?' },

@@ -12,6 +12,8 @@ export function kartojimas() {
   const gr = grotuvas({ sritis: eile[0] ? klausimasPagal(eile[0].id).pamoka.sritis : 'pinigai', isKur: '#/', pavadinimas: 'Kartojimas', zingsniu: viso });
   let i = 0, atsiminta = 0; const pamirsta = [];
 
+  // Antras bandymas tą pačią dieną – ne daugiau kaip trims: kita vis tiek grįš rytoj, o trisdešimt paspaudimų prieš pamoką niekam nereikia.
+  const neprisiminiau = (id, zymek = true) => { if (zymek) atsakyk(id, KLYDAU); pamirsta.push(id); if (pamirsta.length <= 3) eile.push({ id, antras: 1 }); };
   const kitas = () => { i++; i < eile.length ? klausk() : pabaiga(); };
   const klausk = () => {
     const { id, antras } = eile[i], { k, pamoka } = klausimasPagal(id);
@@ -28,8 +30,8 @@ export function kartojimas() {
         const ats = h('div', { class: 'ats' }, h('b', { class: 'v1' }, ok ? 'Taip.' : `Ne. Teisingai: ${k.v[0]}`), tekstas(k.kodel)); po.append(ats); pranesk(`${ok ? 'Taip.' : `Ne. Teisingai: ${k.v[0]}.`} ${k.kodel}`);
         if (antras) { veik.replaceChildren(h('button', { type: 'button', class: 'pag pilnas', onclick: kitas }, 'Toliau')); return ats; }
         if (!ok) {
-          atsakyk(id, KLYDAU); pamirsta.push(id); eile.push({ id, antras: 1 });
-          veik.replaceChildren(h('button', { type: 'button', class: 'pag pilnas', onclick: kitas }, 'Supratau. Paklausk dar kartą vėliau'));
+          neprisiminiau(id);
+          veik.replaceChildren(h('button', { type: 'button', class: 'pag pilnas', onclick: kitas }, 'Supratau. Toliau'));
           return ats;
         }
         const g = (v, t) => { const po2 = dienuTarp(Date.now(), ivertink(b.korteles[id], v, Date.now()).kitas); return h('button', { type: 'button', onclick: () => { atsakyk(id, v); atsiminta++; kitas(); } }, t, h('small', dienomis(po2))); };
@@ -43,15 +45,20 @@ export function kartojimas() {
       gr.atverk();
       const ats = h('div', { class: 'ats', tabindex: '-1' }, h('b', { class: 'v1' }, tekstas(k.v[0])), tekstas(k.kodel)); po.replaceChildren(ats); pranesk(`${k.v[0]}. ${k.kodel}`);
       const g = (v, t) => { const po2 = dienuTarp(Date.now(), ivertink(b.korteles[id], v, Date.now()).kitas); return h('button', { type: 'button', onclick: () => {
-        atsakyk(id, v); if (v === KLYDAU) { pamirsta.push(id); eile.push({ id, antras: 1 }); } else atsiminta++;
+        atsakyk(id, v); if (v === KLYDAU) neprisiminiau(id, false); else atsiminta++;
         kitas(); } }, t, h('small', dienomis(po2))); };
       veik.replaceChildren(h('p', { class: 'maza blankus', style: 'text-align:center' }, 'Sąžiningai: ar tai ir galvojai?'), h('div', { class: 'vert' }, g(KLYDAU, 'Nežinojau'), g(SPEJAU, 'Maždaug'), g(PRISIMINIAU, 'Žinojau')));
       ats.focus({ preventScroll: true });
     } }, 'Rodyk atsakymą');
-    veik.append(sunkiai ? rodykA : rodykV);
+    const nezinau = h('button', { type: 'button', class: 'sal pilnas', onclick: () => {
+      gr.atverk(); neprisiminiau(id);
+      const ats = h('div', { class: 'ats', tabindex: '-1' }, h('b', { class: 'v1' }, tekstas(k.v[0])), tekstas(k.kodel)); po.replaceChildren(ats); pranesk(`${k.v[0]}. ${k.kodel}`);
+      veik.replaceChildren(h('button', { type: 'button', class: 'pag pilnas', onclick: kitas }, 'Toliau')); ats.focus({ preventScroll: true });
+    } }, 'Nežinau');
+    veik.append(...(sunkiai ? [rodykA] : antras ? [rodykV] : [rodykV, nezinau]));
     gr.rodyk({ i, n: eile.length, piesinys: pamoka.pies, slepk: true, turinys: [
       h('p', { class: 'zyma' }, pamoka.v), h('h2', { tabindex: '-1' }, tekstas(k.k)),
-      h('p', { class: 'blankus' }, antras ? 'Antras bandymas. Šitas jau turėjo įstrigti.' : sunkiai ? 'Dabar be variantų. Pasakyk mintyse ar balsu, tada pažiūrėk.' : `Pirma pabandyk atsakyti mintyse. Spėju, kad tikimybė prisiminti – apie ${R} %.`), po,
+      h('p', { class: 'blankus' }, antras ? 'Dar kartą tas pats. Dabar bus lengviau.' : sunkiai ? 'Dabar be variantų. Pasakyk mintyse ar balsu, tada pažiūrėk.' : `Pirma pabandyk atsakyti mintyse.${b.korteles[id].kartai > 1 && !b.korteles[id].klaidos ? ` Pagal tai, kaip sekėsi iki šiol, prisimeni apie ${R} % tikimybe.` : ''}`), po,
     ], veiksmai: [veik] });
   };
   const pabaiga = () => {

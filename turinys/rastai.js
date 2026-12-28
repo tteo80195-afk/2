@@ -11,7 +11,7 @@ const vieta = [
 const SKUNDAS = '{vieta} {nuoKada} yra problema: {kas}. Nuotrauka pridedama.\nPrašau {prasau} ir raštu atsakyti, kada tai bus padaryta. Taip pat prašau atsiųsti šio rašto registracijos numerį.\n{vardas}, {kontaktas}';
 
 export const rastai = [
-  { id: 'alga', sritis: 'teises', pamoka: 'teises-2', v: 'Vėluoja alga', apie: 'Suma, data ir kas bus toliau', zodziai: 'atlyginimas nemoka skola darbdavys darbo užmokestis',
+  { id: 'alga', sritis: 'teises', pamoka: 'teises-2', v: 'Vėluoja alga', apie: 'Suma, data ir kas bus toliau', zodziai: 'atlyginimas nemoka negavau nesumokėjo skola darbdavys šefas viršininkas darbo užmokestis',
     laukai: [{ k: 'menuo', v: 'Už kurį mėnesį', pvz: 'lapkritį', tuscia: 'mėnesį', menesiai: true }, { k: 'suma', v: 'Kiek nesumokėta, €', pvz: '1250', tuscia: 'sumą', skaicius: true }, { k: 'data', v: 'Iki kada sumokėti', tuscia: 'datą', data: { darbo: 5 } }, vardas],
     t: 'Laba diena,\nuž {menuo} man dar nesumokėta {suma} € darbo užmokesčio. Prašau sumokėti iki {data} ir raštu nurodyti, kodėl vėluojama.\nJei iki tos dienos pinigų negausiu, kreipsiuosi į darbo ginčų komisiją.\n{vardas}',
     pat: 'Komisijai turi 3 mėnesius nuo tada, kai sužinojai. Sekmadienį nuotaika gera, trečiadienį terminas prabėgęs. Įsidėk į kalendorių.', s: ['DK'] },

@@ -5,6 +5,7 @@ import { rastasPo } from '../../turinys/rastai.js';
 export const IRANKIAI = {
   rastai: { v: 'Raštai', t: 'Gatavi laiškai darbdaviui, šeimininkui, savivaldybei, parduotuvei', sritys: ['teises', 'pinigai'], zodziai: 'raštas laiškas prašymas skundas šablonas' },
   ritmas: { v: 'Gaivinimo ritmas', t: 'Paspausk 30 kartų į taktą', sritys: ['pagalba', 'igudziai'], po: ['pagalba-1'], zodziai: 'gaivinti metronomas širdies masažas treniruoklis' },
+  seima: { v: 'Šeimos planas', t: 'Kur susitinkam, kas paima vaiką, kas neša krepšį', sritys: ['krize'], po: ['krize-1'], zodziai: 'šeima vaikas vaikai mokykla darželis susitikti planas evakuacija' },
   pratybos: { v: 'Pratybos', t: 'Per kiek laiko visi atsidursit saugioje vietoje?', sritys: ['krize'], po: ['krize-2', 'krize-7'], zodziai: 'šeimos pratybos slėptis repeticija' },
 };
 const nuoroda = (href, v, t, kort) => h('a', { class: `i-iranki ${kort ? 'kort' : ''}`, href }, h('span', h('b', v), h('br'), h('span', { class: 'maza' }, t)), pikt('pirmyn'));

@@ -14,9 +14,9 @@ export function sriciuEile(atsakymai = {}, aktualu = []) {
   return [...BAZINE].sort((a, b) => balas(b) - balas(a) || BAZINE.indexOf(a) - BAZINE.indexOf(b));
 }
 
-/** 7 dienos: po pirmą dar nebaigtą pamoką iš kiekvienos srities. */
-export function septynios(eile, pamokos, baigtos = {}) {
-  return eile.map((s) => (pamokos.find((p) => p.sritis === s && !baigtos[p.id]) ?? pamokos.find((p) => p.sritis === s))?.id).filter(Boolean);
+/** 7 dienos: po vieną pamoką iš kiekvienos srities. `kurios` – pamoka apie tai, ko žmogus nežinojo teste: paklausei apie algą, tai nuo algos ir pradedi. */
+export function septynios(eile, pamokos, baigtos = {}, kurios = {}) {
+  return eile.map((s) => (pamokos.find((p) => p.id === kurios[s] && !baigtos[p.id]) ?? pamokos.find((p) => p.sritis === s && !baigtos[p.id]) ?? pamokos.find((p) => p.sritis === s))?.id).filter(Boolean);
 }
 
 export const tosPaciosDienos = (a, b) => dienosPradzia(a) === dienosPradzia(b);

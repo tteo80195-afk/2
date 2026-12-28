@@ -3,7 +3,7 @@
 // patikrinta: false – puslapio atidaryti nepavyko (403) arba matyta tik paieškos ištrauka. Sutikrinus užtenka pakeisti čia.
 const D = '2026-12-28';
 const taip = (v, url, pastaba) => ({ v, url, data: D, patikrinta: true, ...(pastaba && { pastaba }) });
-const ne = (v, url, pastaba = 'Matyta tik paieškos ištrauka') => ({ v, url, data: D, patikrinta: false, pastaba });
+const ne = (v, url, pastaba = 'Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka') => ({ v, url, data: D, patikrinta: false, pastaba });
 
 export const SALTINIAI = {
   // Pagalbos linijos ir retesnės krizės

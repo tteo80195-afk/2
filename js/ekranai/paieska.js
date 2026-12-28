@@ -30,15 +30,18 @@ function radiniai(q, kur) {
   const kr = tr ? [] : r.slice(0, n), kiti = tr && kur === 'dabar' ? [] : r.slice(n).filter((x) => kur !== 'dabar' || x.rusis !== 'dabar');
   // Kortelės nėra: taip ir pasakom. Žemiau – artimiausios, bet be „tai vyksta dabar“.
   const artimos = !tr && kur === 'dabar' && !n ? [...new Set([...r.filter((x) => x.rusis === 'dabar').map((x) => x.id), 'nekvepuoja', 'kraujas', 'uzspringo'])].slice(0, 3) : [];
-  const nera = tr ? trumpas(tr) : kur === 'dabar' && !n && h('section', { class: 'kort tarpas' }, h('h2', 'Tokios kortelės neturiu'), h('p', 'Jei pavojus – 112. Ten pasakys, ką daryti.'), h('a', { class: 'k112', href: 'tel:112' }, 'Skambinti 112'));
+  // Raštas ar įrankis – tai, ką gali padaryti iškart: jis pirmas.
+  if (kur === 'dabar' && !n) kiti.sort((a, z) => ['rastai', 'irankis'].includes(z.rusis) - ['rastai', 'irankis'].includes(a.rusis));
+  const nera = tr ? trumpas(tr) : kur === 'dabar' && !n && h('section', { class: 'kort tarpas' }, h('h2', 'Tokios kortelės neturiu'), h('p', kiti.length ? 'Jei pavojus – 112. Jei ne, gal tiks kas nors iš šitų.' : 'Jei pavojus – 112. Ten pasakys, ką daryti.'), !kiti.length && h('a', { class: 'k112', href: 'tel:112' }, 'Skambinti 112'));
   if (!r.length && !tr && kur !== 'dabar') return [h('section', { class: 'kort tarpas' }, h('h2', 'Tokio žodžio nepažįstu'),
     h('p', { class: 'blankus' }, 'Pabandyk kitu, vienu žodžiu: „dega“, „kraujas“, „alga“, „nuoma“.'),
     h('a', { class: 'pag', href: '#/dabar' }, 'Kažkas nutiko? „Kas dabar?“', pikt('pirmyn', 20)))];
+  const sarasas = kiti.length > 0 && h('section', { class: 'kort', style: 'padding:12px' }, h('ul', { class: 'sarasas' }, kiti.map((x) => h('li', h('a', { href: x.rusis === 'irankis' ? `#/${x.id}` : `#/${x.rusis}/${x.id}` },
+      h('span', { class: 'sr-kv', style: { '--sritis': `var(--${x.sritis})` } }, svg(srZenklas(x.sritis, 30))), h('span', h('b', x.v), h('br'), h('span', { class: 'maza blankus' }, RUSYS[x.rusis], x.rusis !== 'dabar' && ` · ${x.apie}`)))))));
   return [
     nera, kr.length > 0 && h('div', { class: 'rad-kr' }, kr.map((x, i) => { const k = kortele(x.id); return h('a', { href: `#/dabar/${x.id}`, class: i ? '' : 'pirma', style: { '--sritis': `var(--${x.sritis})` } }, svg(piesinys(k.ik ?? k.z[0].pies)), h('span', h('small', 'Jei tai vyksta dabar'), h('b', x.v)), pikt('pirmyn')); })),
-    artimos.length > 0 && h('div', { class: 'rad-kr' }, h('p', { class: 'maza', style: 'margin:4px 0 0' }, 'Gal kuri iš šitų?'), artimos.map((id) => { const k = kortele(id); return h('a', { href: `#/dabar/${id}`, style: { '--sritis': `var(--${k.sritis})` } }, svg(piesinys(k.ik ?? k.z[0].pies)), h('span', h('b', k.v)), pikt('pirmyn')); })),
-    kiti.length > 0 && h('section', { class: 'kort', style: 'padding:12px' }, h('ul', { class: 'sarasas' }, kiti.map((x) => h('li', h('a', { href: x.rusis === 'irankis' ? `#/${x.id}` : `#/${x.rusis}/${x.id}` },
-      h('span', { class: 'sr-kv', style: { '--sritis': `var(--${x.sritis})` } }, svg(srZenklas(x.sritis, 30))), h('span', h('b', x.v), h('br'), h('span', { class: 'maza blankus' }, RUSYS[x.rusis], x.rusis !== 'dabar' && ` · ${x.apie}`))))))),
+    ...(n ? [] : [sarasas]), artimos.length > 0 && h('div', { class: 'rad-kr' }, h('p', { class: 'maza', style: 'margin:4px 0 0' }, 'Gal kuri iš šitų?'), artimos.map((id) => { const k = kortele(id); return h('a', { href: `#/dabar/${id}`, style: { '--sritis': `var(--${k.sritis})` } }, svg(piesinys(k.ik ?? k.z[0].pies)), h('span', h('b', k.v)), pikt('pirmyn')); })),
+    n > 0 && sarasas,
   ].filter(Boolean);
 }
 

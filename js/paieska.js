@@ -62,6 +62,8 @@ function rask(ind, uzklausa, kiek, trumpink) {
       if (!b) { viso = 0; break; }
       viso += b;
     }
+    // „vaikas“ – pirma kortelė, kuri taip ir prasideda.
+    if (viso && x.rusis === 'dabar' && x.laukai[0][1][0]?.startsWith(trumpink(q[0]))) viso += 30;
     if (viso) r.push([dalis ? viso * 0.3 : viso, x, dalis]);
   }
   r.sort((a, b) => b[0] - a[0]);

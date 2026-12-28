@@ -15,7 +15,7 @@ export const APIE = {
 export const SVEIKINIMAI = {
   naktis: ['Dar nemiegi?', 'Vėlu. Bet gerai, trumpai.', 'Šaldytuvas irgi nemiega.', 'Naktinė pamaina?', 'Tyla. Geras metas galvai.', 'Penkios minutės, ir į lovą.', 'Rytoj sau padėkosi. Arba ne.'],
   rytas: ['Labas rytas.', 'Kava jau yra?', 'Pradedam nuo galvos.', 'Rytas. Dar niekas nesugadinta.', 'Labas. Kol visi tyli.', 'Prieš žinias – šitas.', 'Akys atmerktos? Užteks.'],
-  diena: ['Labas. Turi 10 minučių?', 'Pertrauka, kuri ko nors verta.', 'Vietoj dar vieno slinkimo.', 'Dienos vidurys. Tinka.', 'Labas. Kur sustojom?', 'Arbata ir vienas klausimas.', 'Trumpai ir be paskaitų.'],
+  diena: ['Labas. Turi 10 minučių?', 'Pertrauka, kuri ko nors verta.', 'Vietoj dar vieno slinkimo.', 'Dienos vidurys. Tinka.', 'Labas. Kur sustojom?', 'Arbata ir keli klausimai.', 'Trumpai ir be paskaitų.'],
   vakaras: ['Prieš vakarą – trumpai.', 'Vakaras. Kaip galva?', 'Labas vakaras.', 'Darbai palauks, čia greitai.', 'Serialas palauks 10 minučių.', 'Dar vienas dalykas šiai dienai.', 'Nuo sofos keltis nereikia.'],
   baigta: ['Šiandienai užtenka.', 'Viskas. Gyvenk toliau.', 'Padaryta. Eik į lauką.', 'Šiandien – jau.', 'Gerai padirbėta.', 'Užteks, likusi diena tavo.', 'Va ir viskas.'],
   baigtaVelai: ['Viskas. Eik miegoti.', 'Padaryta. Geros nakties.', 'Užteks. Miegas sudės likusį.', 'Diena uždaryta.', 'Šviesą – klik.', 'Galva dirbs toliau, tu – ne.', 'Labanakt.'],

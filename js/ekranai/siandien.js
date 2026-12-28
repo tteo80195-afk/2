@@ -41,7 +41,7 @@ export function siandien() {
     h('div', { class: 'virsus' }, h('h1', sveikinimas(b, dp, Date.now())), h('a', { class: 'ikona', href: '#/nustatymai', 'aria-label': 'Nustatymai' }, pikt('nustatymai'))),
     h('div', { class: 'siandien' },
       h('section', { class: `plakatas didysis${pl.slepk ? ' slepk' : ''}`, style: { '--sritis': `var(--${pl.sr})` } }, svg(piesinys(pl.pies)),
-        h('div', { class: 'apie' }, h('p', { class: 'zyma' }, pl.zyma), h('h2', pl.v), h('p', pl.t), h('a', { class: 'pag', href: pl.href }, pl.m, pikt('pirmyn', 20)))),
+        h('div', { class: 'apie' }, h('p', { class: 'zyma' }, pl.zyma), h('h2', pl.v), h('p', pl.t), h('div', { class: 'eilute' }, h('a', { class: 'pag', href: pl.href }, pl.m, pikt('pirmyn', 20)), kas === 'Prisimink' && p && !dp.pamoka.atlikta && h('a', { class: 'sal', href: `#/pamoka/${p.id}` }, 'Pradėti nuo pamokos')))),
       h('div', { class: 'salia tarpas' },
         pratybuPriminimas(),
         irodymoKortele(),
@@ -67,7 +67,7 @@ function rytojKartosi() {
 
 function primink() {
   const x = dienosPriminimas(b, visosPamokos, Date.now());
-  return x && h('section', { class: 'kort primink tarpas', style: { '--sritis': `var(--${x.p.sritis})`, gap: '8px' } }, h('h3', { class: 'zyma' }, `Jau žinai · ${x.p.v}`), h('p', tekstas(x.t)));
+  return x && h('section', { class: 'kort primink tarpas', style: { '--sritis': `var(--${x.p.sritis})`, gap: '8px' } }, h('h3', { class: 'zyma' }, `Iš pamokos · ${x.p.v}`), h('p', tekstas(x.t)));
 }
 
 /** Pirma savaitė baigta, o kelio dar nėra: siūlom, bet neperšam. */

@@ -125,3 +125,7 @@ test('vaiko kortelė: šakos nesidalija nei žingsniais, nei piešiniais, ir nė
   assert.doesNotMatch(txt(k), /vyresn|didesn|delno pagrind|atlošk galvą|paaugl/i); assert.doesNotMatch(txt(v), /kūdik|nykšč|iki metų/i);
   assert.ok(k.ne.length === 2 && v.ne.length === 2);
 });
+test('„Tiesa ar mitas?“ – tikras klausimas: tiesų ir mitų maždaug po lygiai', () => {
+  const m = pamokos.flatMap((p) => p.zingsniai).filter((z) => z.tipas === 'mitas'), t = m.filter((z) => z.tiesa).length / m.length;
+  assert.ok(t > 0.4 && t < 0.6, `tiesų ${Math.round(t * 100)} %`);
+});

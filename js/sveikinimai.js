@@ -8,7 +8,7 @@ export const metas = (v) => (v < 5 ? 'naktis' : v < 11 ? 'rytas' : v < 18 ? 'die
 
 export function sveikinimas(busena, dp, dabar) {
   const v = new Date(dabar).getHours();
-  if (!Object.keys(busena.baigtos).length) return 'Na, pradedam.';
+  if (!Object.keys(busena.baigtos).length) return busena.pradeta?.i > 0 ? 'Tęsiam nuo tos vietos.' : 'Na, pradedam.';
   const pamoka = dp.pamoka.atlikta || !dp.pamoka.id, situacija = dp.situacija.atlikta || !dp.situacija.id;
   if (pamoka && situacija && !dp.kartojimas.kiek) return isEiles(v >= 21 || v < 5 ? SVEIKINIMAI.baigtaVelai : SVEIKINIMAI.baigta, dabar);
   if (dp.grizta && dp.kartojimas.kiek) return 'Seniai nesimatėm.';

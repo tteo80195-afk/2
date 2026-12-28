@@ -24,6 +24,7 @@ export function pradzia() {
   };
   const sveiki = () => el.replaceChildren(h('main', { class: 'pradzia', style: { '--sritis': 'var(--krize)' } }, svg(pies(bendri.pradzia())), h('div', { class: 't' },
     h('h1', 'Gyvenimas be instrukcijos'), h('p', { style: 'font-size:1.12em' }, 'Mokykloje mokė sinusų, bet nepasakė, ką daryti, kai sustabdo policija, žmogus nukrenta gatvėje ar kaukia sirena. Čia tą sutvarkom po dešimt minučių per dieną.'),
+    !b.testas && h('p', { class: 'maza' }, 'Be paskyros, be reklamos, be sekimo. Prie pamokų parašyta, iš kur tai žinom.'),
     h('button', { type: 'button', class: 'pag pilnas', style: 'background:var(--tusas);color:#fff', onclick: pradedam }, b.testas ? 'Perdaryti testą' : b.juodr.testas ? 'Tęsiam testą' : 'Pradedam', pikt('pirmyn', 20)),
     h('a', { class: 'sal pilnas', style: 'background:rgba(27,26,43,.12)', href: b.testas ? '#/' : '#/dabar' }, b.testas ? 'Grįžti atgal' : 'Man blogai dabar – į krizių korteles'),
     !b.testas && raides())));

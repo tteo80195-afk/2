@@ -81,8 +81,8 @@ export function pridekLaiko(sek, dabar = Date.now()) {
 /** Prisimenam dieną, kai grįžta po pertraukos: tą dieną krūvis mažesnis. */
 const grizk = (dabar) => { if (pertrauka(b, dabar) >= PERTRAUKA) b.grizo = dabar; };
 
-/** Kurį žingsnį žmogus paliko vidury pamokos (0 – niekur). Po dviejų parų pradedam iš naujo. */
-export const pradetaPamoka = (id, dabar = Date.now()) => (b.pradeta?.id === id && b.pradeta.i > 0 && dabar - b.pradeta.kada < 2 * 86400000 ? b.pradeta.i : 0);
+/** Kurį žingsnį žmogus paliko vidury pamokos (0 – niekur). Po dviejų savaičių pradedam iš naujo. */
+export const pradetaPamoka = (id, dabar = Date.now()) => (b.pradeta?.id === id && b.pradeta.i > 0 && dabar - b.pradeta.kada < 14 * 86400000 ? b.pradeta.i : 0);
 export function zymekZingsni(id, i, dabar = Date.now()) { b.pradeta = i > 0 ? { id, i, kada: dabar } : b.pradeta?.id === id ? null : b.pradeta; issaugok(); }
 
 export function baikPamoka(p, dabar = Date.now()) {

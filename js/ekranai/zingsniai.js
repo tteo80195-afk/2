@@ -101,12 +101,13 @@ const Z = {
     leisk(false);
     const f = (n) => Number(n).toLocaleString('lt-LT') + (z.vnt ? ` ${z.vnt}` : '');
     const prad = z.min + Math.round((z.max - z.min) / 2 / z.zing) * z.zing;
+    let judino = false; // nejudintas slankiklis – ne spėjimas, už jį negiriam
     const out = h('output', f(prad)), ats = h('div', { role: 'status' });
-    const r = h('input', { type: 'range', min: String(z.min), max: String(z.max), step: String(z.zing), value: String(prad), 'aria-label': z.k, oninput: () => { out.textContent = f(r.value); } });
+    const r = h('input', { type: 'range', min: String(z.min), max: String(z.max), step: String(z.zing), value: String(prad), 'aria-label': z.k, oninput: () => { judino = true; out.textContent = f(r.value); } });
     const b = h('button', { type: 'button', class: 'sal', onclick: () => {
       r.disabled = true; b.remove();
       const arti = Math.abs(r.value - z.ats) <= (z.paklaida ?? (z.max - z.min) * 0.12);
-      ats.append(h('div', { class: `ats g${arti ? 2 : 1}` }, h('b', { class: 'v1' }, `${arti ? 'Beveik į dešimtuką.' : r.value < z.ats ? 'Daugiau.' : 'Mažiau.'} Tikras atsakymas: ${(z.atsT ?? f(z.ats)).replace(/\.$/, '')}.`), tekstas(z.p)));
+      ats.append(h('div', { class: `ats g${arti ? 2 : 1}` }, h('b', { class: 'v1' }, `${arti ? (judino ? 'Beveik į dešimtuką.' : 'Per vidurį, ir beveik pataikyta.') : r.value < z.ats ? 'Daugiau.' : 'Mažiau.'} Tikras atsakymas: ${(z.atsT ?? f(z.ats)).replace(/\.$/, '')}.`), tekstas(z.p)));
       leisk(true); parodyk(ats); toliau();
     } }, 'Spėju');
     return [h('p', { class: 'blankus' }, 'Spėk iš akies'), antr(z.k), h('div', { class: 'spek' }, out, r, h('div', { class: 'skale maza blankus' }, h('span', f(z.min)), h('span', f(z.max)))), b, ats];

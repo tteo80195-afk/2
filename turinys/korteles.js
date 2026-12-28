@@ -59,11 +59,11 @@ export const korteles = [
       { d: '30 paspaudimų dviem nykščiais.', t: 'Apimk krūtinę delnais, nykščiai ant apatinės krūtinkaulio pusės. Gylis – trečdalis krūtinės, apie 4 cm. Kas kartą visai atleisk.', pies: 'kudikis30', ritmas: 30 },
       { d: '2 įpūtimai. Ir vėl 30.', t: 'Nesustok, kol atsigaus ar perims medikai. Defibriliatorius: vaikiškas režimas, nėra – tinka paprastas. Lipdukai ant krūtinės ir nugaros.', pies: 'kudikisPusk2' },
     ] },
-    { id: 'vyresnis', v: 'Vyresnis nei metai', t: 'Iki paauglystės', pies: 'vyresnis', ne: ['Nesustok, jei nemoki įpūsti: tada tik spausk krūtinę.', 'Nėra nei žmonių, nei telefono? 5 įpūtimai, minutė gaivinimo, tada eik skambinti. Jei pakeli – neškis kartu.'], z: [
+    { id: 'vyresnis', v: 'Vyresnis nei metai', t: 'Ir paauglys', pies: 'vyresnis', ne: ['Nesustok, jei nemoki įpūsti: tada tik spausk krūtinę.', 'Nėra nei žmonių, nei telefono? 5 įpūtimai, minutė gaivinimo, tada eik skambinti. Jei pakeli – neškis kartu.'], z: [
       { d: 'Nereaguoja? 112 ir garsiakalbis.', t: 'Pašauk vardu, patapšnok per petį. Dispečeris ves tave už rankos.', pies: 'telefonas112' },
       { d: 'Atlošk galvą, pakelk smakrą.', t: 'Ar kvėpuoja? Žiūrėk iki 10 sekundžių. Žiopčioja – tai ne kvėpavimas.', pies: 'vaikasGalva' },
       { d: '5 įpūtimai. Užspausk nosį, pūsk į burną.', t: 'Po sekundę: tik tiek, kad krūtinė pakiltų.', pies: 'vaikasPusk5' },
-      { d: '30 paspaudimų delno pagrindu.', t: 'Apatinė krūtinkaulio pusė. Mažesniam – viena ranka, didesniam – dviem. Gylis – trečdalis krūtinės, apie 5 cm. Kas kartą visai atleisk.', pies: 'vaikas30', ritmas: 30 },
+      { d: '30 paspaudimų delno pagrindu.', t: 'Apatinė krūtinkaulio pusė. Mažesniam – viena ranka, didesniam – dviem. Gylis – trečdalis krūtinės: apie 5 cm, paaugliui 5–6. Kas kartą visai atleisk.', pies: 'vaikas30', ritmas: 30 },
       { d: '2 įpūtimai. Ir vėl 30.', t: 'Nesustok, kol atsigaus ar perims medikai. Defibriliatorius: iki 25 kg (apie 8 m.) įjunk vaikišką režimą. Nėra – tinka paprastas.', pies: 'vaikasPusk2' },
     ] },
   ] },
