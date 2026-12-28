@@ -31,7 +31,7 @@ export const pamokos = [
       { t: 'Raumenims trūksta deguonies, jie dirba ir be jo', g: 2, p: 'Be deguonies ATP išeina vos truputis, užtat greitai. Todėl sprintas trumpas, o ne maratono ilgio.' },
       { t: 'Baigėsi cukrus, reikia skubiai suvalgyti šokoladą', g: 0, p: 'Cukraus raumenyse dar yra. Šiuo metu trūksta ne kuro, o oro jam sudeginti.' },
       { t: 'Kojos pavargo, ir tiek', g: 1, p: 'Pavargo, bet dėl ko? Dėl to, kad elektrinės nespėja, ir raumuo griebiasi atsarginio kelio.' }] },
-    { tipas: 'mitas', pies: 'mitochondrija', t: 'Iškvepiamas anglies dioksidas – tai panaudotas maistas', tiesa: true, p: 'Taip! Cukruje yra anglies atomų. Ląstelė cukrų suskaido, ir anglis išeina su iškvepiamu dioksidu. Kai žmogus numeta svorio, didelė jo dalis tiesiog iškvepiama.' },
+    { tipas: 'mitas', pies: 'mitochondrija', t: 'Iškvepiamas anglies dioksidas – tai panaudotas maistas', tiesa: true, p: 'Cukruje yra anglies atomų. Ląstelė cukrų suskaido, ir anglis išeina su iškvepiamu dioksidu. Kai žmogus numeta svorio, didelė jo dalis tiesiog iškvepiama.' },
     { tipas: 'aiskink', pies: 'z-energija', a: 'O iš kur bandelė?', t: 'Augalai daro tą patį atbulai: iš **saulės šviesos**, vandens ir anglies dioksido pagamina cukrų, o deguonį paleidžia.\nTad visas tavo ATP kadaise buvo saulė. Tu esi šiek tiek pavėlavusi vasara.' },
   ],
   siandien: 'Kai pavalgysi, pagalvok: kvėpuoji ne šiaip sau, o tam, kad šitas maistas virstų energija.',

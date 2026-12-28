@@ -123,7 +123,7 @@ export const pamokos = [
       { t: 'Atšaukiu savo planus, kad tik neįsižeistų ir nepyktų', g: 0, p: 'Kabliukas suveikė. Kitas „jei tau rūpėčiau…“ ateis greičiau, nei manai.' },
       { t: '„Tu manim manipuliuoji!“', g: 1, p: 'Gal ir taip, bet greičiausiai ji tiesiog pavargusi ir apsikrovusi dėžėmis. Užteko pasakyti „negaliu“.' }] },
     { tipas: 'aiskink', pies: 'as', a: '„Aš“ vietoj „tu visada“', t: '**Kas nutiko:** „Kai vėluoji ir neparašai…“\n**Kas man:** „…aš nerimauju ir pykstu.“\n**Ko prašau:** „Parašyk bent žodį.“\nGinčytis su „tu niekada negalvoji“ lengva. Su „aš nerimauju“ – beveik neįmanoma.' },
-    { tipas: 'mitas', pies: 'migla', t: 'Jei žmogus tave gąsdina ar kontroliuoja, reikia tiesiog geriau komunikuoti', tiesa: false, p: 'Ne. Gražūs sakiniai veikia tarp lygių. Jei bijai, jei tikrina telefoną, atima pinigus ar draugus – reikia ne sakinio, o žmogaus iš šalies. Gresia pavojus – 112.' },
+    { tipas: 'mitas', pies: 'migla', t: 'Jei žmogus tave gąsdina ar kontroliuoja, reikia tiesiog geriau komunikuoti', tiesa: false, p: 'Gražūs sakiniai veikia tarp lygių. Jei bijai, jei tikrina telefoną, atima pinigus ar draugus – reikia ne sakinio, o žmogaus iš šalies. Gresia pavojus – 112.' },
   ],
   siandien: 'Perrašyk vieną „tu visada…“ į „kai…, aš jaučiuosi…, prašau…“. Siųsti nebūtina.',
   issinesk: ['**„Prisimenam skirtingai. Man skaudėjo.“**', '**Atskirk prašymą nuo kabliuko** „jei tikrai mylėtum…“.', '**Bijai? Čia ne komunikacijos klausimas.** Ieškok pagalbos.'],

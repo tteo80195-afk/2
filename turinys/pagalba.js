@@ -130,7 +130,7 @@ export const pamokos = [
       { t: 'Skambinu 112, pasodinu patogiai ir lieku šalia', g: 2, p: 'Taip. Gali būti infarktas. Dispečeris paklaus apie alergiją ir gali liepti sukramtyti aspirino – daryk, ką sako.' },
       { t: 'Vežu savo mašina, bus greičiau: iki ligoninės dešimt minučių', g: 1, p: 'Jei širdis sustos sankryžoje, vienu metu nei vairuosi, nei gaivinsi. Greitojoje viskas yra vietoje.' },
       { t: 'Patariu pasivaikščioti', g: 0, p: 'Širdžiai trūksta deguonies, o tu jai pasiūlei papildomo darbo. Tegul sėdi.' }] },
-    { tipas: 'mitas', pies: 'krutine', t: 'Įtariant infarktą gairės siūlo nealergiškam žmogui sukramtyti aspirino', tiesa: true, p: 'Taip, būtent sukramtyti, kad greičiau veiktų. Dozė skirtingose šalyse skiriasi, tad dėl jos klausk 112. Tik neduok, jei įtari insultą.' },
+    { tipas: 'mitas', pies: 'krutine', t: 'Įtariant infarktą gairės siūlo nealergiškam žmogui sukramtyti aspirino', tiesa: true, p: 'Būtent sukramtyti, kad greičiau veiktų. Dozė skirtingose šalyse skiriasi, tad dėl jos klausk 112. Tik neduok, jei įtari insultą.' },
   ],
   siandien: 'Pasakyk mamai ar tėčiui tris žodžius: veidas, rankos, kalba. Ir numerį 112.',
   issinesk: ['**Veidas, ranka, kalba.** Bent vienas ne taip – 112.', '**Praėjo savaime?** Vis tiek 112.', '**Spaudžia krūtinę** – sėdėti, skambinti, nevairuoti.'],

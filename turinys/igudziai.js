@@ -77,7 +77,7 @@ export const pamokos = [
       { t: 'Visiems po tabletę ir miegoti', g: 0, p: 'Baisiausias variantas. Nuo smalkių miegantis žmogus tiesiog nebepabunda.' },
       { t: 'Turbūt virusas, matuoju temperatūrą', g: 1, p: 'Panašu į gripą, tik be temperatūros ir visiems iškart. Tada pirma laukan, paskui diagnozės.' }] },
     { tipas: 'aiskink', a: 'Kodėl jos tokios klastingos', t: 'Smalkės **bespalvės, bekvapės, beskonės**. Kraujas jas griebia mieliau už deguonį, ir kūnas dūsta, nors kvėpuoji.\nAtsiranda visur, kur kas nors dega ir trūksta oro: krosnis, dujinis katilas, kepsninė, generatorius, automobilis garaže.' },
-    { tipas: 'mitas', pies: 'langas', t: 'Kepsnine galima šildytis viduje, jei pravertas langas', tiesa: false, p: 'Ne. Langas nespėja. Kepsninė, turistinė viryklė ir generatorius – tik lauke, o generatorius dar ir bent 6 metrai nuo langų.' },
+    { tipas: 'mitas', pies: 'langas', t: 'Kepsnine galima šildytis viduje, jei pravertas langas', tiesa: false, p: 'Langas nespėja. Kepsninė, turistinė viryklė ir generatorius – tik lauke, o generatorius dar ir bent 6 metrai nuo langų.' },
     { tipas: 'scena', pies: 'krosnis', t: 'Krosnis baigia kūrentis, dar rusena. Gaila šilumos, norisi uždaryti sklendę.', v: [
       { t: 'Laukiu, kol žarijos visai užges', g: 2, p: 'Kol žarijos rausvos, jos gamina smalkes, o uždaryta sklendė tas smalkes grąžina į kambarį.' },
       { t: 'Uždarau, kad laikytų iki ryto', g: 0, p: 'Taip Lietuvoje ir apsinuodijama kiekvieną žiemą. Už šilumą tai per didelė kaina.' },

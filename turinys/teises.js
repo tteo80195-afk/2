@@ -84,7 +84,7 @@ export const pamokos = [
       { t: 'Savivaldybei', g: 2, p: 'Duobės, darželiai, šiukšlės, autobusai – savivaldybė. Seimo narys atrašys tau gražų laišką, o tavąjį persiųs ten pat.' },
       { t: 'Seimo nariui, už kurį balsavau', g: 1, p: 'Jis kuria įstatymus, o ne lygina asfaltą. Bet jei problema pačiame įstatyme – tada tikrai jam.' },
       { t: 'Prezidentui', g: 0, p: 'Jis nuomonę apie duobes gal ir turi, asfalto – ne.' }] },
-    { tipas: 'mitas', t: 'Kandidatuoti į Seimą galima nuo 21 metų', tiesa: true, p: 'Taip, anksčiau reikėjo 25. Konstituciją pataisė, galioja nuo 2022 metų. Internete dar pilna senų tekstų.' },
+    { tipas: 'mitas', t: 'Kandidatuoti į Seimą galima nuo 21 metų', tiesa: true, p: 'Anksčiau reikėjo 25. Konstituciją pataisė, galioja nuo 2022 metų. Internete dar pilna senų tekstų.' },
     { tipas: 'aiskink', pies: 'valdzios', a: 'Kodėl valdžia padalyta', t: 'Seimas rašo taisykles. Vyriausybė ir Prezidentas vykdo. Teismas žiūri, ar jų laikomasi.\nNe todėl, kad taip gražu. Todėl, kad vienas žmogus su visais raktais anksčiau ar vėliau užrakina kitus.' },
   ],
   siandien: 'Sužinok, kuris Seimo narys atstovauja tavo apygardai. Viena paieška, viena pavardė.',

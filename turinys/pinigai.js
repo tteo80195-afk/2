@@ -160,7 +160,7 @@ export const pamokos = [
       { t: 'Rašau: „Turiu 14 dienų persigalvoti“', g: 2, p: 'Priežasties aiškinti nereikia. Grąžinimo siuntą dažniausiai apmoki tu, tad pažiūrėk, kiek kainuoja.' },
       { t: 'Atiduodu pusseserei, jai kaip tik tokių reikėjo', g: 1, p: 'Pusseserė laiminga. Bet pinigus dar buvo galima atgauti.' },
       { t: 'Nešioju ir kenčiu', g: 0, p: 'Nuospauda už 120 €. Prabangu.' }] },
-    { tipas: 'mitas', t: 'Batai iš parduotuvės per maži. Per 14 dienų juos privalo pakeisti į kitą dydį', tiesa: true, p: 'Taip, jei nenešioti ir turi čekį. Neturi tinkamo dydžio – grąžina pinigus. O „tiesiog persigalvojau“ galioja tik **nuotoliniams** pirkiniams: ten daikto nematei. Kai kurių prekių nekeičia, sąrašas – prekybos taisyklėse.' },
+    { tipas: 'mitas', t: 'Batai iš parduotuvės per maži. Per 14 dienų juos privalo pakeisti į kitą dydį', tiesa: true, p: 'Bet tik nenešiotus, ir čekį pasilik. Neturi tinkamo dydžio – grąžina pinigus. O „tiesiog persigalvojau“ galioja tik **nuotoliniams** pirkiniams: ten daikto nematei. Kai kurių prekių nekeičia, sąrašas – prekybos taisyklėse.' },
     { tipas: 'scena', pies: 'telefonasG', t: 'Telefonas sugedo po 14 mėnesių. Pardavėjas: „Mūsų garantija – 12 mėnesių.“', v: [
       { t: '„Pagal įstatymą – ne mažiau kaip dveji metai“', g: 2, p: 'Taip. ES galioja bent dvejų metų garantija, ir pardavėjo lapelis jos nesutrumpina. Tik pirmais metais įrodinėti nieko nereikia, o vėliau gali paprašyti parodyti, kad telefonas sugedo ne dėl tavęs.' },
       { t: 'Perku naują', g: 0, p: 'Būtent to jis ir tikėjosi.' },

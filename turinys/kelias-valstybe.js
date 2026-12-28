@@ -148,7 +148,7 @@ export const pamokos = [
       { t: 'Seimo narys, kurį čia išrinkom', g: 1, p: 'Jis kuria taisykles visai šaliai. Dėl lemputės persiųs laišką… savivaldybei.' },
       { t: 'Kaimynas, kuris viską žino', g: 0, p: 'Žino jis viską, bet kopėčių neturi.' }] },
     { tipas: 'aiskink', pies: 'savivaldybe', a: 'Atskira valdžia', t: '**Savivaldybės taryba** renkama ketveriems metams (119 straipsnis) ir sprendžia. **Meras** renkamas tiesiogiai ir rūpinasi, kad sprendimai virstų darbais. Balsuoja **visi nuolatiniai gyventojai**, ne tik piliečiai.\nTai ne ministerijos skyrius: pagal savo kompetenciją savivaldybė veikia **laisvai ir savarankiškai** (120 straipsnis) ir turi savo biudžetą (127).' },
-    { tipas: 'mitas', pies: 'balsadeze', t: 'Savivaldybės tarybos rinkimuose balsuoti gali ir ne Lietuvos piliečiai', tiesa: true, p: 'Taip, jei čia nuolat gyvena. Seimas – valstybės reikalas, o šaligatviu vaikšto visi.' },
+    { tipas: 'mitas', pies: 'balsadeze', t: 'Savivaldybės tarybos rinkimuose balsuoti gali ir ne Lietuvos piliečiai', tiesa: true, p: 'Užtenka, kad čia nuolat gyventų. Seimas – valstybės reikalas, o šaligatviu vaikšto visi.' },
     { tipas: 'scena', pies: 'laiskas', t: '**Ką gali?** Savivaldybė nusprendė iškirsti alėją ir, tavo manymu, pažeidė tavo teises. Į laiškus neatsako.', v: [
       { t: 'Skundžiu sprendimą teismui, žiūriu termino', g: 2, p: '124 straipsnis: savivaldybės aktai ir veiksmai, pažeidžiantys žmonių teises, gali būti skundžiami teisme. Terminai trumpi, tad pirma – data.' },
       { t: 'Skundžiuosi Prezidentui, kad jis atšauktų', g: 0, p: 'Savivaldybės sprendimų jis neatšaukia. Prisimeni jo sąrašą?' },
