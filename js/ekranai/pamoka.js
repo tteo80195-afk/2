@@ -4,6 +4,7 @@ import { zingsnis } from './zingsniai.js';
 import { saltiniaiTrumpai } from './saltiniai.js';
 import { pamokos, pamokaPagal } from '../../turinys/index.js';
 import { b, baikPamoka, issaugok, pradetaPamoka, zymekZingsni } from '../busena.js';
+import { irankisPo } from './irankiai.js';
 import { darboKortele } from './darbas.js';
 import { dienosPlanas } from '../planas.js';
 import { slaptas } from '../piesiniai/index.js';
@@ -38,8 +39,9 @@ export function pamoka(id) {
       h('ul', { class: 'issinesk' }, p.issinesk.map((x, j) => h('li', h('span', { 'aria-hidden': 'true' }, j + 1), h('span', tekstas(x))))),
       darboKortele(p),
       saltiniaiTrumpai(p),
+      irankisPo(p.id),
       h('p', { class: 'maza blankus' }, b.baigtos[p.id].kartai > 1 ? 'Klausimai iš šitos pamokos ateis patys, kai pradėsi pamiršti.' : `Rytoj paklausiu ${kiek(p.klausimai.length, 'klausimo', 'klausimų', 'klausimų')} iš šitos pamokos. Atsimeni – kitą kartą klausiu vėliau, pamiršai – greičiau.`),
-    ], veiksmai: [
+    ].filter(Boolean), veiksmai: [
       sit && h('a', { class: 'pag pilnas', href: `#/situacija/${sit}` }, 'Dabar į situaciją'),
       h('a', { class: sit ? 'sal pilnas' : 'pag pilnas', href: '#/' }, 'Į šiandieną'),
     ].filter(Boolean) });

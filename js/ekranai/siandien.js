@@ -7,6 +7,7 @@ import { dienosPlanas, dienosPriminimas, kitaSituacija, kitaPamoka, pertrauka } 
 import { sveikinimas, kartojimoTekstas, kartojimoMin } from '../sveikinimai.js';
 import { piesinys, slaptas, ISDUODA } from '../piesiniai/index.js';
 import { prognoze } from '../kartojimas.js';
+import { pratybuPriminimas } from './pratybos.js';
 import { issukioKortele } from './issukis.js';
 import { darbuKorteles } from './darbas.js';
 
@@ -39,6 +40,7 @@ export function siandien() {
       h('section', { class: `plakatas didysis${pl.slepk ? ' slepk' : ''}`, style: { '--sritis': `var(--${pl.sr})` } }, svg(piesinys(pl.pies)),
         h('div', { class: 'apie' }, h('p', { class: 'zyma' }, pl.zyma), h('h2', pl.v), h('p', pl.t), h('a', { class: 'pag', href: pl.href }, pl.m, pikt('pirmyn', 20)))),
       h('div', { class: 'salia tarpas' },
+        pratybuPriminimas(),
         ...darbuKorteles(),
         h('section', { class: 'kort', style: 'padding:12px' }, h('h2', { class: 'sr' }, 'Šiandienos planas'),
           h('div', { class: 'eiga3' }, zingsniai.map((z, i) => {

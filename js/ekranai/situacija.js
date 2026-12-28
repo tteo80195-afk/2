@@ -3,6 +3,7 @@ import { grotuvas } from './grotuvas.js';
 import { situacijaPagal, pamokaPagal } from '../../turinys/index.js';
 import { b, baikSituacija, issaugok } from '../busena.js';
 import { saltiniai } from './saltiniai.js';
+import { irankisPo } from './irankiai.js';
 import { ISDUODA } from '../piesiniai/index.js';
 
 const PAB = { gera: ['g2', 'Gerai išsisukai.'], vidutine: ['g1', 'Praslydai, bet brangiai.'], bloga: ['g0', 'Baigėsi prastai. Gerai, kad čia tik telefonas.'] };
@@ -26,9 +27,10 @@ export function situacija(id) {
         h('h2', { tabindex: '-1' }, m.a ?? antr),
         h('div', { class: `ats ${kl}` }, pastraipos(m.t)),
         h('p', { class: 'kl' }, 'Kas lėmė'), h('p', tekstas(m.kodel)),
+        irankisPo(s.id),
         kelias.length > 0 && h('details', h('summary', { style: 'cursor:pointer;font-weight:650;padding:8px 0' }, 'Tavo kelias'), h('div', { class: 'kelias' }, kelias.map((k) => h('p', tekstas(k))))),
         s.saltiniai && saltiniai(s),
-      ], veiksmai: [
+      ].filter(Boolean), veiksmai: [
         m.pabaiga === 'gera' ? h('a', { class: 'pag pilnas', href: '#/' }, 'Į šiandieną') : h('button', { type: 'button', class: 'pag pilnas', onclick: () => { kelias = []; ziedas++; eik('pradzia'); } }, 'Dar kartą, kitaip'),
         h('div', { class: 'eilute' },
           m.pabaiga === 'gera' ? h('button', { type: 'button', class: 'sal', style: 'flex:1', onclick: () => { kelias = []; ziedas++; eik('pradzia'); } }, 'Kitas kelias') : h('a', { class: 'sal', style: 'flex:1', href: '#/' }, 'Į šiandieną'),

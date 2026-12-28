@@ -6,4 +6,7 @@ export { nustatymai } from './nustatymai.js';
 export { pamoka } from './pamoka.js';
 export { mano, spauda } from './mano.js';
 export { situacija } from './situacija.js';
+export { rastaiSarasas, rastas } from './rastai.js';
+export { ritmas } from './ritmas.js';
+export { pratybos } from './pratybos.js';
 export { kartojimas } from './kartojimas.js';

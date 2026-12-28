@@ -6,13 +6,13 @@ import { RAKTAZODZIAI } from '../../turinys/raktazodziai.js';
 import { indeksas, ieskok } from '../paieska.js';
 import { piesinys } from '../piesiniai/index.js';
 
-const RUSYS = { dabar: 'Krizės kortelė', pamoka: 'Pamoka', situacija: 'Situacija' };
+const RUSYS = { dabar: 'Krizės kortelė', pamoka: 'Pamoka', situacija: 'Situacija', rastai: 'Gatavas raštas' };
 const uzklausos = {}; // prisimenam tik tam, kad grįžus iš ką tik atidaryto radinio nereikėtų rašyti iš naujo
 let atidaryta = 0;
 export const pamirskPaieska = () => { for (const k of Object.keys(uzklausos)) delete uzklausos[k]; };
 // Kol pamokos dar kraunasi, ieškom bent tarp krizių kortelių: jų reikia pirmiausia.
 let ind = null, viskas = false;
-const visas = () => import('../../turinys/index.js').then((m) => { if (viskas) return; viskas = true; ind = indeksas({ pamokos: m.pamokos, situacijos: m.situacijos, korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI }); });
+const visas = () => Promise.all([import('../../turinys/index.js'), import('../../turinys/rastai.js')]).then(([m, { rastai }]) => { if (viskas) return; viskas = true; ind = indeksas({ pamokos: m.pamokos, situacijos: m.situacijos, rastai, korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI }); });
 
 function radiniai(q, kur) {
   ind ??= indeksas({ pamokos: [], situacijos: [], korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI });

@@ -1,5 +1,5 @@
 // Sugeneruota iš irankiai/sw-sablonas.js (npm run sw). Ranka netaisyk.
-const VERSIJA = 'atrama-faee7ac9717b';
+const VERSIJA = 'atrama-a0449b5d7dc5';
 const FAILAI = [
  "./",
  "css/app.css",
@@ -14,6 +14,7 @@ const FAILAI = [
  "js/diegimas.js",
  "js/ekranai/darbas.js",
  "js/ekranai/grotuvas.js",
+ "js/ekranai/irankiai.js",
  "js/ekranai/issukis.js",
  "js/ekranai/kartojimas.js",
  "js/ekranai/kasdabar.js",
@@ -24,12 +25,16 @@ const FAILAI = [
  "js/ekranai/pazanga.js",
  "js/ekranai/pradzia-testas.js",
  "js/ekranai/pradzia.js",
+ "js/ekranai/pratybos.js",
+ "js/ekranai/rastai.js",
+ "js/ekranai/ritmas.js",
  "js/ekranai/saltiniai.js",
  "js/ekranai/siandien.js",
  "js/ekranai/situacija.js",
  "js/ekranai/sritys.js",
  "js/ekranai/visi.js",
  "js/ekranai/zingsniai.js",
+ "js/garsas.js",
  "js/kartojimas.js",
  "js/paieska.js",
  "js/piesiniai/bendri.js",
@@ -46,6 +51,8 @@ const FAILAI = [
  "js/piesiniai/teises.js",
  "js/piesiniai/tylus.js",
  "js/planas.js",
+ "js/rastai.js",
+ "js/ritmas.js",
  "js/siandien-darbas.js",
  "js/sritys.js",
  "js/sveikinimai.js",
@@ -68,6 +75,7 @@ const FAILAI = [
  "turinys/pagalba.js",
  "turinys/pinigai.js",
  "turinys/raktazodziai.js",
+ "turinys/rastai.js",
  "turinys/saltiniai.js",
  "turinys/situacijos1.js",
  "turinys/teises.js",

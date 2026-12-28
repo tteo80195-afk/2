@@ -4,6 +4,7 @@ import { kortelesKrizei, kortelePagal } from '../../turinys/krizes.js';
 import { piesinys } from '../piesiniai/index.js';
 import { b } from '../busena.js';
 import { saltiniai } from './saltiniai.js';
+import { taktas } from '../garsas.js';
 import { manoSantrauka } from './mano.js';
 import { paieskosLaukas, pamirskPaieska } from './paieska.js';
 
@@ -92,17 +93,13 @@ const skelbk = (t) => h('blockquote', { style: '--kortele:#fff;background:var(--
 
 /** Gaivinimo ritmas: 110 k./min. garsas ir pulsuojantis taškas. */
 function ritmas(valymai) {
-  let ac = null, t = null, kitas = 0;
-  const TARP = 60 / 110, taskas = h('i'), v = h('b', 'Įjungti ritmą');
-  const stok = () => { clearInterval(t); t = null; ac?.close(); ac = null; taskas.className = ''; v.textContent = 'Įjungti ritmą'; };
+  let tylu = null;
+  const taskas = h('i'), v = h('b', 'Įjungti ritmą');
+  const stok = () => { tylu?.(); tylu = null; taskas.className = ''; v.textContent = 'Įjungti ritmą'; };
   const btn = h('button', { type: 'button', class: 'ritmas', onclick: () => {
-    if (t) return stok();
-    const AC = globalThis.AudioContext ?? globalThis.webkitAudioContext;
-    try { ac = AC && new AC(); } catch { ac = null; }
-    kitas = ac ? ac.currentTime + 0.06 : 0;
-    const pil = () => { while (ac && kitas < ac.currentTime + 0.25) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.5, kitas); g.gain.exponentialRampToValueAtTime(0.001, kitas + 0.07); o.connect(g).connect(ac.destination); o.start(kitas); o.stop(kitas + 0.08); kitas += TARP; } };
-    pil(); t = setInterval(pil, 80); taskas.className = 'sv-spaud'; v.textContent = 'Spausk į taktą. Stabdyti';
+    if (tylu) return stok();
+    tylu = taktas(); taskas.className = 'sv-spaud'; v.textContent = 'Spausk į taktą. Stabdyti';
   } }, taskas, h('span', v, '110 kartų per minutę'));
-  valymai.push(() => t && stok());
+  valymai.push(stok);
   return btn;
 }
