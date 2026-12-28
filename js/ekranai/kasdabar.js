@@ -42,13 +42,19 @@ export function krizesKortele(id) {
   const matom = () => { if (!document.hidden) laikyk(); };
   document.addEventListener('visibilitychange', matom);
   const isvalyk = () => valymai.splice(0).forEach((f) => f());
-  // Krizės metu niekas neslenka žemyn ieškoti teksto: jei netelpa, traukiasi piešinys.
+  // Krizės metu niekas neslenka žemyn ieškoti teksto: jei netelpa, traukiasi piešinys, o paskui ir „Didelės“ raidės – bet ne mažiau nei įprastos.
   const talpink = () => {
-    const p = el.querySelector('.krk-t>.pies'); if (!p) return;
-    p.style.maxHeight = ''; p.hidden = false; p.style.display = '';
-    const per = document.documentElement.scrollHeight - innerHeight; if (per <= 0) return;
-    const liks = p.getBoundingClientRect().height - per;
-    if (liks >= 80) p.style.maxHeight = `${Math.floor(liks)}px`; else p.style.display = 'none';
+    el.style.removeProperty('--d'); el.style.fontSize = '';
+    if (visi) return;
+    const p = el.querySelector('.krk-t>.pies'), per = () => document.documentElement.scrollHeight - innerHeight;
+    if (p) {
+      p.style.maxHeight = ''; p.hidden = false; p.style.display = '';
+      if (per() <= 0) return;
+      const liks = p.getBoundingClientRect().height - per();
+      if (liks >= 80) p.style.maxHeight = `${Math.floor(liks)}px`; else p.style.display = 'none';
+    }
+    const d = Number(getComputedStyle(document.documentElement).getPropertyValue('--d')) || 1, sf = parseFloat(getComputedStyle(el).fontSize);
+    for (let m = d; m > 1 && per() > 0;) { m = Math.max(1, m - 0.06); el.style.setProperty('--d', String(m)); el.style.fontSize = `${sf * m / d}px`; }
   };
   addEventListener('resize', talpink); document.fonts?.ready.then(talpink);
   const pies = () => {

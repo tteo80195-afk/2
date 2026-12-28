@@ -58,7 +58,7 @@ await Promise.all([
     const [width, height] = d.split('x').map(Number), p = await naujas({ viewport: { width, height } }); await p.addInitScript(([r, x]) => { localStorage[r] = x; }, [R, JSON.stringify({ ...geraBusena, nustatymai: { tema: 'sviesi', sriftas: sr } })]); await p.goto(url); const n = [];
     for (const k of kortelesKrizei.filter((x) => !x.sakos)) { await p.evaluate((h) => { location.hash = h; }, `#/dabar/${k.id}`); await p.waitForSelector('.krk-t'); await p.waitForTimeout(30);
       for (let z = 0; z < k.z.length; z++) { const per = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight); if (per > 1) n.push(`${k.id}-${z + 1}: ${per}px`); if (z < k.z.length - 1) await p.evaluate(() => document.querySelector('.krk-a .du .pag, .krk-a > div .pag').click()); } }
-    console.log(`   ${d} ${sr}: netelpa ${n.length}`, n.join(', ')); if (sr === 'vidutinis') assert.ok(n.filter((x) => !kortelesKrizei.some((k) => k.z[k.z.length - 1] && x.startsWith(`${k.id}-${k.z.length}:`))).length === 0, 'netelpa ne paskutiniai žingsniai');
+    console.log(`   ${d} ${sr}: netelpa ${n.length}`, n.join(', ')); assert.deepEqual(n, []);
   })),
   ...['sviesi', 'tamsi'].map((tema) => seka(`kontrastas ${tema}`, async () => {
     const p = await naujas(); await p.addInitScript(([r, x]) => { localStorage[r] = x; }, [R, JSON.stringify({ ...geraBusena, nustatymai: { tema, sriftas: 'vidutinis' } })]); const n = new Set();

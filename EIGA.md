@@ -67,4 +67,4 @@ Projekto chato užduotys 13–21:
 
 Kita:
 - Naujokas (atskiras modelis, ne žmogus) praėjo pirmą savaitę: 24 pastabos, sutvarkytos. Svarbiausios: „dega butas“ ir „žmogus nukrito“ nerasdavo krizės kortelės; dešimt klausimų klausė to, ko pamoka aiškiai nepasakė; „Šiandien“ ekranas kartais pats pasakydavo kartojimo atsakymą; „Ištrinti viską“ trynė be klausimo.
-- Žinau: 390x664 ekrane su „Didelėmis“ raidėmis trys krizių žingsniai netelpa (iki 103 px, reikia paslinkti). Mygtukas „112“ matosi vis tiek.
+- Padaryta: krizių žingsniai telpa be slinkimo ir su „Didelėmis“ raidėmis 390x664 ekrane (jei netelpa, raidės truputį sumažėja, bet ne mažiau nei įprastos). 320x568 ekrane „Oro pavojaus“ spalvų sąrašą vis dar reikia paslinkti 30 px.
