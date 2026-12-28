@@ -11,7 +11,9 @@ Leidau pats: `npm test` 80 iš 80, 13 naršyklės rinkinių, 795 ekranai, axe 36
 
 ## Eilė
 
-Nuo 17:00 – tik 29, 30, 31 ir rastos klaidos. Kitos lauks.
+**Tarpinė patikra 16:40 (šaka 0451832):** `npm test` 83 iš 83, 211 adresų be klaidų, axe 372 ekranai be bėdų. „Paaiškink draugui“ – puiki mintis ir gerai parašyta. Bet 29 ir 30 dar nepaliestos: tos pačios 100 užklausų duoda tą patį. **Pirma jos, tada visa kita.**
+
+Nuo 17:00 – tik 29, 30, 35 ir rastos klaidos. Kitos lauks.
 
 ### 29. PAVOJINGA: paieška tyli arba klysta, kai žmogui blogiausia
 - **Kodėl:** „noriu numirti“ nerodo **nieko**, o „pamečiau pasą“ atidaro kortelę „Nebenori gyventi“. „Nėra vandens“ rodo skęstantį, „į akį pateko“ – lūžį. Žmogus parašo vieną kartą, antro bandymo gali ir nebūti.
@@ -25,11 +27,11 @@ Nuo 17:00 – tik 29, 30, 31 ir rastos klaidos. Kitos lauks.
 - **Kaip tikrinsiu:** užklausos, 360x640 be slinkimo, „Greitai uždaryti“ veikia po seksualinio smurto atsakymo, pavadinimo naršyklės istorijoje nėra.
 - **Svarba:** kritinė · **Būsena:** laukia
 
-### 31. Klaviatūra kartais įstringa pačioje pradžioje
-- **Kodėl:** `npm run atsparumas` man krito 3 kartus iš 10: „Tab nepasiekia Pinigai (#/pradzia)“. Arba testas per greitas, arba fokusas po „Pradedam“ dingsta. Jei antra – žmogus be pelės nepradeda visai.
-- **Ką padaryti:** išsiaiškink, kuri iš dviejų. Spėju: testas spaudžia Tab, kol naujas ekranas dar kraunasi. Bėda programoje – taisyk programą, ne testą. Priežastį parašyk EIGA.md.
-- **Kaip tikrinsiu:** 20 kartų iš eilės, 0 kritimų.
-- **Svarba:** didelė · **Būsena:** laukia
+### 35. Paskutinis pakeitimas paliko du raudonus testus
+- **Kodėl:** `npm run paaiskink` krenta 4 kartus iš 4. Programėlė teisi: „Kelias nueitas“ dabar rodoma tik nuėjus visą kelią, o testas atidaro vien paskutinę pamoką. Antras – `vienas-tikrink`: `dist/atrama.html` pasenęs, o būtent jį savininkas atsidarys telefone.
+- **Ką padaryti:** teste pažymėk visas kelio pamokas baigtomis; `npm run vienas` prieš kiekvieną push (geriausia – vienas `npm run viskas`, kuris perkuria failą ir paleidžia visus rinkinius).
+- **Kaip tikrinsiu:** visi rinkiniai žali iš švarios kopijos, failo versija sutampa.
+- **Svarba:** kritinė · **Būsena:** laukia
 
 ### 32. „Lietuviško balso čia nėra“ ant kiekvieno žingsnio
 - **Kodėl:** ekrane, kur žmogus gaivina, 36 kortelėse po keturis kartus kartojam, ko programėlė nemoka. Tai triukšmas blogiausiu metu.
@@ -79,6 +81,7 @@ Nuo 17:00 – tik 29, 30, 31 ir rastos klaidos. Kitos lauks.
 - 26. Kartojimas be variantų – patikrinta 16:20
 - 27. Atsarginė kopija: ar tikrai grįžta viskas – patikrinta 16:20
 - 28. Alga: trys sakiniai, kurių trūksta – patikrinta 16:20
+- 31. Klaviatūra pradžioje – patikrinta 16:40: 5 iš 5. Kaltas buvo testas, ne programėlė
 
 ## Mano sprendimai
 
