@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { pamokos, situacijos, kortelesKrizei, issukiai, TESTAS, SALTINIAI, klausimasPagal } from '../turinys/index.js';
+import { SRICIU_ID } from '../js/sritys.js';
+import { ZINGSNIU_TIPAI, IRANKIU_VARDAI } from '../js/ekranai/zingsniai.js';
+import { PIESINIAI, piesinys } from '../js/piesiniai/index.js';
+import { kurk } from '../irankiai/sw-sarasas.mjs';
+
+const visur = (o, f, k = '') => { if (o && typeof o === 'object') for (const [r, x] of Object.entries(o)) visur(x, f, r); else f(o, k); };
+
+test('po 8 pamokas ir 4 situacijas kiekvienai sričiai, ID unikalūs', () => {
+  for (const s of SRICIU_ID) {
+    assert.equal(pamokos.filter((p) => p.sritis === s).length, 8, s); assert.equal(situacijos.filter((p) => p.sritis === s).length, 4, s);
+    assert.equal(issukiai.filter((p) => p.sritis === s).length, 3, s); assert.equal(TESTAS.filter((p) => p.sritis === s).length, 1, s);
+  }
+  for (const sar of [pamokos, situacijos, kortelesKrizei, issukiai]) assert.equal(new Set(sar.map((x) => x.id)).size, sar.length);
+});
+test('kiekviena pamoka, situacija ir kortelė turi šaltinį su nuoroda, data ir tikrinimo būsena', () => {
+  for (const x of [...pamokos, ...situacijos, ...kortelesKrizei]) {
+    assert.ok(x.saltiniai.length, x.id);
+    for (const s of x.saltiniai) { assert.ok(s, `${x.id}: nežinomas šaltinis`); assert.match(s.url, /^https?:\/\//); assert.match(s.data, /^\d{4}-\d\d-\d\d$/); assert.equal(typeof s.patikrinta, 'boolean'); assert.ok(s.v); }
+  }
+});
+test('oficialūs Lietuvos teisės ir krizės puslapiai, kurių neatidarėme, pažymėti „nepatikrinta“', () => {
+  for (const [k, s] of Object.entries(SALTINIAI)) if (/(^|\.)(lt72|lrs|e-tar|lrv|kam)\.lt/.test(new URL(s.url).hostname)) assert.equal(s.patikrinta, false, k);
+});
+test('pamokos: žingsniai, klausimai ir išvados tvarkingi', () => {
+  for (const p of pamokos) {
+    assert.ok(p.v && p.kabliukas && p.min >= 3 && p.min <= 10, p.id);
+    assert.ok(p.zingsniai.length >= 4, p.id); assert.equal(p.issinesk.length, 3, p.id); assert.ok(p.klausimai.length >= 3, p.id);
+    for (const [i, z] of p.zingsniai.entries()) {
+      const kur = `${p.id} žingsnis ${i}`;
+      assert.ok(ZINGSNIU_TIPAI.includes(z.tipas), kur);
+      if (z.tipas === 'scena') { assert.ok(z.t && z.v.length >= 2, kur); assert.equal(z.v.some((x) => x.g === 2), true, kur); for (const v of z.v) assert.ok(v.t && v.p && [0, 1, 2].includes(v.g), kur); }
+      if (z.tipas === 'mitas') assert.ok(z.t && typeof z.tiesa === 'boolean' && z.p, kur);
+      if (z.tipas === 'spek') { assert.ok(z.min < z.ats && z.ats < z.max && z.k && z.p, kur); assert.ok(Number.isInteger(+((z.ats - z.min) / z.zing).toFixed(6)), `${kur}: atsakymo negalima pasirinkti`); }
+      if (z.tipas === 'eile') assert.ok(z.v.length >= 3 && new Set(z.v).size === z.v.length && z.p, kur);
+      if (z.tipas === 'daryk') assert.ok(IRANKIU_VARDAI.includes(z.kas), kur);
+      if (z.tipas === 'citata') assert.ok(z.c && z.is, kur);
+    }
+    p.klausimai.forEach((k, i) => { assert.equal(k.v.length, 4, `${p.id}.${i}`); assert.equal(new Set(k.v).size, 4); assert.ok(k.kodel); assert.equal(klausimasPagal(`${p.id}.${i}`).k, k); });
+  }
+  assert.equal(klausimasPagal('nera-1.0'), undefined);
+});
+test('situacijos: visi keliai veda į pabaigą, yra gera ir bloga', () => {
+  for (const s of situacijos) {
+    const matyta = new Set(), eik = (m, kel) => {
+      const z = s.mazgai[m]; assert.ok(z, `${s.id}: nėra ${m}`); matyta.add(m);
+      if (z.pabaiga) { assert.ok(['gera', 'vidutine', 'bloga'].includes(z.pabaiga) && z.t && z.kodel, `${s.id} ${m}`); return; }
+      assert.ok(z.t && z.v.length, `${s.id} ${m}`);
+      for (const v of z.v) if (!kel.includes(v.i)) eik(v.i, [...kel, m]);
+    };
+    eik('pradzia', []);
+    assert.deepEqual(Object.keys(s.mazgai).filter((m) => !matyta.has(m)), [], `${s.id}: nepasiekiami mazgai`);
+    const pab = Object.values(s.mazgai).map((m) => m.pabaiga);
+    assert.ok(pab.includes('gera') && pab.includes('bloga'), s.id);
+    assert.ok(pamokos.some((p) => p.id === s.pamoka && p.sritis === s.sritis), s.id);
+  }
+});
+test('krizių kortelės: trumpi dideli sakiniai', () => {
+  for (const k of kortelesKrizei) { assert.ok(k.z.length >= 3 && k.ne.length, k.id); assert.ok(['zmogus', 'aplink', 'spaudzia'].includes(k.gr)); for (const z of k.z) assert.ok(z.d.length <= 62, `${k.id}: per ilgas „${z.d}“`); }
+});
+test('visi piešiniai nupiešti ir taisyklingi', () => {
+  const truksta = new Set();
+  visur([pamokos, situacijos, kortelesKrizei, TESTAS], (x, k) => { if (k === 'pies' && typeof x === 'string' && !PIESINIAI[x]) truksta.add(x); });
+  assert.deepEqual([...truksta], []);
+  for (const v of Object.keys(PIESINIAI)) { const s = piesinys(v); assert.doesNotMatch(s, /undefined|NaN|null/, v); assert.equal((s.match(/<g/g) ?? []).length, (s.match(/<\/g>/g) ?? []).length, v); }
+});
+test('kalba: lietuviškos kabutės ir jokių uždraustų ženklų', () => {
+  visur([pamokos, situacijos, kortelesKrizei, issukiai, TESTAS], (x, k) => {
+    if (typeof x !== 'string' || ['id', 'url', 's', 'pies', 'i'].includes(k)) return;
+    assert.doesNotMatch(x, /["”]|\s-\s|  |<|\bTODO\b/, x);
+    assert.equal((x.match(/„/g) ?? []).length, (x.match(/“/g) ?? []).length, `kabutės: ${x}`);
+    assert.equal((x.match(/\*\*/g) ?? []).length % 2, 0, `paryškinimas: ${x}`);
+  });
+});
+test('sw.js sąrašas naujas (npm run sw)', () => assert.equal(readFileSync(new URL('../sw.js', import.meta.url), 'utf8'), kurk()));

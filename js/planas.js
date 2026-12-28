@@ -1,0 +1,72 @@
+// Kas šiandien: pradinio testo rezultatas, 7 dienų planas ir dienos sudėtis.
+import { laikasKartoti, dienosPradzia, atmintis } from './kartojimas.js';
+
+/** Bazinė eilė, kai testas nieko nepasako: pirma tai, kas gelbsti, paskui visa kita. */
+export const BAZINE = ['pagalba', 'krize', 'teises', 'pinigai', 'mastymas', 'kunas', 'igudziai'];
+
+/**
+ * @param {Record<string, 'gerai'|'klaida'|'nezinau'>} atsakymai  pagal sritį
+ * @param {string[]} aktualu  sritys, kurias žmogus pasirinko pats
+ * @returns {string[]} visos 7 sritys pagal svarbą
+ */
+export function sriciuEile(atsakymai = {}, aktualu = []) {
+  const balas = (s) => (aktualu.includes(s) ? 3 : 0) + ({ klaida: 2, nezinau: 1.5, gerai: 0 }[atsakymai[s]] ?? 0);
+  return [...BAZINE].sort((a, b) => balas(b) - balas(a) || BAZINE.indexOf(a) - BAZINE.indexOf(b));
+}
+
+/** 7 dienos: po pirmą pamoką iš kiekvienos srities. */
+export function septynios(eile, pamokos) {
+  return eile.map((s) => pamokos.find((p) => p.sritis === s)?.id).filter(Boolean);
+}
+
+export const tosPaciosDienos = (a, b) => dienosPradzia(a) === dienosPradzia(b);
+
+/** Kita nebaigta pamoka: pirma planas, paskui sritis, kurioje baigta mažiausiai. */
+export function kitaPamoka(busena, pamokos) {
+  const baigta = (id) => Boolean(busena.baigtos[id]);
+  const isPlano = busena.planas.find((id) => !baigta(id) && pamokos.some((p) => p.id === id));
+  if (isPlano) return isPlano;
+  const eile = busena.eile?.length ? busena.eile : BAZINE;
+  const kiek = (s) => pamokos.filter((p) => p.sritis === s && baigta(p.id)).length;
+  const laisvos = eile.filter((s) => pamokos.some((p) => p.sritis === s && !baigta(p.id)));
+  if (!laisvos.length) return null;
+  const s = laisvos.reduce((m, x) => (kiek(x) < kiek(m) ? x : m));
+  return pamokos.find((p) => p.sritis === s && !baigta(p.id)).id;
+}
+
+/** Situacija šiai dienai: iš srities, kurios pamokų jau esi matęs, dar nežaista; jei visos žaistos – seniausia. */
+export function kitaSituacija(busena, situacijos, pamokos) {
+  const matytos = new Set(pamokos.filter((p) => busena.baigtos[p.id]).map((p) => p.sritis));
+  const tinka = situacijos.filter((s) => matytos.has(s.sritis));
+  if (!tinka.length) return null;
+  const kada = (s) => busena.situacijos[s.id]?.kada ?? 0;
+  return tinka.reduce((m, x) => (kada(x) < kada(m) ? x : m)).id;
+}
+
+export const KARTOJIMO_RIBA = 10;
+
+/** Dienos sudėtis: kartojimas → pamoka → situacija. Apie 10–15 min. */
+export function dienosPlanas(busena, { pamokos, situacijos }, dabar) {
+  const siandien = (k) => k && tosPaciosDienos(k, dabar);
+  const pamokaSiandien = Object.entries(busena.baigtos)
+    .filter(([, b]) => siandien(b.kada)).sort((a, b) => b[1].kada - a[1].kada)[0]?.[0];
+  const situacijaSiandien = Object.entries(busena.situacijos)
+    .filter(([, b]) => siandien(b.kada)).sort((a, b) => b[1].kada - a[1].kada)[0]?.[0];
+  const due = laikasKartoti(busena.korteles, dabar);
+  return {
+    kartojimas: { kiek: Math.min(due.length, KARTOJIMO_RIBA), viso: due.length, atlikta: siandien(busena.kartota) && !due.length },
+    pamoka: { id: pamokaSiandien ?? kitaPamoka(busena, pamokos), atlikta: Boolean(pamokaSiandien) },
+    situacija: { id: situacijaSiandien ?? kitaSituacija(busena, situacijos, pamokos), atlikta: Boolean(situacijaSiandien) },
+  };
+}
+
+/** Pažanga pagal sritį: kiek pamokų ir kiek iš to dabar prisimeni. */
+export function sritiesPazanga(busena, sritis, pamokos, dabar) {
+  const visos = pamokos.filter((p) => p.sritis === sritis);
+  const ids = visos.flatMap((p) => p.klausimai.map((_, i) => `${p.id}.${i}`));
+  const turimos = ids.map((id) => busena.korteles[id]).filter(Boolean);
+  return {
+    baigta: visos.filter((p) => busena.baigtos[p.id]).length, viso: visos.length,
+    korteliu: turimos.length, atmintis: atmintis(turimos, dabar),
+  };
+}

@@ -1,0 +1,55 @@
+import { h, tekstas, kiek, dienomis } from '../ui.js';
+import { grotuvas } from './grotuvas.js';
+import { variantai } from './zingsniai.js';
+import { klausimasPagal } from '../../turinys/index.js';
+import { b, atsakyk, issaugok } from '../busena.js';
+import { laikasKartoti, ivertink, dienuTarp, tikimybe, KLYDAU, SPEJAU, PRISIMINIAU, LENGVA } from '../kartojimas.js';
+import { KARTOJIMO_RIBA } from '../planas.js';
+
+export function kartojimas() {
+  const eile = laikasKartoti(b.korteles, Date.now()).filter(klausimasPagal).slice(0, KARTOJIMO_RIBA).map((id) => ({ id }));
+  const viso = eile.length;
+  const gr = grotuvas({ sritis: eile[0] ? klausimasPagal(eile[0].id).pamoka.sritis : 'pinigai', isKur: '#/', pavadinimas: 'Kartojimas', zingsniu: viso });
+  let i = 0, atsiminta = 0; const pamirsta = [];
+
+  const kitas = () => { i++; i < eile.length ? klausk() : pabaiga(); };
+  const klausk = () => {
+    const { id, antras } = eile[i], { k, pamoka } = klausimasPagal(id);
+    gr.el.style.setProperty('--sritis', `var(--${pamoka.sritis})`);
+    const R = Math.round(100 * tikimybe(dienuTarp(b.korteles[id].paskut, Date.now()), b.korteles[id].S));
+    const veik = h('div', { style: 'display:grid;gap:8px' }), po = h('div', { style: 'display:grid;gap:12px' });
+    const rodykV = h('button', { type: 'button', class: 'pag pilnas', onclick: () => {
+      veik.replaceChildren();
+      po.replaceChildren(variantai(k.v.map((t, j) => ({ t, g: j === 0 ? 2 : 0 })), `${id}${b.korteles[id].kartai}${antras ?? ''}`, { vienas: true, onPirmas: (p) => {
+        const ok = p.g === 2;
+        if (!ok) for (const v of po.querySelectorAll('.v')) if (v.textContent.includes(k.v[0].replaceAll('**', ''))) { v.classList.remove('blanki'); v.classList.add('g2'); }
+        po.append(h('div', { class: 'ats', role: 'status' }, h('b', { class: 'v1' }, ok ? 'Taip.' : `Ne. Teisingai: ${k.v[0]}`), tekstas(k.kodel)));
+        if (antras) { veik.replaceChildren(h('button', { type: 'button', class: 'pag pilnas', onclick: kitas }, 'Toliau')); return; }
+        if (!ok) {
+          atsakyk(id, KLYDAU); pamirsta.push(id); eile.push({ id, antras: 1 });
+          veik.replaceChildren(h('button', { type: 'button', class: 'pag pilnas', onclick: kitas }, 'Supratau. Paklausk dar kartą vėliau'));
+          return;
+        }
+        const g = (v, t) => { const po2 = dienuTarp(Date.now(), ivertink(b.korteles[id], v, Date.now()).kitas); return h('button', { type: 'button', onclick: () => { atsakyk(id, v); atsiminta++; kitas(); } }, t, h('small', dienomis(po2))); };
+        veik.replaceChildren(h('p', { class: 'maza blankus', style: 'text-align:center' }, 'Kaip ėjosi prisiminti?'), h('div', { class: 'vert' }, g(SPEJAU, 'Spėjau'), g(PRISIMINIAU, 'Prisiminiau'), g(LENGVA, 'Be vargo')));
+      } }));
+    } }, 'Rodyk variantus');
+    veik.append(rodykV);
+    gr.rodyk({ i, n: eile.length, piesinys: pamoka.pies, turinys: [
+      h('p', { class: 'zyma' }, pamoka.v), h('h2', { tabindex: '-1' }, tekstas(k.k)),
+      h('p', { class: 'blankus' }, antras ? 'Antras bandymas. Šitas jau turėjo įstrigti.' : `Pirma pabandyk atsakyti mintyse. Spėju, kad tikimybė prisiminti – apie ${R} %.`), po,
+    ], veiksmai: [veik] });
+  };
+  const pabaiga = () => {
+    const liko = laikasKartoti(b.korteles, Date.now()).filter(klausimasPagal).length;
+    gr.rodyk({ i: eile.length, n: Math.max(1, eile.length), piesinys: 'pakartota', turinys: [
+      h('h2', { tabindex: '-1' }, !viso ? 'Šiandien nėra ko kartoti' : pamirsta.length === 0 ? 'Viskas dar galvoje' : 'Galva pravėdinta'),
+      h('p', !viso ? 'Dar per anksti: kartoti verta tada, kai jau truputį pradedi pamiršti. Tada ir įstringa stipriausiai.'
+        : pamirsta.length === 0 ? `${kiek(viso, 'klausimas', 'klausimai', 'klausimų')}, nė vieno pro šalį. Kitą kartą paklausiu vėliau.`
+          : `Prisiminei ${atsiminta} iš ${viso}. Tai, ką pamiršai, sugrįš rytoj – ir tai normalu: būtent po klaidos įsimena geriausiai.`),
+      pamirsta.length > 0 && h('ul', { class: 'issinesk' }, pamirsta.map((id) => { const { k } = klausimasPagal(id); return h('li', h('span', '↺'), h('span', h('b', k.v[0]), h('br'), h('span', { class: 'blankus maza' }, k.k))); })),
+    ].filter(Boolean), veiksmai: [liko ? h('a', { class: 'pag pilnas', href: '#/kartojimas', onclick: () => dispatchEvent(new HashChangeEvent('hashchange')) }, `Dar ${kiek(liko, 'klausimas', 'klausimai', 'klausimų')}`) : null, h('a', { class: liko ? 'sal pilnas' : 'pag pilnas', href: '#/' }, 'Į šiandieną')].filter(Boolean) });
+  };
+  viso ? klausk() : pabaiga();
+  return { el: gr.el, baik: () => { gr.baik(); issaugok(); }, pavadinimas: 'Kartojimas', pilnas: true };
+}

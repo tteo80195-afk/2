@@ -1,0 +1,11 @@
+{
+  "name": "atrama",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "sw": "node irankiai/sw-sarasas.mjs",
+    "test": "node --test testai/*.test.mjs",
+    "narsykle": "node testai/narsykle.mjs"
+  }
+}

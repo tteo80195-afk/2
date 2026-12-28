@@ -1,0 +1,301 @@
+@font-face{font-family:Bricolage;src:url(../sriftai/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Bricolage;src:url(../sriftai/bricolage-grotesque-latin-ext-opsz-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-24F,U+300-304,U+1E00-1EFF}
+@font-face{font-family:Shantell;src:url(../sriftai/shantell-sans-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2212}
+@font-face{font-family:Shantell;src:url(../sriftai/shantell-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+100-130,U+132-17E}
+
+:root{
+  color-scheme:light;
+  --fonas:#eceef5;--kortele:#fff;--tekstas:#1b1a2b;--blankus:#5b5a70;--linija:#d3d5e2;--mygtukas:#1b1a2b;--mygt-t:#fff;
+  --gerai:#0b7a4b;--gerai-f:#d9f5e6;--blogai:#b3202a;--blogai-f:#ffe1de;--pusiau:#7a5200;--pusiau-f:#ffefc2;
+  /* piešiniai – visada tušas ant spalvos, tema jų nekeičia */
+  --tusas:#1b1a2b;--popierius:#fff;--raudona:#e0353b;--zalia:#0e9560;--seselis:rgba(27,26,43,.16);--sritis:#ffd02e;
+  --pagalba:#ff8d7c;--krize:#ffd02e;--teises:#84b7ff;--pinigai:#66d69c;--mastymas:#bfa6ff;--kunas:#ffa3c4;--igudziai:#ffaa57;
+  --d:1;--sf:clamp(16px,calc(17px*var(--d)),24px);
+  --greitai:.18s cubic-bezier(.3,.7,.3,1);
+}
+:root[data-sriftas=didelis]{--d:1.18}
+:root[data-tema=tamsi]{color-scheme:dark;--fonas:#14131d;--kortele:#211f2e;--tekstas:#f2f0f9;--blankus:#aeabc2;--linija:#3a374c;--mygtukas:#f2f0f9;--mygt-t:#1b1a2b;
+  --gerai:#7fe3b1;--gerai-f:#153a2a;--blogai:#ffa49c;--blogai-f:#46201f;--pusiau:#ffd67a;--pusiau-f:#41330f}
+
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding:90px 0}
+body{font:400 var(--sf)/1.5 Bricolage,system-ui,sans-serif;background:var(--fonas);color:var(--tekstas);min-height:100dvh;overflow-wrap:break-word}
+h1,h2,h3{font-weight:750;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:calc(2.05em)}h2{font-size:1.45em}h3{font-size:1.1em;letter-spacing:-.01em;line-height:1.2}
+p{text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--tekstas);outline-offset:3px;border-radius:8px}
+.plakatas :focus-visible{outline-color:var(--tusas)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.blankus{color:var(--blankus)}
+.maza{font-size:.86em}
+.pies{display:block;width:100%;height:auto;overflow:visible}
+.pies text{font-family:Shantell,cursive}
+.srz{display:block;flex:none;overflow:visible}
+.pikt{display:block;flex:none}
+
+/* karkasas */
+.rem{display:grid;min-height:100dvh}
+.nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--kortele);padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--linija)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border-radius:14px;text-decoration:none;font-size:13px;font-weight:600;color:var(--blankus);line-height:1.2}
+.nav a[aria-current]{color:var(--tekstas);background:var(--fonas)}
+.nav a.sos{color:var(--tusas);background:var(--krize)}
+.nav a.sos[aria-current]{box-shadow:inset 0 0 0 2.5px var(--tusas)}
+.nav .zyme{display:none}
+.lapas{padding:calc(18px + env(safe-area-inset-top)) 18px 110px;max-width:1120px;width:100%;margin:0 auto}
+.virsus{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.virsus h1{max-width:18ch}
+.ikona{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--kortele);flex:none}
+.plakatas .ikona,.grot .ikona{background:color-mix(in srgb,var(--tusas) 10%,transparent)}
+
+/* mygtukai */
+.pag{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:17px;background:var(--mygtukas);color:var(--mygt-t);font-weight:700;font-size:1.04em;text-decoration:none;text-align:center;line-height:1.2;transition:transform var(--greitai),opacity var(--greitai)}
+.pag:active{transform:scale(.975)}
+.pag:disabled{opacity:.32;cursor:default;transform:none}
+.plakatas .pag{background:var(--tusas);color:#fff}
+.sal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:15px;background:color-mix(in srgb,var(--tekstas) 8%,transparent);font-weight:650;text-decoration:none;text-align:center;line-height:1.2}
+.plakatas .sal{background:color-mix(in srgb,var(--tusas) 12%,transparent)}
+.pilnas{width:100%}
+.kort{background:var(--kortele);border-radius:26px;padding:20px}
+.plakatas{background:var(--sritis);color:var(--tusas);border-radius:30px}
+
+/* šiandien */
+.siandien{display:grid;gap:14px;align-items:start}
+.didysis{display:flex;flex-direction:column;overflow:hidden;position:relative}
+.didysis .pies{padding:10px 8px 0;max-height:36dvh}
+.didysis .apie{padding:14px 22px 22px;display:grid;gap:10px;justify-items:start}
+.didysis h2{font-size:1.85em}
+.didysis .pag{margin-top:6px}
+.zyma{font-weight:650;font-size:.88em;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.eiga3{display:grid;gap:4px}
+.eiga3 a,.eiga3 .neturi{display:flex;align-items:center;gap:13px;padding:10px 8px;border-radius:15px;text-decoration:none;min-height:56px}
+.eiga3 b{display:block;font-weight:650;line-height:1.25}
+.eiga3 span.maza{display:block;line-height:1.35}
+.zenkl{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;border:2.5px solid var(--linija);font-weight:700;font-size:15px}
+.zenkl.yra{background:var(--gerai);border-color:var(--gerai);color:var(--kortele)}
+.zenkl.dabar{border-color:var(--tekstas)}
+.savaite{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.savaite a{aspect-ratio:1/1.15;border-radius:14px;background:var(--sritis);display:grid;place-items:center;position:relative;color:var(--tusas);text-decoration:none}
+.savaite .srz{width:72%;height:auto}
+.savaite a.yra{background:color-mix(in srgb,var(--sritis) 30%,var(--kortele))}
+.savaite a.yra .srz{opacity:.35}
+.savaite .pikt{position:absolute;color:var(--tekstas)}
+.savaite a.dabar{box-shadow:0 0 0 3px var(--kortele),0 0 0 6px var(--tekstas)}
+.tarpas{display:grid;gap:12px}
+.eilute{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.issukis .zyma .srz{margin:-8px 0}
+
+/* sritys */
+.sr-tinklas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sr-tinklas a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:172px;padding:16px;text-decoration:none;border-radius:24px}
+.sr-tinklas a:first-child{grid-column:1/-1;min-height:150px}
+.sr-tinklas h2{font-size:1.18em}
+.juosta{height:9px;border-radius:9px;background:color-mix(in srgb,var(--tusas) 16%,transparent);overflow:hidden}
+.juosta i{display:block;height:100%;background:var(--tusas);border-radius:9px}
+.sarasas{display:grid;gap:2px;list-style:none;padding:0}
+.sarasas a{display:flex;gap:14px;align-items:center;padding:13px 10px;border-radius:15px;text-decoration:none;min-height:60px;line-height:1.28}
+.sarasas a:hover,.eiga3 a:hover{background:color-mix(in srgb,var(--tekstas) 5%,transparent)}
+.sarasas b{font-weight:650}
+.sr-galva{padding:18px 22px 22px;margin-bottom:14px;display:grid;gap:12px}
+.dvi{display:grid;gap:14px;align-items:start}
+
+/* grotuvas: pamoka, situacija, kartojimas, testas */
+.grot{overflow-anchor:none;min-height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto;background:var(--sritis);color:var(--tusas)}
+.grot-v{display:flex;align-items:center;gap:14px;padding:calc(12px + env(safe-area-inset-top)) 16px 8px}
+.zing{flex:1;display:flex;gap:5px}
+.zing i{flex:1;height:7px;border-radius:7px;background:color-mix(in srgb,var(--tusas) 17%,transparent)}
+.zing i.yra{background:var(--tusas)}
+.grot-p{padding:2px 14px 12px;display:grid;place-items:center;min-height:0}
+.grot-p .pies{max-width:560px;max-height:33dvh}
+.grot-t{background:var(--kortele);color:var(--tekstas);border-radius:30px 30px 0 0;padding:26px 20px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.grot-t>*{width:100%;max-width:620px;margin-inline:auto}
+.grot-t h2{font-size:1.55em;outline:none}
+.grot-t .kl{font-size:1.18em;font-weight:650;line-height:1.3;letter-spacing:-.01em}
+.grot-a{position:sticky;bottom:0;background:var(--kortele);color:var(--tekstas);padding:10px 20px calc(16px + env(safe-area-inset-bottom));z-index:2}
+.grot-a>div{max-width:620px;margin:0 auto;display:grid;gap:8px}
+.ieina>*{animation:ieina .34s cubic-bezier(.2,.8,.3,1) both}
+.ieina>*:nth-child(2){animation-delay:.04s}.ieina>*:nth-child(3){animation-delay:.08s}.ieina>*:nth-child(n+4){animation-delay:.12s}
+@keyframes ieina{from{opacity:0;translate:0 12px}}
+
+.var{display:grid;gap:9px}
+.v{width:100%;border-radius:18px;background:var(--fonas);overflow:hidden;transition:background var(--greitai)}
+.v>button{display:flex;width:100%;align-items:center;gap:12px;padding:14px 16px;min-height:56px;line-height:1.32;font-weight:550;border-radius:18px}
+.v>button:disabled{cursor:default}
+.v .taskas{width:24px;height:24px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--tekstas) 40%,transparent);flex:none;display:grid;place-items:center;font-size:14px;font-weight:800;line-height:1}
+.v .pasek{padding:0 16px 15px 52px;line-height:1.45}
+.v.g2{background:var(--gerai-f)}.v.g2 .taskas{background:var(--gerai);border-color:var(--gerai);color:var(--kortele)}
+.v.g1{background:var(--pusiau-f)}.v.g1 .taskas{background:var(--pusiau);border-color:var(--pusiau);color:var(--kortele)}
+.v.g0{background:var(--blogai-f)}.v.g0 .taskas{background:var(--blogai);border-color:var(--blogai);color:var(--kortele)}
+.v.blanki{opacity:.55}
+.tn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tn .v>button{justify-content:center;font-weight:700;min-height:64px}
+.ats{border-radius:18px;padding:15px 17px;line-height:1.45;background:var(--fonas)}
+.ats.g2{background:var(--gerai-f)}.ats.g0{background:var(--blogai-f)}.ats.g1{background:var(--pusiau-f)}
+.ats b.v1{display:block;margin-bottom:3px}
+blockquote{border-radius:20px;background:color-mix(in srgb,var(--sritis) 26%,var(--kortele));padding:18px 20px;display:grid;gap:8px}
+blockquote p{font-size:1.12em;line-height:1.42;font-weight:500}
+blockquote cite{font-style:normal;font-weight:650;font-size:.88em}
+.eil{list-style:none;padding:0;display:grid;gap:8px}
+.eil li{display:flex;align-items:center;gap:8px;background:var(--fonas);border-radius:16px;padding:6px 6px 6px 14px;line-height:1.3;font-weight:550}
+.eil li span.nr{font-weight:750;width:1.3em;flex:none}
+.eil li .t{flex:1;padding:6px 0}
+.eil button{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--tekstas) 7%,transparent)}
+.eil button:disabled{opacity:.25}
+.eil li.g2{background:var(--gerai-f)}.eil li.g0{background:var(--blogai-f)}
+.spek{display:grid;gap:10px}
+.spek output{font-size:2.6em;font-weight:780;letter-spacing:-.03em;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
+input[type=range]{width:100%;height:44px;accent-color:var(--tekstas);cursor:pointer}
+.skale{display:flex;justify-content:space-between}
+.irankis{display:grid;justify-items:center;gap:14px;text-align:center;padding:8px 0}
+.kvep{width:190px;height:190px;border-radius:50%;background:var(--sritis);color:var(--tusas);display:grid;place-items:center;font-weight:750;font-size:1.2em;scale:.55;transition:scale 4s linear}
+.kvep.didelis{scale:1}
+.kvep span{display:block}
+.laikas{font-size:3.4em;font-weight:780;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.zymeti{list-style:none;padding:0;display:grid;gap:6px;text-align:left;width:100%}
+.zymeti label{display:flex;gap:13px;align-items:center;background:var(--fonas);border-radius:15px;padding:11px 15px;min-height:52px;cursor:pointer;line-height:1.3}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--tekstas);flex:none}
+.issinesk{list-style:none;padding:0;display:grid;gap:11px}
+.issinesk li{display:grid;grid-template-columns:34px 1fr;gap:11px;align-items:start;font-size:1.06em;line-height:1.38}
+.issinesk li>span:first-child{width:32px;height:32px;border-radius:50%;background:var(--sritis);color:var(--tusas);display:grid;place-items:center;font-weight:750;font-size:.9em}
+.salt{display:grid;gap:9px;font-size:.88em;border-top:1px solid var(--linija);padding-top:14px}
+.salt li{line-height:1.4}.salt ul{list-style:none;padding:0;display:grid;gap:10px}
+.busena{display:inline-block;padding:2px 9px;border-radius:8px;font-weight:700;font-size:.92em;white-space:nowrap}
+.busena.taip{background:var(--gerai-f);color:var(--gerai)}
+.busena.ne{background:var(--pusiau-f);color:var(--pusiau)}
+.vert{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vert button{background:var(--mygtukas);color:var(--mygt-t);border-radius:16px;min-height:62px;padding:8px 6px;font-weight:700;text-align:center;line-height:1.2}
+.vert small{display:block;font-weight:500;opacity:.8;font-size:.78em;margin-top:2px}
+.kelias{display:grid;gap:8px;font-size:.92em}
+.kelias p{padding-left:14px;border-left:3px solid var(--linija);line-height:1.4}
+
+/* kas dabar */
+.sos-tinklas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sos-tinklas a{border-radius:20px;padding:15px 16px;min-height:104px;font-size:1.16em;font-weight:750;line-height:1.15;letter-spacing:-.012em;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:var(--sritis);color:var(--tusas)}
+.sos-tinklas .srz{width:36px;height:36px}
+.sos h2{margin:24px 0 12px}
+.k112{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;border-radius:20px;background:#c4161f;color:#fff;font-size:1.35em;font-weight:780;text-decoration:none}
+.krk{min-height:100dvh;background:var(--sritis);color:var(--tusas);display:grid;grid-template-rows:auto 1fr auto}
+.krk-v{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 6px}
+.krk-v h1{font-size:1.25em;flex:1}
+.krk .ikona{background:color-mix(in srgb,var(--tusas) 12%,transparent)}
+.krk-t{padding:10px 20px 24px;display:flex;flex-direction:column;gap:18px;max-width:900px;width:100%;margin:0 auto;justify-content:center}
+.krk-t .did{font-size:clamp(28px,calc(8.6vw*var(--d)),58px);font-weight:760;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;outline:none}
+.krk-t .pap{font-size:clamp(19px,5.2vw,26px);line-height:1.35;font-weight:500}
+.krk-t .pies{max-height:26dvh;max-width:520px;margin:0 auto}
+.krk-a{position:sticky;bottom:0;background:var(--sritis);padding:10px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.krk-a>*{max-width:900px;width:100%;margin:0 auto}
+.krk-a .du{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.krk .pag{background:var(--tusas);color:#fff;min-height:68px;font-size:1.3em}
+.krk .sal{background:color-mix(in srgb,var(--tusas) 12%,transparent);min-height:68px}
+.visi{padding:0;list-style:none;display:grid;gap:18px}
+.visi li{display:grid;grid-template-columns:1.6em 1fr;font-size:clamp(20px,5.6vw,28px);font-weight:700;line-height:1.2}
+.visi li p{font-size:.8em;font-weight:500;line-height:1.35;margin-top:4px}
+.ritmas{display:flex;align-items:center;gap:16px;background:var(--popierius);border-radius:22px;padding:12px 16px;color:var(--tusas);width:100%}
+.ritmas i{width:58px;height:58px;border-radius:50%;background:var(--raudona);flex:none}
+.ritmas b{font-size:1.1em;line-height:1.2;display:block}
+
+/* pažanga */
+.atm{display:grid;gap:16px}
+.atm-e{display:grid;grid-template-columns:44px 1fr auto;gap:4px 12px;align-items:center}
+.atm-e .srz{background:var(--sritis);border-radius:13px;width:44px;height:44px;padding:7px;grid-row:1/3}
+.atm-e .maza{line-height:1.3}
+.atm-j{height:12px;border-radius:12px;background:var(--fonas);grid-column:2/-1;position:relative;overflow:hidden}
+.atm-j i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--sritis) 40%,var(--kortele));border-radius:12px}
+.atm-j i+i{background:var(--sritis)}
+.stulp{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:130px}
+.stulp div{display:grid;gap:5px;text-align:center;font-size:.8em;line-height:1.2}
+.stulp i{display:block;background:var(--tekstas);border-radius:8px 8px 4px 4px;min-height:4px}
+.stulp .nul i{background:var(--linija)}
+textarea,select{font:inherit;color:inherit;width:100%;background:var(--fonas);border:2px solid transparent;border-radius:15px;padding:12px 14px}
+textarea:focus{outline:none;border-color:var(--tekstas)}
+.seg{display:flex;background:var(--fonas);border-radius:15px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:46px;border-radius:12px;text-align:center;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--kortele);box-shadow:0 1px 5px rgba(20,19,29,.16)}
+:root[data-tema=tamsi] .seg button[aria-pressed=true]{background:#3a374c}
+.zinute{position:fixed;left:50%;bottom:100px;translate:-50% 0;background:var(--mygtukas);color:var(--mygt-t);border-radius:16px;padding:12px 18px;z-index:9;font-weight:600;max-width:calc(100vw - 32px);width:max-content;display:flex;gap:14px;align-items:center;line-height:1.3;animation:ieina .3s both}
+.zinute button{text-decoration:underline;font-weight:700;padding:6px}
+
+/* pradžia */
+.pradzia{min-height:100dvh;background:var(--sritis);color:var(--tusas);display:grid;grid-template-rows:1fr auto}
+.pradzia .pies{max-height:44dvh;max-width:640px;margin:auto}
+.pradzia .t{padding:0 24px calc(28px + env(safe-area-inset-bottom));display:grid;gap:14px;max-width:660px;width:100%;margin:0 auto}
+.pradzia h1{font-size:clamp(2.4em,10.5vw,4em);letter-spacing:-.04em}
+.pasir{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pasir button{display:flex;align-items:center;gap:9px;background:var(--fonas);border-radius:17px;padding:9px 11px;min-height:62px;font-weight:600;line-height:1.18}
+.pasir button .srz{width:38px;height:38px;background:var(--sritis);border-radius:11px;padding:6px}
+.pasir button[aria-pressed=true]{background:color-mix(in srgb,var(--sritis) 42%,var(--kortele));box-shadow:inset 0 0 0 2.5px var(--tekstas)}
+.planas7{list-style:none;padding:0;display:grid;gap:7px}
+.planas7 li{display:grid;grid-template-columns:48px 1fr;gap:13px;align-items:center}
+.planas7 .srz{width:48px;height:48px;background:var(--sritis);border-radius:14px;padding:8px}
+.planas7 b{font-weight:650;line-height:1.22;display:block}
+
+/* judesys piešiniuose */
+.pais{stroke-dasharray:1;animation:pais .7s .15s ease-out both}
+@keyframes pais{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.sv-pulsas{animation:pulsas 1s ease-in-out infinite}
+@keyframes pulsas{0%,45%,100%{transform:scale(1)}15%{transform:scale(1.13)}30%{transform:scale(1.02)}}
+.sv-mirk{animation:mirk 1.6s ease-in-out infinite}.sv-mirk2{animation:mirk 1.6s -.8s ease-in-out infinite}
+@keyframes mirk{50%{opacity:.15}}
+.sv-suk{animation:suk 8s linear infinite}
+@keyframes suk{to{transform:rotate(360deg)}}
+.sv-plauk{animation:plauk 5s ease-in-out infinite alternate}
+@keyframes plauk{from{transform:translateX(-7px)}to{transform:translateX(9px)}}
+.sv-supa{animation:supa 2.4s ease-in-out infinite alternate}
+@keyframes supa{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.sv-sokt{animation:sokt 1.1s ease-in-out infinite alternate}
+@keyframes sokt{to{transform:translateY(-6px)}}
+.sv-spaud{animation:spaud .545s ease-in-out infinite}
+@keyframes spaud{50%{transform:translateY(7px)}}
+.sv-liepsna{animation:liepsna .7s ease-in-out infinite alternate}
+@keyframes liepsna{to{transform:scale(1.07,.92) skewX(4deg)}}
+.sv-krent{animation:krent 1.5s ease-in infinite}
+@keyframes krent{from{transform:translateY(-8px);opacity:0}30%{opacity:1}to{transform:translateY(26px);opacity:0}}
+.sv-kyla{animation:kyla 2.6s ease-out infinite}
+@keyframes kyla{from{transform:translateY(10px);opacity:0}35%{opacity:1}to{transform:translateY(-22px);opacity:0}}
+.sv-banga{transform-box:fill-box;transform-origin:center;animation:banga 1.8s ease-out infinite}.sv-banga.v2{animation-delay:-.6s}.sv-banga.v3{animation-delay:-1.2s}
+@keyframes banga{from{transform:scale(.35);opacity:1}to{transform:scale(1.15);opacity:0}}
+.sv-dreba{animation:dreba .16s linear infinite alternate}
+@keyframes dreba{from{transform:translate(-1.2px,0)}to{transform:translate(1.2px,.6px)}}
+.sv-teka{stroke-dasharray:9 9;animation:teka 1s linear infinite}
+@keyframes teka{to{stroke-dashoffset:-18}}
+.sv-kvep{animation:kvepuoja 4s ease-in-out infinite}
+@keyframes kvepuoja{50%{transform:scale(1.07)}}
+
+/* kompiuteris */
+@media(min-width:900px){
+  :root{--sf:calc(18px*var(--d))}
+  .rem{grid-template-columns:232px 1fr}
+  .nav{position:sticky;top:0;height:100dvh;inset:auto;top:0;display:flex;flex-direction:column;gap:6px;padding:26px 16px;border:0}
+  .nav .zyme{display:block;font-size:1.65em;font-weight:780;letter-spacing:-.04em;padding:0 12px 22px}
+  .nav a{flex-direction:row;font-size:1em;gap:13px;padding:13px 14px}
+  .nav a.sos{margin-top:auto;padding:17px 14px}
+  .lapas{padding:38px 42px 60px}
+  h1{font-size:2.5em}
+  .siandien{grid-template-columns:minmax(0,1.32fr) minmax(320px,1fr);gap:20px}
+  .didysis{min-height:620px}
+  .didysis .pies{flex:1;max-height:400px;padding:26px 30px 0}
+  .didysis .apie{padding:18px 34px 34px;margin-top:auto}
+  .didysis h2{font-size:2.35em}
+  .siandien .salia{display:grid;gap:18px}
+  .sr-tinklas{grid-template-columns:repeat(4,1fr);gap:16px}
+  .sr-tinklas a{min-height:220px;padding:20px}
+  .sr-tinklas a:first-child{grid-column:span 2;min-height:220px}
+  .dvi{grid-template-columns:1fr 1fr;gap:20px}
+  .sos-tinklas{grid-template-columns:repeat(4,1fr);gap:14px}
+  .sos-tinklas a{min-height:128px;padding:18px}
+  .grot{grid-template:auto 1fr auto/minmax(0,1fr) minmax(0,1fr);height:100dvh}
+  .grot-v{grid-column:1;padding:26px 34px}
+  .grot-p{grid-row:2/4;grid-column:1;padding:0 48px 90px}
+  .grot-p .pies{max-width:640px;max-height:64dvh}
+  .grot-t{grid-column:2;grid-row:1/3;border-radius:0;padding:7vh 56px 24px;overflow:auto;justify-content:safe center}
+  .grot-a{grid-column:2;grid-row:3;padding:14px 56px 34px}
+  .grot.vienas{grid-template:auto 1fr auto/1fr;height:auto;min-height:100dvh}
+  .pag{align-self:start}
+  .zinute{bottom:34px}
+  .krk-t .did{font-size:clamp(40px,4.6vw,68px)}
+  .planas7{grid-template-columns:1fr 1fr;gap:12px 20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pais{stroke-dashoffset:0;stroke-dasharray:none}}
+@media print{.nav{display:none}}

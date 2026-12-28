@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { BAZINE, sriciuEile, septynios, kitaPamoka, dienosPlanas, sritiesPazanga } from '../js/planas.js';
+import { pamokos, situacijos, klausimasPagal } from '../turinys/index.js';
+import { b, tuscia, sutvarkyk, pakeisk, baikPamoka, baikSituacija, atsakyk, pridekLaiko } from '../js/busena.js';
+import { pridekDienu, laikasKartoti } from '../js/kartojimas.js';
+import { parinkIssuki } from '../js/ekranai/issukis.js';
+import { issukiai } from '../turinys/issukiai.js';
+
+const T = new Date(2026, 5, 10, 15, 0).getTime();
+test('eilė: pirma aktualu, tada nežinoma, visada visos 7', () => {
+  const e = sriciuEile({ kunas: 'klaida', pagalba: 'gerai' }, ['pinigai']);
+  assert.equal(e[0], 'pinigai'); assert.equal(e[1], 'kunas'); assert.deepEqual([...e].sort(), [...BAZINE].sort());
+});
+test('7 dienų planas – po vieną pamoką iš srities', () => {
+  const p = septynios(BAZINE, pamokos);
+  assert.equal(p.length, 7); assert.equal(new Set(p.map((x) => x.split('-')[0])).size, 7);
+});
+test('visos 56 pamokos ateina po vieną ir nesikartoja, paskui – null', () => {
+  pakeisk({ ...tuscia(), eile: BAZINE, planas: septynios(BAZINE, pamokos) });
+  const matyta = [];
+  for (let id; (id = kitaPamoka(b, pamokos)); ) { matyta.push(id); baikPamoka(pamokos.find((p) => p.id === id), T); assert.ok(matyta.length <= 56); }
+  assert.equal(new Set(matyta).size, 56);
+  for (let i = 0; i < 8; i++) assert.equal(new Set(matyta.slice(i * 7, i * 7 + 7).map((x) => x.split('-')[0])).size, 7, 'sritys keičiasi');
+});
+test('diena: pamoka → situacija → rytoj kartojimas', () => {
+  pakeisk({ ...tuscia(), eile: BAZINE, planas: septynios(BAZINE, pamokos) });
+  let d = dienosPlanas(b, { pamokos, situacijos }, T);
+  assert.equal(d.kartojimas.kiek, 0); assert.equal(d.situacija.id, null); assert.equal(d.pamoka.id, 'pagalba-1');
+  baikPamoka(pamokos.find((p) => p.id === 'pagalba-1'), T);
+  d = dienosPlanas(b, { pamokos, situacijos }, T);
+  assert.ok(d.pamoka.atlikta); assert.ok(d.situacija.id.startsWith('pagalba-'));
+  baikSituacija(d.situacija.id, 'gera', T);
+  assert.ok(dienosPlanas(b, { pamokos, situacijos }, T).situacija.atlikta);
+  const R = pridekDienu(T, 1) + 1, r = dienosPlanas(b, { pamokos, situacijos }, R);
+  assert.ok(r.kartojimas.kiek >= 2); assert.equal(r.pamoka.id, 'krize-1'); assert.ok(!r.pamoka.atlikta);
+  for (const id of laikasKartoti(b.korteles, R)) { assert.ok(klausimasPagal(id)); atsakyk(id, 3, R); }
+  assert.ok(dienosPlanas(b, { pamokos, situacijos }, R).kartojimas.atlikta);
+  assert.ok(sritiesPazanga(b, 'pagalba', pamokos, R).atmintis === 1);
+});
+test('pakartota pamoka neištrina kortelių istorijos', () => {
+  const k = structuredClone(b.korteles['pagalba-1.0']);
+  baikPamoka(pamokos[0], pridekDienu(T, 2));
+  assert.deepEqual(b.korteles['pagalba-1.0'], k); assert.equal(b.baigtos['pagalba-1'].kartai, 2);
+});
+test('kopija: tinkama grįžta, sugadinta nesprogdina', () => {
+  pridekLaiko(120, T);
+  assert.deepEqual(sutvarkyk(JSON.parse(JSON.stringify(b))), JSON.parse(JSON.stringify(b)));
+  for (const x of [null, [], 'a', {}, { versija: 2 }]) assert.throws(() => sutvarkyk(x));
+  const s = sutvarkyk({ versija: 1, korteles: { a: { S: 'x' }, b: null }, baigtos: { c: 5 }, planas: [1, 'pagalba-1'], issukiai: ['x', { id: 'i', kada: 1 }], nustatymai: null, dienos: [] });
+  assert.deepEqual([s.korteles, s.baigtos, s.planas, s.issukiai.length, s.nustatymai.tema], [{}, {}, ['pagalba-1'], 1, 'auto']);
+});
+test('iššūkiai: iš matytų sričių, nesikartoja, baigiasi', () => {
+  const s = { ...tuscia(), baigtos: { 'kunas-1': { kada: 1 } } }, m = new Set();
+  assert.ok(parinkIssuki(s, issukiai).startsWith('i-kun'));
+  for (let id; (id = parinkIssuki(s, issukiai)); ) { assert.ok(!m.has(id)); m.add(id); assert.notEqual(m.size < issukiai.length && parinkIssuki(s, issukiai, id), id); s.issukiai.push({ id, kada: 1 }); }
+  assert.equal(m.size, issukiai.length);
+});

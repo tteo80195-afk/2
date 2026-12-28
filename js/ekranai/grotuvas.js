@@ -1,0 +1,36 @@
+// Bendras karkasas pamokai, situacijai, kartojimui ir testui: viršuj eiga, piešinys, tekstas, veiksmas apačioj.
+import { h, svg, pikt } from '../ui.js';
+import { piesinys } from '../piesiniai/index.js';
+import { pridekLaiko } from '../busena.js';
+
+export function grotuvas({ sritis, isKur, pavadinimas, zingsniu = 0, vienas = false }) {
+  const valymai = [];
+  const eiga = h('div', { class: 'zing', role: 'img' });
+  const pies = h('div', { class: 'grot-p', hidden: vienas });
+  const turinys = h('div', { class: 'grot-t' });
+  const veiksmai = h('div');
+  const el = h('main', { class: `grot${vienas ? ' vienas' : ''}`, style: { '--sritis': `var(--${sritis})` } },
+    h('header', { class: 'grot-v' }, h('a', { class: 'ikona', href: isKur, 'aria-label': `Uždaryti: ${pavadinimas}` }, pikt('uzdaryti')), eiga),
+    pies, turinys, h('div', { class: 'grot-a' }, veiksmai));
+  // Laikas skaičiuojamas tik kai ekranas matomas, ilgiausiai 90 s be jokio paspaudimo.
+  let paskut = Date.now(), sek = 0;
+  const tak = () => { const d = Date.now(); sek += Math.min(90, (d - paskut) / 1000); paskut = d; };
+  const matom = () => { if (document.hidden) tak(); else paskut = Date.now(); };
+  el.addEventListener('click', tak, true); document.addEventListener('visibilitychange', matom);
+  const isvalyk = () => { valymai.splice(0).forEach((f) => f()); };
+  return {
+    el, valymas: (f) => valymai.push(f),
+    rodyk({ i, n = zingsniu, piesinys: p, turinys: t, veiksmai: v = [], fokusas = true }) {
+      eiga.replaceChildren(...Array.from({ length: n }, (_, j) => h('i', { class: j <= i ? 'yra' : '' })));
+      eiga.setAttribute('aria-label', `${Math.min(i + 1, n)} iš ${n}`);
+      if (p) { pies.hidden = false; pies.replaceChildren(svg(piesinys(p))); } else if (p === null) pies.replaceChildren();
+      turinys.classList.remove('ieina'); void turinys.offsetWidth; turinys.classList.add('ieina');
+      turinys.replaceChildren(...t); turinys.scrollTop = 0;
+      veiksmai.replaceChildren(...v);
+      scrollTo({ top: 0, behavior: 'instant' });
+      if (fokusas) turinys.querySelector('h2')?.focus({ preventScroll: true });
+    },
+    isvalyk,
+    baik() { tak(); document.removeEventListener('visibilitychange', matom); isvalyk(); if (sek > 3) pridekLaiko(sek); sek = 0; },
+  };
+}
