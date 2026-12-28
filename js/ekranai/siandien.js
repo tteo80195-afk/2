@@ -72,7 +72,7 @@ function primink() {
 
 /** Pirma savaitė baigta, o kelio dar nėra: siūlom, bet neperšam. */
 function kelioKvietimas() {
-  if (keliai.some((k) => k.id === b.kelias) || !b.planas.length || b.planas.some((id) => !b.baigtos[id])) return null;
+  if (keliai.some((k) => k.id === b.kelias && k.pamokos.some((p) => !b.baigtos[p.id])) || !b.planas.length || b.planas.some((id) => !b.baigtos[id])) return null;
   const k = keliai.find((x) => x.pamokos.some((p) => !b.baigtos[p.id]));
   return k && h('a', { class: 'kort kelias-k', href: `#/kelias/${k.id}`, style: { '--sritis': `var(--${k.sritis})` } }, svg(piesinys(k.pamokos[0].pies)), h('span', h('b', `Nori suprasti iki galo? „${k.v}“`), h('br'), h('span', { class: 'maza blankus' }, k.apie)));
 }

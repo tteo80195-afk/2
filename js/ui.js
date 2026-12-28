@@ -13,6 +13,13 @@ export function h(zyma, attr = {}, ...vaikai) {
   return e;
 }
 
+/** Dvigubas bakstelėjimas: antras paliestų jau kito ekrano mygtuką ir praleistų žingsnį ar atsakymą. */
+export function beDvigubo(el) {
+  let kada = 0;
+  el.addEventListener('click', (e) => { const d = performance.now(); if (e.detail > 1 && d - kada < 450) { e.preventDefault(); e.stopPropagation(); } else kada = d; }, true);
+  return el;
+}
+
 /** Mūsų pačių SVG tekstas → elementas. */
 export function svg(tekstas) {
   const d = document.createElement('div');

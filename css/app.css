@@ -14,6 +14,7 @@
   --greitai:.18s cubic-bezier(.3,.7,.3,1);
 }
 :root[data-sriftas=didelis]{--d:1.18}
+:root[data-sriftas=didziausias]{--d:1.42}
 :root[data-tema=tamsi]{color-scheme:dark;--fonas:#14131d;--kortele:#211f2e;--tekstas:#f2f0f9;--blankus:#aeabc2;--linija:#3a374c;--mygtukas:#f2f0f9;--mygt-t:#1b1a2b;
   --gerai:#7fe3b1;--gerai-f:#153a2a;--blogai:#ffa49c;--blogai-f:#46201f;--pusiau:#ffd67a;--pusiau-f:#41330f}
 
@@ -420,3 +421,14 @@ details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;fo
 .pd-liko{list-style:none;padding:0;display:grid;gap:8px}.pd-liko a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--fonas);color:inherit;text-decoration:none}
 @media(max-width:899px){.pd-greta .grot-p{display:none}.pd-greta .grot-t{margin-top:6px}}
 .pasir-z:empty{display:none}.pasir-z{font-weight:700;padding:10px 14px;border-radius:14px;background:var(--fonas)}
+.raides{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px;border:0;background:none;color:var(--tusas);font:inherit;text-decoration:underline;text-underline-offset:3px}.raides b{font-size:1.5em;text-decoration:none}
+/* „Didžiausios“: skaityti be akinių. Smulkaus teksto čia nėra – viskas viename stulpelyje. */
+:root[data-sriftas=didziausias]{--sf:clamp(20px,calc(17px*var(--d)),26px)}
+[data-sriftas=didziausias] :is(.maza,.zyma,.salt,.salt-d,.krk .is-kur,.kelias,.sos small,.rad-kr small,.vert small,.saka small,.visi li p,.busena,.laukai label,.stulp div){font-size:max(18px,.86em)}
+[data-sriftas=didziausias] .blankus{color:var(--tekstas)}
+[data-sriftas=didziausias] .seg{flex-wrap:wrap}[data-sriftas=didziausias] .seg button{flex:1 1 100%}
+[data-sriftas=didziausias] .krk-v h1{font-size:min(1em,5vw);overflow-wrap:normal}[data-sriftas=didziausias] .krk-v .sal{font-size:.8em!important}
+@media(max-width:899px){[data-sriftas=didziausias] .nav a{font-size:min(17px,4.2vw)}
+[data-sriftas=didziausias] :is(.sr-tinklas,.sos-tinklas,.pasir,.planas7,.tn){grid-template-columns:1fr}[data-sriftas=didziausias] .sr-tinklas a{min-height:0;grid-column:auto}[data-sriftas=didziausias] .sos-tinklas a{grid-template-columns:104px 1fr;align-items:center}}
+.pradzia .raides{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;background:var(--popierius);border-radius:16px;text-decoration:none;font-weight:650;z-index:1}
+[data-sriftas=didziausias] .pradzia{padding-top:64px;grid-template-rows:auto auto}[data-sriftas=didziausias] .pradzia .pies{max-height:19dvh}[data-sriftas=didziausias] .pradzia h1{font-size:min(2em,10vw)}

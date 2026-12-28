@@ -27,7 +27,8 @@ export function testoKlausimas(gr, q, { i, tolyn, atsake, toliau }) {
 
 /** @returns {() => void} ką daryti išeinant iš ekrano */
 export function testas(el, sveiki) {
-  let gr = null; const aktualu = new Set(), ats = {};
+  let gr = null; const aktualu = new Set(b.juodr.testas?.aktualu ?? []), ats = { ...b.juodr.testas?.ats };
+  const sauk = () => { b.juodr.testas = { aktualu: [...aktualu], ats: { ...ats } }; issaugok(); };
   const viso = TESTAS.length + 1;
   const aktualuma = () => {
     const jau = h('p', { class: 'pasir-z', role: 'status' });
@@ -36,15 +37,15 @@ export function testas(el, sveiki) {
     el.replaceChildren(gr.el);
     gr.rodyk({ i: 0, piesinys: 'kryzkele', turinys: [
       h('h2', { tabindex: '-1' }, 'Kas tau dabar skauda?'), h('p', { class: 'blankus' }, 'Pasirink iki trijų. Nuo jų ir pradėsim. Jei nieko – irgi gerai.'),
-      h('div', { class: 'pasir' }, BAZINE.map((id) => { const m = h('button', { type: 'button', 'aria-pressed': 'false', style: { '--sritis': `var(--${id})` }, onclick: () => { const per = !aktualu.has(id) && aktualu.size >= 3; if (aktualu.has(id)) aktualu.delete(id); else if (!per) aktualu.add(id); m.setAttribute('aria-pressed', String(aktualu.has(id))); jau.textContent = per ? 'Jau trys. Vieną atleisk, ir tilps ši.' : ''; if (per) jau.scrollIntoView({ block: 'nearest' }); } }, svg(srZenklas(id)), SRITYS[id].v); return m; })), jau,
-    ], veiksmai: [h('button', { type: 'button', class: 'pag pilnas', onclick: () => klausk(0) }, 'Toliau')] });
+      h('div', { class: 'pasir' }, BAZINE.map((id) => { const m = h('button', { type: 'button', 'aria-pressed': String(aktualu.has(id)), style: { '--sritis': `var(--${id})` }, onclick: () => { const per = !aktualu.has(id) && aktualu.size >= 3; if (aktualu.has(id)) aktualu.delete(id); else if (!per) aktualu.add(id); m.setAttribute('aria-pressed', String(aktualu.has(id))); jau.textContent = per ? 'Jau trys. Vieną atleisk, ir tilps ši.' : ''; if (per) jau.scrollIntoView({ block: 'nearest' }); } }, svg(srZenklas(id)), SRITYS[id].v); return m; })), jau,
+    ], veiksmai: [h('button', { type: 'button', class: 'pag pilnas', onclick: () => { sauk(); klausk(0); } }, 'Toliau')] });
   };
-  const klausk = (n) => (n >= TESTAS.length ? planas() : testoKlausimas(gr, TESTAS[n], { i: n + 1, tolyn: n === TESTAS.length - 1 ? 'Rodyk planą' : 'Toliau', atsake: (r) => { ats[TESTAS[n].sritis] = r; }, toliau: () => klausk(n + 1) }));
+  const klausk = (n) => (n >= TESTAS.length ? planas() : testoKlausimas(gr, TESTAS[n], { i: n + 1, tolyn: n === TESTAS.length - 1 ? 'Rodyk planą' : 'Toliau', atsake: (r) => { ats[TESTAS[n].sritis] = r; sauk(); }, toliau: () => klausk(n + 1) }));
   const planas = async () => {
     let m; try { m = await turinys(); } catch { alert('Nutrūko ryšys. Kai grįš, spausk „Rodyk planą“ dar kartą.'); return; }
     const { pamokos, pamokaPagal } = m;
     const eile = sriciuEile(ats, [...aktualu]);
-    b.pradzia ??= Date.now(); b.testas = { kada: Date.now(), atsakymai: ats, aktualu: [...aktualu] }; b.eile = eile; b.planas = septynios(eile, pamokos, b.baigtos); issaugok();
+    b.pradzia ??= Date.now(); b.testas = { kada: Date.now(), atsakymai: ats, aktualu: [...aktualu] }; delete b.juodr.testas; b.eile = eile; b.planas = septynios(eile, pamokos, b.baigtos); issaugok();
     const gerai = Object.values(ats).filter((x) => x === 'gerai').length;
     gr.el.style.setProperty('--sritis', 'var(--pinigai)');
     gr.rodyk({ i: viso, n: viso, piesinys: 'planas', turinys: [
@@ -52,6 +53,8 @@ export function testas(el, sveiki) {
       h('ol', { class: 'planas7' }, b.planas.map((id, i) => { const p = pamokaPagal(id); return h('li', { style: { '--sritis': `var(--${p.sritis})` } }, svg(srZenklas(p.sritis)), h('span', h('span', { class: 'maza blankus' }, `${i + 1} diena`), h('b', p.v))); })),
     ], veiksmai: [h('a', { class: 'pag pilnas', href: `#/pamoka/${b.planas.find((id) => !b.baigtos[id]) ?? b.planas[0]}` }, Object.keys(b.baigtos).length ? 'Kita pamoka' : 'Pirma pamoka'), h('a', { class: 'sal pilnas', href: '#/' }, 'Vėliau')] });
   };
-  aktualuma(); turinys().catch(() => {});
+  // Skambutis, vaikas, autobusas: grįžus tęsiam nuo to paties klausimo.
+  if (b.juodr.testas) { gr = grotuvas({ sritis: 'krize', isKur: '#/pradzia', pavadinimas: 'Pradžia', zingsniu: viso }); el.replaceChildren(gr.el); const n = TESTAS.findIndex((q) => !ats[q.sritis]); klausk(n < 0 ? TESTAS.length : n); } else aktualuma();
+  turinys().catch(() => {});
   return () => gr?.baik();
 }

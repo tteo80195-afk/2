@@ -5,7 +5,7 @@ import { pertrauka, PERTRAUKA } from './planas.js';
 const RAKTAS = 'atrama.v1';
 export const tuscia = () => ({
   versija: 1, pradzia: null, testas: null, eile: [], planas: [], baigtos: {}, situacijos: {}, korteles: {},
-  kartota: null, issukis: null, issukiai: [], dienos: {}, mano: {}, darbai: {}, grizo: null, pradeta: null, rastai: {}, ritmas: null, pratybos: [], kelias: null, irodymas: null, kopija: null, paaiskinta: {}, nustatymai: { tema: 'auto', sriftas: 'vidutinis', variantai: 'pagal' },
+  kartota: null, issukis: null, issukiai: [], dienos: {}, mano: {}, darbai: {}, grizo: null, pradeta: null, rastai: {}, ritmas: null, pratybos: [], kelias: null, irodymas: null, kopija: null, paaiskinta: {}, juodr: {}, nustatymai: { tema: 'auto', sriftas: 'vidutinis', variantai: 'pagal' },
 });
 
 const arObjektas = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -13,7 +13,7 @@ const arObjektas = (x) => x !== null && typeof x === 'object' && !Array.isArray(
 /** Patikrina ir sutvarko įkeltus duomenis. Meta klaidą, jei tai ne mūsų failas. */
 export function sutvarkyk(x) {
   if (!arObjektas(x) || x.versija !== 1) throw new Error('Tai ne „Atramos“ atsarginė kopija.');
-  const t = tuscia(), r = { ...t };
+  const t = tuscia(), r = { ...x, ...t }; // ko ši versija nepažįsta, to netrina: kitame skirtuke gali veikti naujesnė
   for (const k of Object.keys(t)) {
     if (x[k] === undefined || x[k] === null) continue;
     const tinka = Array.isArray(t[k]) ? Array.isArray(x[k]) : arObjektas(t[k]) ? arObjektas(x[k]) : true;
@@ -36,6 +36,10 @@ export function sutvarkyk(x) {
   if (!(arObjektas(r.irodymas) && Number.isFinite(r.irodymas.kada) && arObjektas(r.irodymas.atsakymai))) r.irodymas = null;
   if (!(arObjektas(r.kopija) && Number.isFinite(r.kopija.kada))) r.kopija = null;
   r.paaiskinta = Object.fromEntries(Object.entries(r.paaiskinta).filter(([, x]) => arObjektas(x) && Number.isFinite(x.kada) && Array.isArray(x.ats) && x.ats.every((a) => arObjektas(a) && typeof a.t === 'string' && Array.isArray(a.m))));
+  // Juodraščiai: pradinis testas, savaitės įrodymas ir „paaiškink draugui“, palikti pusiaukelėje.
+  const atsOk = (x) => arObjektas(x) && Object.values(x).every((a) => ['gerai', 'klaida', 'nezinau'].includes(a));
+  if (r.irodymas && !atsOk(r.irodymas.atsakymai)) r.irodymas = null;
+  r.juodr = Object.fromEntries(Object.entries(r.juodr).filter(([k, x]) => (k.startsWith('pd-') ? Array.isArray(x) && x.every((a) => arObjektas(a) && typeof a.t === 'string' && Array.isArray(a.m)) : k === 'testas' ? arObjektas(x) && atsOk(x.ats) && Array.isArray(x.aktualu) : k === 'irodymas' && atsOk(x))));
   r.planas = r.planas.filter((s) => typeof s === 'string');
   r.eile = r.eile.filter((s) => typeof s === 'string');
   r.issukiai = r.issukiai.filter((i) => arObjektas(i) && typeof i.id === 'string' && Number.isFinite(i.kada));

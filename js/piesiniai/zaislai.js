@@ -110,7 +110,7 @@ const kraujas = {
     return lin('M176 40C262 40 262 108 196 108M196 116C284 118 262 184 184 184', { sp: R, st: 7 }) + lin('M136 184C58 184 36 118 124 116M124 108C58 108 58 40 144 40', { sp: '#7a3b52', st: 7 })
       + plot('M150 20C126 16 118 52 128 60C142 62 152 54 154 42ZM170 20C194 16 202 52 192 60C178 62 168 54 166 42Z', B) + sirdis(160, 112, 1.35, B, '') + lin('M160 92V142', { st: 3 })
       + plot('M118 184C130 164 190 164 202 184C190 204 130 204 118 184Z', B) + lin('M136 184H184M140 176H180M140 192H180', { st: 2 })
-      + eritro(x, y, o2, 'sv-dziungt') + tx(262, 24, 'su deguonimi', { d: 13, sp: T }) + tx(56, 24, 'mažai deguonies', { d: 13 }) + etik(160, [73, 157, 205, 157][b.i], VIETOS[b.i][2]);
+      + eritro(x, y, o2, 'sv-dziungt') + tx(262, 24, 'su deguonimi', { d: 13, sp: T }) + tx(4, 24, 'mažai deguonies', { d: 13, a: 'start' }) + etik(160, [73, 157, 205, 157][b.i], VIETOS[b.i][2]);
   },
   sako: (b) => ['**Plaučiai.** Eritrocitas pasiima deguonies ir iškrauna anglies dioksidą. Jį iškvepi.', '**Kairė širdies pusė** stumteli jį į visą kūną. Ji stipriausia: kelias ilgas.', '**Raumuo.** Čia deguonis išlipa – jo laukia mitochondrijos. Atgal keliauja anglies dioksidas.', '**Dešinė širdies pusė** pasiunčia jį pailsėti. Tiksliau, ne pailsėti, o vėl į plaučius.'][b.i],
   mygt: () => [{ k: 'teka', t: 'Dunkst – toliau' }],

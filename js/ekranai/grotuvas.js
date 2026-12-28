@@ -1,5 +1,5 @@
 // Bendras karkasas pamokai, situacijai, kartojimui ir testui: viršuj eiga, piešinys, tekstas, veiksmas apačioj.
-import { h, svg, pikt } from '../ui.js';
+import { h, svg, pikt, beDvigubo } from '../ui.js';
 import { piesinys } from '../piesiniai/index.js';
 import { pridekLaiko } from '../busena.js';
 
@@ -11,7 +11,7 @@ export function grotuvas({ sritis, isKur, pavadinimas, zingsniu = 0, vienas = fa
   const veiksmai = h('div');
   const el = h('main', { class: `grot${vienas ? ' vienas' : ''}`, style: { '--sritis': `var(--${sritis})` } },
     h('header', { class: 'grot-v' }, h('a', { class: 'ikona', href: isKur, 'aria-label': `Uždaryti: ${pavadinimas}` }, pikt('uzdaryti')), eiga),
-    h('h1', { class: 'sr' }, pavadinimas), pies, turinys, h('div', { class: 'grot-a' }, veiksmai));
+    h('h1', { class: 'sr' }, pavadinimas), pies, turinys, beDvigubo(h('div', { class: 'grot-a' }, veiksmai)));
   // Laikas skaičiuojamas tik kai ekranas matomas, ilgiausiai 90 s be jokio paspaudimo.
   let paskut = Date.now(), sek = 0;
   const tak = () => { const d = Date.now(); sek += Math.min(90, (d - paskut) / 1000); paskut = d; };

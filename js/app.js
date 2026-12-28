@@ -1,5 +1,6 @@
 import { h, pikt } from './ui.js';
 import { b, klausykKitu } from './busena.js';
+import { dienosPradzia } from './kartojimas.js';
 import { taikykTema, zinute } from './tema.js';
 
 const saknis = document.getElementById('app');
@@ -9,7 +10,7 @@ const pradzia = () => import('./ekranai/pradzia.js'), dabar = () => import('./ek
 const KELIAI = { '': [visi, (m) => m.siandien()], sritys: [visi, (m) => m.sritys()], sritis: [visi, (m, id) => m.sritis(id)], kelias: [visi, (m, id) => m.kelias(id)], dabar: [dabar, (m, id) => (id ? m.krizesKortele(id) : m.kasDabar())], pazanga: [visi, (m) => m.pazanga()], nustatymai: [visi, (m) => m.nustatymai(piesk)], pradzia: [pradzia, (m) => m.pradzia()], pamoka: [visi, (m, id) => m.pamoka(id)], situacija: [visi, (m, id) => m.situacija(id)], kartojimas: [visi, (m) => m.kartojimas()], rastai: [visi, (m, id) => (id ? m.rastas(id) : m.rastaiSarasas())], ritmas: [visi, (m) => m.ritmas()], pratybos: [visi, (m) => m.pratybos()], mano: [visi, (m) => m.mano()], spauda: [visi, (m, id) => (id === 'seima' ? m.seimosLapas() : m.spauda())], seima: [visi, (m) => m.seima()], paaiskink: [visi, (m, id) => m.paaiskink(id)], irodymas: [visi, (m) => m.irodymas()] };
 const ikelta = new Map();
 const krauk = (gauk) => gauk().then((m) => { ikelta.set(gauk, m); return m; });
-let ekranas = null, bandymas = 0, keista = false;
+let ekranas = null, bandymas = 0, keista = false, diena = 0;
 
 function piesk() {
   const [vardas = '', id] = location.hash.replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
@@ -20,6 +21,7 @@ function piesk() {
   const naujas = gauk && kurk(ikelta.get(gauk), id);
   // Sena ar klaidinga krizės nuoroda: aiškintis nėra kada, iškart rodom kortelių sąrašą.
   if (!naujas && vardas === 'dabar' && id) { location.replace('#/dabar'); return; }
+  diena = dienosPradzia(Date.now());
   ekranas?.baik?.();
   ekranas = naujas || { pavadinimas: 'Nerasta', el: h('main', { class: 'lapas' }, h('section', { class: 'kort nerasta' }, pikt('ieskok', 96), h('h1', 'Tokio puslapio nėra'), h('p', 'Nuoroda sena arba su klaida. Tavo pažanga niekur nedingo.'),
     h('div', { class: 'eilute' }, h('a', { class: 'pag', href: '#/' }, 'Į šiandieną'), h('a', { class: 'sal', href: '#/dabar' }, 'Kas dabar?')))) };
@@ -49,6 +51,8 @@ taikykTema();
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', taikykTema);
 addEventListener('hashchange', () => { keista = true; piesk(); });
 klausykKitu(() => { taikykTema(); if (!ekranas?.pilnas) piesk(); });
+// Programėlė per naktį liko atidaryta: ryte rodom šiandieną, ne vakarykštį „Diena padaryta“.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ekranas && !ekranas.pilnas && diena !== dienosPradzia(Date.now())) piesk(); });
 addEventListener('pagehide', () => ekranas?.baik?.());
 piesk();
 

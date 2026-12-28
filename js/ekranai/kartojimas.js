@@ -1,4 +1,4 @@
-import { h, tekstas, kiek, dienomis, pranesk } from '../ui.js';
+import { h, tekstas, tarpai, kiek, dienomis, pranesk } from '../ui.js';
 import { grotuvas } from './grotuvas.js';
 import { variantai } from './zingsniai.js';
 import { klausimasPagal, pamokos, keliai } from '../../turinys/index.js';
@@ -15,6 +15,7 @@ export function kartojimas() {
   const kitas = () => { i++; i < eile.length ? klausk() : pabaiga(); };
   const klausk = () => {
     const { id, antras } = eile[i], { k, pamoka } = klausimasPagal(id);
+    if (!b.korteles[id]) { location.hash = '#/'; return; } // duomenys ištrinti kitame skirtuke
     gr.el.style.setProperty('--sritis', `var(--${pamoka.sritis})`);
     const R = Math.round(100 * tikimybe(dienuTarp(b.korteles[id].paskut, Date.now()), b.korteles[id].S));
     const veik = h('div', { style: 'display:grid;gap:8px' }), po = h('div', { style: 'display:grid;gap:12px' });
@@ -23,7 +24,7 @@ export function kartojimas() {
       po.replaceChildren(variantai(k.v.map((t, j) => ({ t, g: j === 0 ? 2 : 0 })), `${id}${b.korteles[id].kartai}${antras ?? ''}`, { vienas: true, onPirmas: (p) => {
         gr.atverk();
         const ok = p.g === 2;
-        if (!ok) for (const v of po.querySelectorAll('.v')) if (v.textContent.includes(k.v[0].replaceAll('**', ''))) { v.classList.remove('blanki'); v.classList.add('g2'); }
+        if (!ok) for (const v of po.querySelectorAll('.v')) if (v.textContent.includes(tarpai(k.v[0].replaceAll('**', '')))) { v.classList.remove('blanki'); v.classList.add('g2'); }
         const ats = h('div', { class: 'ats' }, h('b', { class: 'v1' }, ok ? 'Taip.' : `Ne. Teisingai: ${k.v[0]}`), tekstas(k.kodel)); po.append(ats); pranesk(`${ok ? 'Taip.' : `Ne. Teisingai: ${k.v[0]}.`} ${k.kodel}`);
         if (antras) { veik.replaceChildren(h('button', { type: 'button', class: 'pag pilnas', onclick: kitas }, 'Toliau')); return ats; }
         if (!ok) {

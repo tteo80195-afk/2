@@ -36,20 +36,21 @@ export function pamoka(id) {
   };
   const pabaiga = () => {
     if (!grizo) baikPamoka(p); grizo = false;
+    const nueitas = kelias?.pamokos.every((x) => b.baigtos[x.id]), toliau = kitaKelio ?? (nueitas ? null : kelias?.pamokos.find((x) => !b.baigtos[x.id]));
     const dp = dienosPlanas(b, { pamokos, situacijos, keliai }, Date.now());
     const sit = !kelias && dp.situacija.id && !dp.situacija.atlikta ? dp.situacija.id : null;
     gr.rodyk({ i, gale: true, piesinys: p.pies, turinys: [
-      h('h2', { tabindex: '-1' }, kelias && !kitaKelio ? 'Kelias nueitas' : 'Išsinešk tai'), kelias && !kitaKelio && h('p', kelias.baigta),
+      h('h2', { tabindex: '-1' }, nueitas && !kitaKelio ? 'Kelias nueitas' : 'Išsinešk tai'), nueitas && !kitaKelio && h('p', kelias.baigta),
       h('ul', { class: 'issinesk' }, p.issinesk.map((x, j) => h('li', h('span', { 'aria-hidden': 'true' }, j + 1), h('span', tekstas(x))))),
       darboKortele(p),
       saltiniaiTrumpai(p),
       (() => { const x = irankisPo(p.id); x?.addEventListener('click', () => { isejo = { id: p.id, kada: Date.now() }; }); return x; })(),
       h('p', { class: 'maza blankus' }, b.baigtos[p.id].kartai > 1 ? 'Klausimai iš šitos pamokos ateis patys, kai pradėsi pamiršti.' : `Rytoj paklausiu ${kiek(p.klausimai.length, 'klausimo', 'klausimų', 'klausimų')} iš šitos pamokos. Atsimeni – kitą kartą klausiu vėliau, pamiršai – greičiau.`),
     ].filter(Boolean), veiksmai: [
-      kitaKelio && h('a', { class: 'pag pilnas', href: `#/pamoka/${kitaKelio.id}` }, b.baigtos[kitaKelio.id] ? 'Kita kelio pamoka' : `Toliau: ${kitaKelio.v}`),
-      kelias && !kitaKelio && !b.paaiskinta[kelias.id] && h('a', { class: 'pag pilnas', href: `#/paaiskink/${kelias.id}` }, 'Paaiškink draugui'),
+      toliau && h('a', { class: 'pag pilnas', href: `#/pamoka/${toliau.id}` }, b.baigtos[toliau.id] ? 'Kita kelio pamoka' : `Toliau: ${toliau.v}`),
+      nueitas && !kitaKelio && !b.paaiskinta[kelias.id] && h('a', { class: 'pag pilnas', href: `#/paaiskink/${kelias.id}` }, 'Paaiškink draugui'),
       sit && h('a', { class: 'pag pilnas', href: `#/situacija/${sit}` }, 'Dabar į situaciją'),
-      h('a', { class: sit || kitaKelio || (kelias && !b.paaiskinta[kelias.id]) ? 'sal pilnas' : 'pag pilnas', href: '#/' }, 'Į šiandieną'),
+      h('a', { class: sit || toliau || (nueitas && !b.paaiskinta[kelias.id]) ? 'sal pilnas' : 'pag pilnas', href: '#/' }, 'Į šiandieną'),
     ].filter(Boolean) });
   };
   rodyk();

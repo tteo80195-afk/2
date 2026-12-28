@@ -1,5 +1,5 @@
 // „Kas dabar?“ – krizių kortelės. Viskas veikia be ryšio, vienas žingsnis – vienas ekranas, didelės raidės.
-import { h, svg, pikt, tekstas } from '../ui.js';
+import { h, svg, pikt, tekstas, beDvigubo } from '../ui.js';
 import { kortelesKrizei, kortelePagal } from '../../turinys/krizes.js';
 import { piesinys } from '../piesiniai/index.js';
 import { b, issaugok } from '../busena.js';
@@ -47,6 +47,10 @@ export function krizesKortele(adr) {
   laikyk();
   const matom = () => { if (!document.hidden) laikyk(); };
   document.addEventListener('visibilitychange', matom);
+  // Slaptos kortelės adresas toks pat kaip sąrašo, tad „atgal“ telefone pats nieko neperpieštų.
+  const atgalN = () => { if (location.hash === '#/dabar') persok('#/dabar'); };
+  if (k.slapta) addEventListener('popstate', atgalN);
+  beDvigubo(el);
   const isvalyk = () => valymai.splice(0).forEach((f) => f());
   // Krizės metu niekas neslenka žemyn ieškoti teksto: jei netelpa, traukiasi piešinys, o paskui ir „Didelės“ raidės – bet ne mažiau nei įprastos.
   const talpink = () => {
@@ -71,8 +75,9 @@ export function krizesKortele(adr) {
     const dez = h('span', { class: 'balsas-k' });
     const dek = () => dez.replaceChildren(lietuviskas()
       ? h('button', { type: 'button', class: 'balsas-m', 'aria-pressed': String(garsiai()), onclick: () => { b.nustatymai.balsas = garsiai() ? 'ne' : 'taip'; issaugok(); tylek(); dek(); skaityk(); } }, garsiai() ? 'Skaitau garsiai' : 'Skaityti garsiai')
-      : h('span', { class: 'maza' }, 'Lietuviško balso čia nėra'));
-    dek(); valymai.push(kaiBalsai(dek), tylek);
+      : '');
+    let buvo = Boolean(lietuviskas()); // balsai kartais atsiunčiami jau atidarius kortelę
+    dek(); valymai.push(kaiBalsai(() => { dek(); if (!buvo && lietuviskas()) { buvo = true; skaityk(); } }), tylek);
     return dez;
   };
   const pies = () => {
@@ -100,7 +105,7 @@ export function krizesKortele(adr) {
     talpink(); skaityk();
   };
   pies();
-  return { el, pavadinimas: k.slapta ? 'Kas dabar?' : k.v, pilnas: true, baik: () => { isvalyk(); pabaigai.forEach((f) => f()); removeEventListener('resize', talpink); document.removeEventListener('visibilitychange', matom); uzraktas?.release?.().catch?.(() => {}); } };
+  return { el, pavadinimas: k.slapta ? 'Kas dabar?' : k.v, pilnas: true, baik: () => { isvalyk(); pabaigai.forEach((f) => f()); removeEventListener('resize', talpink); removeEventListener('popstate', atgalN); document.removeEventListener('visibilitychange', matom); uzraktas?.release?.().catch?.(() => {}); } };
 }
 
 /** Klausimas su dideliais mygtukais: spalva arba vieta. Spalva niekada nėra vienintelis ženklas – šalia visada žodis. */

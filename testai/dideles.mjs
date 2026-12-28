@@ -5,7 +5,7 @@ import { kortelesKrizei } from '../turinys/index.js';
 const { srv, url } = await serveris(), nar = await chromium.launch(), out = process.argv[2], did = {};
 const adresai = kortelesKrizei.filter((k) => !k.slapta).flatMap((k) => (k.id === 'vaikas' ? k.sakos.v.map((s) => [`vaikas.${s.id}`, s.z.length]) : k.sakos ? [] : [[k.id, k.z.length]]));
 try {
-  await Promise.all(['vidutinis', 'didelis'].flatMap((sr) => [[390, 844], [360, 640]].map(async ([width, height]) => {
+  await Promise.all(['vidutinis', 'didelis', 'didziausias'].flatMap((sr) => [[390, 844], [360, 640]].map(async ([width, height]) => {
     const p = await (await nar.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })).newPage(), bl = []; p.setDefaultTimeout(6000); let sum = 0, pies = 0, n = 0;
     await p.addInitScript((sriftas) => { localStorage['atrama.v1'] ??= JSON.stringify({ versija: 1, testas: { kada: 1 }, nustatymai: { sriftas } }); }, sr); await p.goto(url); await p.evaluate(() => document.fonts.ready);
     for (const [a, kiek] of adresai) {
@@ -23,5 +23,5 @@ try {
     }
     did[`${sr}${width}`] = sum / n; console.log(`${width}x${height} ${sr}: ${n} žingsnių, antraštė vidutiniškai ${(sum / n).toFixed(1)} px, su piešiniu ${pies}, bėdų ${bl.length}`); if (bl.length) { console.log([...new Set(bl)].slice(0, 25).join('\n')); process.exitCode = 1; }
   })));
-  assert.ok(did.didelis390 > did.vidutinis390 * 1.05, '„Didelės“ turi būti didesnės');
+  assert.ok(did.didziausias390 > did.didelis390 * 1.03, '„Didžiausios“ turi būti dar didesnės'); assert.ok(did.didelis390 > did.vidutinis390 * 1.05, '„Didelės“ turi būti didesnės');
 } finally { await nar.close(); srv.closeAllConnections(); srv.close(); }

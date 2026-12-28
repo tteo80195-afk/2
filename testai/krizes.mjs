@@ -24,11 +24,11 @@ try {
       const vietos = new Set(); for (let i = 0; i < s.z.length; i++) { const r = await p.locator('.krk-a .du .pag').boundingBox(); vietos.add([r.x, r.y, r.width].map(Math.round).join()); assert.match((await p.locator('.is-kur').innerText()).replace(/\u2060/g, ''), /^Pagal: .+ · \d{4}-\d\d-\d\d/); await telpa(`${s.id}-${i + 1}`); if (i < s.z.length - 1) await p.locator('.krk-a .du .pag').click(); }
       assert.equal(vietos.size, 1, `„Toliau“ šokinėja: ${[...vietos]}`);
       await p.getByRole('button', { name: 'Kartoti' }).click(); assert.equal((await p.locator('.did').innerText()).replace(/\s+/g, ' '), s.z[3].d); }
-    // Ritmas: skaičiuoja, vibruoja, perėjus į kitą žingsnį nenutrūksta. Be lietuviško balso – aiškus užrašas, jokio svetimo balso.
+    // Ritmas: skaičiuoja, vibruoja, perėjus į kitą žingsnį nenutrūksta. Be lietuviško balso kortelė tyli ir apie tai nekalba: paaiškinta nustatymuose.
     await p.evaluate(() => { window.vib = 0; navigator.vibrate = () => { window.vib++; return true; }; window.sakyta = []; });
     await p.locator('.ritmas').click(); await p.waitForFunction(() => Number(document.querySelector('.ritmas i').textContent) >= 3); assert.ok(await p.evaluate(() => window.vib) >= 3);
     await p.getByRole('button', { name: 'Toliau' }).click(); assert.ok(await p.locator('.ritmas.eina').isVisible()); await p.locator('.ritmas').click();
-    assert.match(await p.locator('.balsas-k').innerText(), /Lietuviško balso čia nėra|garsiai/);
+    assert.doesNotMatch(await p.locator('main').innerText(), /ietuviško balso/);
     // „Visi žingsniai“ – jokio skambučio viduje
     await eik('dujos'); await p.getByRole('button', { name: 'Visi žingsniai' }).click(); assert.equal(await p.locator('.krk-a a[href="tel:112"]').count(), 0); if (out) await p.screenshot({ path: `${out}/kr-${width}-dujos-visi.png`, fullPage: true });
     // Greitai uždaryti ir „atgal“

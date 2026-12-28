@@ -12,9 +12,9 @@ const ZENKLAI = { gerai: ['✓', 'žinojai'], klaida: ['×', 'suklydai'], nezina
 
 export function irodymas() {
   if (!b.testas) return null;
-  const n = IRODYMAS.length, gr = grotuvas({ sritis: 'mastymas', isKur: '#/', pavadinimas: 'Savaitės įrodymas', zingsniu: n + 1 }), ats = {};
-  const klausk = (i) => (i >= n ? baik() : testoKlausimas(gr, IRODYMAS[i], { i, tolyn: i === n - 1 ? 'Palygink' : 'Toliau', atsake: (r) => { ats[IRODYMAS[i].sritis] = r; }, toliau: () => klausk(i + 1) }));
-  const baik = () => { b.irodymas = { kada: Date.now(), atsakymai: ats, pries: { ...b.testas.atsakymai }, priesKada: b.testas.kada }; issaugok(); rezultatas(); };
+  const n = IRODYMAS.length, gr = grotuvas({ sritis: 'mastymas', isKur: '#/', pavadinimas: 'Savaitės įrodymas', zingsniu: n + 1 }), ats = { ...b.juodr.irodymas };
+  const klausk = (i) => (i >= n ? baik() : testoKlausimas(gr, IRODYMAS[i], { i, tolyn: i === n - 1 ? 'Palygink' : 'Toliau', atsake: (r) => { ats[IRODYMAS[i].sritis] = r; b.juodr.irodymas = { ...ats }; issaugok(); }, toliau: () => klausk(i + 1) }));
+  const baik = () => { b.irodymas = { kada: Date.now(), atsakymai: ats, pries: { ...b.testas.atsakymai }, priesKada: b.testas.kada }; delete b.juodr.irodymas; issaugok(); rezultatas(); };
   const rezultatas = () => {
     const x = b.irodymas, r = palygink(x.pries ?? b.testas.atsakymai, x.atsakymai, IRODYMAS.map((q) => q.sritis));
     gr.el.style.setProperty('--sritis', 'var(--pinigai)');
@@ -27,7 +27,7 @@ export function irodymas() {
       h('p', { class: 'maza blankus' }, `Pirmas testas: ${dataM(x.priesKada ?? b.testas.kada)} Šis: ${dataM(x.kada)} Klausimai skirtingi, po vieną sričiai, tad tai ne pažymys, o apytikris vaizdas.`),
     ], veiksmai: [pam ? h('a', { class: 'pag pilnas', href: `#/pamoka/${pam.id}` }, `${b.baigtos[pam.id] ? 'Pakartoti' : 'Pamoka'}: ${SRITYS[pam.sritis].v}`) : h('a', { class: 'pag pilnas', href: '#/' }, 'Į šiandieną'), pam && h('a', { class: 'sal pilnas', href: '#/' }, 'Užteks šiandien')].filter(Boolean) });
   };
-  if (b.irodymas) rezultatas(); else klausk(0);
+  if (b.irodymas) rezultatas(); else { const x = IRODYMAS.findIndex((q) => !ats[q.sritis]); klausk(x < 0 ? n : x); } // atsakyta – atsakyta: matyto klausimo antrą kartą neduodam
   return { el: gr.el, pavadinimas: 'Savaitės įrodymas', pilnas: true, baik: gr.baik };
 }
 

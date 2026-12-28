@@ -2,6 +2,7 @@ import { saugokKopija, kopijosIspejimas } from './kopija.js';
 import { h, pikt, dataM, kiek } from '../ui.js';
 import { b, issaugok, pakeisk, sutvarkyk, istrinkViska, saugoma } from '../busena.js';
 import { taikykTema, zinute } from '../tema.js';
+import { lietuviskas } from '../balsas.js';
 import { diegimoKortele, priminimas } from '../diegimas.js';
 import { pamokos, situacijos, kortelesKrizei, SALTINIAI } from '../../turinys/index.js';
 
@@ -17,7 +18,7 @@ export function nustatymai(perpiesk) {
     h('div', { class: 'virsus' }, h('h1', 'Nustatymai'), h('a', { class: 'ikona', href: '#/', 'aria-label': 'Uždaryti' }, pikt('uzdaryti'))),
     h('div', { class: 'dvi' },
       h('div', { class: 'tarpas' },
-        h('section', { class: 'kort tarpas' }, h('h2', { class: 'maz' }, 'Spalvos'), seg('tema', [['auto', 'Savaime'], ['sviesi', 'Šviesu'], ['tamsi', 'Tamsu']]), h('h2', { class: 'maz' }, 'Raidės'), seg('sriftas', [['vidutinis', 'Įprastos'], ['didelis', 'Didelės']]), h('h2', { class: 'maz' }, 'Kartojimo klausimai'), seg('variantai', [['pagal', 'Vis sunkiau'], ['visada', 'Visada su variantais']]), h('p', { class: 'maza blankus' }, '„Vis sunkiau“: ką jau prisiminei du kartus, to klausiam be variantų. Taip įstringa stipriau.')),
+        h('section', { class: 'kort tarpas' }, h('h2', { class: 'maz' }, 'Spalvos'), seg('tema', [['auto', 'Savaime'], ['sviesi', 'Šviesu'], ['tamsi', 'Tamsu']]), h('h2', { class: 'maz' }, 'Raidės'), seg('sriftas', [['vidutinis', 'Įprastos'], ['didelis', 'Didelės'], ['didziausias', 'Didžiausios']]), h('p', { class: 'maza blankus' }, lietuviskas() ? 'Krizių kortelės moka skaityti balsu: mygtukas pačioje kortelėje.' : 'Krizių kortelių balsu neskaitom: šis įrenginys neturi lietuviško balso, o su svetimu akcentu būtų tik blogiau.'), h('h2', { class: 'maz' }, 'Kartojimo klausimai'), seg('variantai', [['pagal', 'Vis sunkiau'], ['visada', 'Visada su variantais']]), h('p', { class: 'maza blankus' }, '„Vis sunkiau“: ką jau prisiminei du kartus, to klausiam be variantų. Taip įstringa stipriau.')),
         priminimas(), diegimoKortele(),
         h('section', { class: 'kort tarpas' }, h('h2', { class: 'maz' }, 'Tavo duomenys'), globalThis.VIENAS && h('p', { class: 'maza' }, h('b', 'Čia vieno failo versija. '), 'Joje pažanga gali neišlikti: tai priklauso nuo naršyklės. Kas svarbu, išsaugok į kopiją.'), h('p', { class: 'maza' }, saugoma ? 'Viskas lieka tik šiame įrenginyje. Paskyros nėra, tad jei išvalysi naršyklę ar pakeisi telefoną, pažanga dings. Pasidaryk kopiją.' : 'Dėmesio: naršyklė neleidžia saugoti duomenų (gal privatus langas?). Uždarius viskas dings.'),
           kopijosIspejimas(), h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'sal', onclick: saugokKopija }, 'Išsaugoti kopiją'), h('button', { type: 'button', class: 'sal', onclick: () => failas.click() }, 'Atkurti iš failo'), failas),
