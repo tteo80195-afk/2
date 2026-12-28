@@ -130,13 +130,13 @@ Vadovo užduotys 29–36:
 - 29 – padaryta. „Nebenori gyventi“ randama iš 35 skirtingų frazių, o „pamečiau pasą“ jos neberodo.
 - 30 – padaryta. Kortelės „Astmos priepuolis“ ir „Šaudo ar puola“, devyni trumpi atsakymai. Nepatikrinta: nupjauto piršto laikymas ir jodo tabletės (šaltinių atidaryti nepavyko).
 - 31, 32 – padaryta.
-- 33, 36 – padaryta. Tikrina `npm run telpa`: 12 žaislų per visą eigą 360x640 ir 390x664, visos pamokos ir „Paaiškink draugui“ su „Didžiausiomis“.
+- 33, 36 – padaryta. Tikrina `npm run telpa`: visi žaislai po aštuonis paspaudimus 360x640 ir 390x664, visos pamokos ir „Paaiškink draugui“ su „Didžiausiomis“.
 - 34 – padaryta. Po 50 ženklų visur – vienas A4 (raidė mažėja iki 9 pt), po 200 – parašyta, kad bus du.
 - 35 – padaryta. `npm run viskas` perkuria vieno failo versiją ir paleidžia visus rinkinius.
 
 Pats radau ir pataisiau:
 - 12 klaidų tyčia laužydamas: „atgal“ slaptoje kortelėje jos neuždarydavo, per naktį palikta programėlė rodė vakarykštę dieną, dvigubas bakstelėjimas krizėje praleisdavo žingsnį, juodraščiai dingdavo. Saugo `npm run klaidos`.
-- Biologijos žaisluose buvo netikslumų (antikūnai, energija be deguonies, kraujo grupės, DNR ryšiai). Pataisyta.
+- Biologijos žaisluose buvo netikslumų (antikūnai, energija be deguonies, užrašai kraujo žaisle, DNR ryšiai). Pataisyta.
 - Su „Didžiausiomis“ raidėmis paieškos rezultatai išlįsdavo už krašto.
 - Krizių kortelių lapas buvo šeši puslapiai, šeštame – viena eilutė. Dabar penki.
 
