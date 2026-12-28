@@ -54,9 +54,9 @@ test('po pertraukos: penki klausimai visai dienai, be gėdinimo, rytoj vėl įpr
   assert.equal(dienosPlanas(b, T3, diena(12)).grizta, false);
 });
 test('po 56 pamokų: 14 dienų kasdien yra ką kartoti ir situacija, kas savaitę – sena pamoka', () => {
-  pradek(); for (let d = 0; d < 56; d++) gyvenk(diena(d), (i) => i % 5 === 0);
+  pradek(); let n = 0; for (; Object.keys(b.baigtos).length < 56; n++) { assert.ok(n < 90, 'kartojimas per ilgai stabdo pamokas'); gyvenk(diena(n), (i) => i % 5 === 0); }
   const senos = [], sit = [];
-  for (let d = 56; d < 84; d++) { const t = diena(d), { dp, s } = gyvenk(t, (i) => i % 6 === 0);
+  for (let d = n; d < n + 28; d++) { const t = diena(d), { dp, s } = gyvenk(t, (i) => i % 6 === 0);
     assert.ok(dp.forma); assert.ok(dp.kartojimas.kiek > 0, `${d}: nėra ko kartoti`); assert.ok(dp.kartojimas.pirma); sit.push(s.id); if (dp.pamoka.id) senos.push(dp.pamoka.id); assert.ok(sveikinimas(b, dp, t)); }
   assert.equal(new Set(sit.slice(0, 14)).size, 14); assert.equal(senos.length, 4); assert.equal(new Set(senos).size, 4);
 });

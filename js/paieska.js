@@ -27,6 +27,8 @@ export function ieskok(ind, uzklausa, kiek = 12) {
   return r.length ? r : rask(ind, uzklausa, kiek, (z) => (z.length > 6 ? z.slice(0, 5) : kamienas(z)));
 }
 
+const pazymek = (sar, n) => Object.defineProperty(sar, 'tikros', { value: n });
+
 function rask(ind, uzklausa, kiek, trumpink) {
   const visi = zodziai(uzklausa).filter((z) => z.length > 1), svarbus = visi.filter((z) => !TUSTI.has(z)), q = svarbus.length ? svarbus : visi;
   if (!q.length) return [];
@@ -52,10 +54,13 @@ function rask(ind, uzklausa, kiek, trumpink) {
   const kortele = ([, x]) => x.rusis === 'dabar' && (q.every((z) => tinka(x, z)) || q.some((z) => stiprus(z) && tinka(x, z)));
   // Kai žmogus rašo „nenoriu gyventi“, jokių pamokų šalia: tik ši kortelė.
   const sunku = !visi.includes('noru') && r.find((x) => x[1].id === 'sunku' && kortele(x));
-  if (sunku) return [sunku[1]];
-  const [pirmos, kitos] = [r.filter(kortele), r.filter((x) => !kortele(x) && !x[2])];
+  if (sunku) return pazymek([sunku[1]], 1);
+  // Jei kuri nors kortelė atitinka visus žodžius („pasiklydo vaikas“), tos, kurios pataikė tik į vieną, nebereikalingos.
+  const visai = r.filter(([, x]) => x.rusis === 'dabar' && q.every((z) => tinka(x, z)));
+  const [pirmos, kitos] = [visai.length ? visai : r.filter(kortele), r.filter((x) => !kortele(x) && !x[2])];
   // Atsitiktinis paminėjimas tekste neverta vietos šalia tikro radinio.
   // Kortelė, kurioje žodis tik paminėtas („telefoną“), eina po pamokų – kitaip apsimestų atsakymu.
   const verti = kitos.filter(([v]) => v >= kitos[0][0] * 0.2), minimos = verti.filter(([, x]) => x.rusis === 'dabar');
-  return [...pirmos, ...verti.filter((x) => !minimos.includes(x)), ...minimos].slice(0, kiek).map(([, x]) => x);
+  // `tikros` – kiek pirmų kortelių tinka iš tikrųjų. Kitos tik paminėjo tą žodį, tad apsimesti atsakymu negali.
+  return pazymek([...pirmos, ...verti.filter((x) => !minimos.includes(x)), ...minimos].slice(0, kiek).map(([, x]) => x), Math.min(kiek, pirmos.length));
 }

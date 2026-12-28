@@ -1,13 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { indeksas, ieskok } from '../js/paieska.js';
-import { pamokos, situacijos, kortelesKrizei as korteles } from '../turinys/index.js';
+import { visosPamokos as pamokos, situacijos, kortelesKrizei as korteles } from '../turinys/index.js';
+import { TRUMPAI, trumpai } from '../turinys/trumpai.js';
+import { SALTINIAI } from '../turinys/saltiniai.js';
 import { RAKTAZODZIAI } from '../turinys/raktazodziai.js';
 const ind = indeksas({ pamokos, situacijos, korteles, raktazodziai: RAKTAZODZIAI });
 test('raktažodžiai rodo tik į esamą turinį', () => {
   const yra = new Set([...pamokos, ...korteles].map((x) => x.id));
   assert.deepEqual(Object.keys(RAKTAZODZIAI).filter((id) => !yra.has(id)), []);
-  assert.deepEqual(pamokos.filter((p) => !RAKTAZODZIAI[p.id]).map((p) => p.id), []);
+  assert.deepEqual(pamokos.filter((p) => !p.kelias && !RAKTAZODZIAI[p.id]).map((p) => p.id), []);
 });
 const pirmi = (q, n = 4) => ieskok(ind, q).slice(0, n).map((x) => x.id);
 test('randa pagal kitą galūnę ir be lietuviškų raidžių', () => {
@@ -40,4 +42,12 @@ test('panikoje rašoma fraze: kortelė vis tiek pirma', () => {
   for (const [q, id] of [['vyras neatsibunda', 'nekvepuoja'], ['prievarta', 'namai'], ['užtvindė kaimynas', 'vanduo']]) assert.equal(pirmi(q)[0], id, q);
   for (const q of ['mašina nevažiuoja', 'pavogė telefoną']) assert.notEqual(pirmi(q)[0], 'sirena', q);
   assert.deepEqual(pirmi('noriu valgyti').includes('sunku'), false);
+});
+test('antra partija: 15 užklausų randa savo kortelę, 15 be kortelės – neapsimeta', () => {
+  const YRA = { 'lūžo koja': 'luzis', 'lūžo ranka': 'luzis', išniro: 'luzis', avarija: 'avarija', 'partrenkė mašina': 'avarija', gyvatė: 'gyvate', 'įkando gyvatė': 'gyvate', šąla: 'susalo', sušalo: 'susalo', perkaito: 'perkaito', 'saulės smūgis': 'perkaito', 'susitrenkė galvą': 'galva', 'krito ant galvos': 'galva', 'pasiklydo vaikas': 'dingo', 'nerandu vaiko': 'dingo', 'dingo vaikas': 'dingo' };
+  for (const [q, id] of Object.entries(YRA)) { const r = ieskok(ind, q); assert.equal(r[0]?.id, id, `${q}: ${pirmi(q)}`); assert.ok(r.tikros > 0, q); assert.equal(trumpai(q), undefined, q); }
+  const TR = { apiplėšė: 'apiplese', pavogė: 'apiplese', 'pavogė piniginę': 'apiplese', 'šuo įkando': 'sun-ikando', 'įkando katė': 'sun-ikando', pagimdė: 'gimdo', 'žmona gimdo': 'gimdo', erkė: 'erke', 'įsisiurbė erkė': 'erke' };
+  for (const [q, id] of Object.entries(TR)) assert.equal(trumpai(q)?.id, id, q);
+  for (const q of ['skauda dantį', 'užstrigo lifte', 'karščiuoja vaikas', 'pamečiau raktus', 'pilvo skausmas', 'žemės drebėjimas']) { const r = ieskok(ind, q); assert.ok(!r.tikros, `${q}: ${pirmi(q)}`); assert.equal(trumpai(q), undefined, q); }
+  for (const x of TRUMPAI) for (const s of x.s) assert.ok(SALTINIAI[s], s);
 });

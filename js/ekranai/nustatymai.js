@@ -1,3 +1,4 @@
+import { saugokKopija, kopijosIspejimas } from './kopija.js';
 import { h, pikt, dataM, kiek } from '../ui.js';
 import { b, issaugok, pakeisk, sutvarkyk, istrinkViska, saugoma } from '../busena.js';
 import { taikykTema, zinute } from '../tema.js';
@@ -16,12 +17,10 @@ export function nustatymai(perpiesk) {
     h('div', { class: 'virsus' }, h('h1', 'Nustatymai'), h('a', { class: 'ikona', href: '#/', 'aria-label': 'Uždaryti' }, pikt('uzdaryti'))),
     h('div', { class: 'dvi' },
       h('div', { class: 'tarpas' },
-        h('section', { class: 'kort tarpas' }, h('h2', { class: 'maz' }, 'Spalvos'), seg('tema', [['auto', 'Savaime'], ['sviesi', 'Šviesu'], ['tamsi', 'Tamsu']]), h('h2', { class: 'maz' }, 'Raidės'), seg('sriftas', [['vidutinis', 'Įprastos'], ['didelis', 'Didelės']])),
+        h('section', { class: 'kort tarpas' }, h('h2', { class: 'maz' }, 'Spalvos'), seg('tema', [['auto', 'Savaime'], ['sviesi', 'Šviesu'], ['tamsi', 'Tamsu']]), h('h2', { class: 'maz' }, 'Raidės'), seg('sriftas', [['vidutinis', 'Įprastos'], ['didelis', 'Didelės']]), h('h2', { class: 'maz' }, 'Kartojimo klausimai'), seg('variantai', [['pagal', 'Vis sunkiau'], ['visada', 'Visada su variantais']]), h('p', { class: 'maza blankus' }, '„Vis sunkiau“: ką jau prisiminei du kartus, to klausiam be variantų. Taip įstringa stipriau.')),
         priminimas(), diegimoKortele(),
         h('section', { class: 'kort tarpas' }, h('h2', { class: 'maz' }, 'Tavo duomenys'), globalThis.VIENAS && h('p', { class: 'maza' }, h('b', 'Čia vieno failo versija. '), 'Joje pažanga gali neišlikti: tai priklauso nuo naršyklės. Kas svarbu, išsaugok į kopiją.'), h('p', { class: 'maza' }, saugoma ? 'Viskas lieka tik šiame įrenginyje. Paskyros nėra, tad jei išvalysi naršyklę ar pakeisi telefoną, pažanga dings. Pasidaryk kopiją.' : 'Dėmesio: naršyklė neleidžia saugoti duomenų (gal privatus langas?). Uždarius viskas dings.'),
-          h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'sal', onclick: () => {
-            const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' })), download: `atrama-${new Date().toISOString().slice(0, 10)}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); zinute('Kopija išsaugota failu.');
-          } }, 'Išsaugoti kopiją'), h('button', { type: 'button', class: 'sal', onclick: () => failas.click() }, 'Atkurti iš failo'), failas),
+          kopijosIspejimas(), h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'sal', onclick: saugokKopija }, 'Išsaugoti kopiją'), h('button', { type: 'button', class: 'sal', onclick: () => failas.click() }, 'Atkurti iš failo'), failas),
           trinti())),
       h('div', { class: 'tarpas' },
         h('section', { class: 'kort tarpas' }, h('h2', { class: 'maz' }, 'Kuo čia tikėti'), h('p', { class: 'maza' }, `Prie kiekvienos pamokos parašyta, iš kur ji ir kada tikrinta. „Patikrinta“ reiškia, kad šaltinis atidarytas ir perskaitytas. „Nepatikrinta“ – kad tekstas dar laukia palyginimo su originalu.`), h('p', { class: 'maza' }, `Dabar: ${taip} iš ${viso.length} šaltinių patikrinti. ${pamokos.length} pamokos, ${situacijos.length} situacijos, ${kortelesKrizei.length} krizių kortelės.`), h('p', { class: 'maza blankus' }, `Naujausias tikrinimas: ${dataM(viso.map((s) => s.data).sort().at(-1))}`)),

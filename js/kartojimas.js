@@ -68,6 +68,12 @@ export function ivertink(kortele, g, dabar) {
   };
 }
 
+/**
+ * Ar klausti be variantų? Pažinti teisingą eilutę lengviau nei prisiminti, tad nuo trečio karto variantų neberodom,
+ * o krizių ir pirmosios pagalbos klausimams – jau nuo antro. Suklydai – kitą kartą variantai grįžta.
+ */
+export const beVariantu = (k, sritis, visada = false) => !visada && !k.pamirsta && k.kartai >= (['pagalba', 'krize'].includes(sritis) ? 1 : 2);
+
 /** Kortelės, kurių laikas atėjo: pirmos tos, kurias labiausiai rizikuoji pamiršti. */
 export function laikasKartoti(korteles, dabar, max = Infinity) {
   return Object.entries(korteles)

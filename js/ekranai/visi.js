@@ -6,6 +6,8 @@ export { pazanga } from './pazanga.js';
 export { nustatymai } from './nustatymai.js';
 export { pamoka } from './pamoka.js';
 export { mano, spauda } from './mano.js';
+export { irodymas } from './irodymas.js';
+export { seima, seimosLapas } from './seima.js';
 export { situacija } from './situacija.js';
 export { rastaiSarasas, rastas } from './rastai.js';
 export { ritmas } from './ritmas.js';

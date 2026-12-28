@@ -16,7 +16,7 @@ try {
       for (const t of Z[i].tel ?? []) assert.ok(await p.locator(`a[href="tel:${t.nr}"]`).isVisible());
       await telpa(`${kur}-${i + 1}`); if (i < Z.length - 1) await p.getByRole('button', { name: 'Toliau' }).click();
     } };
-    for (const id of ['dujos', 'smalkes', 'radinys', 'gaisras', 'skesta', 'srove', 'nuodai', 'namai']) { const k = kortelesKrizei.find((x) => x.id === id); await eik(id); await zingsniai(k, k.z, id); }
+    for (const id of ['dujos', 'smalkes', 'radinys', 'gaisras', 'skesta', 'srove', 'nuodai', 'namai', 'galva', 'luzis', 'perkaito', 'susalo', 'gyvate', 'avarija', 'dingo']) { const k = kortelesKrizei.find((x) => x.id === id); await eik(id); await zingsniai(k, k.z, id); }
     const sunku = kortelesKrizei.find((x) => x.id === 'sunku');
     for (const s of sunku.sakos.v) { await eik('sunku'); await telpa('sunku'); await p.locator('.saka', { hasText: s.v }).click(); await zingsniai(sunku, s.z, s.id); }
     const vaikas = kortelesKrizei.find((x) => x.id === 'vaikas');

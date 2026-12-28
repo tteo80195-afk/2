@@ -50,6 +50,7 @@ export function maisyk(sarasas, sekla) {
 }
 
 const PIKTOGRAMOS = {
+  ieskok: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13ZM15.5 15.5L21 21',
   siandien: 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4l1.4-1.4M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8Z',
   sritys: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   dabar: 'M12 3L22 20H2ZM12 10v4.5M12 17.2v.1',

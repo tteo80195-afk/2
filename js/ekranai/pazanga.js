@@ -5,6 +5,7 @@ import { b } from '../busena.js';
 import { sritiesPazanga } from '../planas.js';
 import { prognoze, laikasKartoti, pridekDienu, atmintis } from '../kartojimas.js';
 import { geriausias } from './ritmas.js';
+import { irodymoSantrauka } from './irodymas.js';
 import { issukiuIstorija } from './issukis.js';
 
 export function pazanga() {
@@ -27,7 +28,7 @@ export function pazanga() {
         h('section', { class: 'kort tarpas' }, h('h2', 'Trumpai apie tave'), h('p', `${kiek(n, 'pamoka', 'pamokos', 'pamokų')}, ${kiek(Object.keys(b.situacijos).filter((id) => situacijos.some((s) => s.id === id)).length, 'situacija', 'situacijos', 'situacijų')}, ${kiek(b.issukiai.length, 'iššūkis', 'iššūkiai', 'iššūkių')} tikrame gyvenime.`), h('p', tvirtos ? `${kiek(tvirtos, 'atsakymas įsitvirtino', 'atsakymai įsitvirtino', 'atsakymų įsitvirtino')} taip, kad kartoti reikės tik po trijų savaičių ar vėliau.` : 'Tvirtai įsiminti dalykai čia atsiras po kelių pakartojimų.'), min > 0 && h('p', { class: 'blankus maza' }, `Iš viso ${kiek(min, 'minutė', 'minutės', 'minučių')}. ${min < 35 ? 'Trumpiau nei viena serialo serija.' : `Tiek pat, kiek ${kiek(Math.round(min / 45), 'serialo serija', 'serialo serijos', 'serialo serijų')}.`}`)),
         slysta(sk, dabar),
         b.ritmas && h('section', { class: 'kort tarpas' }, h('h2', 'Gaivinimo ritmas'), h('p', `Geriausias bandymas: ${geriausias()}`), h('a', { class: 'sal', style: 'justify-self:start', href: '#/ritmas' }, 'Pabandyti dar')),
-        issukiuIstorija()))) };
+        irodymoSantrauka(), issukiuIstorija()))) };
 }
 
 /** Trys klausimai, kurių atsakymai greičiausiai jau slysta iš galvos. */

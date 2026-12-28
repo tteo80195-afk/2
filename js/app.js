@@ -6,7 +6,7 @@ const saknis = document.getElementById('app');
 const NAV = [['#/', 'siandien', 'Šiandien'], ['#/sritys', 'sritys', 'Sritys'], ['#/pazanga', 'pazanga', 'Pažanga'], ['#/dabar', 'dabar', 'Kas dabar?']];
 // Pirmam vaizdui užtenka mažo gabalo; likę ekranai ir visas turinys atkeliauja iškart po jo.
 const pradzia = () => import('./ekranai/pradzia.js'), dabar = () => import('./ekranai/kasdabar.js'), visi = () => import('./ekranai/visi.js');
-const KELIAI = { '': [visi, (m) => m.siandien()], sritys: [visi, (m) => m.sritys()], sritis: [visi, (m, id) => m.sritis(id)], kelias: [visi, (m, id) => m.kelias(id)], dabar: [dabar, (m, id) => (id ? m.krizesKortele(id) : m.kasDabar())], pazanga: [visi, (m) => m.pazanga()], nustatymai: [visi, (m) => m.nustatymai(piesk)], pradzia: [pradzia, (m) => m.pradzia()], pamoka: [visi, (m, id) => m.pamoka(id)], situacija: [visi, (m, id) => m.situacija(id)], kartojimas: [visi, (m) => m.kartojimas()], rastai: [visi, (m, id) => (id ? m.rastas(id) : m.rastaiSarasas())], ritmas: [visi, (m) => m.ritmas()], pratybos: [visi, (m) => m.pratybos()], mano: [visi, (m) => m.mano()], spauda: [visi, (m) => m.spauda()] };
+const KELIAI = { '': [visi, (m) => m.siandien()], sritys: [visi, (m) => m.sritys()], sritis: [visi, (m, id) => m.sritis(id)], kelias: [visi, (m, id) => m.kelias(id)], dabar: [dabar, (m, id) => (id ? m.krizesKortele(id) : m.kasDabar())], pazanga: [visi, (m) => m.pazanga()], nustatymai: [visi, (m) => m.nustatymai(piesk)], pradzia: [pradzia, (m) => m.pradzia()], pamoka: [visi, (m, id) => m.pamoka(id)], situacija: [visi, (m, id) => m.situacija(id)], kartojimas: [visi, (m) => m.kartojimas()], rastai: [visi, (m, id) => (id ? m.rastas(id) : m.rastaiSarasas())], ritmas: [visi, (m) => m.ritmas()], pratybos: [visi, (m) => m.pratybos()], mano: [visi, (m) => m.mano()], spauda: [visi, (m, id) => (id === 'seima' ? m.seimosLapas() : m.spauda())], seima: [visi, (m) => m.seima()], irodymas: [visi, (m) => m.irodymas()] };
 const ikelta = new Map();
 const krauk = (gauk) => gauk().then((m) => { ikelta.set(gauk, m); return m; });
 let ekranas = null, bandymas = 0, keista = false;
@@ -14,11 +14,15 @@ let ekranas = null, bandymas = 0, keista = false;
 function piesk() {
   const [vardas = '', id] = location.hash.replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
   // Be pradinio testo pasiekiamos tik krizių kortelės, nustatymai ir tiesiogiai atidaryta pamoka ar situacija.
-  if (!b.testas && ['', 'sritys', 'sritis', 'kelias', 'pazanga', 'kartojimas'].includes(vardas)) { location.replace('#/pradzia'); return; }
+  if (!b.testas && ['', 'sritys', 'sritis', 'kelias', 'pazanga', 'kartojimas', 'irodymas'].includes(vardas)) { location.replace('#/pradzia'); return; }
   const [gauk, kurk] = Object.hasOwn(KELIAI, vardas) ? KELIAI[vardas] : [], n = ++bandymas;
   if (gauk && !ikelta.has(gauk)) { krauk(gauk).then(() => { if (n === bandymas) piesk(); }, () => { if (n === bandymas) nepavyko(); }); return; }
+  const naujas = gauk && kurk(ikelta.get(gauk), id);
+  // Sena ar klaidinga krizės nuoroda: aiškintis nėra kada, iškart rodom kortelių sąrašą.
+  if (!naujas && vardas === 'dabar' && id) { location.replace('#/dabar'); return; }
   ekranas?.baik?.();
-  ekranas = (gauk && kurk(ikelta.get(gauk), id)) || { pavadinimas: 'Nerasta', el: h('main', { class: 'lapas tarpas' }, h('h1', 'Tokio puslapio nėra'), h('p', 'Nuoroda sena arba su klaida.'), h('a', { class: 'pag', style: 'justify-self:start', href: '#/' }, 'Į šiandieną')) };
+  ekranas = naujas || { pavadinimas: 'Nerasta', el: h('main', { class: 'lapas' }, h('section', { class: 'kort nerasta' }, pikt('ieskok', 96), h('h1', 'Tokio puslapio nėra'), h('p', 'Nuoroda sena arba su klaida. Tavo pažanga niekur nedingo.'),
+    h('div', { class: 'eilute' }, h('a', { class: 'pag', href: '#/' }, 'Į šiandieną'), h('a', { class: 'sal', href: '#/dabar' }, 'Kas dabar?')))) };
   rodyk(vardas);
 }
 

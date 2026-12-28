@@ -9,6 +9,8 @@ import { piesinys, slaptas, ISDUODA } from '../piesiniai/index.js';
 import { prognoze } from '../kartojimas.js';
 import { pratybuPriminimas } from './pratybos.js';
 import { issukioKortele } from './issukis.js';
+import { irodymoKortele } from './irodymas.js';
+import { kopijosPriminimas } from './kopija.js';
 import { darbuKorteles } from './darbas.js';
 
 export function siandien() {
@@ -16,7 +18,7 @@ export function siandien() {
   const p = pamokaPagal(dp.pamoka.id), s = situacijaPagal(dp.situacija.id);
   const zingsniai = [
     { a: 'Prisimink', t: dp.kartojimas.kiek ? kiek(dp.kartojimas.kiek, 'klausimas, kurį', 'klausimai, kuriuos', 'klausimų, kuriuos') + ' pradedi pamiršti' : Object.keys(b.korteles).length ? rytojKartosi() : 'Rytoj paklausiu, ką atsimeni', href: dp.kartojimas.kiek && '#/kartojimas', yra: dp.kartojimas.atlikta, nera: !dp.kartojimas.kiek },
-    (p || !dp.forma) && { a: dp.forma ? 'Sena pamoka' : 'Pamoka', t: p ? p.v : 'Visos pamokos baigtos', href: p && `#/pamoka/${p.id}`, yra: dp.pamoka.atlikta, nera: !p },
+    (p || !dp.forma) && { a: dp.forma ? 'Sena pamoka' : 'Pamoka', t: p ? p.v : dp.pamoka.atidek ? 'Šiandien be naujos: pirma sutvirtinam tai, ką jau žinai' : 'Visos pamokos baigtos', href: p && `#/pamoka/${p.id}`, yra: dp.pamoka.atlikta, nera: !p },
     { a: 'Situacija', t: s ? (dp.situacija.poPamokos && !dp.situacija.atlikta ? `${s.v} – po pamokos` : s.v) : 'Atsiras po pirmos pamokos', href: s && (!dp.situacija.poPamokos || dp.situacija.atlikta) && `#/situacija/${s.id}`, yra: dp.situacija.atlikta, nera: !s },
   ].filter(Boolean);
   const dabar = zingsniai.findIndex((z) => !z.yra && !z.nera), kas = zingsniai[dabar]?.a;
@@ -41,6 +43,7 @@ export function siandien() {
         h('div', { class: 'apie' }, h('p', { class: 'zyma' }, pl.zyma), h('h2', pl.v), h('p', pl.t), h('a', { class: 'pag', href: pl.href }, pl.m, pikt('pirmyn', 20)))),
       h('div', { class: 'salia tarpas' },
         pratybuPriminimas(),
+        irodymoKortele(),
         ...darbuKorteles(),
         h('section', { class: 'kort', style: 'padding:12px' }, h('h2', { class: 'sr' }, 'Šiandienos planas'),
           h('div', { class: 'eiga3' }, zingsniai.map((z, i) => {
@@ -50,7 +53,7 @@ export function siandien() {
         savaite(), kelioKvietimas(),
         dp.forma && h('section', { class: 'kort' }, h('h3', 'Palaikom formą'), h('p', { class: 'maza blankus' }, `Visos ${visosPamokos.length} pamokos baigtos. Dabar kasdien trumpai: keli klausimai ir viena situacija kitu keliu. Kartą per savaitę – sena pamoka, kurią labiausiai pamiršai. Ir vienas iššūkis be telefono.`)),
         issukioKortele(),
-        primink(),
+        primink(), kopijosPriminimas(),
         Object.keys(b.baigtos).length > 0 && diegimoKortele(true))));
   return { el, pavadinimas: 'Šiandien' };
 }

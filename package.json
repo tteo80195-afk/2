@@ -14,6 +14,7 @@
     "ekranai": "node testai/visi-ekranai.mjs",
     "atsparumas": "node testai/atsparumas.mjs",
     "tikrinti": "node irankiai/tikrinti.mjs",
+    "savaite": "node testai/savaite.mjs",
     "rastai": "node testai/rastai.mjs",
     "irankiai": "node testai/irankiai.mjs",
     "pabaigos": "node testai/pabaigos.mjs",

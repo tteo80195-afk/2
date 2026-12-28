@@ -35,7 +35,8 @@ export const pamokos = [
       { t: 'Nebeinu į darbą, kol nesumokės', g: 0, p: 'Pavojinga: gali pavirsti tavo pravaikšta. Pirma raštas, paskui komisija.' }] },
     { tipas: 'aiskink', pies: 'kalendorius', a: 'Kada alga jau vėluoja', t: 'Mokėti turi ne rečiau kaip **du kartus per mėnesį**, nebent prašei mokėti kartą.\nJei sutartyje neparašyta kitaip, už praėjusį mėnesį – **ne vėliau kaip per 10 darbo dienų** jam pasibaigus. Todėl pirma atsidaryk savo sutartį.' },
     { tipas: 'mitas', t: 'Jei klientas nesumokėjo įmonei, įmonė gali nemokėti tau', tiesa: false, p: 'Verslo rizika – savininko. Jis ir pelnu su tavim nesidalija, kai klientas sumoka laiku. Už kiekvieną pavėluotą dieną dar priklauso delspinigiai. Jų dydis 2026 m. lapkritį keitėsi, tad pasitikrink vdi.lrv.lt.' },
-    { tipas: 'aiskink', pies: 'dgk', a: 'Darbo ginčų komisija: nemokama', t: 'Tai ne teismas, togų nebus. Užpildai prašymą internetu, pridedi sutartį, laiškus, banko išrašą. Advokato nereikia.\nSprendimas paprastai per mėnesį. Darbdavys nevykdo – išieško antstolis.' },
+    { tipas: 'aiskink', pies: 'dgk', a: 'Darbo ginčų komisija: nemokama', t: 'Tai ne teismas, togų nebus. Užpildai prašymą internetu, pridedi sutartį, laiškus, banko išrašą. Advokato nereikia.\nTuri išspręsti per mėnesį. Kartais pratęsia dar vienu.' },
+    { tipas: 'aiskink', pies: 'laiskas', a: 'Laimėjai, o pinigų vis tiek nėra?', t: 'Sprendimas įsiteisėja po mėnesio, jei niekas nepadavė į teismą. Tada **tu** neši jį antstoliui: pats jis neateis.\nDar gali prašyti komisijos skirti darbdaviui baudą: iki **500 eurų** už kiekvieną praleistą savaitę, ne ilgiau kaip už 6 mėnesius. Ji atitenka tau.' },
     { tipas: 'spek', pies: 'kalendorius', k: 'Per kiek mėnesių turi kreiptis dėl nesumokėtos algos?', min: 1, max: 24, zing: 1, ats: 3, vnt: 'mėn.', paklaida: 1, p: 'Trys mėnesiai nuo tada, kai sužinojai. O jei ginčiji **atleidimą** – tik **vienas** mėnuo. Čia nemažai kas ir pavėluoja.' },
     { tipas: 'mitas', t: 'Kreipsiuosi į komisiją – iškart atleis', tiesa: false, p: 'Atleisti dėl to, kad gyniesi, negalima. Žinoma, visko pasitaiko. Todėl laiškų apie algą kopijas laikyk ir asmeniniame pašte, ne tik darbo.' },
   ],
@@ -46,7 +47,7 @@ export const pamokos = [
     { k: 'O dėl neteisėto atleidimo?', v: ['Per 1 mėnesį', 'Per 3 mėnesius', 'Per pusmetį', 'Per metus'], kodel: 'Čia terminas trumpesnis, ir dėl to daug kas pralošia dar prieš pradžią.' },
     { k: 'Kiek kainuoja kreiptis į darbo ginčų komisiją?', v: ['Nieko', '50 eurų', '10 % skolos', 'Advokato honorarą'], kodel: 'Ji veikia prie Darbo inspekcijos, ir advokato nereikia.' },
     { k: 'Pirmas žingsnis, kai alga vėluoja?', v: ['Parašyti darbdaviui su suma ir data', 'Nebeiti į darbą, kol nesumokės visko', 'Paskambinti ir gražiai paprašyti dar kartą', 'Palaukti dar vieną mėnesį'], kodel: 'Raštas tampa įrodymu, o neatėjimas – tavo problema.' }],
-  s: ['DK', 'VDI_ALGA', 'VDI_DGK'],
+  s: ['DK', 'DK_228', 'VDI_ALGA', 'VDI_DGK', 'VDI_VYKDYMAS'],
 },
 {
   id: 'teises-3', v: 'Šeimininkas nori, kad išsikraustytum', min: 6, pies: 'nuoma',

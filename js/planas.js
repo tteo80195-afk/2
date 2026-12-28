@@ -62,7 +62,7 @@ export function kitaSituacija(busena, situacijos, pamokos, dabar = Date.now()) {
   return (paeiliui(mokytos) ?? paeiliui(srities) ?? paeiliui(senos) ?? mokytos[0] ?? srities[0] ?? senos[0]).id;
 }
 
-export const KARTOJIMO_RIBA = 10, GRIZUS_RIBA = 5, PERTRAUKA = 3;
+export const KARTOJIMO_RIBA = 10, GRIZUS_RIBA = 5, PERTRAUKA = 3, KRUVA = 20, KRUVOS_RIBA = 16;
 
 /** Kiek dienų nieko nedaryta (0 – šiandien jau kažkas daryta arba dar niekada). */
 export function pertrauka(busena, dabar) {
@@ -72,17 +72,27 @@ export function pertrauka(busena, dabar) {
 /** Ar šiandien ta diena, kai žmogus grįžo po ilgesnės pertraukos. */
 export const griztama = (busena, dabar) => pertrauka(busena, dabar) >= PERTRAUKA || Boolean(busena.grizo && tosPaciosDienos(busena.grizo, dabar));
 
+/**
+ * Susikaupė per daug? Kas antrą dieną nauja pamoka palaukia, o klausimų daugiau. Kitaip krūva augtų be galo:
+ * kasdien nauja pamoka atneša tris ar keturis klausimus, o klystant senieji grįžta greičiau, nei spėji atsakyti.
+ */
+function kaupiasi(busena, dabar, laukia) {
+  const pam = Math.max(0, ...Object.values(busena.baigtos).map((x) => x.kada));
+  return laukia >= KRUVA && pam > 0 && dienuTarp(pam, dabar) === 1;
+}
+
 /** Šios dienos kartojimo eilė. Grįžus po pertraukos – tik penki, ir pradedam nuo lengviausių. */
 export function kartojimoEile(busena, dabar, tinka = () => true, forma = false) {
   const due = laikasKartoti(busena.korteles, dabar).filter(tinka), grizta = griztama(busena, dabar);
   const siandien = Object.values(busena.korteles).filter((k) => k.kartai > 0 && tosPaciosDienos(k.paskut, dabar)).length;
-  const riba = grizta ? GRIZUS_RIBA : KARTOJIMO_RIBA, eile = grizta ? [...due].reverse() : due;
+  const daug = !grizta && !forma && kaupiasi(busena, dabar, due.length + siandien);
+  const riba = grizta ? GRIZUS_RIBA : daug ? KRUVOS_RIBA : KARTOJIMO_RIBA, eile = grizta ? [...due].reverse() : due;
   // Visos pamokos baigtos, o laukiančių nėra: trys, kurios arčiausiai pamiršimo, kad diena neliktų tuščia.
   if (forma && !due.length && !siandien) {
     const arti = Object.keys(busena.korteles).filter(tinka).sort((a, b) => atmintis([busena.korteles[a]], dabar) - atmintis([busena.korteles[b]], dabar)).slice(0, 3);
     return { eile: arti, riba, kiek: arti.length, viso: arti.length };
   }
-  return { eile, riba, kiek: Math.min(due.length, Math.max(0, riba - siandien)), viso: due.length };
+  return { eile, riba, atidek: daug, kiek: Math.min(due.length, Math.max(0, riba - siandien)), viso: due.length };
 }
 
 export const PAMOKA_KAS = 7;
@@ -106,12 +116,12 @@ export function dienosPlanas(busena, { pamokos: pagrindines, situacijos, keliai 
     .filter(([, b]) => siandien(b.kada)).sort((a, b) => b[1].kada - a[1].kada)[0]?.[0];
   const situacijaSiandien = Object.entries(busena.situacijos).filter(yra(situacijos))
     .filter(([, b]) => siandien(b.kada)).sort((a, b) => b[1].kada - a[1].kada)[0]?.[0];
-  const nauja = kitaPamoka(busena, pagrindines, keliai), forma = !nauja && pamokos.length > 0;
-  const k = kartojimoEile(busena, dabar, (id) => kort.has(id), forma);
+  const kita = kitaPamoka(busena, pagrindines, keliai), forma = !kita && pamokos.length > 0;
+  const k = kartojimoEile(busena, dabar, (id) => kort.has(id), forma), atidek = Boolean(k.atidek && !pamokaSiandien), nauja = atidek ? null : kita;
   return {
     forma, grizta: griztama(busena, dabar),
     kartojimas: { pirma: k.eile[0] ?? null, kiek: k.kiek, viso: k.viso, atlikta: Boolean(siandien(busena.kartota)) && !k.kiek },
-    pamoka: { id: pamokaSiandien ?? nauja ?? senaPamoka(busena, pamokos, dabar), atlikta: Boolean(pamokaSiandien), sena: forma },
+    pamoka: { id: pamokaSiandien ?? nauja ?? (atidek ? null : senaPamoka(busena, pamokos, dabar)), atlikta: Boolean(pamokaSiandien), sena: forma, atidek },
     // Kol pamoka laukia, rodom istoriją, kuri ateis po jos.
     situacija: { id: situacijaSiandien ?? kitaSituacija(pamokaSiandien || !nauja ? busena : { ...busena, baigtos: { ...busena.baigtos, [nauja]: { kada: dabar } } }, situacijos, pamokos, dabar), atlikta: Boolean(situacijaSiandien), poPamokos: !pamokaSiandien && Boolean(nauja) },
   };

@@ -33,7 +33,7 @@ export function issukioKortele() {
   const pies = (rasau) => {
     const i = issukisPagal(b.issukis.id), d = dienuTarp(b.issukis.nuo, Date.now());
     dez.style.setProperty('--sritis', `var(--${i.sritis})`);
-    const ta = h('textarea', { rows: '2', maxlength: '400', placeholder: 'Kaip sekėsi? Vienas sakinys sau.', 'aria-label': 'Kaip sekėsi' });
+    const ta = h('textarea', { rows: '2', maxlength: '400', placeholder: 'Ką pastebėjai? Vienas sakinys sau.', 'aria-label': 'Ką pastebėjai' });
     dez.replaceChildren(...[
       h('p', { class: 'zyma blankus' }, 'Savaitės iššūkis', d > 0 && d < 7 && ` · dar ${7 - d} d.`, d >= 7 && ' · laikas neskubina'),
       h('h3', i.v), h('p', { class: 'maza' }, tekstas(i.t)),

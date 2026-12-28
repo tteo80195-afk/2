@@ -157,6 +157,56 @@ export const korteles = [
   ne: ['Jokio ledo, sviesto, dantų pastos, grietinės.', 'Pūslių neprakirpk.'], s: ['PSO_NUDEGIMAI', 'NHS_NUDEGIMAI'],
 },
 {
+  id: 'galva', v: 'Susitrenkė galvą', sritis: 'pagalba', gr: 'zmogus', skambink: true, ik: 'gumbas',
+  z: [
+    { d: 'Nepabunda, traukuliai, painioja žodžius? 112.', t: 'Taip pat: skystis ar kraujas iš ausies ar nosies, silpna ranka ar koja, krito iš daugiau nei metro. Mažyliui iki metų – bet koks gumbas.', pies: 'galvaBlogai' },
+    { d: 'Vemia ar svaigsta? Pas gydytojus.', t: 'Ir jei geria kraują skystinančius vaistus ar buvo išgėręs. Vairuoja kas nors kitas.', pies: 'galvaLigonine' },
+    { d: 'Šaltis per rankšluostį. Ir ramybė.', t: 'Trumpai, su pertraukom. Krito iš aukščio? Kaklo nejudinam.', pies: 'galvaSaltis' },
+    { d: 'Pirmą parą – ne vienam.', t: 'Miegoti galima. Bet šalia turi būti kas nors suaugęs.', pies: 'salia' },
+  ],
+  ne: ['Jokio alkoholio ir migdomųjų.', 'Nevairuok ir nesportuok, kol nesijausi visiškai gerai.'], s: ['NHS_GALVA', 'RCUK_FA'],
+},
+{
+  id: 'luzis', v: 'Lūžo ar išniro', sritis: 'pagalba', gr: 'zmogus', skambink: true, ik: 'luzis',
+  z: [
+    { d: 'Nejudink ir netiesink.', t: 'Prilaikyk taip, kaip skauda mažiausiai. Ranką paremk rankšluosčiu kaip kilpa.', pies: 'paremk' },
+    { d: 'Kyšo kaulas, daug kraujo, nejaučia pirštų? 112.', t: 'Kraujuoja? Spausk aplink kaulą, ne jį. Kreiva koja – irgi 112.', pies: 'luzis112' },
+    { d: 'Nuimk žiedus ir laikrodį.', t: 'Tins, ir paskui nebenusiims.', pies: 'ziedas' },
+    { d: 'Neduok valgyti ir gerti.', t: 'Gali reikėti operacijos. Į ligoninę veža kas nors kitas.', pies: 'nevalgyk' },
+  ],
+  ne: ['Nebandyk „atstatyti“ kaulo ar sąnario.', 'Nekelk ant kojų, jei skauda koją, dubenį ar nugarą.'], s: ['NHS_LUZIS', 'RCUK_FA'],
+},
+{
+  id: 'perkaito', v: 'Perkaito', sritis: 'pagalba', gr: 'zmogus', skambink: true, ik: 'perkaito',
+  z: [
+    { d: 'Į pavėsį. Nurenk, kas nereikalinga.', t: 'Gali gerti – duok vandens. Vėsink odą. Per pusvalandį turi palengvėti, jei ne – 112.', pies: 'pavesis' },
+    { d: 'Painiojasi, blaškosi, traukuliai? 112. Tai šilumos smūgis.', t: 'Nereaguoja – irgi. Čia svarbios minutės.', pies: 'telefonas112' },
+    { d: 'Vėsink dabar, nelauk greitosios.', t: 'Geriausia – šaltas vanduo iki kaklo, bet tik jei sąmoningas ir kas nors laiko. Kitaip: šaltas dušas, šlapia paklodė ir vėduoklė.', pies: 'vonia' },
+    { d: 'Vėsink 15 minučių. Arba kol galva prašviesės.', t: 'Nepalik vieno. Nereaguoja, bet kvėpuoja – ant šono. Nekvėpuoja – gaivink.', pies: 'minutes15' },
+  ],
+  ne: ['Nevežk prieš tai neatvėsinus: pirma vėsinam, paskui vežam.', 'Neduok gerti tam, kas nesąmoningas ar painiojasi.'], s: ['RCUK_FA', 'NHS_KARSTIS'],
+},
+{
+  id: 'susalo', v: 'Sušalo', sritis: 'pagalba', gr: 'zmogus', skambink: true, ik: 'susalo',
+  z: [
+    { d: 'Iš vėjo ir šalčio. Šlapią nuvilk.', t: 'Lauke? Pirma – kas nors tarp žmogaus ir žemės.', pies: 'saltis' },
+    { d: 'Susuk sausai. Ir galvą.', t: 'Antklodė, miegmaišis, striukės.', pies: 'susuk' },
+    { d: 'Mieguistas, kalba neaiškiai, painiojasi? 112.', t: 'Kalbink, kad neužmigtų. Nekvėpuoja – gaivink.', pies: 'telefonas112' },
+    { d: 'Visai žvalus? Šilto ir saldaus.', t: 'Arbata, šokoladas. Kas mieguistas, tam gerti neduok.', pies: 'arbatosPuodelis' },
+  ],
+  ne: ['Netrink rankų ir kojų.', 'Jokios karštos vonios, pūslės ar alkoholio.'], s: ['NHS_SALTIS', 'RCUK_FA'],
+},
+{
+  id: 'gyvate', v: 'Įkando gyvatė', sritis: 'pagalba', gr: 'zmogus', skambink: true,
+  z: [
+    { d: 'Atsitrauk nuo gyvatės. 112.', t: 'Jos negaudyk. Užtenka prisiminti, kaip atrodė.', pies: 'gyvate' },
+    { d: 'Sėsk ar gulk. Įkąstos vietos nejudink.', t: 'Kuo mažiau judi, tuo lėčiau plinta nuodai.', pies: 'kojaRamiai' },
+    { d: 'Nuimk žiedus, laikrodį, batą.', t: 'Tins.', pies: 'ziedas' },
+    { d: 'Tinsta veidas, dūsta? Tai alergija.', t: 'Pasakyk 112 žodį „anafilaksija“. Turi švirkštiklį – durk į šlaunies šoną.', pies: 'bite' },
+  ],
+  ne: ['Nepjauk, nečiulpk, neveržk.', 'Nedėk nei ledo, nei karščio.', 'Neduok aspirino ar ibuprofeno: gali labiau kraujuoti.'], s: ['RCUK_FA', 'NHS_GYVATE'],
+},
+{
   id: 'skesta', v: 'Skęsta', sritis: 'pagalba', gr: 'zmogus', skambink: true,
   z: [
     { d: 'Šauk pagalbos ir skambink 112. Nešok.', t: 'Lik ant kranto. Nenuleisk akių nuo žmogaus: 112 klaus, kur tiksliai.', pies: 'rodykVieta' },
@@ -323,6 +373,26 @@ export const korteles = [
     { d: 'Įspėk kaimynus apačioje. Fotografuok.', t: 'Nuotraukų prireiks draudimui.', pies: 'lasa' },
   ],
   ne: ['Užstrigusio ventilio nelaužk replėmis.'], s: ['READY'],
+},
+{
+  id: 'avarija', v: 'Avarija kelyje', sritis: 'igudziai', gr: 'aplink', skambink: true, ik: 'avarija',
+  z: [
+    { d: 'Sustok. Avarinės šviesos. Liemenė.', t: 'Išlipk ten, kur nevažiuoja. Tada pastatyk trikampį.', pies: 'avariniai', palauk: true },
+    { d: 'Visi už atitvaro. Tada 112.', t: 'Kelias, kryptis, kiek sužeistų, ar kas įstrigęs.', pies: 'uzAtvaro' },
+    { d: 'Sužeistas? Be reikalo neištrauk.', t: 'Tegul pats nejudina galvos. Trauk tik jei dega, skęsta ar reikia gaivinti.', pies: 'galvosNejudink' },
+    { d: 'Visi sveiki ir sutariat, kas kaltas?', t: 'Nufotografuokit, užpildykit deklaraciją. Nesutariat – policija.', pies: 'dviDeklaracija', nepatikrinta: 'Žiūrėta spaudos straipsnyje, ne pačiose Kelių eismo taisyklėse.' },
+  ],
+  ne: ['Neišvažiuok vien palikus raštelį ant stiklo.', 'Jokio alkoholio „nuo streso“, kol viskas neaišku.'], s: ['RCUK_FA', 'KET_IVYKIS'],
+},
+{
+  id: 'dingo', v: 'Dingo vaikas', sritis: 'krize', gr: 'aplink', skambink: true, ik: 'dingo',
+  z: [
+    { d: 'Pirma – vanduo ir gatvė.', t: 'Prūdas, baseinas, judrus kelias. Tada spintos, po lova, skalbyklė, bagažinė.', pies: 'pirmaVanduo' },
+    { d: 'Šauk vardu ir liepk ieškoti kartu.', t: 'Kiekvienam – po kryptį. Vienas lieka ten, kur vaikas buvo.', pies: 'poKrypti' },
+    { d: 'Nerandi? 112 dabar.', t: 'Laukti paros nereikia. Amžius, drabužiai, kur ir kada matytas. Paruošk nuotrauką.', pies: 'telefonas112' },
+    { d: '116 000 – dingusių vaikų linija.', t: 'Pirma 112. Čia patars, ką daryti toliau.', pies: 'linija116', tel: [nr('Dingusių vaikų linija', '116 000')] },
+  ],
+  ne: ['Nelauk, kol „pats grįš“.', 'Nepalik namų tuščių: vaikas gali grįžti.'], s: ['AMBER_LT', 'DINGE_116'],
 },
 {
   id: 'miskas', v: 'Pasiklydau', sritis: 'igudziai', gr: 'aplink', skambink: true,

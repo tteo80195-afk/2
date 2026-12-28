@@ -3,7 +3,7 @@ import { grotuvas } from './grotuvas.js';
 import { variantai } from './zingsniai.js';
 import { klausimasPagal, pamokos, keliai } from '../../turinys/index.js';
 import { b, atsakyk, issaugok } from '../busena.js';
-import { laikasKartoti, ivertink, dienuTarp, tikimybe, KLYDAU, SPEJAU, PRISIMINIAU, LENGVA } from '../kartojimas.js';
+import { beVariantu, laikasKartoti, ivertink, dienuTarp, tikimybe, KLYDAU, SPEJAU, PRISIMINIAU, LENGVA } from '../kartojimas.js';
 import { kartojimoEile, kitaPamoka, griztama } from '../planas.js';
 
 export function kartojimas() {
@@ -37,10 +37,20 @@ export function kartojimas() {
       } }));
       po.querySelector('button')?.focus({ preventScroll: true });
     } }, 'Rodyk variantus');
-    veik.append(rodykV);
+    const sunkiai = !antras && beVariantu(b.korteles[id], pamoka.sritis, b.nustatymai.variantai === 'visada');
+    const rodykA = h('button', { type: 'button', class: 'pag pilnas', onclick: () => {
+      gr.atverk();
+      const ats = h('div', { class: 'ats', tabindex: '-1' }, h('b', { class: 'v1' }, tekstas(k.v[0])), tekstas(k.kodel)); po.replaceChildren(ats); pranesk(`${k.v[0]}. ${k.kodel}`);
+      const g = (v, t) => { const po2 = dienuTarp(Date.now(), ivertink(b.korteles[id], v, Date.now()).kitas); return h('button', { type: 'button', onclick: () => {
+        atsakyk(id, v); if (v === KLYDAU) { pamirsta.push(id); eile.push({ id, antras: 1 }); } else atsiminta++;
+        kitas(); } }, t, h('small', dienomis(po2))); };
+      veik.replaceChildren(h('p', { class: 'maza blankus', style: 'text-align:center' }, 'Sąžiningai: ar tai ir galvojai?'), h('div', { class: 'vert' }, g(KLYDAU, 'Nežinojau'), g(SPEJAU, 'Maždaug'), g(PRISIMINIAU, 'Žinojau')));
+      ats.focus({ preventScroll: true });
+    } }, 'Rodyk atsakymą');
+    veik.append(sunkiai ? rodykA : rodykV);
     gr.rodyk({ i, n: eile.length, piesinys: pamoka.pies, slepk: true, turinys: [
       h('p', { class: 'zyma' }, pamoka.v), h('h2', { tabindex: '-1' }, tekstas(k.k)),
-      h('p', { class: 'blankus' }, antras ? 'Antras bandymas. Šitas jau turėjo įstrigti.' : `Pirma pabandyk atsakyti mintyse. Spėju, kad tikimybė prisiminti – apie ${R} %.`), po,
+      h('p', { class: 'blankus' }, antras ? 'Antras bandymas. Šitas jau turėjo įstrigti.' : sunkiai ? 'Dabar be variantų. Pasakyk mintyse ar balsu, tada pažiūrėk.' : `Pirma pabandyk atsakyti mintyse. Spėju, kad tikimybė prisiminti – apie ${R} %.`), po,
     ], veiksmai: [veik] });
   };
   const pabaiga = () => {

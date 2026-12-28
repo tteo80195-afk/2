@@ -8,6 +8,7 @@ import { taktas } from '../garsas.js';
 import { sakyk, tylek, lietuviskas, kaiBalsai } from '../balsas.js';
 import { kopijuok } from '../kopijuok.js';
 import { manoSantrauka } from './mano.js';
+import { seimosNuoroda } from './seima.js';
 import { paieskosLaukas, pamirskPaieska } from './paieska.js';
 
 const k112 = (t = 'Skambinti 112') => h('a', { class: 'k112', href: 'tel:112' }, pikt('telefonas', 30), t);
@@ -23,7 +24,7 @@ export function kasDabar() {
     h('div', { class: 'virsus' }, h('h1', 'Kas nutiko?')),
     k112(), h('p', { class: 'maza blankus', style: 'margin-top:9px' }, '112 veikia be SIM kortelės ir su užrakintu telefonu. Kortelės apačioje veikia be interneto.'),
     ...paieskosLaukas('dabar', 'Vienu žodžiu: dega, dūsta, kraujas…', [...gr('Žmogui blogai', kortelesKrizei.filter((k) => k.gr === 'zmogus')), ...gr('Pavojus aplink', kortelesKrizei.filter((k) => k.gr === 'aplink')), ...gr('Spaudžia ar gąsdina', kortelesKrizei.filter((k) => k.gr === 'spaudzia')),
-    h('div', { class: 'dvi', style: 'margin-top:22px' }, manoSantrauka(), h('a', { class: 'kort mano-tuscia', href: '#/spauda' }, h('span', h('b', 'Atsispausdink viską'), h('br'), h('span', { class: 'maza blankus' }, 'Visos kortelės popieriuje, ant šaldytuvo. Kai telefonas išsikrovęs.')), pikt('pirmyn')))])) };
+    h('div', { class: 'dvi', style: 'margin-top:22px' }, manoSantrauka(), seimosNuoroda(), h('a', { class: 'kort mano-tuscia', href: '#/spauda' }, h('span', h('b', 'Atsispausdink viską'), h('br'), h('span', { class: 'maza blankus' }, 'Visos kortelės popieriuje, ant šaldytuvo. Kai telefonas išsikrovęs.')), pikt('pirmyn')))])) };
 }
 
 /** „vaikas“ arba iškart šaka: „vaikas.ikimetu“. */
