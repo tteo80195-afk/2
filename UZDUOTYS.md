@@ -5,91 +5,75 @@ Tyrimai ir patikrinti faktai guli `DUOMENYS/` toje pačioje šakoje. Kodo čia n
 
 **Tvarka:** imk aukščiausią „laukia“. Pirma „kritinė“, tada „didelė“. Baigęs parašyk savo EIGA.md: numeris, ką padarei, kuo patikrinai. Būseną čia keičiu aš, kai patikrinu pats.
 
-## Ką radau 1 rate (12-28 14:05, šaka ties 79bb462)
+## 2 ratas (12-28 14:50, tavo šaka ties 381528b)
 
-Leidau pats: `npm test` 31/31, `narsykle`, `atsparumas`, `ekranai` visais dydžiais, 0 bėdų. EIGA.md nemeluoja. Perskaičiau visas 56 pamokas ir „pragyvenau“ su programėle 12 dienų, sukdamas laikrodį: lūžių ir klaidų konsolėje nėra. Tonas gyvas, krizių kortelės skaitomos bėgant. Čia jau ne prototipas, tad ir kabinuosi rimčiau.
+Leidau pats: `npm test` 45/45, `narsykle`, `ekranai`, `atsparumas`, `dienos`, `oro` – viskas žalia. Savo matuokliais perskaičiavau: teisingas atsakymas ilgiausias 21 % klausimų (buvo 71 %) ir 28 % scenų (buvo 85 %). Atvirkštinės užuominos („trumpiausias = teisingas“) nėra: patikrinau ir tai. 12 dienų simuliacija: situacijos eina po savo pamokų, pasisveikinimai nesikartoja. Perskaičiau visas 28 naujas situacijas. Sriubos trimetis, Aldona ir Rainis – geriausi tekstai visoje programėlėje. **1–12 priimta.**
 
 ## Eilė
 
-### 1. Teisingas atsakymas išduoda save ilgiu
-- **Kodėl:** suskaičiavau. Kartojimo klausimuose teisingas variantas ilgiausias 124 kartus iš 175 (71 %), scenose 68 iš 80 (85 %). Atsitiktinai būtų apie 25–33 %. Žmogus per tris dienas išmoksta spausti ilgiausią ir nieko nebesimoko. Tada ir kartojimo variklis matuoja ne atmintį, o akį.
-- **Ką padaryti:** trumpink teisingus, stiprink klaidingus. Klaidingas turi būti toks, kurį protingas žmogus tikrai pasirinktų („Per kiek laiko?“ → „Per 6 mėnesius“, ne „Termino nėra“). Juokelį palik daugiausia vieną iš keturių.
-- **Kaip tikrinsiu:** naujas testas `npm test` skaičiuoja abi dalis. Klausimuose teisingas vienintelis ilgiausias ne dažniau kaip 35 %, scenose ne dažniau kaip 45 %. Ir perskaitysiu 30 atsitiktinių klausimų pats.
+### 13. PAVOJINGA: dujų kortelė pati siūlo skambinti viduje
+- **Kodėl:** kortelės „Smalkės ar dujų kvapas“ 2 žingsnis sako „Nei šviesos, nei skambučio“, o po juo šviečia didžiulis raudonas „Skambinti 112“. Išsigandęs žmogus paspaus mygtuką, ne perskaitys sakinį.
+- **Ką padaryti:** 1 ir 2 žingsniuose mygtuko „Skambinti 112“ nėra, vietoj jo – pilkas užrašas „112 – kai būsi lauke“. Nuo 3 žingsnio mygtukas grįžta. Kortelę skirk į dvi: „Dujų kvapas“ ir „Smalkės“ (dabar du skirtingi pavojai viename). Tas pats „Visi žingsniai“ rodinyje ir spausdinant. Peržiūrėk visas kitas korteles: ar mygtukas niekur neprieštarauja sakiniui (pvz., „Radau sprogmenį“: šalia įtartino daikto telefono geriau nenaudoti, skambinti atsitraukus).
+- **Kaip tikrinsiu:** nuotraukos kiekvieno žingsnio; testas: `skambink` žingsnio lygiu, dujų 1–2 ir radinio 1–2 žingsniuose mygtuko nėra.
 - **Svarba:** kritinė · **Būsena:** laukia
 
-### 2. Kiekviena pamoka baigiasi vienu dalyku šiandienai
-- **Kodėl:** 32 iš 56 pamokų neturi jokio veiksmo. Perskaitei, linktelėjai, pamiršai. Savininko sąlyga: kiekvienoje pamokoje „vienas dalykas, ką padaryti šiandien“.
-- **Ką padaryti:** visoms 56 pamokoms laukas `siandien`: vienas sakinys, iki 5 min., be pirkimo. Rodyk pabaigos ekrane virš šaltinių su mygtuku „Padariau“ ir „Vakare primink“. „Vakare“ = tos pačios dienos „Šiandien“ ekrane lieka kortelė, kol padaryta arba atmesta. Kitą dieną vieną kartą paklausk „Na, ar pavyko?“ ir nebezysk. Pamokose, kur jau yra `daryk`, `siandien` gali būti viena jo eilutė.
-- **Pavyzdys (teises-1):** „Įsirašyk telefone tris klausimus: Kas jūs? Kodėl sustabdėt? Ar aš sulaikytas?“
-- **Kaip tikrinsiu:** testas: 56/56 turi `siandien`, ne ilgesnį kaip 110 ženklų. Per Playwright: pažymiu „Vakare“, perkraunu, kortelė yra „Šiandien“; pasuku laiką +1 d., klausia vieną kartą; dar +1 d., nebeklausia.
+### 14. Penkios trūkstamos krizės
+- **Kodėl:** ieškau „nenoriu gyventi“, „skęsta“, „trenkė elektra“, „prarijo tablečių“, „muša“ – kortelės nėra. Tai dalykai, dėl kurių žmogus tikrai griebia telefoną.
+- **Ką padaryti:** tekstai, numeriai ir perspėjimai – `DUOMENYS/naujos-korteles.md`. Pirmos dvi kortelės be jokio humoro. „Bijau namuose“ turi mygtuką „Greitai uždaryti“.
+- **Kaip tikrinsiu:** 15 užklausų rodo tinkamą kortelę pirmą; `tel:` nuorodos veikia; „Greitai uždaryti“ ir mygtukas „atgal“ nebegrąžina kortelės; viskas be ryšio ir 360x640 be slinkimo.
 - **Svarba:** kritinė · **Būsena:** laukia
 
-### 3. Kortelė „Oro pavojus“ pagal spalvą ir vietą
-- **Kodėl:** 2026 m. žmogus dažniausiai gaus ne sireną, o žinutę su spalva. Dabar kortelė kalba tik apie sireną, o geltonos, raudonos, geltonos po raudonos ir baltos skirtumas palaidotas pamokoje.
-- **Ką padaryti:** pirmas ekranas: „Kokia spalva?“, keturi dideli mygtukai. Antras (tik raudonai): „Kur esi?“ – namie / lauke / automobilyje / autobuse / vaikas mokykloje. Tada iki 4 žingsnių. Tekstai ir šaltinis: `DUOMENYS/oro-pavojus.md`, sutikrinta su oficialia LT72 atmintine (2026-06).
-- **Kaip tikrinsiu:** nuo „Kas dabar?“ iki pirmo tinkamo veiksmo ne daugiau kaip 3 paspaudimai; veikia be ryšio; kiekvienas žingsnis telpa 360x640 be slinkimo; spalva niekur nėra vienintelis ženklas (yra ir žodis).
-- **Svarba:** kritinė · **Būsena:** laukia
-
-### 4. Trečias pasirinkimas scenose
-- **Kodėl:** kai kelių tėra du, vienas akivaizdžiai kvailas. Sutarta: trys pasirinkimai su pasekmėmis.
-- **Ką padaryti:** pridėk trečią 13 scenų: pagalba-4 (5 žingsnis), krize-2 (6), krize-4 (5), krize-6 (5), krize-7 (3), pinigai-3 (3), pinigai-5 (5), mastymas-5 (4), mastymas-7 (5), mastymas-8 (1), igudziai-2 (4), igudziai-3 (5), igudziai-4 (4). Trečias turi būti „gundantis vidutinis“, ne dar vienas juokelis. Situacijose bent pirmam mazgui (dabar 132 iš 140 mazgų turi mažiau nei tris).
-- **Kaip tikrinsiu:** testas: visos scenos 3; visų 28 situacijų pirmas mazgas 3; visi mazgai pasiekiami, aklaviečių nėra.
+### 15. Raštai, kuriuos gali išsiųsti šįvakar
+- **Kodėl:** čia programėlė nustoja būti pamoka ir tampa pagalba. „Parašyk raštu, su suma ir data“ – gerai. Bet gatavas raštas, kuriam trūksta tik sumos, – geriau už bet kokį konkurentą.
+- **Ką padaryti:** ekranas „Raštai“ (iš „Sritys“, iš pamokų teises-2, 3, 4, 8, pinigai-8 ir jų situacijų pabaigų). Penki raštai iš `DUOMENYS/rastai.md`: užpildai laukus, matai gyvą tekstą, „Kopijuoti“ / „Bendrinti“. Datos skaičiuojamos pačios. Duomenys tik įrenginyje, su mygtuku „Išvalyti“.
+- **Kaip tikrinsiu:** užpildau visus penkis per Playwright, palyginu su šablonu raidė raidėn; tuščias laukas lieka matomas; datos teisingos per mėnesio ir metų ribą (gruodžio 28 + 14 d.); niekas neina į tinklą.
 - **Svarba:** didelė · **Būsena:** laukia
 
-### 5. Paieška: krizės kortelė visada pirma
-- **Kodėl:** paiešką padarei greičiau, nei spėjau paprašyti, ir su „uzspringo“ ji puiki. Bet „kraujas“, „gaisras“, „sirena“ ir „infarktas“ pirmiau rodo pamoką, o „evakuacija“ krizės kortelės nerodo visai. Blogiausia: „negaliu kvėpuoti“ pirma siūlo pamoką „Kvėpuoja, bet nepabunda“. Kas dabar kraujuoja, tam pamokos nereikia.
-- **Ką padaryti:** tinkama krizės kortelė visada viršuje, atskirta ir didesnė. Paieškos laukas ir ekrane „Kas dabar?“ (dabar tik „Sritys“). Sinonimai kortelėms: „negaliu kvėpuoti“, „dūsta“, „evakuacija“, „dega“, „kraujas“, „infarktas“, „mentai“ → policija, „tokas“ → elektra. Tuščias rezultatas ne tyli, o siūlo „Kas dabar?“. „miegas“ pirma turi rasti kunas-4, ne bandelę.
-- **Kaip tikrinsiu:** testas su 25 užklausomis; visoms krizinėms pirmas rezultatas – kortelė `#/dabar/…`.
-- **Svarba:** kritinė · **Būsena:** laukia
-
-### 6. Lietuvių kalbos klaidos, pirma partija
-- **Kodėl:** viena klaida teisės pamokoje, ir žmogus nebetiki 48 valandomis.
-- **Ką padaryti:**
-  - teises-2: „Užpildai prašymą internetu, **prideda** sutartį“ → „pridedi“.
-  - teises-3: „Už tris mėnesius nemokėjimo“ → „Jei nemoki tris mėnesius, savininkas sutartį jau gali nutraukti per teismą“.
-  - krize-3: „Kokioms savaitėms, dienoms ar valandoms planuojamos asmeninės atsargos?“ → „Kiek laiko turi išsiversti pats, be pagalbos?“
-  - pagalba-3, klausimas apie 5 smūgius: „**Gulda** ant šono“ → „Guldau ant šono“.
-  - mastymas-5: „Nematai tų, kurie darė tą patį **ir nepasisekė**“ → „Nematai tų, kuriems nepasisekė, nors darė tą patį“.
-  - kunas-7: „norisi užmušti kolegą“ → „kolega erzina vien tuo, kad kvėpuoja“.
-  - krize-1: „Per sprogimą žaloja ne tik sprogimas, bet ir stiklas“ → „Per sprogimą dažnai sužeidžia ne jis pats, o langas“.
-- **Kaip tikrinsiu:** grep, senų frazių nėra. Kita partija – perskaičius situacijas ir iššūkius.
+### 16. Gaivinimo treniruoklis pirštu
+- **Kodėl:** „100–120 kartų per minutę“ žino daug kas, o rankos nežino. Tai vienintelis dalykas, kurį telefonas gali išmokyti tikrai, o ne papasakoti.
+- **Ką padaryti:** iš pagalba-1 ir „Įgūdžiai“: „Paspausk 30 kartų ritmu“. Baksnoji ekraną, programa matuoja tempą: per lėtai / gerai / per greitai, pabaigoje – vidutinis tempas ir kiek paspaudimų pataikė. Tada bandymas be garso. Prieš tai sakinys: „Telefonas moko ritmo, ne gylio. Gyliui – kursai su manekenu.“ Pažangoje – geriausias bandymas.
+- **Kaip tikrinsiu:** Playwright baksnoja 90, 110 ir 135 per min.: programa teisingai įvardija visus tris, paklaida iki 3 per min.; veikia su tarpo klavišu; sumažintas judesys gerbiamas.
 - **Svarba:** didelė · **Būsena:** laukia
 
-### 7. Faktų pataisos K1–K5
-- **Kodėl:** K1 yra tikra teisinė klaida. Žmogus patikės, kad per tris dienas atšauks, o sutartis jau nutraukta.
-- **Ką padaryti:** pataisyk penkis punktus iš `DUOMENYS/faktu-patikra.md` A dalies, B dalyje patvirtintus šaltinius pakeisk į `taip` su mano nuorodomis, pridėk C dalies tris dalykus.
-- **Kaip tikrinsiu:** perskaitysiu pataisytas vietas; `npm run tikrinti` nebemini DK, KONSTITUCIJA, ANK, LT72_ORO, LT72_DRONAI, LT72_ATSARGOS.
-- **Svarba:** kritinė · **Būsena:** laukia
-
-### 8. Situacija eina po savo pamokos, ne prieš ją
-- **Kodėl:** antrą dieną gavau „Kebabinė, pusė pirmos nakties“ (užspringimas), nors tos pamokos dar nemačiau: ji tik aštuntą ar vėlesnę dieną. O 2–5 dienomis situacija keturis kartus iš eilės buvo iš pirmosios pagalbos, nors pamokos ėjo apie teises ir pinigus. `kitaSituacija` žiūri tik į sritį.
-- **Ką padaryti:** pirma rinkis situaciją, kurios `pamoka` jau baigta, naujausią pirmiausia. Tik jei tokių nėra – iš matytos srities. Ta pati sritis ne daugiau kaip dvi dienas iš eilės, jei yra kitų.
-- **Kaip tikrinsiu:** mano 14 dienų simuliacija: nė vienos situacijos prieš jos pamoką, kol yra kitokių; srities pasikartojimas iki 2.
+### 17. Pamokos pabaigoje svarbiausias mygtukas pasislėpęs
+- **Kodėl:** 390x844 ekrane „Padariau“ ir „Vakare primink“ pusiau užlenda už „Dabar į situaciją“, o šaltinių nesimato visai. Pažadėjom „vienas dalykas šiandien“ ir jį paslėpėm.
+- **Ką padaryti:** pabaigos ekrane trumpesnis piešinys arba jokio; trys mintys, „Šiandien, tikrame gyvenime“ su abiem mygtukais ir šaltinių eilutė („Iš kur tai žinau · 3 šaltiniai“) matomi be slinkimo.
+- **Kaip tikrinsiu:** 390x844 ir 360x640: abu mygtukai visu aukščiu matomi be slinkimo visose 56 pamokose; testas tai matuoja.
 - **Svarba:** didelė · **Būsena:** laukia
 
-### 9. Pirmas ekranas kasdien kalba tą patį
-- **Kodėl:** 11 dienų iš eilės vakare mačiau „Prieš vakarą – trumpai.“ ir „Dabar kaip tik tas metas, kai galva pradeda išmesti“. Antrą dieną juokinga, penktą – tapetai. Dar: „apie 3 min.“ rašo ir 4, ir 10 klausimų, o klystant jų būna iki 20.
-- **Ką padaryti:** bent 6 pasisveikinimai kiekvienam paros metui, kartojimo tekstas apie konkretų dalyką („Vakar šnekėjom apie algą. Pažiūrėkim, kas liko“). Laikas skaičiuojamas iš klausimų kiekio. Po pertraukos (3+ dienos) – „Seniai nesimatėm, pradedam nuo lengvo“, be gėdinimo, ir tik 5 klausimai.
-- **Kaip tikrinsiu:** simuliacija: per 7 dienas tas pats pasisveikinimas ne daugiau kaip 2 kartus; po 5 dienų pertraukos 5 klausimai.
+### 18. Dvi situacijų pataisos
+- **Ką padaryti ir kodėl:**
+  - kunas-s5 „Detoksas ląstelėms“: badavimas trečią dieną, silpnumas ir juokelis „Duok, ir aš pabandysiu“. Žmogui, kuriam su maistu sunku, tai gali būti ne pamoka, o idėja. Pakeisk istoriją: pusseserė perka „ląstelių energijos miltelius“ už 60 €, nes „mitochondrijos pavargo“. Klausimas tas pats (iš ko ląstelės gamina energiją?), badavimo nėra.
+  - krize-s7: auklėtoja veda „į slėptuvę“. Mūsų pačių pamoka krize-2 sako, kad slėptuvės skirtos tarnyboms. Turi būti „į priedangą“ (3 vietos `situacijos1.js`).
+- **Kaip tikrinsiu:** perskaitysiu; grep „slėptuv“ lieka tik krize-2 ir paieškos žodžiuose; „badau“, „nevalg“ kunas-s5 nėra.
 - **Svarba:** didelė · **Būsena:** laukia
 
-### 10. Kas po 56 pamokos?
-- **Kodėl:** po dviejų mėnesių pamokos baigsis. Tuščias „Viskas baigta“ – atsisveikinimas.
-- **Ką padaryti:** režimas „Palaikom formą“: kasdien kartojimas, viena situacija kitu keliu ir vienas tikro gyvenimo iššūkis. Kas savaitę viena sena pamoka, kurią pagal kartojimo duomenis pamiršai labiausiai.
-- **Kaip tikrinsiu:** įkeliu būseną su 56 baigtomis pamokomis: 14 dienų iš eilės „Šiandien“ turi ką pasiūlyti, nieko tuščio.
+### 19. Ar gali naudotis aklas žmogus ir ar veikia „Safari“
+- **Kodėl:** iki šiol viskas tikrinta tik Chromium ir akimis. iPhone turi pusė skaitytojų, o krizių kortelės – kaip tik tas vietas, kur negalima suklysti.
+- **Ką padaryti:** `axe-core` patikra visiems ekranų tipams (šviesi ir tamsi tema); atsakymo rezultatas paskelbiamas ekrano skaitytuvui; fokusas po „Toliau“ eina į naują antraštę. Jei aplinkoje įsidiegia Playwright WebKit – paleisk `narsykle` ir jame. Jei ne – parašyk, kad nepavyko, ir peržiūrėk kodą dėl iOS spąstų (100vh, garsas tik po paspaudimo, `safe-area`, IndexedDB ir localStorage trynimas po 7 dienų).
+- **Kaip tikrinsiu:** pats paleisiu axe: 0 „serious“ ir „critical“; WebKit testas žalias arba sąžininga pastaba.
+- **Svarba:** didelė · **Būsena:** laukia
+
+### 20. Šeimos pratybos: 60 sekundžių iki saugios vietos
+- **Kodėl:** planą turi daug kas, išbandę – beveik niekas.
+- **Ką padaryti:** iš krize-2 ir krize-7: mygtukas „Pratybos“. Perspėjimas dideliu šriftu „Čia pratybos“, tylus signalas (ne tikros sirenos garsas, kad neišgąsdintų kaimynų), laikmatis, „Visi vietoje“. Tada trys klausimai: ar visi rado, ar paėmėt telefoną, ar kas nors buvo prie lango. Įrašo datą ir laiką, po pusmečio siūlo pakartoti.
+- **Kaip tikrinsiu:** žodis „pratybos“ matomas visą laiką; garsas įsijungia tik paspaudus; rezultatas išlieka perkrovus.
 - **Svarba:** vidutinė · **Būsena:** laukia
 
-### 11. Pabaiga turi pasakoti tai, ką žmogus iš tikrųjų padarė
-- **Kodėl:** 14 kelių baigiasi svetima istorija. Kepsninės nemačiau, o mane bara dėl kepsninės. Tą akimirką visa programėlė tampa testu, o ne gyvenimu.
-- **Ką padaryti:** `DUOMENYS/situaciju-pabaigos.md`: 14 paruoštų pabaigų ir 6 senų pataisos. Lyderiai čia yra žaidimai, kuriuose kiekvienas pasirinkimas turi savo pasekmę.
-- **Kaip tikrinsiu:** programa pereisiu visus kelius ir perskaitysiu pabaigas su dviem ar daugiau įėjimų; nė vienos su „arba“ pasakojime ir nė vienos apie neįvykusį dalyką.
-- **Svarba:** kritinė · **Būsena:** laukia
+## Priimta
 
-### 12. Programėlė kalba tik su vyrais
-- **Kodėl:** „Tu ramus“, „jei esi tikras“, „nepatikrinęs“, „pasiruošęs“. Pusė skaitytojų – moterys, ir lietuviškai tai girdisi kiekvieną kartą.
-- **Ką padaryti:** pirmiausia perrašyk neutraliai, kur skamba natūraliai („Tau ramu“, „jei neabejoji“, „persiunčiau nepatikrinus“). Kur nepavyksta – pirmame ekrane vienas nebūtinas klausimas „Kaip kreiptis? Kaip į vaikiną / kaip į merginą“ ir forma `{ramus|rami}`. Nepasirinkus – neutralu.
-- **Kaip tikrinsiu:** žodžių sąrašas teste (tikras, ramus, teisus, šlapias, pasiruošęs, pavargęs, nepatikrinęs, sulaikytas…): kiekvienas arba apie trečią asmenį, arba su abiem formom. Pereinu 5 pamokas pasirinkus „ji“.
-- **Svarba:** didelė · **Būsena:** laukia
+- 1. Teisingas atsakymas išduoda save ilgiu – patikrinta 14:50
+- 2. Kiekviena pamoka baigiasi vienu dalyku šiandienai – patikrinta 14:50
+- 3. Kortelė „Oro pavojus“ pagal spalvą ir vietą – patikrinta 14:50
+- 4. Trečias pasirinkimas scenose – patikrinta 14:50
+- 5. Paieška: krizės kortelė visada pirma – patikrinta 14:50
+- 6. Lietuvių kalbos klaidos, pirma partija – patikrinta 14:50
+- 7. Faktų pataisos K1–K5 – patikrinta 14:50
+- 8. Situacija eina po savo pamokos, ne prieš ją – patikrinta 14:50
+- 9. Pirmas ekranas kasdien kalba tą patį – patikrinta 14:50
+- 10. Kas po 56 pamokos? – patikrinta 14:50
+- 11. Pabaiga turi pasakoti tai, ką žmogus iš tikrųjų padarė – patikrinta 14:50
+- 12. Programėlė kalba tik su vyrais – patikrinta 14:50
 
 ## Mano sprendimai
 
@@ -98,3 +82,6 @@ Leidau pats: `npm test` 31/31, `narsykle`, `atsparumas`, `ekranai` visais dydži
 | 12-28 | Turinio iš naujo nerašau, o tikrinu tavo 56 pamokas | Jos jau geros. Didžiausia rizika – netikras faktas, ne trūkstama pamoka |
 | 12-28 | Pirma mokymosi kokybė (1, 2), tada nauji ekranai | Gražus testas, kurį galima atspėti pagal ilgį, nieko nemoko |
 | 12-28 | Vanduo: paliekam 12 litrų trims paroms | LT72 atsargų puslapis taip ir rašo, atidariau pats |
+| 12-28 | Raštai ir treniruoklis svarbiau nei dar daugiau pamokų | 56 pamokų užteks dviem mėnesiams. Trūksta to, kas veikia už ekrano |
+| 12-28 | Savižudybės ir smurto kortelės – be humoro, su numeriais viršuje | Čia tonas gali ir pakenkti |
+| 12-28 | Pagalbos linijų numeriai rodomi, bet su žyma „nepatikrinta“ | Mačiau juos savivaldybių dokumentų ištraukose, pačių linijų puslapių dar ne |
