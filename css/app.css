@@ -478,3 +478,4 @@ details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;fo
 @media(max-width:899px) and (max-height:720px){.riba{gap:7px}.riba li{padding:9px 14px}.riba .maza{line-height:1.28}}
 @media(max-width:345px){[data-sriftas=didziausias] .grot-a .eilute{flex-wrap:wrap}[data-sriftas=didziausias] .grot-a .eilute>*{flex:1 1 auto!important}}
 @media(max-width:345px){[data-sriftas=didziausias] .gale .grot-a :is(.sal,.pag){padding-inline:6px;font-size:.84em;white-space:normal}}
+@media print{@page{size:A4;margin:10mm}.lapai:not(.sp-seima){font-size:9pt;line-height:1.29}.lapai:not(.sp-seima) .sp-k{padding:4px 0 6px}.lapai:not(.sp-seima) .sp-k li{margin:1px 0}}
