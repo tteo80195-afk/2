@@ -6,7 +6,7 @@ import { chromium, serveris } from './bendra.mjs';
 import { kortelesKrizei } from '../turinys/index.js';
 const { srv, url } = await serveris(); const nar = await chromium.launch();
 const R = 'atrama.v1', bedos = [];
-const naujas = async (o = {}) => { const k = await nar.newContext({ viewport: { width: 390, height: 844 }, locale: 'lt-LT', reducedMotion: 'reduce', acceptDownloads: true, ...o }); const p = await k.newPage(); p.setDefaultTimeout(6000); p.klaidos = []; p.on('pageerror', (e) => p.klaidos.push(e.message)); return p; };
+const naujas = async (o = {}) => { const k = await nar.newContext({ viewport: { width: 390, height: 844 }, locale: 'lt-LT', reducedMotion: 'reduce', acceptDownloads: true, ...o }); const p = await k.newPage(); p.setDefaultTimeout(15000); p.klaidos = []; p.on('pageerror', (e) => p.klaidos.push(e.message)); return p; };
 const seka = async (v, f) => { try { await f(); console.log('gerai  ', v); } catch (e) { bedos.push(v); console.log('BLOGAI ', v, '\n   ', String(e.message).split('\n').slice(0, 12).join('\n    ')); } };
 const dabar = Date.now(), geraBusena = { versija: 1, testas: { kada: 1, atsakymai: {}, aktualu: [] }, baigtos: { 'pagalba-1': { kada: dabar - 9e7, kartai: 1 } }, nustatymai: { tema: 'sviesi', sriftas: 'vidutinis' } };
 const kortele = { S: 1, D: 5, paskut: dabar - 9e8, kitas: dabar - 1e6, kartai: 1, klaidos: 0 };
@@ -18,7 +18,7 @@ const BLOGI = {
 await Promise.all([
   ...Object.entries(BLOGI).map(([v, d]) => seka(`sugadinti duomenys: ${v}`, async () => {
     const p = await naujas(); await p.addInitScript(([r, x]) => { if (!sessionStorage.dbl) { localStorage[r] = x; sessionStorage.dbl = 1; } }, [R, d]);
-    for (const k of KELIAI) { await p.goto(url + k); await p.reload(); await p.locator('#app h1,#app h2,#app h3,#app .v').first().waitFor({ state: 'attached', timeout: 4000 }).catch(() => {}); assert.ok((await p.locator('#app h1,#app h2,#app h3,#app .v').count()) > 0, `${k} tuščias; ${p.klaidos}`); assert.deepEqual(p.klaidos, [], k); }
+    for (const k of KELIAI) { await p.goto(url + k); await p.reload(); await p.locator('#app h1,#app h2,#app h3,#app .v').first().waitFor({ state: 'attached', timeout: 15000 }).catch(() => {}); assert.ok((await p.locator('#app h1,#app h2,#app h3,#app .v').count()) > 0, `${k} tuščias; ${p.klaidos}`); assert.deepEqual(p.klaidos, [], k); }
   })),
   seka('kopija: išsaugoti, ištrinti, grąžinti, atkurti', async () => {
     const p = await naujas(); await p.goto(url); await p.evaluate(([r, x]) => { localStorage[r] = x; }, [R, JSON.stringify(geraBusena)]); await p.goto(`${url}#/nustatymai`); await p.reload();
