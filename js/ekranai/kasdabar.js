@@ -1,5 +1,5 @@
 // „Kas dabar?“ – krizių kortelės. Viskas veikia be ryšio, vienas žingsnis – vienas ekranas, didelės raidės.
-import { h, svg, pikt, tekstas, beDvigubo } from '../ui.js';
+import { krauta, h, svg, pikt, tekstas, beDvigubo } from '../ui.js';
 import { kortelesKrizei, kortelePagal } from '../../turinys/krizes.js';
 import { piesinys } from '../piesiniai/index.js';
 import { b, issaugok } from '../busena.js';
@@ -28,7 +28,7 @@ export function kasDabar() {
 }
 
 // Telefonas perkrovė puslapį vidury krizės: grįžtam į tą patį žingsnį. Tik iškart po perkrovimo ir tik nejautrioms kortelėms.
-const VIETA = 'atrama.krize'; let kaTikIkrauta = true;
+const VIETA = 'atrama.krize';
 const vieta = { imk(id) { try { const x = JSON.parse(sessionStorage[VIETA]); return x.id === id && Date.now() - x.kada < 18e5 ? x : null; } catch { return null; } }, dek(x) { try { sessionStorage[VIETA] = JSON.stringify(x); } catch { /* nebūtina */ } }, trink() { try { sessionStorage.removeItem(VIETA); } catch { /* nebūtina */ } } };
 
 /** „vaikas“ arba iškart šaka: „vaikas.ikimetu“. */
@@ -38,7 +38,7 @@ export function krizesKortele(adr) {
   // Kortelė su šakomis (oro pavojus): kelias – ką žmogus jau pasirinko.
   const kelias = [k.sakos?.v.find((x) => x.id === sk0)].filter(Boolean), nuo = /^\d$/.test(sk0 ?? '') ? Number(sk0) : 0; // „nekvepuoja.2“ – iškart prie paspaudimų
   const saka = () => kelias.at(-1) ?? k, nes = () => kelias.findLast((x) => x.ne)?.ne ?? k.ne;
-  const adresas = location.hash, jautri = k.slapta || k.rimta, buvo = kaTikIkrauta && !jautri ? vieta.imk(id) : null; kaTikIkrauta = false;
+  const adresas = location.hash, jautri = k.slapta || k.rimta, buvo = krauta.ka && !jautri ? vieta.imk(id) : null;
   if (buvo?.kelias?.length) { kelias.length = 0; for (const x of buvo.kelias) { const s = (kelias.at(-1) ?? k).sakos?.v.find((y) => y.id === x || y.v === x); if (!s) break; kelias.push(s); } }
   let i = saka().z?.[buvo?.i ?? -1] ? buvo.i : k.z[nuo] ? nuo : 0, visi = false, rit = null; const valymai = [], pabaigai = [];
   // Ritmas vienas visai kortelei: perėjus į kitą žingsnį neišsijungia.

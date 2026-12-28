@@ -74,7 +74,7 @@ export const SALTINIAI = {
   VDI_VYKDYMAS: ne('Darbo inspekcijos atmintinė, kai darbdavys nevykdo sprendimo', 'https://vdi.lrv.lt/public/canonical/1767621383/2768/DGK%20sprendimo%20vykdymas%20ir%20nevykdymo%20pasekm%C4%97s.pdf', 'Skaitė projekto vadovas; iš čia neatsidaro'),
   VDI_DGK: ne('Valstybinė darbo inspekcija, darbo ginčų komisijos', 'https://vdi.lrv.lt/lt/darbo-gincai/apie-dgk/apie-darbo-gincu-komisijas/'),
   VDI_ALGA: ne('Valstybinė darbo inspekcija, darbo apmokėjimas', 'https://vdi.lrv.lt/lt/administracine-informacija/darbo-apmokejimas/'),
-  CK_NUOMA: ne('Civilinis kodeksas, 6.583, 6.609–6.618 str.', 'https://www.infolex.lt/ta/12755:str6.610'),
+  CK_NUOMA: taip('Civilinis kodeksas, 6.583, 6.609–6.614 str. (Infolex)', 'https://www.infolex.lt/ta/12755:str6.610'),
   VGTPT: taip('Europos e. teisingumo portalas, teisinė pagalba Lietuvoje', 'https://e-justice.europa.eu/topics/taking-legal-action/legal-aid/lt_lt'),
 
   // Krizė
@@ -141,7 +141,7 @@ export const SALTINIAI = {
   NPS_DUMBLIAI: taip('JAV nacionalinių parkų tarnyba, dumblių miškai', 'https://www.nps.gov/subjects/oceans/kelp-forests.htm'),
   KONST_LT: taip('Lietuvos Respublikos Konstitucija, dabartinė redakcija nuo 2022-05-22 (Infolex)', 'https://www.infolex.lt/ta/72720', 'Kiekvienas pamokose minimas straipsnis sulygintas su šiuo tekstu'),
   KONST_119: taip('Konstitucijos 119 straipsnis: savivaldybių tarybos ir merai (Infolex)', 'https://www.infolex.lt/ta/72720:str119'),
-  ML_PIRSTAS: ne('MedlinePlus, nupjauta kūno dalis', 'https://medlineplus.gov/ency/article/000006.htm', 'Matyta tik ištrauka, ją skaitė projekto vadovas'),
+  ML_PIRSTAS: taip('MedlinePlus, nupjauta kūno dalis', 'https://medlineplus.gov/ency/article/000006.htm'),
   KONST_2019: taip('Lietuvos Konstitucija anglų kalba, 2019 m. redakcija (Constitute)', 'https://www.constituteproject.org/constitution/Lithuania_2019'),
   LASTELES: taip('Hatton ir kt., 2023: kiek ląstelių žmoguje', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10523466/'),
   BAKTERIJOS: taip('Sender ir kt., 2016: ląstelės ir bakterijos', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/'),
@@ -174,8 +174,8 @@ export const SALTINIAI = {
   CEPEDA: taip('Cepeda ir kt., 2008: kada kartoti', 'https://digitalcommons.usf.edu/psy_facpub/1766/'),
 
   // Pinigai
-  LB_KREDITAS: taip('Lietuvos bankas, kredito atsisakymas', 'https://www.lb.lt/lt/jau-turite-vartojimo-paskola'),
-  VKI_IST: ne('Vartojimo kredito įstatymas, nauja redakcija', 'https://www.infolex.lt/ta/142009', 'Skaityta per infolex, ne oficialų e-tar'),
+  LB_KREDITAS: taip('Lietuvos bankas, kredito atsisakymas', 'https://www.lb.lt/lt/jau-turite-vartojimo-paskola', 'Kur skiriasi nuo naujos įstatymo redakcijos (2026-11-20), tikėk įstatymu'),
+  VKI_IST: taip('Vartojimo kredito įstatymas, redakcija nuo 2026-11-20 (Infolex)', 'https://www.infolex.lt/ta/142009', '19, 26 ir 34 straipsniai; anksčiau pasirašytoms sutartims dalis taisyklių senos'),
   LRT_PASKOLOS: taip('LRT, būsto paskolų taisyklės nuo 2026 m.', 'https://www.lrt.lt/naujienos/verslas/4/3008007/pradinio-inaso-reikalavimas-pirmam-bustui-mazeja-nuo-15-iki-10-proc'),
   ES_GRAZINIMAS: taip('Europos Sąjunga, prekių grąžinimas', 'https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_lt.htm'),
   ES_GARANTIJA: taip('Europos Sąjunga, garantija', 'https://europa.eu/youreurope/citizens/consumers/shopping/guarantees-returns/index_lt.htm'),

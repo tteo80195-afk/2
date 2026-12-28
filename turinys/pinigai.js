@@ -28,9 +28,9 @@ export const pamokos = [
   kabliukas: 'Greitasis kreditas greitas tik į vieną pusę.',
   zingsniai: [
     { tipas: 'spek', k: 'Pasiskolini 1000 € metams su 40 % palūkanų. Kiek palūkanų sumokėsi, jei grąžini lygiomis dalimis?', min: 0, max: 800, zing: 10, ats: 230, vnt: '€', paklaida: 60, p: 'Ne 400, nes skola kas mėnesį mažėja. Bet prie palūkanų dar gali prisidėti mokesčiai, ir bendra kaina paauga iki maždaug 370 €.' },
-    { tipas: 'aiskink', pies: 'lupa', a: 'Žiūrėk į vieną skaičių', t: 'Reklama rašo „tik 29 € per mėnesį“. Ieškok **bendros grąžinamos sumos**: kiek eurų atiduosi iš viso.\nNuo 2026 m. lapkričio didesnės kaip **40 %** palūkanos laikomos neprotingomis. Tai lubos, o ne gera kaina.' },
+    { tipas: 'aiskink', pies: 'lupa', a: 'Žiūrėk į vieną skaičių', t: 'Reklama rašo „tik 29 € per mėnesį“. Ieškok **bendros grąžinamos sumos**: kiek eurų atiduosi iš viso.\nPalūkanos virš **40 %**, o dar ir mokesčiai? Nuo 2026 m. lapkričio įstatymas tokią kainą laiko neprotinga. Tai lubos, o ne gera kaina.' },
     { tipas: 'scena', t: 'Pasirašei kreditą vakar vakare. Šiandien ryte supranti: nesąmonė.', v: [
-      { t: 'Rašau atsisakymą: turiu 14 dienų', g: 2, p: 'Vartojimo kredito gali atsisakyti per 14 dienų be jokios priežasties. Per pirmas 2 dienas – visai nemokamai. Vėliau grąžini pinigus ir palūkanas už tas dienas, ir viskas.' },
+      { t: 'Rašau atsisakymą: turiu 14 dienų', g: 2, p: 'Vartojimo kredito gali atsisakyti per 14 dienų be jokios priežasties. Per mėnesį grąžini pinigus ir palūkanas už tas dienas, kai jie buvo pas tave. Ir viskas.' },
       { t: 'Per vėlu: parašas yra parašas, moku metus', g: 0, p: 'Dauguma taip ir galvoja. O durys dar dvi savaites atviros.' },
       { t: 'Imu kitą kreditą šitam padengti', g: 0, p: 'Taip gimsta skolų karuselė. Įlipti lengva, muzika niekada nesustoja.' }] },
     { tipas: 'mitas', t: 'Jei pavėluosi sumokėti įmoką, delspinigiai gali augti be galo', tiesa: false, p: 'Yra riba: ne daugiau kaip 0,05 % pavėluotos sumos per dieną ir ne ilgiau kaip 180 dienų. Bet pavėlavimas gadina kredito istoriją, o ją matys bankas, kai norėsi būsto.' },
@@ -40,7 +40,7 @@ export const pamokos = [
   issinesk: ['**Klausk „kiek iš viso grąžinsiu?“**, ne „kiek per mėnesį?“.', '**14 dienų gali persigalvoti** be paaiškinimų.', '**Kredito kreditui neimk.** Skambink prieš pavėluojant.'],
   klausimai: [
     { k: 'Į kurį skaičių žiūrėti imant kreditą?', v: ['Į visą sumą, kurią grąžinsi', 'Į mėnesio įmoką', 'Į reklamos nuolaidą', 'Į sutarties puslapių skaičių'], kodel: 'Maža įmoka dažnai reiškia tik ilgesnį mokėjimą.' },
-    { k: 'Per kiek dienų gali atsisakyti vartojimo kredito be priežasties?', v: ['Per 14', 'Per 1', 'Per 90', 'Negali'], kodel: 'Pirmas 2 dienas – net be palūkanų. Paskui grąžini sumą ir palūkanas už tas dienas.' },
+    { k: 'Per kiek dienų gali atsisakyti vartojimo kredito be priežasties?', v: ['Per 14', 'Per 1', 'Per 90', 'Negali'], kodel: 'Grąžini sumą ir palūkanas už tas dienas, kai pinigai buvo pas tave.' },
     { k: 'Turi tris skolas. Kurią gesinti pirma, kad iš viso sumokėtum mažiausiai?', v: ['Tą, kurios palūkanos didžiausios', 'Tą, kuri seniausia ir labiausiai įkyrėjo', 'Tą, kurios likutis didžiausias', 'Visas po lygiai'], kodel: 'Brangiausia skola kasdien suvalgo daugiausia.' }],
   s: ['LB_KREDITAS', 'VKI_IST'],
 },

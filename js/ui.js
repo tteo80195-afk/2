@@ -86,3 +86,7 @@ export function pranesk(t) {
 
 /** Data su metais: „2026 m. gruodžio 28 d.“ */
 export const dataM = (x) => `${new Date(x).getFullYear()} m. ${data(x)}`;
+
+/** Ar tai pirmas ekranas po (per)krovimo: tik tada krizės kortelė tęsiama nuo to paties žingsnio. */
+export const krauta = { ka: true };
+globalThis.addEventListener?.('hashchange', () => { krauta.ka = false; }, { once: true });

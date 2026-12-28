@@ -1,6 +1,6 @@
 # TIKRINTI
 
-Failą kuria `npm run tikrinti`, ranka nekeisk. Čia viskas, kas programėlėje pažymėta „nepatikrinta“: 24 šaltiniai. Mano aplinkoje šių puslapių atidaryti nepavyko (403), o apsaugos neapeidinėjau.
+Failą kuria `npm run tikrinti`, ranka nekeisk. Čia viskas, kas programėlėje pažymėta „nepatikrinta“: 21 šaltiniai. Mano aplinkoje šių puslapių atidaryti nepavyko (403), o apsaugos neapeidinėjau.
 
 **Kaip naudotis.** Atidaryk šaltinį, palygink teiginius. Sutampa – `turinys/saltiniai.js` pakeisk `ne(…)` į `taip(…)` ir datą. Nesutampa – taisyk tekstą nurodytame faile. Tada `npm run sw && npm test`.
 
@@ -130,27 +130,6 @@ https://vdi.lrv.lt/lt/administracine-informacija/darbo-apmokejimas/
 Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 Taip pat žr. aukščiau: `teises-2`, `teises-s1`
-
-## Civilinis kodeksas, 6.583, 6.609–6.618 str.
-
-https://www.infolex.lt/ta/12755:str6.610  
-Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
-
-### Pamoka `teises-3`: Šeimininkas nori, kad išsikraustytum
-
-- [ ] Penktadienio vakarą žinutė: „Radau brangesnius nuomininkus. Iki sekmadienio išsikraustyk, kitaip pakeisiu spyną.“ → Atrašau: „Turime sutartį. Iškeldinti gali tik teismas“. Trumpai, ramiai ir jau turi įrodymą. Išsaugok jo žinutę – ji tau dar pravers.
-- [ ] Iškelti gali tik teismas: Ne savininkas, ne jo pusbrolis, ne policija jo prašymu. Teismo sprendimas, o tada antstolis. Spynos keitimas, daiktai laiptinėje, išjungtas vanduo – ne „priemonės“, o savavaliavimas.
-- [ ] Sutartis neterminuota. Prieš kiek mėnesių savininkas turi įspėti raštu? – 6 mėn.. Pusmetis jam. O tau, jei nori išeiti tu, užtenka įspėti prieš vieną mėnesį.
-- [ ] Nuomos kainą šeimininkas gali kelti kada nori – MITAS. Ne dažniau kaip kartą per metus ir tik jei taip numatyta sutartyje. Punktas „keisiu, kada panorėsiu“ negalioja, net jei pasirašei.
-- [ ] Grįžti namo. Raktas nebetinka. Viduje tavo daiktai ir katė. → Filmuoju spyną, skambinu 112: neįleidžia į namus. Turėk po ranka sutartį ir mokėjimo išrašą. O pirmadienį – į savivaldybę dėl nemokamos teisinės pagalbos.
-- [ ] Penkios minutės, kurios išgelbės: Jei nuomojiesi, padaryk dabar. Jei ne – perduok draugui. Sutartis nufotografuota ir išsaugota; Mokėjimai eina pavedimu, ne grynais; Buto nuotraukos iš įsikėlimo dienos; Skaitiklių rodmenys užrašyti
-
-### Situacija `teises-s2`: Grįžti namo, o raktas netinka
-
-- [ ] Sutartis ir pavedimas telefone, rami galva – ir ginčo nebeliko.
-- [ ] Tas, kas kartą pabandė, bandys vėl. Užfiksuok raštu iškart.
-- [ ] Iškeldinti gali tik teismas. Bet tam, kad tave apgintų, reikia ramybės ir įrodymų, o ne spyrių.
-- [ ] Kai moki už tai, kas ir taip tavo, parodai, kad spaudimas veikia. Iškeldinti gali tik teismas, ne pavedimas.
 
 ## LT72, priedangos ir kolektyvinės apsaugos statiniai
 
@@ -428,24 +407,3 @@ Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 - [ ] Nedaryk: Šalia radinio telefonu neskambink. Pirma atsitrauk.
 - [ ] Nedaryk: Nejudink, neardyk ir nenešk į policiją.
 - [ ] Nedaryk: Nuotraukų nekelk į internetą.
-
-## Vartojimo kredito įstatymas, nauja redakcija
-
-https://www.infolex.lt/ta/142009  
-Skaityta per infolex, ne oficialų e-tar
-
-### Pamoka `pinigai-2`: Kiek kainuoja „tik trys mygtukai“
-
-- [ ] Pasiskolini 1000 € metams su 40 % palūkanų. Kiek palūkanų sumokėsi, jei grąžini lygiomis dalimis? – 230 €. Ne 400, nes skola kas mėnesį mažėja. Bet prie palūkanų dar gali prisidėti mokesčiai, ir bendra kaina paauga iki maždaug 370 €.
-- [ ] Žiūrėk į vieną skaičių: Reklama rašo „tik 29 € per mėnesį“. Ieškok bendros grąžinamos sumos: kiek eurų atiduosi iš viso. Nuo 2026 m. lapkričio didesnės kaip 40 % palūkanos laikomos neprotingomis. Tai lubos, o ne gera kaina.
-- [ ] Pasirašei kreditą vakar vakare. Šiandien ryte supranti: nesąmonė. → Rašau atsisakymą: turiu 14 dienų. Vartojimo kredito gali atsisakyti per 14 dienų be jokios priežasties. Per pirmas 2 dienas – visai nemokamai. Vėliau grąžini pinigus ir palūkanas už tas dienas, ir viskas.
-- [ ] Jei pavėluosi sumokėti įmoką, delspinigiai gali augti be galo – MITAS. Yra riba: ne daugiau kaip 0,05 % pavėluotos sumos per dieną ir ne ilgiau kaip 180 dienų. Bet pavėlavimas gadina kredito istoriją, o ją matys bankas, kai norėsi būsto.
-- [ ] Jau turi kelias skolas?: Surašyk visas: suma, palūkanos, įmoka. Pirma mušk tą, kurios palūkanos didžiausios. Kitoms mokėk minimumą. Ir paskambink kreditoriui prieš pavėluojant: atidėti ar perskaičiuoti sutinka dažniau, nei atrodo.
-
-### Situacija `pinigai-s2`: Naujas telefonas „tik už 39 € per mėnesį“
-
-- [ ] Klausimas „kiek iš viso“ ir viena naktis.
-- [ ] Dauguma norų turi galiojimo laiką. Tau tereikėjo palaukti.
-- [ ] 14 dienų gelbsti nuo kredito. Bet parduotuvėje pirktas daiktas – atskira istorija.
-- [ ] Skola gyvena ilgiau nei daiktas – blogas ženklas. Pasitikrink prieš pirkinį.
-- [ ] Maža mėnesio įmoka slepia didelę sumą. Visada klausk, kiek iš viso.
