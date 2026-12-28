@@ -150,6 +150,7 @@ Vadovo 37–40:
 Rastos klaidos, pataisyta:
 - Kredito pamoka žadėjo, kad per pirmas dvi dienas atsisakyti galima nemokamai. Nuo 2026-11-20 galiojančioje redakcijoje to nebėra: grąžini sumą ir palūkanas už tas dienas.
 - Algos pamoka sakė, kad delspinigių dydis keitėsi lapkritį. Iš tikrųjų jį kasmet tvirtina ministras.
+- Pirkinių pamoka sakė, kad parduotuvėje viskas priklauso nuo jos taisyklių. Iš tikrųjų per 14 dienų ne maisto prekę privalo pakeisti, o neturėdami tinkamos – grąžinti pinigus (Civilinis kodeksas, 6.362).
 - Paieška: „nebekvėpuoja“ ir „paspringo“ nerodė nieko.
 - Telefonui perkrovus puslapį krizės kortelė prasidėdavo iš naujo. Dabar tęsiasi nuo to paties žingsnio (jautrios kortelės – ne, jos pėdsako nepalieka).
 - Keturi piešiniai išduodavo teisingą atsakymą. Vienas pinigų klausimas prieštaravo savo pasakojimui.

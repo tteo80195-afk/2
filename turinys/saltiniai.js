@@ -74,6 +74,7 @@ export const SALTINIAI = {
   VDI_VYKDYMAS: ne('Darbo inspekcijos atmintinė, kai darbdavys nevykdo sprendimo', 'https://vdi.lrv.lt/public/canonical/1767621383/2768/DGK%20sprendimo%20vykdymas%20ir%20nevykdymo%20pasekm%C4%97s.pdf', 'Skaitė projekto vadovas; iš čia neatsidaro'),
   VDI_DGK: ne('Valstybinė darbo inspekcija, darbo ginčų komisijos', 'https://vdi.lrv.lt/lt/darbo-gincai/apie-dgk/apie-darbo-gincu-komisijas/'),
   VDI_ALGA: ne('Valstybinė darbo inspekcija, darbo apmokėjimas', 'https://vdi.lrv.lt/lt/administracine-informacija/darbo-apmokejimas/'),
+  CK_PREKES: taip('Civilinis kodeksas, 6.228-10, 6.362 ir 6.364 str. (Infolex)', 'https://www.infolex.lt/ta/12755:str6.362', 'Prekių keitimas parduotuvėje, 14 dienų nuotoliniams pirkiniams, 2 metų garantija'),
   CK_NUOMA: taip('Civilinis kodeksas, 6.583, 6.609–6.614 str. (Infolex)', 'https://www.infolex.lt/ta/12755:str6.610'),
   VGTPT: taip('Europos e. teisingumo portalas, teisinė pagalba Lietuvoje', 'https://e-justice.europa.eu/topics/taking-legal-action/legal-aid/lt_lt'),
 
