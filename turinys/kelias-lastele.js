@@ -71,7 +71,7 @@ export const pamokos = [
     { tipas: 'aiskink', pies: 'z-baltymai', a: 'Kopija kelionei', t: 'Knygos iš branduolio neišneša. Nurašo vieną receptą ant lapelio – jis vadinasi **RNR**. Raidės beveik tos pačios, tik vietoj T rašoma **U**.\nLapelis nukeliauja pas pažįstamą iš pirmos pamokos – **ribosomą**. Ji skaito po tris raides. Trys raidės – vienas karoliukas, vadinamas aminorūgštimi.' },
     { tipas: 'zaisk', kas: 'baltymai', a: 'Pabūk ribosoma', t: 'Surink grandinę, o paskui pakeisk vieną raidę.' },
     { tipas: 'spek', pies: 'z-baltymai', k: 'Kiek skirtingų karoliukų (aminorūgščių) užtenka visiems tavo baltymams?', min: 4, max: 200, zing: 1, ats: 20, vnt: '', paklaida: 8, p: 'Kaip abėcėlė: raidžių nedaug, o knygų – kiek nori. Skiriasi tik eilė ir ilgis.' },
-    { tipas: 'scena', pies: 'z-baltymai', t: 'Grandinė surinkta. Ji susilanksto į tam tikrą formą. Kam ta forma reikalinga?', v: [
+    { tipas: 'scena', pies: 'z-grandine', t: 'Grandinė surinkta. Ji susilanksto į tam tikrą formą. Kam ta forma reikalinga?', v: [
       { t: 'Nuo formos priklauso, ką baltymas gali daryti', g: 2, p: 'Kaip raktas: tas pats metalas, kitaip išlankstytas, durų neatrakina. Šitą mintį pasidėk, jos prireiks septintoje ir aštuntoje pamokoje.' },
       { t: 'Kad užimtų mažiau vietos ankštoje ląstelėje', g: 1, p: 'Vietos irgi sutaupo. Bet svarbiausia, kad susilanksčius atsiranda „dantukai“, kuriais jis prie ko nors tinka.' },
       { t: 'Niekam, susivėlė atsitiktinai, kaip laidas kišenėje', g: 0, p: 'Laidas kaskart susivelia kitaip. O baltymo karoliukų eilė pasako, kur lenktis.' }] },

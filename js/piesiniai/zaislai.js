@@ -228,5 +228,5 @@ const ekosistema = {
 
 export const ZAISLAI = { lastele, energija, dnr, baltymai, nervas, kraujas, imunitetas, hormonai, smegenys, dauginimasis, evoliucija, ekosistema };
 /** Tie patys piešiniai ramybės būsenos – pamokos viršeliui ir sąrašams. */
-export default Object.fromEntries(Object.entries(ZAISLAI).map(([k, z]) => [`z-${k}`, () => z.pies(z.pradzia())]));
+export default { ...Object.fromEntries(Object.entries(ZAISLAI).map(([k, z]) => [`z-${k}`, () => z.pies(z.pradzia())])), 'z-grandine': () => baltymai.pies({ i: 5, keista: false }) };
 

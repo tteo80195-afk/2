@@ -47,8 +47,9 @@ export function pamoka(id) {
       h('p', { class: 'maza blankus' }, b.baigtos[p.id].kartai > 1 ? 'Klausimai iš šitos pamokos ateis patys, kai pradėsi pamiršti.' : `Rytoj paklausiu ${kiek(p.klausimai.length, 'klausimo', 'klausimų', 'klausimų')} iš šitos pamokos. Atsimeni – kitą kartą klausiu vėliau, pamiršai – greičiau.`),
     ].filter(Boolean), veiksmai: [
       kitaKelio && h('a', { class: 'pag pilnas', href: `#/pamoka/${kitaKelio.id}` }, b.baigtos[kitaKelio.id] ? 'Kita kelio pamoka' : `Toliau: ${kitaKelio.v}`),
+      kelias && !kitaKelio && !b.paaiskinta[kelias.id] && h('a', { class: 'pag pilnas', href: `#/paaiskink/${kelias.id}` }, 'Paaiškink draugui'),
       sit && h('a', { class: 'pag pilnas', href: `#/situacija/${sit}` }, 'Dabar į situaciją'),
-      h('a', { class: sit || kitaKelio ? 'sal pilnas' : 'pag pilnas', href: '#/' }, 'Į šiandieną'),
+      h('a', { class: sit || kitaKelio || (kelias && !b.paaiskinta[kelias.id]) ? 'sal pilnas' : 'pag pilnas', href: '#/' }, 'Į šiandieną'),
     ].filter(Boolean) });
   };
   rodyk();
