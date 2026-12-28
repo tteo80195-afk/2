@@ -67,3 +67,7 @@ test('Karštis – ne gaisras, nukritęs aš pats – ne be sąmonės, nekalba �
   assert.equal(pirmi('nukritau negaliu atsikelti')[0], 'luzis'); assert.equal(pirmi('mama nukrito')[0], 'nekvepuoja');
   assert.equal(pirmi('močiutė nekalba')[0], 'insultas'); assert.ok(!pirmi('vaikas nekalba').includes('insultas'));
 });
+test('Panikos frazės: pirma – ta kortelė, kurios reikia', () => {
+  for (const [q, id] of Object.entries({ 'apsipylė verdančiu vandeniu': 'nudege', 'sutino veidas': 'alergija', 'krato žmogų': 'traukuliai', 'peršovė': 'kraujas', 'negali kvėpuoti': 'uzspringo', 'skęsta': 'skesta', 'perkreipė veidą': 'insultas', 'širdis sustojo': 'nekvepuoja' })) assert.equal(pirmi(q)[0], id, q);
+  assert.ok(!pirmi('širdis daužosi').includes('nekvepuoja'));
+});

@@ -34,7 +34,7 @@ const SUNKU = [
 ];
 export const arSunku = (uzklausa) => { const t = zodziai(uzklausa).join(' '); return SUNKU.some((r) => r.test(t)); };
 /** Žodis sutampa, o bėda ne ta: kai čiaupas tuščias, niekas neskęsta. */
-const NE_TA = { gaisras: /\bkarsci/, insultas: /\bvaik|\bsu manim/, nekvepuoja: /\b(nukritau|griuvau|parkritau|pargriuvau)\b/, samone: /\b(nukritau|griuvau|parkritau|pargriuvau)\b/, skesta: /\b(nera|nebera|dingo|neteka|nebeteka|isjung\w*|atjung\w*|baigesi)\b.*\bvand|\bvand\w* (nera|nebera|dingo|neteka|nebeteka|baigesi)/, dingo: /\bvand/, vanduo: /\b(nera|nebera|dingo|neteka|isjung\w*|atjung\w*)\b.*\bvand/, elektra: /\bpameciau\b|\bvand/ };
+const NE_TA = { nudege: /\b(nera|nebera|dingo|neteka|nebeteka)\b/, srove: /^(?!.*(srov|elektr|laid|rozet)).*\bkrato\b/, gaisras: /\bkarsci/, insultas: /\bvaik|\bsu manim|tin(o|sta|usi)\b/, nekvepuoja: /\b(nukritau|griuvau|parkritau|pargriuvau)\b|sird\w* (dauz|plak|permu)/, vaikas: /sird\w* (dauz|plak|permu)/, samone: /\b(nukritau|griuvau|parkritau|pargriuvau)\b/, skesta: /verdan|\bkarst\w* vand|\b(nera|nebera|dingo|neteka|nebeteka|isjung\w*|atjung\w*|baigesi)\b.*\bvand|\bvand\w* (nera|nebera|dingo|neteka|nebeteka|baigesi)/, dingo: /\bvand/, vanduo: /\b(nera|nebera|dingo|neteka|isjung\w*|atjung\w*)\b.*\bvand/, elektra: /\bpameciau\b|\bvand/ };
 
 /** Randa tuos, kuriuose yra visi užklausos žodžiai; geriausi – pirmi. Neradus – bando trumpesnę žodžio pradžią. */
 export function ieskok(ind, uzklausa, kiek = 12) {
