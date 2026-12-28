@@ -3,13 +3,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BAZINE, septynios, dienosPlanas, kartojimoEile, GRIZUS_RIBA, KRUVOS_RIBA } from '../js/planas.js';
 import { sveikinimas, kartojimoTekstas, kartojimoMin } from '../js/sveikinimai.js';
-import { pamokos, visosPamokos, keliai, situacijos, klausimasPagal, TESTAS } from '../turinys/index.js';
+import { pamokos, visosPamokos, keliai, situacijos, klausimasPagal, pamokaPagal, TESTAS } from '../turinys/index.js';
 import { IRODYMAS } from '../turinys/irodymas.js';
 import { PAAISKINK } from '../turinys/paaiskink.js';
 import { SRICIU_ID } from '../js/sritys.js';
 import { PIESINIAI } from '../js/piesiniai/index.js';
 import { b, pakeisk, tuscia, sutvarkyk, baikPamoka, baikSituacija, atsakyk } from '../js/busena.js';
-import { beVariantu } from '../js/kartojimas.js';
+import { beVariantu, ivertink, nauja } from '../js/kartojimas.js';
 import { irodymoLaikas, palygink, isvada, kopijosLaikas } from '../js/irodymas.js';
 import { PLANAS } from '../js/ekranai/seima.js';
 
@@ -36,6 +36,17 @@ test('kartojimas be variantų: krizė nuo antro karto, kita nuo trečio, suklydu
   const k = (kartai, pamirsta = false) => ({ kartai, pamirsta });
   assert.equal(beVariantu(k(0), 'krize'), false); assert.equal(beVariantu(k(1), 'krize'), true); assert.equal(beVariantu(k(1), 'pagalba'), true);
   assert.equal(beVariantu(k(1), 'kunas'), false); assert.equal(beVariantu(k(2), 'kunas'), true); assert.equal(beVariantu(k(5, true), 'krize'), false); assert.equal(beVariantu(k(5), 'krize', true), false);
+});
+test('net viską pamirštant plakato klausimas nesikartoja dvi dienas iš eilės', () => {
+  const b = tuscia(); b.testas = { kada: diena(0), atsakymai: {}, taskai: {} }; b.eile = BAZINE; b.planas = septynios(BAZINE, pamokos); let vakar = null, naujos = null;
+  for (let d = 0; d < 21; d++) {
+    const t = diena(d), dp = dienosPlanas(b, T3, t), e = kartojimoEile(b, t, klausimasPagal), rinkinys = e.eile.slice(0, dp.kartojimas.kiek);
+    assert.equal(new Set(e.eile).size, e.eile.length, 'nė vienas nedingo ir nepasidvigubino');
+    if (dp.kartojimas.pirma) { assert.notEqual(dp.kartojimas.pirma, vakar, `${d} diena`); vakar = dp.kartojimas.pirma; }
+    if (naujos && d === naujos.d + 1) assert.ok(naujos.ids.every((id) => rinkinys.includes(id)), `${d} diena: vakar žadėjom paklausti`);
+    rinkinys.forEach((id, i) => { b.korteles[id] = ivertink(b.korteles[id], 1, t + i); }); b.kartota = t;
+    if (dp.pamoka.id && !dp.pamoka.atlikta) { const p = pamokaPagal(dp.pamoka.id); naujos = { d, ids: p.klausimai.map((_, i) => `${p.id}.${i}`) }; b.baigtos[p.id] = { kada: t, kartai: 1 }; p.klausimai.forEach((_, i) => { b.korteles[`${p.id}.${i}`] ??= nauja(t); }); }
+  }
 });
 test('paaiškink draugui: po tris klausimus keliui, kiekviena mintis veda į tikrą pamoką, o pavyzdys kalba apie tą patį', () => {
   for (const k of keliai) { const q = PAAISKINK[k.id]; assert.equal(q?.length, 3, k.id);

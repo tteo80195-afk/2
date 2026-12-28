@@ -86,13 +86,20 @@ export function kartojimoEile(busena, dabar, tinka = () => true, forma = false) 
   const due = laikasKartoti(busena.korteles, dabar).filter(tinka), grizta = griztama(busena, dabar);
   const siandien = Object.values(busena.korteles).filter((k) => k.kartai > 0 && tosPaciosDienos(k.paskut, dabar)).length;
   const daug = !grizta && !forma && kaupiasi(busena, dabar, due.length + siandien);
-  const riba = grizta ? GRIZUS_RIBA : daug ? KRUVOS_RIBA : KARTOJIMO_RIBA, eile = grizta ? [...due].reverse() : due;
+  const riba = grizta ? GRIZUS_RIBA : daug ? KRUVOS_RIBA : KARTOJIMO_RIBA; let eile = grizta ? [...due].reverse() : due;
   // Visos pamokos baigtos, o laukiančių nėra: trys, kurios arčiausiai pamiršimo, kad diena neliktų tuščia.
   if (forma && !due.length && !siandien) {
     const arti = Object.keys(busena.korteles).filter(tinka).sort((a, b) => atmintis([busena.korteles[a]], dabar) - atmintis([busena.korteles[b]], dabar)).slice(0, 3);
     return { eile: arti, riba, kiek: arti.length, viso: arti.length };
   }
-  return { eile, riba, atidek: daug, kiek: Math.min(due.length, Math.max(0, riba - siandien)), viso: due.length };
+  const kiek = Math.min(due.length, Math.max(0, riba - siandien));
+  // Pamokos gale pažadėjom: „Rytoj paklausiu“. Todėl iki pusės vietų – dar neklaustiems, naujausi pirmi. Kitaip nuolat pamirštami
+  // klausimai užimtų visą dešimtuką, ir tas pats kasdien stovėtų plakate, lyg programėlė būtų užstrigusi.
+  if (!grizta && kiek > 1) {
+    const kort = busena.korteles, nauji = eile.filter((id) => !kort[id].kartai).sort((a, b) => kort[b].paskut - kort[a].paskut).slice(0, Math.ceil(riba / 2));
+    eile = [...nauji, ...eile.filter((id) => !nauji.includes(id))];
+  }
+  return { eile, riba, atidek: daug, kiek, viso: due.length };
 }
 
 export const PAMOKA_KAS = 7;
