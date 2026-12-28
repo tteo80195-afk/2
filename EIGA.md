@@ -123,7 +123,7 @@ Savininko patikra 16:15:
   - Moksleivis: pirma pinigų pamoka kalbėjo tik apie algą. Dabar tinka ir kišenpinigiams.
   - Statybininkas: teste suklydo dėl algos, o planas siūlė pamoką apie policiją. Dabar pradedi nuo to, ko nežinojai. „Kas dabar?“ paieškoje „alga“ gatavas laiškas buvo po ekranu – dabar pirmas.
   - Mama: nutrūkęs testas dingdavo, pradėta pamoka po dviejų dienų irgi, o Šeimos planas slėpėsi pačioje apačioje. Testas tęsiasi, pamoka laukia dvi savaites, planą randa paieška ir pamokos apie sireną galas.
-  - Senelis: naujos „Didžiausios“ raidės, mygtukas „Aa“ pirmame ekrane. Mažame telefone piešinys užleidžia vietą atsakymams.
+  - Senelis: naujos „Didžiausios“ raidės, mygtukas „Aa“ pirmame ekrane. Mažame telefone piešinys užleidžia vietą atsakymams. Perėjus jo tris dienas nuo pradžios iki galo rasta dar: gaivinimo pamokoje sakinys „Atlošk galvą“ slėpėsi po mygtuku; kartojimas išlįsdavo į šoną; paieška žodį „širdis“ pirma siejo su nekvėpuojančiu, ne su infarktu; šeimos plano laukelis rodė tik adreso galą. Viskas pataisyta. 29 ilgi tekstai su šiomis raidėmis 360x640 ekrane vis tiek netelpa – virš mygtuko rašoma „yra dar“.
   - Skeptikas: iš 78 „Tiesa ar mitas?“ teiginių 73 buvo mitai, tad galėjai spėti neskaitęs. Dabar tiesų 38. Atsirado „Be testo, iškart į pamokas“ ir „Nežinau“ kartojime. Už nejudintą slankiklį nebegiriam.
 
 Vadovo užduotys 29–36:
