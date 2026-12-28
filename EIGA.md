@@ -28,3 +28,17 @@
 - Padaryta: du nepriklausomi skaitytojai perskaitė visą turinį ir rado 182 vietas – beveik visos pataisytos. Rimčiausios: teisingi patarimai („vis tiek spausk“) buvo po antrašte „Tik nedaryk šito“; pamoka siūlė sūpynes rišti mazgu, kuris gali atsirišti; įspėjimai apie kūdikį ir traumą ateidavo jau po pavojingo žingsnio.
 - Padaryta: 20 naujų krizių kortelių piešinių. Peržiūrėjęs nuotraukas radau, kad keli piešiniai rodė ne tą veiksmą (vaiko įpūtimai – smūgius užspringusiam kūdikiui).
 - Neveikia / neaišku: šaltinių būklė ta pati – 32 „nepatikrinta“.
+
+## 12-28 14:27
+Projekto chato užduotys (numeriai kaip UZDUOTYS.md):
+- 1, 4 – padaryta. Teisingas atsakymas ilgiausias 21 % klausimų ir 28 % scenų, visur trys pasirinkimai. Tikrina `testai/turinys.test.mjs`.
+- 2 – padaryta. Visos 56 pamokos baigiasi vienu dalyku šiandienai: vakare primena, kitą dieną vieną kartą paklausia. Tikrina `npm run dienos` (naršyklė su pasuktu laikrodžiu).
+- 3 – padaryta. „Oro pavojus“: spalva → kur esi → žingsniai. Tikrina `npm run oro`. Mažiausiame 320x568 ekrane spalvų sąrašą reikia truputį paslinkti (iki 29 px).
+- 5 – padaryta. Tinkama krizės kortelė visada pirma ir didelė, paieška yra ir „Kas dabar?“ ekrane. 25+ krizinių užklausų testas.
+- 6, 7 – padaryta. Vadovo patikrinti šaltiniai nebe TIKRINTI.md sąraše; liko 21.
+- 8 – padaryta. Pirma situacijos, kurių pamoka baigta. Bet sąžiningai: pirmomis savaitėmis apie pusė situacijų vis tiek ateina prieš pamoką, nes 28 iš 56 pamokų savo situacijos neturi. Tada plakatas pasako: „Pamokos apie tai dar nebuvo, tad eik nuojauta.“
+- 9 – padaryta. Po 7 pasisveikinimus kiekvienam metui, tas pats grįžta tik po savaitės; kartojimas mini konkrečią temą; po 3 dienų pertraukos – 5 klausimai. Tikrina `testai/eiga.test.mjs`.
+- 10 – padaryta. „Palaikom formą“: simuliuotos 28 dienos po 56 pamokų, tuščios nė vienos. Pakartota situacija pasako, kiek pabaigų jau rasta.
+- 11 – padaryta. Rastos ir pataisytos dar 6 pabaigos be 14 iš sąrašo; testas neleidžia „arba“ pabaigos tekste.
+- 12 – padaryta kitaip: viskas perrašyta neutraliai, todėl klausimo „Kaip kreiptis?“ nereikia. Tikrina `testai/kreipinys.test.mjs`.
+- Neišbandyta: tikras telefonas (tik Chromium).

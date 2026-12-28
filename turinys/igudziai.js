@@ -5,8 +5,8 @@ export const pamokos = [
   zingsniai: [
     { tipas: 'scena', t: 'Įjungei virdulį, skalbyklė sukasi, orkaitė kaista. Spragt – ir tamsu.', v: [
       { t: 'Išjungiu prietaisus, tada pakeliu nukritusį jungiklį', g: 2, p: 'Taip. Trys galingi daiktai vienu metu – per daug vienam laidui. Automatas suveikė teisingai: neleido jam įkaisti.' },
-      { t: 'Iškart keliu jungiklį ir laikau, kad nenukristų', g: 0, p: 'Jis krenta, nes laidas perkraunamas. Laikydamas prašai laido degti.' },
-      { t: 'Kviečiu elektriką', g: 1, p: 'Atvažiuos, išjungs virdulį ir paims 40 €. Pirma pabandyk pats.' }] },
+      { t: 'Iškart keliu jungiklį ir laikau, kad nenukristų', g: 0, p: 'Jis krenta, nes laidas perkraunamas. Laikai rankena – prašai laido degti.' },
+      { t: 'Kviečiu elektriką', g: 1, p: 'Atvažiuos, išjungs virdulį ir paims 40 €. Pirma pabandyk be jo.' }] },
     { tipas: 'aiskink', a: 'Du sargai skydinėje', t: '**Automatas** saugo **laidus**: per daug prietaisų ar trumpas jungimas – išsijungia.\n**Nuotėkio relė** saugo **tave**: jei srovė teka ne ten, pavyzdžiui, per žmogų, ji išjungia akimirksniu. Ją atpažinsi iš mygtuko „T“ arba „Test“.' },
     { tipas: 'eile', k: 'Relė krenta vis iš naujo. Kaip rasti kaltininką?', v: ['Ištraukti visus prietaisus iš lizdų', 'Pakelti relę', 'Jungti prietaisus po vieną', 'Radus tą, nuo kurio krenta, – jo nebenaudoti'], p: 'Krenta ir kai viskas ištraukta? Tada bėda laiduose ir čia jau tikrai elektriko darbas.' },
     { tipas: 'mitas', t: 'Nuotėkio relė apsaugo nuo visko', tiesa: false, p: 'Jei paliesi abu laidus iš karto, ji pamanys, kad esi virdulys. Todėl prieš lendant prie lizdo ar šviestuvo – jungiklis žemyn ir patikrini, ar tikrai nėra srovės.' },
@@ -27,7 +27,7 @@ export const pamokos = [
     { tipas: 'scena', t: 'Po kriaukle trūko žarnelė. Vanduo čiurkšlėmis, jau teka po šaldytuvu.', v: [
       { t: 'Užsuku pagrindinį ventilį', g: 2, p: 'Taip. Pirma – šaltinis, paskui – pasekmės. Žinai, kur jis? Ne? Tada ši pamoka ką tik atsipirko.' },
       { t: 'Bėgu šluosčių', g: 0, p: 'Šluostė sugeria pusę litro, o vamzdis per minutę duoda dešimt. Matematika prieš tave.' },
-      { t: 'Bandau ranka užspausti skylę', g: 0, p: 'Dabar esi šlapias ir užimtas. Ventilis vis dar atsuktas.' }] },
+      { t: 'Bandau ranka užspausti skylę', g: 0, p: 'Dabar rankos užimtos, o rūbai šlapi. Ventilis vis dar atsuktas.' }] },
     { tipas: 'aiskink', a: 'Kur ieškoti', t: 'Bute – dažniausiai **tualete ar vonioje už durelių**, prie skaitiklių. Name – kur vamzdis įeina iš gatvės.\nSukamas ventilis – pagal laikrodžio rodyklę. Rankenėlė – **skersai vamzdžio** reiškia uždaryta.' },
     { tipas: 'mitas', pies: 'ventilis', t: 'Radai ventilį – reikalas baigtas', tiesa: false, p: 'Pasuk jį šiandien. Jei nesuktas dešimt metų, gali būti užstrigęs, ir geriau tai sužinoti ramų antradienį, o ne per potvynį. Nesisuka – nelaužk, kviesk santechniką.' },
     { tipas: 'scena', pies: 'lasa', t: 'Laša nuo lubų. Virš tavęs kaimynai, niekas neatidaro.', v: [
@@ -53,7 +53,7 @@ export const pamokos = [
       { t: 'Pilu vandens', g: 0, p: 'Vanduo nugrimzta, akimirksniu virsta garais ir išmeta degantį aliejų iki lubų. Tai ugnies kamuolys, tikrąja prasme.' },
       { t: 'Nešu keptuvę į lauką, kol virtuvė dar nesudegė', g: 0, p: 'Degantis aliejus liejasi ant rankų. Numesi pusiaukelėje, ir degs jau koridorius.' }] },
     { tipas: 'aiskink', pies: 'gesintuvas', a: 'Gesintuvas: keturi judesiai', t: '**Ištrauk** kaištį. **Taikyk** į liepsnos apačią. **Spausk.** **Vedžiok** į šonus.\nTik jei ugnis maža ir už nugaros turi laisvas duris. Į degantį aliejų keptuvėje nepurkšk: srovė jį ištaškys.' },
-    { tipas: 'spek', pies: 'detektorius', k: '2026 m. gaisruose iki lapkričio vidurio žuvo 65 žmonės. Kiek procentų jų namuose **nebuvo** dūmų detektoriaus?', min: 0, max: 100, zing: 1, ats: 98, vnt: '%', paklaida: 6, p: 'Dešimt eurų ir viena baterija. Lietuvoje detektoriai būste privalomi, bet svarbiau ne bauda, o kad miegodamas dūmų neužuosi.' },
+    { tipas: 'spek', pies: 'detektorius', k: '2026 m. gaisruose iki lapkričio vidurio žuvo 65 žmonės. Kiek procentų jų namuose **nebuvo** dūmų detektoriaus?', min: 0, max: 100, zing: 1, ats: 98, vnt: '%', paklaida: 6, p: 'Dešimt eurų ir viena baterija. Lietuvoje detektoriai būste privalomi, bet svarbiau ne bauda, o kad per miegus dūmų neužuosi.' },
     { tipas: 'mitas', pies: 'detektorius', t: 'Dūmų detektorių geriausia kabinti virtuvėje, juk ten dega', tiesa: false, p: 'Virtuvėje jis klyks nuo kiekvieno blyno, kol išimsi bateriją. Kabink ant lubų ten, kur miegi, ir koridoriuje prie miegamųjų.' },
     { tipas: 'scena', pies: 'dumai', t: 'Naktis. Pypsi detektorius, koridoriuje dūmai, durų rankena karšta.', v: [
       { t: 'Neatidarau. Užkamšau plyšį, prie lango skambinu 112', g: 2, p: 'Taip. Karšta rankena reiškia, kad ugnis už durų. Uždarytos durys tau laimi brangių minučių.' },
@@ -64,7 +64,7 @@ export const pamokos = [
   issinesk: ['**Degančiam aliejui – niekada vandens.** Išjunk, uždenk arba išeik.', '**Detektorius ten, kur miegi.** Šiandien, ne kada nors.', '**Karšta rankena – durų neatidaryk.**'],
   klausimai: [
     { k: 'Dega aliejus keptuvėje. Ko niekada nedaryti?', v: ['Pilti vandens', 'Išjungti kaitrą', 'Uždengti dangčiu', 'Išeiti ir kviesti 112'], kodel: 'Vanduo virsta garais ir išmeta degantį aliejų į viršų.' },
-    { k: 'Kur kabinti dūmų detektorių?', v: ['Ant lubų ten, kur miegama', 'Virtuvėje, tiesiai virš viryklės', 'Ant grindų, nes dūmai leidžiasi', 'Balkone'], kodel: 'Miegodamas kvapo nejauti, reikia garso.' },
+    { k: 'Kur kabinti dūmų detektorių?', v: ['Ant lubų ten, kur miegama', 'Virtuvėje, tiesiai virš viryklės', 'Ant grindų, nes dūmai leidžiasi', 'Balkone'], kodel: 'Per miegus kvapo nejauti, reikia garso.' },
     { k: 'Kur taikyti gesintuvą?', v: ['Į liepsnos apačią', 'Į liepsnos viršūnę', 'Į dūmus virš ugnies', 'Į lubas'], kodel: 'Dega ne liepsna, dega daiktas po ja.' }],
   s: ['LONDONAS', 'USFA_VIRTUVE', 'USFA_GESINTUVAS', 'LRT_DETEKTORIAI'],
 },
@@ -72,7 +72,7 @@ export const pamokos = [
   id: 'igudziai-4', v: 'Dujos, kurių neužuosi', min: 5, pies: 'smalkes',
   kabliukas: 'Visiems namuose skauda galvą. Tai ne oras.',
   zingsniai: [
-    { tipas: 'scena', t: 'Žiema, kūrenate krosnį. Vakare tau skauda galvą, žmonai bloga, vaikas mieguistas. Išėjęs malkų pasijunti geriau.', v: [
+    { tipas: 'scena', t: 'Žiema, kūrenate krosnį. Vakare tau skauda galvą, žmonai bloga, vaikas mieguistas. Išeini malkų, ir pasidaro geriau.', v: [
       { t: 'Visi laukan, 112, atgal neinam', g: 2, p: 'Taip. Skauda **visiems**, o lauke palengvėja – klasikinis smalkių parašas.' },
       { t: 'Visiems po tabletę ir miegoti', g: 0, p: 'Baisiausias variantas. Nuo smalkių miegantis žmogus tiesiog nebepabunda.' },
       { t: 'Turbūt virusas, matuoju temperatūrą', g: 1, p: 'Panašu į gripą, tik be temperatūros ir visiems iškart. Tada pirma laukan, paskui diagnozės.' }] },
@@ -103,7 +103,7 @@ export const pamokos = [
     { tipas: 'spek', pies: 'trikampis', k: 'Kiek metrų už automobilio statyti avarinį trikampį **užmiestyje**, bent jau?', min: 5, max: 150, zing: 5, ats: 50, vnt: 'm', paklaida: 5, p: 'Gyvenvietėje – ne arčiau kaip 25 m. Išlipi tamsoje? Pirma ryškiaspalvė liemenė, ir laikyk ją **salone**, ne bagažinėje.' },
     { tipas: 'eile', k: 'Kokia tvarka keičiamas ratas?', v: ['Atlaisvinti veržles, kol ratas dar ant žemės', 'Pakelti domkratu', 'Nuimti ratą ir uždėti atsarginį', 'Prisukti veržles ranka', 'Nuleisti ir priveržti kryžmai'], p: 'Dažniausia klaida – pirma pakelti. Tada suki veržlę, o sukasi visas ratas.' },
     { tipas: 'mitas', t: 'Po automobiliu, kurį laiko tik domkratas, galima trumpam palįsti', tiesa: false, p: 'Niekada, nė ranka. Domkratas skirtas kelti, o ne laikyti. Automobilis nukrinta be perspėjimo.' },
-    { tipas: 'aiskink', pies: 'ratas', a: 'Kada nekeisti pačiam', t: '**Automagistralėje.** Išlipk pro duris, kurios toliau nuo eismo, atsistok už atitvaro ir kviesk pagalbą.\nTen kiti lekia 130, o tu klūpi prie jų juostos. Joks ratas to nevertas.\nIr dar: su siauru atsarginiu ratu dažniausiai galima važiuoti ne greičiau kaip 80 km/h.' },
+    { tipas: 'aiskink', pies: 'ratas', a: 'Kada pakviesti pagalbą', t: '**Automagistralėje.** Išlipk pro duris, kurios toliau nuo eismo, atsistok už atitvaro ir kviesk pagalbą.\nTen kiti lekia 130, o tu klūpi prie jų juostos. Joks ratas to nevertas.\nIr dar: su siauru atsarginiu ratu dažniausiai galima važiuoti ne greičiau kaip 80 km/h.' },
     { tipas: 'daryk', pies: 'ratas', a: 'Patikrink bagažinę, kol sausa', t: 'Kartą atidaryk ir pažiūrėk.', kas: 'sarasas', v: ['Yra atsarginis ratas arba remonto rinkinys', 'Atsarginis ne tuščias', 'Domkratas ir raktas veržlėms', 'Trikampis, liemenė, žibintuvėlis', 'Žinau, kur mašinoje dedamas domkratas'] },
   ],
   siandien: 'Atidaryk bagažinę ir rask atsarginį ratą, domkratą ir liemenę. Neturi automobilio – paklausk to, kas veža.',
@@ -162,9 +162,9 @@ export const pamokos = [
   zingsniai: [
     { tipas: 'scena', t: '16 valanda, spalis. Supranti, kad šitą beržą matai trečią kartą.', v: [
       { t: 'Sustoju, atsisėdu, pažiūriu bateriją ir laiką', g: 2, p: 'Taip. Pasiklydę žmonės eina ratais ir vis greičiau. Pirmas teisingas žingsnis – jokio žingsnio.' },
-      { t: 'Einu greičiau, kol dar šviesu: kelias turi būti visai čia pat', g: 0, p: 'Panika mėgsta greitį. Po valandos būsi toliau, šlapias, pavargęs, ir tada tikrai sutems.' },
-      { t: 'Lipu į medį apsižiūrėti', g: 0, p: 'Dabar esi pasiklydęs ir su išnarinta koja.' }] },
-    { tipas: 'aiskink', a: 'Sėsk. Galvok. Žiūrėk. Planuok.', t: '**Sėsk** – širdis nurims.\n**Galvok** – kada paskutinį kartą žinojai, kur esi?\n**Žiūrėk** – ką girdi? Kelią, geležinkelį, šunis?\n**Planuok** – jei nesi tikras, lik vietoje. Ieško ten, kur tave matė paskutinį kartą.' },
+      { t: 'Einu greičiau, kol dar šviesu: kelias turi būti visai čia pat', g: 0, p: 'Panika mėgsta greitį. Po valandos būsi toliau, rūbai šlapi, jėgų nebėra, ir tada tikrai sutems.' },
+      { t: 'Lipu į medį apsižiūrėti', g: 0, p: 'Kelio vis dar nežinai, o koja jau išnarinta.' }] },
+    { tipas: 'aiskink', a: 'Sėsk. Galvok. Žiūrėk. Planuok.', t: '**Sėsk** – širdis nurims.\n**Galvok** – kada paskutinį kartą žinojai, kur esi?\n**Žiūrėk** – ką girdi? Kelią, geležinkelį, šunis?\n**Planuok** – jei abejoji, lik vietoje. Ieško ten, kur tave matė paskutinį kartą.' },
     { tipas: 'mitas', pies: 'telefonas112', t: 'Jei tavo operatorius nerodo ryšio, 112 neveiks', tiesa: false, p: 'Bandyk vis tiek: 112 gali jungtis per bet kurio operatoriaus tinklą, net be SIM. Skambučio metu jie gauna tavo apytikslę vietą, bet papasakok ir ką matai.' },
     { tipas: 'scena', pies: 'saltis', t: 'Temsta, 6 °C, megztinis šlapias. Laukti dar valandą.', v: [
       { t: 'Šlapią keičiu sausu, sausi lapai po manim, kepurė', g: 2, p: 'Taip. Kūnas šąla ir virš nulio, ypač šlapias. Daugiausia šilumos atima žemė, tad po savimi krauk daugiau nei ant savęs.' },
@@ -175,7 +175,7 @@ export const pamokos = [
   siandien: 'Atsisiųsk į telefoną savo rajono žemėlapį, kad jis veiktų be interneto.',
   issinesk: ['**Sustok ir sėsk.** Neik greičiau.', '**112 bandyk net be ryšio padalų.**', '**Izoliuokis nuo žemės**, nusivilk šlapią, jokio alkoholio.'],
   klausimai: [
-    { k: 'Supratai, kad pasiklydai. Pirmas veiksmas?', v: ['Sustoti ir atsisėsti', 'Eiti greičiau, kol dar šviesu', 'Sukti atgal ta kryptimi, kuri atrodo teisinga', 'Lipti į medį ir apsižvalgyti'], kodel: 'Judėdamas be plano tik tolsti nuo vietos, kur tavęs ieškos.' },
+    { k: 'Supratai, kad pasiklydai. Pirmas veiksmas?', v: ['Sustoti ir atsisėsti', 'Eiti greičiau, kol dar šviesu', 'Sukti atgal ta kryptimi, kuri atrodo teisinga', 'Lipti į medį ir apsižvalgyti'], kodel: 'Be plano tik tolsti nuo vietos, kur tavęs ieškos.' },
     { k: 'Tavo operatorius ryšio nerodo. Ar verta skambinti 112?', v: ['Taip, padės kito operatoriaus tinklas', 'Ne, be savo operatoriaus neveiks', 'Tik jei veikia internetas', 'Tik jei telefone yra lietuviška SIM'], kodel: '112 veikia net be SIM kortelės.' },
     { k: 'Kodėl alkoholis nesušildo?', v: ['Šiluma iš vidaus išeina per odą', 'Alkoholis gertuvėje būna per šaltas', 'Sušildo, bet tik valandai ar dviem', 'Jis šildo tik rankas ir kojas'], kodel: 'Oda kaista, o svarbiausi organai šąla.' }],
   s: ['DEC_MISKAS', 'BPC', 'NHS_SALTIS'],
@@ -227,7 +227,7 @@ export const situacijos = [
     reples: { t: 'Trakšt. Dabar bėga ir iš čia.', v: [{ t: 'Avarinė: tegul užsuka visą stovą', i: 'vidutine' }] },
     avarine: { t: '„Atvyksim per 40 minučių, stovą užsuks budintis.“', v: [{ t: 'Pakišu kibirą, išjungiu virtuvės elektrą, įspėju apačią', i: 'vidutine2' }] },
     kranelis: { t: 'Pasisuko! Tyla. Ant grindų balos.', v: [{ t: 'Nusileidžiu pas ponią, kartu pažiūrim lubas, fotografuoju', i: 'gera' }, { t: 'Einu miegoti, gal nepastebės', i: 'vidutine3' }] },
-    gera: { pabaiga: 'gera', t: 'Dėmė delno dydžio. Draudimas padengia, ponia vaišina arbata. Pirmadienį santechnikas pakeičia ir ventilį.', kodel: 'Šaltinis pirma. Ir nusileidai pats: dėmę žmonės atleidžia, slėpimą – ne.' },
+    gera: { pabaiga: 'gera', t: 'Dėmė delno dydžio. Draudimas padengia, ponia vaišina arbata. Pirmadienį santechnikas pakeičia ir ventilį.', kodel: 'Šaltinis pirma. Ir nusileidai pas kaimynus: dėmę žmonės atleidžia, slėpimą – ne.' },
     vidutine: { pabaiga: 'vidutine', t: 'Stovą užsuka. Visa laiptinė iki pirmadienio be vandens ir jau žino, kurio buto numeris kaltas.', kodel: 'Užstrigusio ventilio nelaužk. O geriausia jį pasukti kartą per pusmetį, kai nieko nebėga.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Per 40 minučių nubėgo daug, bet elektra išjungta ir apačia įspėta.', kodel: 'Padarei beveik viską. Mažas kranelis po kriaukle būtų sutaupęs pusvalandį.' },
     bloga: { pabaiga: 'bloga', t: 'Naujos lubos guli ant naujų ponios grindų.', kodel: 'Rankšluostis prieš vamzdį pralaimi visada. Ir duris atidaryk: ji galėjo žinoti, kur ventilis.' },

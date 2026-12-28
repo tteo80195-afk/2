@@ -43,7 +43,7 @@ export const pamokos = [
 },
 {
   id: 'kunas-3', v: 'Variklis be išeiginių', min: 5, pies: 'sirdisP',
-  kabliukas: 'Dirba be atostogų nuo tada, kai dar nebuvai gimęs.',
+  kabliukas: 'Dirba be atostogų dar nuo tada, kai mama tave nešiojo.',
   zingsniai: [
     { tipas: 'spek', k: 'Kiek kartų per parą susitraukia tavo širdis?', min: 10000, max: 200000, zing: 1000, ats: 108000, vnt: '', paklaida: 20000, atsT: 'apie 108 000', p: 'Skaičiuojant 75 dūžius per minutę. Suspausk kumštį šimtą kartų ir pajusi, koks čia raumuo.' },
     { tipas: 'daryk', pies: 'pulsas', a: 'Surask savo pulsą', t: 'Du pirštai kakle, šalia gerklos. Baksnok į taktą.', kas: 'pulsas' },
@@ -51,11 +51,11 @@ export const pamokos = [
     { tipas: 'aiskink', a: 'Du siurbliai viename kumštyje', t: 'Dešinė pusė varo kraują į **plaučius** pasiimti deguonies. Kairė – į **visą kūną**.\nPer minutę ji perpumpuoja apie 5 litrus: beveik visą tavo kraują. Per parą – apie 7500 litrų, maždaug penkiasdešimt vonių.' },
     { tipas: 'mitas', pies: 'spaudimas2', t: 'Jei spaudimas būtų aukštas, tikrai jausčiau', tiesa: false, p: 'Dažniausiai nejauti nieko. Todėl jį ir vadina tyliu. Normalu – mažiau nei 120/80. Nežinai savo skaičiaus? Pamatuok šią savaitę: užtrunka dvi minutes.' },
   ],
-  siandien: 'Minutę skaičiuok savo pulsą ramiai sėdėdamas. Užsirašyk skaičių, po mėnesio palyginsi.',
+  siandien: 'Atsisėsk ir ramiai minutę skaičiuok savo pulsą. Užsirašyk skaičių, po mėnesio palyginsi.',
   issinesk: ['**60–100 ramybėje.** Žinok savo skaičių.', '**Spaudimas neskauda.** Todėl matuok.', '**Stipri širdis plaka rečiau**, nes nereikia skubėti.'],
   klausimai: [
     { k: 'Koks ramybės pulsas įprastas suaugusiam?', v: ['60–100 dūžių per minutę', '20–40 dūžių per minutę', '110–150 dūžių per minutę', 'Visiems lygiai 72 dūžiai'], kodel: 'Treniruotų žmonių gali būti ir 40–60.' },
-    { k: 'Kodėl aukštą kraujospūdį lengva pražiopsoti?', v: ['Dažniausiai jo nejauti', 'Jis labai skauda', 'Jis būna tik senatvėje', 'Nuo jo iškart alpstama'], kodel: 'Sužinosi tik pamatavęs.' },
+    { k: 'Kodėl aukštą kraujospūdį lengva pražiopsoti?', v: ['Dažniausiai jo nejauti', 'Jis labai skauda', 'Jis būna tik senatvėje', 'Nuo jo iškart alpstama'], kodel: 'Sužinosi tik tada, kai pamatuosi.' },
     { k: 'Kodėl sportininko širdis ramybėje plaka rečiau?', v: ['Vienu dūžiu išstumia daugiau kraujo', 'Jo kraujas skystesnis', 'Ji pavargusi nuo treniruočių', 'Jam ramybėje nereikia deguonies'], kodel: 'Tas pats darbas, tik mažiau susitraukimų.' }],
   s: ['OS_SIRDIS', 'ML_PULSAS', 'ML_SPAUDIMAS'],
 },
@@ -85,7 +85,7 @@ export const pamokos = [
   kabliukas: 'Laiptai žemyn. Rankos ant turėklo. Oriai.',
   zingsniai: [
     { tipas: 'mitas', pies: 'laiptai', t: 'Po treniruotės skauda dėl pieno rūgšties', tiesa: false, p: 'Ji išsivalo greitai. Skauda, nes raumenyse atsirado mikroskopinių pažeidimų, kuriuos kūnas tvarko. Stipriausiai – po vienos–trijų parų.' },
-    { tipas: 'aiskink', a: 'Kaip auga raumuo', t: 'Naujų ląstelių beveik nedaugėja. **Storėja esamos skaidulos** – lyg virvė, į kurią įpina daugiau siūlų.\nTreniruotė tik **užsako** remontą. Pats remontas vyksta, kai valgai ir miegi. Be jų esi užsakovas be statybininkų.' },
+    { tipas: 'aiskink', a: 'Kaip auga raumuo', t: 'Naujų ląstelių beveik nedaugėja. **Storėja esamos skaidulos** – lyg virvė, į kurią įpina daugiau siūlų.\nTreniruotė tik **užsako** remontą. Pats remontas vyksta, kai valgai ir miegi. Be jų lieka užsakymas be statybininkų.' },
     { tipas: 'scena', pies: 'laiptai', t: 'Vakar po metų pertraukos padarei 100 pritūpimų. Šiandien kojos medinės. Ką darai?', v: [
       { t: 'Lengvai pajudu, kitas krūvis po poros dienų', g: 2, p: 'Taip. Lengvas judėjimas sumažina sustingimą. O kitą kartą – 30, ne 100. Tik jei šlapimas tamsus kaip kola – pas gydytoją dar šiandien.' },
       { t: 'Dar 100, reikia pramušti skausmą', g: 0, p: 'Remontininkai dar viduje, o tu atvežei naują griovimo brigadą.' },
@@ -127,7 +127,7 @@ export const pamokos = [
   kabliukas: 'Kodėl po saldžių pusryčių norisi dar vienų pusryčių.',
   zingsniai: [
     { tipas: 'scena', pies: 'bandele', t: 'Pusryčiams – bandelė su glajumi ir saldi kava. 11 val. rankos dreba, kolega erzina vien tuo, kad kvėpuoja. Kodėl?', k: 'Kodėl?', v: [
-      { t: 'Cukrus greitai pakilo ir greitai krito', g: 2, p: 'Taip gali nutikti. Greitas cukrus, daug insulino, ir po poros valandų jautiesi tuščias. Kolega niekuo dėtas.' },
+      { t: 'Cukrus greitai pakilo ir greitai krito', g: 2, p: 'Taip gali nutikti. Greitas cukrus, daug insulino, ir po poros valandų jėgų nebėra. Kolega niekuo dėtas.' },
       { t: 'Suvalgiau per mažai, reikėjo imti dvi bandeles', g: 1, p: 'Kalorijų buvo gausu. Trūko to, kas lėtina: skaidulų ir baltymų.' },
       { t: 'Kolega tikrai erzina', g: 0, p: 'Gali būti ir tai. Bet pabandyk patikrinti po avižų.' }] },
     { tipas: 'aiskink', a: 'Insulinas – raktininkas', t: 'Pavalgei – cukraus kraujyje daugiau. Kasa išleidžia **insuliną**, jis atrakina ląsteles, ir cukrus įeina vidun.\nBet spynos kartais ima strigti: ląstelės į insuliną reaguoja vis prasčiau. Tai vadinama **atsparumu insulinui**, ir taip prasideda kelias į 2 tipo diabetą. Prie to prisideda antsvoris, mažai judėjimo, prastas miegas ir genai, o ne viena bandelė.' },
@@ -154,7 +154,7 @@ export const pamokos = [
     { tipas: 'spek', k: 'Vieni studentai skaitė tekstą vis iš naujo. Kiti skaitė mažiau, bet bandė prisiminti. Po savaitės skaitę prisiminė 40 %. O bandę?', min: 20, max: 100, zing: 1, ats: 61, vnt: '%', paklaida: 6, p: 'Skaitę perskaitė tekstą 14 kartų, bandę – vos tris ar keturis. Mažiau skaitymo, daugiau atminties. Beveik nesąžininga.' },
     { tipas: 'mitas', pies: 'smegenys', t: 'Jei jaučiu, kad moku, vadinasi, moku', tiesa: false, p: 'Tame pačiame tyrime po penkių minučių geriau pasirodė būtent skaitę. Todėl jausmas apgauna: jis matuoja šiandieną, o ne kitą savaitę.' },
     { tipas: 'aiskink', pies: 'kreiveA', a: 'Geriausia akimirka kartoti', t: '**Kai jau pradedi pamiršti.** Per anksti – tuščias darbas. Per vėlai – mokaisi iš naujo.\nTodėl tarpai ilgėja: rytoj, po kelių dienų, po kelių savaičių. Lygiai taip tave klausinėja ir ši programėlė.' },
-    { tipas: 'daryk', pies: 'smegenys', a: 'Išbandyk su svetimu vardu', t: 'Šiandien sutiksi naują žmogų ar išgirsi naują vardą. Štai kaip jį išlaikyti.', kas: 'sarasas', v: ['Pasakyk vardą garsiai iškart: „Malonu, Rasa“', 'Po minutės prisimink mintyse, nepasitikrindamas', 'Atsisveikindamas pavartok dar kartą', 'Vakare prisimink: koks buvo vardas?'] },
+    { tipas: 'daryk', pies: 'smegenys', a: 'Išbandyk su svetimu vardu', t: 'Šiandien sutiksi naują žmogų ar išgirsi naują vardą. Štai kaip jį išlaikyti.', kas: 'sarasas', v: ['Pasakyk vardą garsiai iškart: „Malonu, Rasa“', 'Po minutės prisimink mintyse, nežiūrint į raštelį', 'Prieš „iki“ pavartok dar kartą', 'Vakare prisimink: koks buvo vardas?'] },
   ],
   siandien: 'Užversk telefoną ir garsiai pasakyk tris dalykus, kuriuos šiandien sužinojai.',
   issinesk: ['**Bandyk prisiminti, ne perskaityti.**', '**„Pažįstama“ dar nereiškia „moku“.**', '**Kartok, kai pradedi pamiršti**: rytoj, po kelių dienų, po kelių savaičių.'],
@@ -205,7 +205,7 @@ export const situacijos = [
   id: 'kunas-s3', v: 'Pirma treniruotė po dvejų metų', pamoka: 'kunas-5', pies: 'laiptai', kabliukas: 'Draugas sako: „Lengvai, tik pašilsim.“',
   mazgai: {
     pradzia: { t: 'Salė. Draugas krauna svorius sau ir „truputį mažiau“ tau. Dveji metai ant sofos.', v: [
-      { t: '„Man pusę to. Ir tik dvi serijos“', i: 'lengvai' }, { t: 'Nenoriu atrodyti silpnas. Kraunam', i: 'sunkiai' }, { t: '„Darom viską, bet su tuščia štanga“', i: 'lengvai' }] },
+      { t: '„Man pusę to. Ir tik dvi serijos“', i: 'lengvai' }, { t: 'Dar pasijuoks. Kraunam', i: 'sunkiai' }, { t: '„Darom viską, bet su tuščia štanga“', i: 'lengvai' }] },
     sunkiai: { t: 'Kitą rytą negali pakelti rankų ir išsivalyti dantų. Trečią dieną šlapimas tamsus kaip kola.', v: [
       { t: 'Skubiai pas gydytoją', i: 'vidutine' }, { t: 'Čia tik nuo treniruotės, praeis', i: 'bloga' }] },
     lengvai: { t: 'Po dviejų dienų kojos skauda, bet laiptai įveikiami. Kada kitas kartas?', v: [

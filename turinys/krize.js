@@ -67,7 +67,7 @@ export const pamokos = [
   issinesk: ['**12 litrų vandens žmogui** namie. Nuo jo ir pradėk.', '**Rankinis atidarytuvas, radijas, grynieji** – trys dažniausiai pamirštami.', '**Peržiūra du kartus per metus**, kartu su padangomis.'],
   klausimai: [
     { k: 'Kiek vandens žmogui trims dienoms laikyti namuose?', v: ['Apie 12 litrų', 'Apie 1 litrą', 'Apie 4 litrus', 'Apie 50 litrų'], kodel: 'Gerti, virti ir minimaliai apsiprausti.' },
-    { k: 'Kiek laiko turi išsiversti pats, be pagalbos?', v: ['72 valandas', '12 valandų', 'Dvi savaites', 'Visą mėnesį'], kodel: 'Tiek laiko pagalba gali tavęs dar nepasiekti.' },
+    { k: 'Kiek laiko turi išsiversti be jokios pagalbos?', v: ['72 valandas', '12 valandų', 'Dvi savaites', 'Visą mėnesį'], kodel: 'Tiek laiko pagalba gali tavęs dar nepasiekti.' },
     { k: 'Kodėl verta turėti grynųjų?', v: ['Be elektros neveikia kortelės ir bankomatai', 'Grynieji per krizę nepraranda vertės', 'Per krizę bankai sąskaitas uždaro', 'Be jų neįleis į priedangą'], kodel: 'Ir geriau smulkiais: grąžos irgi niekas neturės.' },
     { k: 'Kiek kartų per metus peržiūrėti atsargas?', v: ['Du kartus', 'Kas savaitę', 'Kartą per penkerius metus', 'Nereikia'], kodel: 'Prieš šaltąjį ir prieš šiltąjį sezoną.' }],
   s: ['LT72_ATSARGOS', 'LT72_KREPSYS', 'KAM_LEIDINYS'],
@@ -91,7 +91,7 @@ export const pamokos = [
   siandien: 'Susitark su savais dėl dviejų vietų: viena prie namų, kita toliau. Užteks vienos žinutės.',
   issinesk: ['**Elektra, dujos, vanduo, langai, durys.** Tokia tvarka.', '**Tik nurodytu maršrutu.** Be automobilio – į surinkimo punktą.', '**Dvi susitikimo vietos**: arti ir toli. Sutark šįvakar.'],
   klausimai: [
-    { k: 'Ką išjungi ir užsuki prieš išeidamas iš namų?', v: ['Elektrą, dujas ir vandenį', 'Nieko, svarbiausia greitis', 'Tik viryklę ir lygintuvą', 'Tik šaldytuvą'], kodel: 'Kad grįžęs rastum namus, o ne baseiną ar gaisravietę.' },
+    { k: 'Ką išjungi ir užsuki prieš išvykstant iš namų?', v: ['Elektrą, dujas ir vandenį', 'Nieko, svarbiausia greitis', 'Tik viryklę ir lygintuvą', 'Tik šaldytuvą'], kodel: 'Kad sugrįžus lauktų namai, o ne baseinas ar gaisravietė.' },
     { k: 'Kiek susitikimo vietų sutarti šeimoje?', v: ['Dvi: prie namų ir toliau', 'Vieną, kad niekas nesupainiotų', 'Penkias, kad būtų iš ko rinktis', 'Nė vienos, juk yra telefonai'], kodel: 'Telefonai gali tylėti. Ąžuolas – ne.' },
     { k: 'Kuriuo keliu važiuoti evakuojantis?', v: ['Tik nurodytu', 'Trumpiausiu pagal navigaciją', 'Miško keliuku', 'Tuo, kur mažiausiai mašinų'], kodel: 'Kiti keliai gali būti užimti kariuomenės arba nesaugūs.' }],
   s: ['LT72_ATSAKYMAI', 'KAM_LEIDINYS'],
@@ -218,7 +218,7 @@ export const situacijos = [
     kambarys: { t: 'Geriau. Dabar informacija. 18 % baterijos.', v: [{ t: 'Klausau radijo automobilyje, telefoną laikau skrydžio režimu', i: 'radijas' }, { t: 'Naršau naujienas, kol yra ryšio', i: 'issikrove' }] },
     issikrove: { t: 'Po valandos ekranas juodas. Mamos numerio mintinai nemoki.', v: [{ t: 'Einu pas kaimynus: gal turi radiją ir kroviklį', i: 'vidutine3' }, { t: 'Sėdžiu tamsoje', i: 'bloga2' }] },
     radijas: { t: 'Radijas: „Mokykloje įrengtas šildymo punktas. Karštas maistas, galima įsikrauti.“ Virš tavęs gyvena vieniša kaimynė.', v: [
-      { t: 'Pakeliui pasibeldžiu ir einam kartu', i: 'gera' }, { t: 'Einu vienas, kol yra vietos', i: 'vidutine2' }] },
+      { t: 'Pakeliui pasibeldžiu ir einam kartu', i: 'gera' }, { t: 'Einu iškart, kol yra vietos', i: 'vidutine2' }] },
     gera: { pabaiga: 'gera', t: 'Kaimynė neturėjo nei radijo, nei šildymo ir apie punktą nežinojo. Dabar ji tau kepa pyragus kiekvieną ketvirtadienį.', kodel: 'Viena šilta patalpa, taupoma baterija, radijas. Ir vienas pasibeldimas.' },
     vidutine: { pabaiga: 'vidutine', t: 'Gydytojas sako, kad dar valanda, ir kalbėtumėt kitaip. Kitą dieną nusiperki smalkių daviklį.', kodel: 'Kepsninė viduje – smalkės. Galvą skauda visiems iškart? Laukan. Tą ir padarei.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Tau šilta. Kaimynę rado gelbėtojai kitą rytą, sušalusią, bet gyvą.', kodel: 'Tau viskas pavyko. Trūko dviejų minučių ir vieno pasibeldimo.' },
@@ -232,12 +232,12 @@ export const situacijos = [
   mazgai: {
     pradzia: { t: 'Namo grupėje: „Vanduo UŽNUODYTAS, mano draugė ligoninėje dirba!!!“ Prisegta juodo vandens nuotrauka.', v: [
       { t: 'Nieko nepersiunčiu, ieškau savivaldybės ir vandens įmonės pranešimų', i: 'tikrina' }, { t: 'Persiunčiu mamai, tegul nusiperka vandens', i: 'mama' }, { t: 'Parašau grupėje: „Nesąmonė, negąsdinkit žmonių“', i: 'vidutine3' }] },
-    mama: { t: 'Mama persiuntė savo klasei, klasė – savo vaikams. Po dešimties minučių žinutė grįžta tau iš viršininko.', v: [{ t: 'Rašau visiems: „Persiunčiau nepatikrinęs. Tikrinu“', i: 'tikrina' }, { t: 'Tyliu, gal nepastebės', i: 'bloga' }] },
+    mama: { t: 'Mama persiuntė savo klasei, klasė – savo vaikams. Po dešimties minučių žinutė grįžta tau iš viršininko.', v: [{ t: 'Rašau visiems: „Persiunčiau nepatikrinus. Tikrinu“', i: 'tikrina' }, { t: 'Tyliu, gal nepastebės', i: 'bloga' }] },
     tikrina: { t: 'Vandens įmonė: „Gatvėje trūko vamzdis, vanduo gali būti rudas, iki 18 val. negerkite.“ Apie nuodus – nė žodžio.', v: [
       { t: 'Grupėje įdedu oficialią nuorodą ir vieną ramų sakinį', i: 'gera' }, { t: 'Parašau: „Na jūs ir avys“', i: 'vidutine' }, { t: 'Žinau tiesą, man užtenka', i: 'vidutine2' }] },
     gera: { pabaiga: 'gera', t: '„Ačiū, jau buvom bekraunantys vaikus į mašiną“, – parašo kaimynė iš antro aukšto.', kodel: 'Ne tik patikrinai, bet ir ramiai pasidalinai tikru šaltiniu. Tai užgesina greičiau nei ginčas.' },
-    vidutine: { pabaiga: 'vidutine', t: 'Tu teisus. Ir niekas nebeskaito, nes visi pyksta ant tavęs.', kodel: 'Faktas su įžeidimu nustoja būti faktu. Žmonės gina ne žinutę, o save.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Tu ramus, o kaimynai pusę nakties stovi eilėje prie degalinės.', kodel: 'Vienas sakinys su nuoroda būtų sutaupęs dešimčiai žmonių vakarą.' },
+    vidutine: { pabaiga: 'vidutine', t: 'Tiesa tavo pusėje. Ir niekas nebeskaito, nes visi pyksta ant tavęs.', kodel: 'Faktas su įžeidimu nustoja būti faktu. Žmonės gina ne žinutę, o save.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Tau ramu, o kaimynai pusę nakties stovi eilėje prie degalinės.', kodel: 'Vienas sakinys su nuoroda būtų sutaupęs dešimčiai žmonių vakarą.' },
     bloga: { pabaiga: 'bloga', t: 'Vakare parduotuvėse nebėra vandens. Bendradarbis klausia: „Tai čia tu pradėjai?“', kodel: 'Melagiena plinta per žmones, kurie nori gero. Sustabdyti ją gali paprastas „klydau“.' },
     vidutine3: { pabaiga: 'vidutine', t: 'Grupėje prasideda karas. O vakare vandens įmonė praneša: trūko vamzdis, iki 18 val. vandens negerkit. Trupinys tiesos ten buvo.', kodel: '„Nesąmonė“ nepatikrinus – irgi tik spėjimas. Dvi minutės savivaldybės puslapyje, ir jau turi ką pasakyti.' },
   },

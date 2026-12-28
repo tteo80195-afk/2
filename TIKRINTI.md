@@ -21,7 +21,7 @@ Matyta tik paieškos ištrauka
 ### Pamoka `teises-1`: Sustabdė policija. Ir ką dabar?
 
 - [ ] Eini vakare namo. Prie tavęs prieina du žmonės: „Policija. Dokumentus.“ Vienas be uniformos. → „Gal galit parodyti pažymėjimą?“. Normalus, teisėtas prašymas. Pareigūnas turi prisistatyti, o be uniformos ar tau paprašius – parodyti pažymėjimą. Perskaityk pavardę.
-- [ ] Klausk trijų dalykų: Kas jūs? Kodėl mane sustabdėt? Ar aš sulaikytas, ar galiu eiti? Trečias klausimas svarbiausias. Jei nesulaikytas – atsisveikini ir eini. Jei sulaikytas – nuo tos minutės skaičiuojamas laikas ir atsiranda tavo teisės.
+- [ ] Klausk trijų dalykų: Kas jūs? Kodėl mane sustabdėt? Ar mane sulaikot, ar galiu eiti? Trečias klausimas svarbiausias. Jei ne – atsisveikini ir eini. Jei taip – nuo tos minutės skaičiuojamas laikas ir atsiranda tavo teisės.
 - [ ] CITATA, Konstitucijos 20 straipsnis: „Žmogaus laisvė neliečiama. […] Niekam neturi būti atimta laisvė kitaip, kaip tokiais pagrindais ir pagal tokias procedūras, kokias yra nustatęs įstatymas.“
 - [ ] Žmonių kalba: „nes man taip atrodo“ – ne pagrindas. Turi būti įstatymas ir tvarka.
 - [ ] Įtaria nusikaltimu ir sulaiko. Per kiek valandų turi atvežti pas teisėją arba paleisti? – 48 val.. Bet tai nusikaltimo atvejis. Dėl smulkaus nusižengimo laikoma daug trumpiau: paprastai iki 5 valandų, o jei reikia surašyti protokolą – iki 7.
@@ -50,10 +50,10 @@ Matyta tik paieškos ištrauka
 
 - [ ] Ramiai. Rankos matomos. Tikslas šiandien – ne laimėti ginčą, o ramiai eiti namo.
 - [ ] Paklausk trijų dalykų.
-- [ ] Vardą pasakyk. Įtaria tave? Gali tylėti. Prieš save, šeimą ir artimus giminaičius liudyti neprivalai. Esi tik liudytojas – apie kitus papasakoti paprastai reikia. Tik nemeluok.
+- [ ] Vardą pasakyk. Įtaria tave? Gali tylėti. Prieš save, šeimą ir artimus giminaičius liudyti neprivalai. Tik liudiji? Apie kitus papasakoti paprastai reikia. Tik nemeluok.
 - [ ] Protokolą pirma perskaityk. Nesutinki – įrašyk „nesutinku“ ir kodėl. Paprašyk kopijos.
 - [ ] Užsirašyk: laikas, vieta, pavardės. Manai, kad elgtasi neteisėtai – skundas raštu, ne gatvėje.
-- [ ] Nedaryk: Nesipriešink fiziškai, net jei esi teisus.
+- [ ] Nedaryk: Nesipriešink fiziškai, net jei tiesa tavo pusėje.
 - [ ] Nedaryk: Nesiūlyk pinigų.
 
 ## Baudžiamojo proceso kodeksas, 21 ir 140 str.
@@ -71,7 +71,7 @@ Matyta tik paieškos ištrauka
 ### Pamoka `teises-2`: Alga vėluoja jau trečią savaitę
 
 - [ ] Alga vėluoja. Vadovas: „Klientas nesumokėjo, palauk dar savaitėlę, mes gi šeima.“ → Parašau el. laišką: kiek skolingi, už kokį mėnesį, iki kada prašau sumokėti. Taip. Pokalbis virtuvėje išgaruoja, laiškas lieka. Rašai mandagiai, bet su skaičiais ir data.
-- [ ] Kada alga jau vėluoja: Mokėti turi ne rečiau kaip du kartus per mėnesį, nebent pats paprašei kartą. Jei sutartyje neparašyta kitaip, už praėjusį mėnesį – ne vėliau kaip per 10 darbo dienų jam pasibaigus. Todėl pirma atsidaryk savo sutartį.
+- [ ] Kada alga jau vėluoja: Mokėti turi ne rečiau kaip du kartus per mėnesį, nebent prašei mokėti kartą. Jei sutartyje neparašyta kitaip, už praėjusį mėnesį – ne vėliau kaip per 10 darbo dienų jam pasibaigus. Todėl pirma atsidaryk savo sutartį.
 - [ ] Jei klientas nesumokėjo įmonei, įmonė gali nemokėti tau – MITAS. Verslo rizika – savininko. Jis ir pelnu su tavim nesidalija, kai klientas sumoka laiku. Už kiekvieną pavėluotą dieną dar priklauso delspinigiai. Jų dydis 2026 m. lapkritį keitėsi, tad pasitikrink vdi.lrv.lt.
 - [ ] Darbo ginčų komisija: nemokama: Tai ne teismas ir be togų. Užpildai prašymą internetu, pridedi sutartį, laiškus, banko išrašą. Advokato nereikia. Sprendimas paprastai per mėnesį. Darbdavys nevykdo – išieško antstolis.
 - [ ] Per kiek mėnesių turi kreiptis dėl nesumokėtos algos? – 3 mėn.. Trys mėnesiai nuo tada, kai sužinojai. O jei ginčiji atleidimą – tik vienas mėnuo. Čia nemažai kas ir pavėluoja.
@@ -82,7 +82,7 @@ Matyta tik paieškos ištrauka
 - [ ] Nepasirašei iš karto. Kai darbdaviui labai reikia tavo parašo, tas parašas turi kainą.
 - [ ] Tyla nėra sutikimas, ir tai gerai žinoti. Bet pasiūlymas buvo pradžia derėtis.
 - [ ] Persigalvoti gali per 3 darbo dienas nuo prašymo padavimo, bet tik kol sutartis dar nenutraukta. Todėl niekada nesutik su „nuo šiandien“. O šalių susitarimo atšaukti įstatymas nenumato.
-- [ ] „Savo noru“ reiškia, kad išeini pats. Jei išeiti nori jie – tegul taip ir parašo.
+- [ ] „Savo noru“ reiškia, kad išeiti nusprendei tu. Jei išeiti nori jie – tegul taip ir parašo.
 
 ## Valstybinė darbo inspekcija, darbo apmokėjimas
 
@@ -100,7 +100,7 @@ Matyta tik paieškos ištrauka
 
 - [ ] Penktadienio vakarą žinutė: „Radau brangesnius nuomininkus. Iki sekmadienio išsikraustyk, kitaip pakeisiu spyną.“ → Atrašau: „Turime sutartį. Iškeldinti gali tik teismas“. Trumpai, ramiai ir jau turi įrodymą. Išsaugok jo žinutę – ji tau dar pravers.
 - [ ] Iškelti gali tik teismas: Ne savininkas, ne jo pusbrolis, ne policija jo prašymu. Teismo sprendimas, o tada antstolis. Spynos keitimas, daiktai laiptinėje, išjungtas vanduo – ne „priemonės“, o savavaliavimas.
-- [ ] Sutartis neterminuota. Prieš kiek mėnesių savininkas turi įspėti raštu? – 6 mėn.. Pusmetis jam. O tau, jei pats nori išeiti, užtenka įspėti prieš vieną mėnesį.
+- [ ] Sutartis neterminuota. Prieš kiek mėnesių savininkas turi įspėti raštu? – 6 mėn.. Pusmetis jam. O tau, jei nori išeiti tu, užtenka įspėti prieš vieną mėnesį.
 - [ ] Nuomos kainą šeimininkas gali kelti kada nori – MITAS. Ne dažniau kaip kartą per metus ir tik jei taip numatyta sutartyje. Punktas „keisiu, kada panorėsiu“ negalioja, net jei pasirašei.
 - [ ] Grįžti namo. Raktas nebetinka. Viduje tavo daiktai ir katė. → Filmuoju spyną, skambinu 112: neįleidžia į namus. Taip. Turėk po ranka sutartį ir mokėjimo išrašą. O pirmadienį – į savivaldybę dėl nemokamos teisinės pagalbos.
 - [ ] Penkios minutės, kurios išgelbės: Jei nuomojiesi, padaryk dabar. Jei ne – perduok draugui. Sutartis nufotografuota ir išsaugota; Mokėjimai eina pavedimu, ne grynais; Buto nuotraukos iš įsikėlimo dienos; Skaitiklių rodmenys užrašyti
@@ -350,12 +350,12 @@ Skaityta per infolex, ne oficialų e-tar
 - [ ] Žiūrėk į vieną skaičių: Reklama rašo „tik 29 € per mėnesį“. Ieškok bendros grąžinamos sumos: kiek eurų atiduosi iš viso. Nuo 2026 m. lapkričio palūkanos virš 40 % laikomos neprotingomis. Tai lubos, o ne gera kaina.
 - [ ] Pasirašei kreditą vakar vakare. Šiandien ryte supranti: nesąmonė. → Rašau atsisakymą: turiu 14 dienų. Taip. Vartojimo kredito gali atsisakyti per 14 dienų be jokios priežasties. Per pirmas 2 dienas – visai nemokamai. Vėliau grąžini pinigus ir palūkanas už tas dienas, viskas.
 - [ ] Jei pavėluosi įmoką, delspinigiai gali augti be galo – MITAS. Yra riba: ne daugiau kaip 0,05 % pavėluotos sumos per dieną ir ne ilgiau kaip 180 dienų. Bet pavėlavimas gadina kredito istoriją, o ją matys bankas, kai norėsi būsto.
-- [ ] Jau turi kelias skolas?: Surašyk visas: suma, palūkanos, įmoka. Pirma mušk tą, kurios palūkanos didžiausios. Kitoms mokėk minimumą. Ir paskambink kreditoriui prieš vėluodamas: atidėti ar perskaičiuoti sutinka dažniau, nei atrodo.
+- [ ] Jau turi kelias skolas?: Surašyk visas: suma, palūkanos, įmoka. Pirma mušk tą, kurios palūkanos didžiausios. Kitoms mokėk minimumą. Ir paskambink kreditoriui prieš pavėluojant: atidėti ar perskaičiuoti sutinka dažniau, nei atrodo.
 
 ### Situacija `pinigai-s2`: Naujas telefonas „tik už 39 € per mėnesį“
 
 - [ ] Klausimas „kiek iš viso“ ir viena naktis.
 - [ ] Dauguma norų turi galiojimo laiką. Tau tereikėjo palaukti.
 - [ ] 14 dienų gelbsti nuo kredito. Bet parduotuvėje pirktas daiktas – atskira istorija.
-- [ ] Skola gyvena ilgiau nei daiktas – blogas ženklas. Pasitikrink prieš pirkdamas.
+- [ ] Skola gyvena ilgiau nei daiktas – blogas ženklas. Pasitikrink prieš pirkinį.
 - [ ] Maža mėnesio įmoka slepia didelę sumą. Visada klausk, kiek iš viso.

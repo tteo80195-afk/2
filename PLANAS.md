@@ -45,3 +45,10 @@ Programėlė **„Atrama“**: 10–15 min. per dieną, kad tikrame gyvenime bū
 - [x] Kiekvienas krizės žingsnis turi savo piešinį
 - [ ] Pamokų piešiniai: ar rodo tai, kas parašyta
 - [ ] Oficialūs šaltiniai: kai projekto chatas patvirtins, žymas pakeisti į „patikrinta“
+
+## 7. Projekto chato užduotys (šaka `uzduotys`)
+- [x] 1–12 (kas ir kaip – EIGA.md, 12-28 14:27)
+
+## 8. Dabar
+- [ ] Situacija kiekvienai pamokai: dar 28, kad situacija visada ateitų po savo pamokos
+- [ ] Visų ekranų peržiūra akimis po šios dienos pakeitimų

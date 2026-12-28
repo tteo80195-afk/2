@@ -17,3 +17,5 @@
 | 12-28 | „Mano kortelės“ duomenys lieka tik įrenginyje | Alergijos ir artimųjų telefonai – jautrūs duomenys. Į kitą įrenginį keliauja tik per paties žmogaus atsarginę kopiją |
 | 12-28 | Piešinio užrašai slepiami, kol neatsakei | Kitaip piešinys išduoda atsakymą ir kartojimas nieko neveikia |
 | 12-28 | Po „Tik nedaryk šito“ – tik draudimai (yra testas) | Krizėje skaitoma antraštė ir pusė sakinio |
+| 12-28 | Klausimo „Kaip kreiptis?“ nėra – visi tekstai neutralūs | Vienu klausimu mažiau pradžioje, ir niekam nereikia rinktis. Testas saugo, kad vyriškos formos negrįžtų |
+| 12-28 | Grįžus po pertraukos – penki klausimai, pradedant lengviausiais | Kad grįžti būtų lengva. Kiti niekur nedingsta, ateina kitą dieną |
