@@ -10,7 +10,7 @@ try {
     for (let z = 0; z < 30; z++) {
       for (let k = 0; k < 3; k++) {
         const s = await p.evaluate(() => document.documentElement.dataset.sriftas), b = await matuok(p); n++; if (b) bedos.push(`${W} ${colorScheme} ${s} žingsnis ${z}: ${b}`);
-        if (await p.locator('.raides').count()) { await p.locator('.raides').click(); aa++; } else await p.evaluate(() => { const r = document.documentElement, d = ['vidutinis', 'didelis', 'didziausias']; r.dataset.sriftas = d[(d.indexOf(r.dataset.sriftas) + 1) % 3]; });
+        aa += await p.evaluate(() => { const m = document.querySelector('.raides'); if (m) { m.click(); return 1; } const r = document.documentElement, d = ['vidutinis', 'didelis', 'didziausias']; r.dataset.sriftas = d[(d.indexOf(r.dataset.sriftas) + 1) % 3]; return 0; });
         await p.waitForTimeout(60);
       }
       if (!(await p.evaluate(() => location.hash)).startsWith('#/pradzia')) break;
