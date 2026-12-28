@@ -22,8 +22,8 @@ export function ritmas() {
 
   function spausk(be) {
     let laikai = [], paskut = 0;
-    const sk = h('b', '0'), kaip = h('span', be ? 'Spausk savo ritmu' : 'Spausk į taktą'), balsas = h('p', { class: 'sr', role: 'status' });
-    const btn = h('button', { type: 'button', class: 'spaudykla', 'aria-label': 'Spausk čia arba tarpo klavišą' }, sk, h('small', `iš ${KIEK}`), kaip);
+    const sk = h('b', { 'aria-hidden': 'true' }, '0'), kaip = h('span', be ? 'Spausk savo ritmu' : 'Spausk į taktą'), balsas = h('p', { class: 'sr', role: 'status' });
+    const btn = h('button', { type: 'button', class: 'spaudykla' }, sk, h('small', `iš ${KIEK}`), kaip);
     const kartas = (kada) => {
       if (laikai.length && kada - laikai.at(-1) > 2500) laikai = []; // sustojo – skaičiuojam iš naujo
       laikai.push(kada); sk.textContent = String(laikai.length);
@@ -38,7 +38,7 @@ export function ritmas() {
     btn.addEventListener('click', (e) => { if (e.timeStamp - paskut > 700) { paskut = e.timeStamp; kartas(e.timeStamp); } });
     const klav = (e) => { if ((e.key !== ' ' && e.key !== 'Enter') || (e.target.closest?.('a,button') && e.target !== btn)) return; e.preventDefault(); if (e.repeat) return; paskut = e.timeStamp; kartas(e.timeStamp); };
     const atleido = (e) => { if (e.key === ' ' && e.target === btn) e.preventDefault(); };
-    rodyk([btn, balsas], [myg('Sustoti', pradzia, 'sal')]);
+    rodyk([btn, balsas, !be && h('p', { class: 'maza', style: 'text-align:center' }, 'Negirdi? Patikrink garsumą ir tylos jungiklį telefono šone.')], [myg('Sustoti', pradzia, 'sal')]);
     addEventListener('keydown', klav); addEventListener('keyup', atleido); klaus = () => { removeEventListener('keydown', klav); removeEventListener('keyup', atleido); };
     btn.focus({ preventScroll: true });
     if (!be) tylu = taktas();

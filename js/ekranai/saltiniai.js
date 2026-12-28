@@ -14,5 +14,5 @@ export function saltiniai(p) {
     h('ul', p.saltiniai.map((s) => h('li',
       h('span', { class: `busena ${s.patikrinta ? 'taip' : 'ne'}` }, s.patikrinta ? 'patikrinta' : 'nepatikrinta'), ' ',
       h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.v),
-      h('span', { class: 'blankus' }, s.patikrinta ? ` · ${dataM(s.data)}${s.pastaba ? `. ${s.pastaba}` : ''}` : ` · žiūrėta ${dataM(s.data)}${s.pastaba ? `. ${s.pastaba}` : ''}`)))));
+      h('span', { class: 'blankus' }, s.patikrinta ? ` · ${dataM(s.data)}${s.pastaba ? ` ${s.pastaba}` : ''}` : ` · žiūrėta ${dataM(s.data)}${s.pastaba ? ` ${s.pastaba}` : ''}`)))));
 }

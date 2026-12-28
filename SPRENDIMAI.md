@@ -16,6 +16,15 @@
 | 12-28 | Šriftai Bricolage Grotesque ir Shantell Sans guli projekte (OFL licencija) | Veikia be interneto, niekas nesikreipia į svetimus serverius |
 | 12-28 | „Mano kortelės“ duomenys lieka tik įrenginyje | Alergijos ir artimųjų telefonai – jautrūs duomenys. Į kitą įrenginį keliauja tik per paties žmogaus atsarginę kopiją |
 | 12-28 | Piešinio užrašai slepiami, kol neatsakei | Kitaip piešinys išduoda atsakymą ir kartojimas nieko neveikia |
-| 12-28 | Po „Tik nedaryk šito“ – tik draudimai (yra testas) | Krizėje skaitoma antraštė ir pusė sakinio |
+| 12-28 | Po „Atsargiai“ – tik draudimai (yra testas). Anksčiau vadinosi „Tik nedaryk šito“ | Krizėje skaitoma antraštė ir pusė sakinio, o „nedaryk“ + „nelauk“ virsta dvigubu neigimu |
 | 12-28 | Klausimo „Kaip kreiptis?“ nėra – visi tekstai neutralūs | Vienu klausimu mažiau pradžioje, ir niekam nereikia rinktis. Testas saugo, kad vyriškos formos negrįžtų |
 | 12-28 | Grįžus po pertraukos – penki klausimai, pradedant lengviausiais | Kad grįžti būtų lengva. Kiti niekur nedingsta, ateina kitą dieną |
+| 12-28 | „Bijau namuose“ turi „Greitai uždaryti“, dingsta iš naršyklės istorijos ir nespausdinama | Telefoną gali paimti tas, ko bijoma |
+| 12-28 | „Nebenori gyventi“ paieškoje rodoma viena, be pamokų ir juokelių šalia | Tokią akimirką nereikia nieko daugiau |
+| 12-28 | Turinys ir kopija darbui be ryšio kraunasi tik po pirmo vaizdo | Kas atsidarė nuorodą į krizės kortelę, nelaukia 56 pamokų |
+| 12-28 | Raštuose nėra laukų „darbdavys“, „vadovas“, „šeimininkas“, nors jie sąraše | Šablonų tekste jų nėra, o laukas, kuris nieko nekeičia, tik klaidina |
+| 12-28 | „+5 darbo dienos“ skaičiuojamos be savaitgalių ir valstybinių švenčių | Nuo gruodžio 28 d. išeina sausio 5-oji, ne 4-oji |
+| 12-28 | Rašte „Neatsakė“ vietoj daugtaškio parašyta „dėl to paties“ | Šablone buvo „dėl…“, o toliau vis tiek eina visa problema |
+| 12-28 | „Nuomą moku laiku“ iš pradžių nepažymėta | Saugiau praleisti tiesą nei netyčia parašyti netiesą |
+| 12-28 | Pratybų signalas – du tylūs varpeliai kas tris sekundes | Neturi priminti sirenos nei vaikams, nei kaimynams |
+| 12-28 | axe-core projekte nelaikom, kelias nurodomas komandai | Projektas be priklausomybių, o įrankis reikalingas tik patikrai |

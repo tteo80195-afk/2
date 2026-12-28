@@ -1,4 +1,4 @@
-import { h, tekstas, kiek, dienomis } from '../ui.js';
+import { h, tekstas, kiek, dienomis, pranesk } from '../ui.js';
 import { grotuvas } from './grotuvas.js';
 import { variantai } from './zingsniai.js';
 import { klausimasPagal, pamokos } from '../../turinys/index.js';
@@ -24,7 +24,7 @@ export function kartojimas() {
         gr.atverk();
         const ok = p.g === 2;
         if (!ok) for (const v of po.querySelectorAll('.v')) if (v.textContent.includes(k.v[0].replaceAll('**', ''))) { v.classList.remove('blanki'); v.classList.add('g2'); }
-        const ats = h('div', { class: 'ats', role: 'status' }, h('b', { class: 'v1' }, ok ? 'Taip.' : `Ne. Teisingai: ${k.v[0]}`), tekstas(k.kodel)); po.append(ats);
+        const ats = h('div', { class: 'ats' }, h('b', { class: 'v1' }, ok ? 'Taip.' : `Ne. Teisingai: ${k.v[0]}`), tekstas(k.kodel)); po.append(ats); pranesk(`${ok ? 'Taip.' : `Ne. Teisingai: ${k.v[0]}.`} ${k.kodel}`);
         if (antras) { veik.replaceChildren(h('button', { type: 'button', class: 'pag pilnas', onclick: kitas }, 'Toliau')); return ats; }
         if (!ok) {
           atsakyk(id, KLYDAU); pamirsta.push(id); eile.push({ id, antras: 1 });
@@ -35,6 +35,7 @@ export function kartojimas() {
         veik.replaceChildren(h('p', { class: 'maza blankus', style: 'text-align:center' }, 'Kaip ėjosi prisiminti?'), h('div', { class: 'vert' }, g(SPEJAU, 'Spėjau'), g(PRISIMINIAU, 'Prisiminiau'), g(LENGVA, 'Be vargo')));
         return ats;
       } }));
+      po.querySelector('button')?.focus({ preventScroll: true });
     } }, 'Rodyk variantus');
     veik.append(rodykV);
     gr.rodyk({ i, n: eile.length, piesinys: pamoka.pies, slepk: true, turinys: [

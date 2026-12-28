@@ -9,7 +9,7 @@ const pradzia = () => import('./ekranai/pradzia.js'), dabar = () => import('./ek
 const KELIAI = { '': [visi, (m) => m.siandien()], sritys: [visi, (m) => m.sritys()], sritis: [visi, (m, id) => m.sritis(id)], dabar: [dabar, (m, id) => (id ? m.krizesKortele(id) : m.kasDabar())], pazanga: [visi, (m) => m.pazanga()], nustatymai: [visi, (m) => m.nustatymai(piesk)], pradzia: [pradzia, (m) => m.pradzia()], pamoka: [visi, (m, id) => m.pamoka(id)], situacija: [visi, (m, id) => m.situacija(id)], kartojimas: [visi, (m) => m.kartojimas()], rastai: [visi, (m, id) => (id ? m.rastas(id) : m.rastaiSarasas())], ritmas: [visi, (m) => m.ritmas()], pratybos: [visi, (m) => m.pratybos()], mano: [visi, (m) => m.mano()], spauda: [visi, (m) => m.spauda()] };
 const ikelta = new Map();
 const krauk = (gauk) => gauk().then((m) => { ikelta.set(gauk, m); return m; });
-let ekranas = null, bandymas = 0;
+let ekranas = null, bandymas = 0, keista = false;
 
 function piesk() {
   const [vardas = '', id] = location.hash.replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
@@ -28,6 +28,9 @@ function rodyk(vardas) {
   const nav = h('nav', { class: 'nav', 'aria-label': 'Pagrindinis meniu' }, h('div', { class: 'zyme' }, 'Atrama'), NAV.map(([href, z, t]) => h('a', { href, class: z === 'dabar' ? 'sos' : '', 'aria-current': href === akt ? 'page' : null }, pikt(z), t)));
   saknis.replaceChildren(ekranas.pilnas ? ekranas.el : h('div', { class: 'rem' }, nav, ekranas.el));
   scrollTo(0, 0);
+  // Naujas ekranas – klaviatūra ir skaitytuvas pradeda nuo jo antraštės. Pirmo atidarymo nejudinam.
+  const rask = (x) => saknis.querySelector(x), a = keista && (rask('.grot-t h2') ?? rask('.did') ?? rask('h1'));
+  if (a) { a.tabIndex = -1; a.focus({ preventScroll: true }); }
 }
 
 /** Pirmas atidarymas be ryšio arba ryšys nutrūko pusiaukelėje. */
@@ -40,7 +43,7 @@ function nepavyko() {
 
 taikykTema();
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', taikykTema);
-addEventListener('hashchange', piesk);
+addEventListener('hashchange', () => { keista = true; piesk(); });
 klausykKitu(() => { taikykTema(); if (!ekranas?.pilnas) piesk(); });
 addEventListener('pagehide', () => ekranas?.baik?.());
 piesk();

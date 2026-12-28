@@ -52,3 +52,19 @@ Projekto chato užduotys (numeriai kaip UZDUOTYS.md):
 - Padaryta: dar 8 scenos senosioms istorijoms, kurių piešinys išduodavo atsakymą. Eilutės nebelūžta tarp skaičiaus ir vieneto („3 %“) ir po vienos raidės žodžių.
 - Žinau: istorijoje „Klubas, trečia nakties“ tie patys du vyrai viename kelyje yra tikri policininkai, kitame – apsimetėliai. Palikta tyčia: iš pradžių to nežinai, todėl ir prašai pažymėjimo.
 - Padaryta: akimis peržiūrėti visų 56 pamokų ekranai (390x844) ir kas vienuoliktas kompiuteryje (1440x900). Rasta ir pataisyta: pamokos gale „Šiandien, tikrame gyvenime“ su mygtukais slėpėsi po apačia, dabar matosi neslenkant ir 360x640 telefone; „5–6 cm“ ir „41 600“ nebelūžta per vidurį.
+
+## 12-28 15:20
+Projekto chato užduotys 13–21:
+- 13 – padaryta. „Dujos“ ir „Smalkės“ atskirai: užuodus dujas 112 mygtuko nėra, kol neišėjai.
+- 14 – padaryta. Naujos kortelės: skęsta, srovė, nuodai, „Nebenori gyventi“, „Bijau namuose“. Nepatikrinta: Apsinuodijimų informacijos biuro numeris; 8 metrų atstumas nuo laido (seno ESO straipsnio ištrauka).
+- 15 – padaryta. Aštuoni raštai (penki ir trys antri variantai). Tekstai sulyginti raidė raidėn, datos – per metų, mėnesio ir švenčių ribą, į tinklą neina nieko. `npm run rastai`.
+- 16 – padaryta. Tikri paspaudimai 90, 110 ir 135 per minutę atpažįstami, paklaida iki 3; veikia pele ir tarpo klavišu. `npm run irankiai`.
+- 17 – padaryta. Visose 56 pamokose abu mygtukai ir šaltinių eilutė matosi be slinkimo 390x844 ir 360x640. `npm run pabaigos`.
+- 18 – padaryta.
+- 19 – padaryta iš dalies. axe-core: 320 ekranų būsenų, šviesi ir tamsi tema, bėdų nerasta. Radau ir pataisiau: „Visi žingsniai“ vaizde šaltinių datos tamsioje temoje buvo beveik nematomos; atidarius naują ekraną fokusas likdavo niekur. **WebKit šioje aplinkoje nėra, todėl „Safari“ nebandyta.** Peržiūrėtas tik kodas: atsarginis aukštis seniems „iPhone“, laukeliai ne mažesni nei 16px (kitaip ekranas prisiartina), užuomina apie tylos jungiklį, įspėjimas, kad „Safari“ po savaitės ištrina neįsidėtos programėlės duomenis.
+- 20 – padaryta. „Čia pratybos“ matosi visą laiką, garsas tik paspaudus ir nutyla išėjus, rezultatas išlieka perkrovus, po pusmečio „Šiandien“ pasiūlo pakartoti.
+- 21 – padaryta. Lėtas 4G ir 4 kartus lėtesnis procesorius: pirmas vaizdas buvo 4,7 s, dabar 0,3–1 s; „Pradedam“ – 1,1–1,7 s; krizės kortelė iš nuorodos – apie 3 s. `npm run greitis`.
+
+Kita:
+- Naujokas (atskiras modelis, ne žmogus) praėjo pirmą savaitę: 24 pastabos, sutvarkytos. Svarbiausios: „dega butas“ ir „žmogus nukrito“ nerasdavo krizės kortelės; dešimt klausimų klausė to, ko pamoka aiškiai nepasakė; „Šiandien“ ekranas kartais pats pasakydavo kartojimo atsakymą; „Ištrinti viską“ trynė be klausimo.
+- Žinau: 390x664 ekrane su „Didelėmis“ raidėmis trys krizių žingsniai netelpa (iki 103 px, reikia paslinkti). Mygtukas „112“ matosi vis tiek.

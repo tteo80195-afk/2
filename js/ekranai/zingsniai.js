@@ -1,6 +1,7 @@
 // Pamokos žingsniai. Kiekvienas grąžina elementų sąrašą; kai galima eiti toliau, kviečia leisk(true).
-import { h, tekstas, pastraipos, maisyk, pikt } from '../ui.js';
+import { h, tekstas, pastraipos, maisyk, pikt, pranesk } from '../ui.js';
 
+const ISVADA = { 2: 'Geras pasirinkimas.', 1: 'Pusiau.', 0: 'Prastas pasirinkimas.' };
 const ZEN = { 2: '✓', 1: '~', 0: '×' };
 const antr = (t) => h('h2', { tabindex: '-1' }, tekstas(t));
 
@@ -17,19 +18,20 @@ export function variantai(v, sekla, { onPirmas, vienas = false, teisinga = false
       el.classList.add(`g${p.g}`);
       tasku.textContent = ZEN[p.g];
       mygt.append(h('span', { class: 'sr' }, { 2: ' – geras pasirinkimas', 1: ' – pusiau', 0: ' – prastas pasirinkimas' }[p.g]));
-      if (p.p) el.append(h('div', { class: 'pasek', id, role: 'status' }, tekstas(p.p)));
+      if (p.p) el.append(h('div', { class: 'pasek', id }, tekstas(p.p)));
     };
     const mygt = h('button', { type: 'button', onclick: () => {
       if (el.dataset.atv) return;
       atverk();
-      let rodyti = el;
+      let rodyti = el; const pr = [ISVADA[p.g], p.p];
       if (!pirmas) {
         pirmas = p;
         for (const kt of dez.children) if (kt !== el) { if (vienas) { kt.firstChild.disabled = true; } kt.classList.add('blanki'); }
         rodyti = onPirmas(p) ?? el;
         // Suklydus geresnis kelias atsiveria pats, kad nereikėtų spėlioti.
-        if (teisinga && p.g !== 2) { const [g, a] = [...atverti].find(([x]) => x.g === 2) ?? []; if (g) { a(); rodyti = dez; } }
+        if (teisinga && p.g !== 2) { const [g, a] = [...atverti].find(([x]) => x.g === 2) ?? []; if (g) { a(); rodyti = dez; pr.push(`Geriau taip: ${g.t}.`, g.p); } }
       }
+      if (teisinga) pranesk(pr.filter(Boolean).join(' '));
       parodyk(rodyti);
     } }, tasku, h('span', tekstas(p.t)));
     const el = h('div', { class: 'v' }, mygt);
@@ -42,12 +44,12 @@ const Z = {
   scena(z, { leisk, sekla }) {
     leisk(false);
     const dar = h('p', { class: 'maza blankus', hidden: true }, 'Paspausk ir kitus, jei smalsu, kuo baigtųsi.');
-    return [z.a && antr(z.a), ...pastraipos(z.t), h('p', { class: 'kl' }, z.k ?? 'Ką darai?'),
+    return [z.a ? antr(z.a) : h('h2', { class: 'sr', tabindex: '-1' }, 'Istorija'), ...pastraipos(z.t), h('p', { class: 'kl' }, z.k ?? 'Ką darai?'),
       variantai(z.v, sekla, { teisinga: true, onPirmas: () => { dar.hidden = z.v.length < 3; leisk(true); } }), dar];
   },
   aiskink(z) { return [antr(z.a), ...pastraipos(z.t)]; },
   citata(z) {
-    return [z.a && antr(z.a), h('blockquote', h('p', z.c), h('cite', z.is)), ...pastraipos(z.t),
+    return [z.a ? antr(z.a) : h('h2', { class: 'sr', tabindex: '-1' }, z.is), h('blockquote', h('p', z.c), h('cite', z.is)), ...pastraipos(z.t),
       !z.patikrinta && h('p', { class: 'maza blankus' }, 'Tekstas dar nesutikrintas su oficialiu šaltiniu.')];
   },
   mitas(z, { leisk, sekla }) {
@@ -60,7 +62,7 @@ const Z = {
         for (const x of dez.children) x.firstChild.disabled = true;
         b.parentElement.classList.add(ok ? 'g2' : 'g0');
         ats.append(h('div', { class: `ats g${ok ? 2 : 0}` }, h('b', { class: 'v1' }, ok ? 'Taip, pagavai.' : z.tiesa ? 'Ne, tai tiesa.' : 'Ne, tai mitas.'), tekstas(z.p)));
-        leisk(true); parodyk(ats);
+        leisk(true); parodyk(ats); toliau();
       } }, t);
       return h('div', { class: 'v' }, b);
     };
@@ -87,7 +89,7 @@ const Z = {
       pies(); tikr.remove();
       ats.append(h('div', { class: `ats g${ok ? 2 : 1}` }, h('b', { class: 'v1' }, ok ? 'Tiksliai tokia eilė.' : 'Beveik. Teisinga eilė tokia:'),
         !ok && h('ol', { style: 'padding-left:1.3em;margin-bottom:8px' }, z.v.map((x) => h('li', tekstas(x)))), tekstas(z.p)));
-      leisk(true); parodyk(ats);
+      leisk(true); parodyk(ats); toliau();
     } }, 'Tikrinu');
     pies();
     return [antr(z.k), ol, tikr, ats];
@@ -102,7 +104,7 @@ const Z = {
       r.disabled = true; b.remove();
       const arti = Math.abs(r.value - z.ats) <= (z.paklaida ?? (z.max - z.min) * 0.12);
       ats.append(h('div', { class: `ats g${arti ? 2 : 1}` }, h('b', { class: 'v1' }, `${arti ? 'Beveik į dešimtuką.' : r.value < z.ats ? 'Daugiau.' : 'Mažiau.'} Tikras atsakymas: ${(z.atsT ?? f(z.ats)).replace(/\.$/, '')}.`), tekstas(z.p)));
-      leisk(true); parodyk(ats);
+      leisk(true); parodyk(ats); toliau();
     } }, 'Spėju');
     return [h('p', { class: 'blankus' }, 'Spėk iš akies'), antr(z.k), h('div', { class: 'spek' }, out, r, h('div', { class: 'skale maza blankus' }, h('span', f(z.min)), h('span', f(z.max)))), b, ats];
   },
@@ -152,6 +154,8 @@ const IRANKIAI = {
   },
   sarasas(z) { return h('ul', { class: 'zymeti' }, z.v.map((x) => h('li', h('label', h('input', { type: 'checkbox' }), h('span', tekstas(x)))))); },
 };
+/** Paspaustas mygtukas dingo ar išsijungė – klaviatūros vieta neturi dingti kartu. */
+const toliau = () => document.querySelector('.grot-a .pag')?.focus({ preventScroll: true });
 export const IRANKIU_VARDAI = Object.keys(IRANKIAI);
 export const ZINGSNIU_TIPAI = Object.keys(Z);
 

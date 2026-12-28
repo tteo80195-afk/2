@@ -67,5 +67,12 @@ export const data = (d) => { const x = new Date(d); return `${MEN[x.getMonth()]}
 export const savDiena = (d) => DIEN[new Date(d).getDay()];
 export const dienomis = (n) => (n <= 1 ? 'rytoj' : n < 14 ? `po ${kiek(n, 'dienos', 'dienų', 'dienų')}` : n < 60 ? `po ${kiek(Math.round(n / 7), 'savaitės', 'savaičių', 'savaičių')}` : `po ${kiek(Math.round(n / 30), 'mėnesio', 'mėnesių', 'mėnesių')}`);
 
+/** Pasakom ekrano skaitytuvui. Vieta puslapyje nuolatinė: naujai įdėtų pranešimų dalis skaitytuvų neperskaito. */
+export function pranesk(t) {
+  let e = document.getElementById('balsas');
+  if (!e) { e = h('div', { id: 'balsas', class: 'sr', role: 'status', 'aria-live': 'polite' }); document.body.append(e); }
+  e.textContent = ''; setTimeout(() => { e.textContent = t.replaceAll('**', '').replace(/(^|\s)_([^_]+)_/g, '$1$2'); }, 80);
+}
+
 /** Data su metais: „2026 m. gruodžio 28 d.“ */
 export const dataM = (x) => `${new Date(x).getFullYear()} m. ${data(x)}`;

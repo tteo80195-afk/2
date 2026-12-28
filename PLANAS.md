@@ -48,9 +48,12 @@ Programėlė **„Atrama“**: 10–15 min. per dieną, kad tikrame gyvenime bū
 
 ## 7. Projekto chato užduotys (šaka `uzduotys`)
 - [x] 1–12 (kas ir kaip – EIGA.md, 12-28 14:27)
+- [x] 13–21 (EIGA.md, 12-28 15:20)
 
 ## 8. Dabar
 - [x] Situacija kiekvienai pamokai: dar 28, kad situacija visada ateitų po savo pamokos
 - [x] Nepriklausomas skaitytojas naujoms situacijoms
 - [x] Visų ekranų peržiūra akimis po šios dienos pakeitimų
-- [ ] Pirmoji savaitė svetimomis akimis: kas nors, kas programėlės nematė, pereina 3–4 dienas ir pasako, kur stringa
+- [x] Pirmoji savaitė svetimomis akimis: 24 pastabos, visos sutvarkytos
+- [ ] Bandymas tikrame „iPhone“ (garsas, įsidėjimas, tylos jungiklis) – iš čia neįmanoma
+- [ ] Antras žvilgsnis svetimomis akimis: raštai, treniruoklis, pratybos, naujos krizių kortelės

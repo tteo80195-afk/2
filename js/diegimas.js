@@ -15,8 +15,8 @@ export function diegimoKortele(slepiama = false) {
   const pies = () => {
     const galima = !idiegta() && (siulymas || iOS()) && !(slepiama && b.nustatymai.beDiegimo);
     el.hidden = !galima; if (!galima) return;
-    el.replaceChildren(h('h3', 'Įsidėk į pradžios ekraną'),
-      h('p', { class: 'maza' }, siulymas ? 'Atsidarys vienu bakstelėjimu, veiks ir be interneto. Ypač praverčia krizių kortelės.' : 'Naršyklėje „Safari“ spausk „Bendrinti“ (kvadratėlis su rodykle), tada „Įtraukti į pradžios ekraną“. Veiks ir be interneto.'),
+    el.replaceChildren(h('h2', { class: 'maz' }, 'Įsidėk į pradžios ekraną'),
+      h('p', { class: 'maza' }, siulymas ? 'Atsidarys vienu bakstelėjimu, veiks ir be interneto. Ypač praverčia krizių kortelės.' : 'Naršyklėje „Safari“ spausk „Bendrinti“ (kvadratėlis su rodykle), tada „Įtraukti į pradžios ekraną“. Veiks ir be interneto. Be to, „Safari“ ištrina duomenis svetainių, kurių savaitę neatidarei, o įsidėtų neliečia. Pažanga nepersikėlė? Padės kopija iš „Nustatymų“.'),
       h('div', { class: 'eilute' }, siulymas && h('button', { type: 'button', class: 'pag', style: 'min-height:48px;padding:10px 18px', onclick: async () => { const s = siulymas; siulymas = null; await s.prompt(); pies(); } }, 'Įsidėti'),
         slepiama && h('button', { type: 'button', class: 'sal', onclick: () => { b.nustatymai.beDiegimo = true; issaugok(); pies(); } }, 'Nereikia')));
   };
@@ -37,7 +37,7 @@ export function kalendoriausIrasas(laikas, dabar = new Date()) {
 
 export function priminimas() {
   const laikas = h('input', { type: 'time', class: 'laikrodis', value: b.nustatymai.laikas ?? '20:30', 'aria-label': 'Priminimo laikas', onchange: () => { b.nustatymai.laikas = laikas.value; issaugok(); } });
-  return h('section', { class: 'kort tarpas' }, h('h3', 'Priminimas'), h('p', { class: 'maza' }, 'Geriausia prikabinti prie to, ką ir taip darai: po kavos, važiuojant namo, prieš dantis. Kalendorius primins kasdien.'),
+  return h('section', { class: 'kort tarpas' }, h('h2', { class: 'maz' }, 'Priminimas'), h('p', { class: 'maza' }, 'Geriausia prikabinti prie to, ką ir taip darai: po kavos, važiuojant namo, prieš dantis. Kalendorius primins kasdien.'),
     h('div', { class: 'eilute' }, laikas, h('button', { type: 'button', class: 'sal', onclick: () => {
       const a = h('a', { href: URL.createObjectURL(new Blob([kalendoriausIrasas(laikas.value || '20:30')], { type: 'text/calendar' })), download: 'atrama-kasdien.ics' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     } }, 'Įdėti į kalendorių')));

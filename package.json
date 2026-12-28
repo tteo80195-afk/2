@@ -11,6 +11,12 @@
     "oro": "node testai/oro-pavojus.mjs",
     "ekranai": "node testai/visi-ekranai.mjs",
     "atsparumas": "node testai/atsparumas.mjs",
-    "tikrinti": "node irankiai/tikrinti.mjs"
+    "tikrinti": "node irankiai/tikrinti.mjs",
+    "rastai": "node testai/rastai.mjs",
+    "irankiai": "node testai/irankiai.mjs",
+    "pabaigos": "node testai/pabaigos.mjs",
+    "krizes": "node testai/krizes.mjs",
+    "greitis": "node testai/greitis.mjs",
+    "prieinamumas": "node testai/prieinamumas.mjs"
   }
 }
