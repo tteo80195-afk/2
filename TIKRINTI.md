@@ -1,6 +1,6 @@
 # TIKRINTI
 
-Failą kuria `npm run tikrinti`, ranka nekeisk. Čia viskas, kas programėlėje pažymėta „nepatikrinta“: 21 šaltiniai. Mano aplinkoje šių puslapių atidaryti nepavyko (403), o apsaugos neapeidinėjau.
+Failą kuria `npm run tikrinti`, ranka nekeisk. Čia viskas, kas programėlėje pažymėta „nepatikrinta“: 20 šaltiniai. Mano aplinkoje šių puslapių atidaryti nepavyko (403), o apsaugos neapeidinėjau.
 
 **Kaip naudotis.** Atidaryk šaltinį, palygink teiginius. Sutampa – `turinys/saltiniai.js` pakeisk `ne(…)` į `taip(…)` ir datą. Nesutampa – taisyk tekstą nurodytame faile. Tada `npm run sw && npm test`.
 
@@ -41,60 +41,6 @@ https://reidasofficial.lt/keliu-eismo-taisykles/eismo-dalyviu-pareigos-ivykus-ei
 - [ ] Nedaryk: Neišvažiuok vien palikus raštelį ant stiklo.
 - [ ] Nedaryk: Jokio alkoholio „nuo streso“, kol viskas neaišku.
 
-## Policijos įstatymas
-
-https://www.e-tar.lt/portal/lt/legalAct/TAR.CA89372D00AA/asr  
-Straipsnio, kuriame rašoma apie prisistatymą, pačiame įstatyme atverti nepavyko
-
-### Pamoka `teises-1`: Sustabdė policija. Ir ką dabar?
-
-- [ ] Eini vakare namo. Prie tavęs prieina du žmonės: „Policija. Dokumentus.“ Vienas be uniformos. → „Gal galit parodyti pažymėjimą?“. Normalus, teisėtas prašymas. Pareigūnas turi prisistatyti, o be uniformos ar tau paprašius – parodyti pažymėjimą. Perskaityk pavardę.
-- [ ] Klausk trijų dalykų: Kas jūs? Kodėl mane sustabdėt? Ar mane sulaikot, ar galiu eiti? Trečias klausimas svarbiausias. Nesulaiko – atsisveikini ir eini. Sulaiko – nuo tos minutės skaičiuojamas laikas ir atsiranda tavo teisės.
-- [ ] CITATA, Konstitucijos 20 straipsnis: „Žmogaus laisvė neliečiama. […] Niekam neturi būti atimta laisvė kitaip, kaip tokiais pagrindais ir pagal tokias procedūras, kokias yra nustatęs įstatymas.“
-- [ ] Žmonių kalba: „nes man taip atrodo“ – ne pagrindas. Turi būti įstatymas ir tvarka.
-- [ ] Įtaria nusikaltimu ir sulaiko. Per kiek valandų turi atvežti pas teisėją arba paleisti? – 48 val.. Bet tai nusikaltimo atvejis. Dėl smulkaus nusižengimo laikoma daug trumpiau: paprastai iki 5 valandų, o jei reikia surašyti protokolą – iki 7.
-- [ ] Komisariate sako: „Papasakok, kaip viskas buvo, ir greičiau eisi namo.“ Tave įtaria. → „Noriu advokato. Iki tol parodymų neduosiu“. Tai ne prisipažinimas, o tavo teisė. Advokatas – nuo sulaikymo arba pirmos apklausos. Neturi pinigų – skiria valstybė.
-- [ ] Tylėjimas dar nieko neįrodo: gali neliudyti prieš save – TIESA. Konstitucija draudžia versti liudyti prieš save, šeimą ir artimus giminaičius. Tik nesupainiok: pasakyti savo vardą – ne tas pats, kas liudyti prieš save.
-
-### Pamoka `teises-7`: Mano durys, mano žinutės
-
-- [ ] Beldžiasi du pareigūnai: „Gavom skundą dėl triukšmo. Įsileiskit apsižiūrėti.“ Pas tave tylu. → Išeinu į laiptinę, pasikalbu, bet vidun nekviečiu. Galima. Be tavo sutikimo į būstą įeinama tik su teismo sprendimu arba skubiais įstatymo atvejais, pavyzdžiui, gelbstint žmogų.
-- [ ] CITATA, Konstitucijos 24 straipsnis: „Žmogaus būstas neliečiamas. Be gyventojo sutikimo įeiti į būstą neleidžiama kitaip, kaip tik teismo sprendimu arba įstatymo nustatyta tvarka tada, kai reikia garantuoti viešąją tvarką, sulaikyti nusikaltėlį, gelbėti žmogaus gyvybę, sveikatą ar turtą.“
-- [ ] Žodis – gyventojo, ne savininko. Nuomojamas kambarys irgi tavo namai.
-- [ ] Vadovas gali be tavo žinios skaityti asmenines žinutes, nes telefonas darbo – MITAS. Susirašinėjimas neliečiamas – 22 straipsnis. Bet nežaisk: asmeninius reikalus tvarkyk savo telefone, ir ginčytis nereikės.
-- [ ] Pareigūnas nori paimti tavo telefoną: „Čia įrodymas.“ → Atiduodu, bet prašau protokolo ir pavardės. Taip. Protokole – kas, kada ir kodėl paimta. Jei baudžiamojoje byloje paėmė skubiai, be teisėjo, per 3 dienas jis tą paėmimą turi patvirtinti. Kitaip telefoną grąžina.
-- [ ] CITATA, Konstitucijos 21 straipsnis: „Su žmogumi, be jo žinios ir laisvo sutikimo, negali būti atliekami moksliniai ar medicinos bandymai.“
-- [ ] Tas pats straipsnis draudžia kankinti ir žeminti orumą. Niekam, jokiomis aplinkybėmis.
-
-### Situacija `teises-s3`: „Parodyk telefoną“
-
-- [ ] Pasiūlei tai, ko jiems iš tiesų reikėjo: tą vieną įrašą, o ne visą telefoną.
-- [ ] Protokolas. Be jo telefonas dingsta stalčiuje, su juo – grįžta pas tave.
-- [ ] Trinti įrodymus – tikriausias būdas įklimpti į svetimą bylą.
-- [ ] Padėti gali tiksliai: vienas įrašas, ne visas gyvenimas.
-- [ ] Stumdymasis skundo nepakeičia. Nesutinki – atiduok, prašyk protokolo ir skųsk raštu.
-
-### Situacija `teises-s5`: Klubas, trečia nakties
-
-- [ ] Du ramūs klausimai ir vienas sakinys apie advokatą. Tylėti – teisė, o ne prisipažinimas.
-- [ ] Be uniformos „policija“ gali pasakyti bet kas. Pažymėjimo paprašyti galima bet kurią akimirką.
-- [ ] Pyktis suprantamas, bet naudingesnis buvo klausimas: „Ar mane sulaikot?“
-- [ ] Kalbėti galima. Tik geriau išsimiegojus ir su advokatu šalia.
-- [ ] Paprasčiau buvo paklausti iškart. Nuo policijos tolstantis žmogus visada atrodo įdomesnis.
-- [ ] Tylėti gali. Meluoti – ne ta pati teisė. Melas tik prideda antrą bėdą prie pirmos.
-- [ ] Nuo tikros policijos nebėk ir nesistumdyk, net jei tiesa tavo pusėje. Paprašyk pažymėjimo, o ginčykis raštu ir ryte.
-- [ ] Pirma pažymėjimas, tada visa kita. Tikram pareigūnui šis prašymas įprastas.
-
-### Krizės kortelė `policija`: Sustabdė policija
-
-- [ ] Ramiai. Rankos matomos. Tikslas šiandien – ne laimėti ginčą, o ramiai eiti namo.
-- [ ] Paklausk trijų dalykų.
-- [ ] Vardą pasakyk. Įtaria tave? Gali tylėti. Prieš save, šeimą ir artimus giminaičius liudyti neprivalai. Tik liudiji? Apie kitus papasakoti paprastai reikia. Tik nemeluok.
-- [ ] Protokolą pirma perskaityk. Nesutinki – įrašyk „nesutinku“ ir kodėl. Paprašyk kopijos.
-- [ ] Užsirašyk: laikas, vieta, pavardės. Manai, kad elgtasi neteisėtai – skundas raštu, ne gatvėje.
-- [ ] Nedaryk: Nesipriešink fiziškai, net jei tiesa tavo pusėje.
-- [ ] Nedaryk: Nesiūlyk pinigų.
-
 ## Darbo inspekcijos atmintinė, kai darbdavys nevykdo sprendimo
 
 https://vdi.lrv.lt/public/canonical/1767621383/2768/DGK%20sprendimo%20vykdymas%20ir%20nevykdymo%20pasekm%C4%97s.pdf  
@@ -104,7 +50,7 @@ Skaitė projekto vadovas; iš čia neatsidaro
 
 - [ ] Alga vėluoja. Vadovas: „Klientas nesumokėjo, palauk dar savaitėlę, mes gi šeima.“ → Parašau laišką su suma ir data. Taip. Pokalbis virtuvėje išgaruoja, laiškas lieka. Rašai mandagiai, bet su skaičiais ir data.
 - [ ] Kada alga jau vėluoja: Mokėti turi ne rečiau kaip du kartus per mėnesį, nebent prašei mokėti kartą. Jei sutartyje neparašyta kitaip, už praėjusį mėnesį – ne vėliau kaip per 10 darbo dienų jam pasibaigus. Todėl pirma atsidaryk savo sutartį.
-- [ ] Jei klientas nesumokėjo įmonei, įmonė gali nemokėti tau – MITAS. Verslo rizika – savininko. Jis ir pelnu su tavim nesidalija, kai klientas sumoka laiku. Už kiekvieną pavėluotą dieną dar priklauso delspinigiai. Jų dydis 2026 m. lapkritį keitėsi, tad pasitikrink vdi.lrv.lt.
+- [ ] Jei klientas nesumokėjo įmonei, įmonė gali nemokėti tau – MITAS. Verslo rizika – savininko. Jis ir pelnu su tavim nesidalija, kai klientas sumoka laiku. Už kiekvieną pavėluotą dieną dar priklauso delspinigiai. Jų dydį kasmet tvirtina ministras, tad šių metų skaičių pasitikrink vdi.lrv.lt.
 - [ ] Darbo ginčų komisija: nemokama: Tai ne teismas, togų nebus. Prašymą rasi Darbo inspekcijos puslapyje vdi.lrv.lt. Pridedi sutartį, laiškus, banko išrašą. Advokato nereikia. Turi išspręsti per mėnesį. Kartais pratęsia dar vienu.
 - [ ] Laimėjai, o pinigų vis tiek nėra?: Sprendimas įsiteisėja po mėnesio, jei niekas nepadavė į teismą. Tada tu neši jį antstoliui: pats jis neateis. Dar gali prašyti komisijos skirti darbdaviui baudą: iki 500 eurų už kiekvieną praleistą savaitę, ne ilgiau kaip už 6 mėnesius. Ji atitenka tau.
 - [ ] Per kiek mėnesių turi kreiptis dėl nesumokėtos algos? – 3 mėn.. Trys mėnesiai nuo tada, kai sužinojai. O jei ginčiji atleidimą – tik vienas mėnuo. Čia nemažai kas ir pavėluoja.

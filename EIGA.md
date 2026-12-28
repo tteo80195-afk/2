@@ -140,7 +140,30 @@ Pats radau ir pataisiau:
 - Su „Didžiausiomis“ raidėmis paieškos rezultatai išlįsdavo už krašto.
 - Krizių kortelių lapas buvo šeši puslapiai, šeštame – viena eilutė. Dabar penki.
 
-Neišbandyta ir nepatikrinta:
+## 12-28 17:15 – pabaiga
+Vadovo 37–40:
+- 37 – padaryta. Visa lentelė – teste. Pats pridėjau dar: „nebekvėpuoja“, „paspringo“, „užuodžiu dujas“, „matau dūmus“, „nėra pulso“, „dūsta vaikas“ (rodo ir užspringimą), „dulkės akyje“ (nebe alergija).
+- 38 – padaryta. Abu numeriai matosi neslenkant 360x640, ir su „Didžiausiomis“.
+- 39 – padaryta, ir daugiau. Atsidarė dabartinė Konstitucija, Civilinis, Darbo kodeksas, Policijos ir Vartojimo kredito įstatymai (Infolex). Sulyginti visi pamokose minimi Konstitucijos straipsniai – sutampa. Nuomos, algos ir policijos pamokos – taip pat.
+- 40 – `npm run viskas` paleista iš švariai klonuotos kopijos, žalia. README pradžioje – trys žingsniai „Android“ telefonui.
+
+Rastos klaidos, pataisyta:
+- Kredito pamoka žadėjo, kad per pirmas dvi dienas atsisakyti galima nemokamai. Nuo 2026-11-20 galiojančioje redakcijoje to nebėra: grąžini sumą ir palūkanas už tas dienas.
+- Algos pamoka sakė, kad delspinigių dydis keitėsi lapkritį. Iš tikrųjų jį kasmet tvirtina ministras.
+- Paieška: „nebekvėpuoja“ ir „paspringo“ nerodė nieko.
+- Telefonui perkrovus puslapį krizės kortelė prasidėdavo iš naujo. Dabar tęsiasi nuo to paties žingsnio (jautrios kortelės – ne, jos pėdsako nepalieka).
+- Keturi piešiniai išduodavo teisingą atsakymą. Vienas pinigų klausimas prieštaravo savo pasakojimui.
+
+### Kas veikia
+- Pradžia, 7 dienų planas, 76 pamokos, 56 situacijos, kartojimas, du keliai, savaitės įrodymas.
+- „Kas dabar?“: 38 krizių kortelės, paieška, spausdinimas, šeimos planas. Be ryšio.
+- Didžiausios raidės, tamsus režimas, kopija į failą ir atgal.
+
+### Kas ne
+- „iPhone“ programėlėje „Failai“ vieno failo versija neveikia.
+- 29 ilgi tekstai su „Didžiausiomis“ raidėmis mažame telefone netelpa be slinkimo (rašoma „yra dar“).
+- 20 šaltinių „nepatikrinta“: lt72.lt, kam.lt, pagd.lrv.lt, vdi.lrv.lt ir keli kiti iš čia neatsidaro. Sąrašas – TIKRINTI.md.
+
+### Kas neišbandyta
 - Tikras telefonas, „Safari“, lietuviškas balsas. Viskas tikrinta tik Chromium.
-- 26 šaltiniai pažymėti „nepatikrinta“, sąrašas – TIKRINTI.md.
-- Nė vienas tikras žmogus programėlės dar nebandė.
+- Nė vienas tikras žmogus programėlės dar nebandė. „Penki žmonės“ buvo modelio vaidmenys.
