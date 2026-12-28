@@ -79,3 +79,11 @@ test('vienas dalykas šiandienai: tą dieną primena, kitą vieną kartą klausi
   for (const b of ['padaryta', 'ne']) assert.deepEqual(darbaiRodyti({ [pamokos[0].id]: { kada: T, b } }, pamokos, T + D), []);
   assert.deepEqual(sutvarkyk({ versija: 1, darbai: { a: { kada: 'x', b: 'vakare' }, b: { kada: 1, b: 'kitkas' }, c: { kada: 1, b: 'ne' } } }).darbai, { c: { kada: 1, b: 'ne' } });
 });
+
+test('Ko nežinojai teste, nuo to ir pradedi: alga – tai pamoka apie algą, o ne apie policiją', async () => {
+  const { TESTAS } = await import('../turinys/index.js');
+  for (const q of TESTAS) if (q.pamoka) assert.equal(pamokos.find((p) => p.id === q.pamoka)?.sritis, q.sritis, `${q.sritis}: ${q.pamoka}`);
+  const p = septynios(BAZINE, pamokos, {}, { teises: 'teises-2', pinigai: 'pinigai-5' });
+  assert.ok(p.includes('teises-2') && p.includes('pinigai-5') && !p.includes('teises-1') && p.length === 7);
+  assert.ok(septynios(BAZINE, pamokos, { 'teises-2': { kada: 1 } }, { teises: 'teises-2' }).includes('teises-1'), 'jau baigtos antrą kartą nesiūlo');
+});

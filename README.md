@@ -3,12 +3,13 @@
 Programėlė telefonui ir kompiuteriui: 10–15 minučių per dieną apie tai, ko mokykloje pritrūko. Teisės, kūnas, krizės, pirmoji pagalba, pinigai, mąstymas ir rankų darbai. Veikia be interneto, be paskyros, be sekimo: viskas, ką darai, lieka tik tavo įrenginyje.
 
 - **Šiandien** – klausimai, kuriuos pradedi pamiršti, viena pamoka ir viena situacija su pasekmėmis.
-- **Kas dabar?** – 36 krizių kortelės didelėmis raidėmis, vienam pirštui, su balsu (jei telefone yra lietuviškas). Veikia be ryšio.
+- **Kas dabar?** – 38 krizių kortelės didelėmis raidėmis, vienam pirštui, su balsu (jei telefone yra lietuviškas). Veikia be ryšio.
 - **Šeimos planas** – kur susitinkam, kas paima vaiką, kas neša krepšį. Vienas A4 lapas ant šaldytuvo.
 - **Du vientisi keliai** – „Nuo ląstelės iki žmogaus“ (12 pamokų su žaislais) ir „Kaip veikia valstybė“ (8 pamokos).
 - **Savaitės įrodymas** – po septynių dienų nematytos situacijos ir palyginimas su pirma diena.
 - **Raštai** – gatavi laiškai darbdaviui, šeimininkui, savivaldybei, parduotuvei. Lieka įrašyti sumą ir nukopijuoti.
 - **Gaivinimo ritmas** ir **Pratybos** – kad mokėtų ne tik galva.
+- **Didžiausios raidės** – mygtukas „Aa“ pačiame pirmame ekrane, kad būtų galima skaityti be akinių.
 - **Pažanga** – ne taškai, o tai, ką dar prisimeni.
 
 ## Paleisti
@@ -25,6 +26,12 @@ Tada atsidaryk `http://localhost:8080`. Kūrimo žingsnio ir priklausomybių nė
 
 ## Patikros
 
+Viskas iš karto (perkuria `sw.js` ir `dist/atrama.html`, tada paleidžia visus rinkinius, apie pusantros minutės):
+
+```bash
+npm run viskas
+```
+
 | Komanda | Ką tikrina |
 |---|---|
 | `npm test` | Turinys, kartojimo variklis, dienos planas, 60 dienų su pertraukomis, atsarginė kopija, paieška, neutralus kreipinys |
@@ -35,7 +42,10 @@ Tada atsidaryk `http://localhost:8080`. Kūrimo žingsnio ir priklausomybių nė
 | `npm run krizes`, `npm run pabaigos` | Kortelės ir pamokų pabaigos telpa be slinkimo |
 | `npm run rastai`, `npm run irankiai` | Raštai raidė raidėn; ritmo tempas; pratybos |
 | `npm run savaite` | Savaitės įrodymas, šeimos planas viename A4, kartojimas be variantų, kopija laukas į lauką |
-| `npm run dideles` | Krizės kortelės su „Didelėmis“ raidėmis: telpa, žodžiai nelūžta, šaltinis nenukirstas |
+| `npm run dideles` | Krizės kortelės su „Didelėmis“ ir „Didžiausiomis“ raidėmis: telpa, žodžiai nelūžta, šaltinis nenukirstas |
+| `npm run telpa` | Mažas telefonas: žaislo mygtukai ir pirmas atsakymas visada matosi; šeimos lapas viename A4 |
+| `npm run marsrutai` | Atidaro visus adresus, korteles ir jų šakas: ar nėra klaidų |
+| `npm run klaidos` | Jau kartą rastos klaidos negrįžta |
 | `npm run paaiskink` | „Paaiškink draugui“ nuo klausimo iki išvados |
 | `npm run vienas-tikrink` | Vieno failo versija atsidaro iš disko ir nieko nesiunčia |
 | `npm run greitis` | Pirmas vaizdas lėtame telefone ir lėtame ryšyje |

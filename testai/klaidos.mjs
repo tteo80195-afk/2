@@ -44,6 +44,12 @@ const darbai = [
     const p = await naujas(B({ nustatymai: { variantai: 'visada' }, baigtos: { 'pagalba-1': { kada: Date.now() - 2 * D, kartai: 1 } }, korteles: { 'pagalba-1.1': { S: 1, D: 5, paskut: Date.now() - 3 * D, kitas: Date.now() - D, kartai: 1, klaidos: 0 } } })); await p.goto(`${url}#/kartojimas`);
     await p.getByRole('button', { name: 'Rodyk variantus' }).click(); await p.locator('.v button', { hasNotText: '100' }).first().click(); assert.equal(await p.locator('.v.g2').count(), 1); assert.match(await p.locator('.v.g2').innerText(), /100/); gerai('teisingas variantas pažymimas ir ten, kur skaičiai su tarpais');
   },
+  async () => { // „Be testo“ – niekas nemeluoja „0 iš 7“; „Nežinau“ kartojime – tai klaida, bet be priekaišto
+    const p = await naujas(null); await p.goto(url); await p.getByRole('button', { name: 'Pradedam' }).click(); await p.getByRole('button', { name: /Be testo/ }).click(); await p.locator('.planas7').waitFor(); assert.doesNotMatch(await p.locator('main').innerText(), /iš 7/);
+    assert.equal(await p.evaluate(() => JSON.parse(localStorage['atrama.v1']).testas.atsakymai), null); await p.locator('.grot-a .pag').click(); await p.waitForURL(/#\/pamoka\/pagalba-1/);
+    const q = await naujas(B({ baigtos: { 'pagalba-1': { kada: Date.now() - 2 * D, kartai: 1 } }, korteles: { 'pagalba-1.1': { S: 1, D: 5, paskut: Date.now() - 3 * D, kitas: Date.now() - D, kartai: 1, klaidos: 0 } } })); await q.goto(`${url}#/`); await q.getByRole('link', { name: 'Pradėti nuo pamokos' }).waitFor();
+    await q.goto(`${url}#/kartojimas`); await q.getByRole('button', { name: 'Nežinau' }).click(); await q.locator('.ats').waitFor(); assert.equal(await q.evaluate(() => JSON.parse(localStorage['atrama.v1']).korteles['pagalba-1.1'].klaidos), 1); await q.locator('.grot-a .pag').click(); await q.getByText('Dar kartą tas pats').waitFor(); gerai('be testo – be išgalvoto rezultato; „Nežinau“ kartojime');
+  },
 ];
 try { await Promise.all(darbai.map((f) => f().catch((e) => { blogai++; console.log(`KLAIDA: ${e.message.slice(0, 500)}\n${e.stack.split('\n').find((x) => x.includes('klaidos.mjs')) ?? ''}`); }))); } finally { await nar.close(); srv.closeAllConnections(); srv.close(); }
 assert.equal(blogai, 0);

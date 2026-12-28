@@ -47,7 +47,7 @@ export function pamoka(id) {
       (() => { const x = irankisPo(p.id); x?.addEventListener('click', () => { isejo = { id: p.id, kada: Date.now() }; }); return x; })(),
       h('p', { class: 'maza blankus' }, b.baigtos[p.id].kartai > 1 ? 'Klausimai iš šitos pamokos ateis patys, kai pradėsi pamiršti.' : `Rytoj paklausiu ${kiek(p.klausimai.length, 'klausimo', 'klausimų', 'klausimų')} iš šitos pamokos. Atsimeni – kitą kartą klausiu vėliau, pamiršai – greičiau.`),
     ].filter(Boolean), veiksmai: [
-      toliau && h('a', { class: 'pag pilnas', href: `#/pamoka/${toliau.id}` }, b.baigtos[toliau.id] ? 'Kita kelio pamoka' : `Toliau: ${toliau.v}`),
+      toliau && h('a', { class: 'pag pilnas', href: `#/pamoka/${toliau.id}` }, b.baigtos[toliau.id] ? 'Kita kelio pamoka' : b.nustatymai.sriftas === 'didziausias' ? 'Kita pamoka' : `Toliau: ${toliau.v}`),
       nueitas && !kitaKelio && !b.paaiskinta[kelias.id] && h('a', { class: 'pag pilnas', href: `#/paaiskink/${kelias.id}` }, 'Paaiškink draugui'),
       sit && h('a', { class: 'pag pilnas', href: `#/situacija/${sit}` }, 'Dabar į situaciją'),
       h('a', { class: sit || toliau || (nueitas && !b.paaiskinta[kelias.id]) ? 'sal pilnas' : 'pag pilnas', href: '#/' }, 'Į šiandieną'),
