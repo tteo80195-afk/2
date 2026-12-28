@@ -53,7 +53,7 @@ Projekto chato užduotys (numeriai kaip UZDUOTYS.md):
 - Žinau: istorijoje „Klubas, trečia nakties“ tie patys du vyrai viename kelyje yra tikri policininkai, kitame – apsimetėliai. Palikta tyčia: iš pradžių to nežinai, todėl ir prašai pažymėjimo.
 - Padaryta: akimis peržiūrėti visų 56 pamokų ekranai (390x844) ir kas vienuoliktas kompiuteryje (1440x900). Rasta ir pataisyta: pamokos gale „Šiandien, tikrame gyvenime“ su mygtukais slėpėsi po apačia, dabar matosi neslenkant ir 360x640 telefone; „5–6 cm“ ir „41 600“ nebelūžta per vidurį.
 
-## 12-28 15:20
+## 12-28 15:11
 Projekto chato užduotys 13–21:
 - 13 – padaryta. „Dujos“ ir „Smalkės“ atskirai: užuodus dujas 112 mygtuko nėra, kol neišėjai.
 - 14 – padaryta. Naujos kortelės: skęsta, srovė, nuodai, „Nebenori gyventi“, „Bijau namuose“. Nepatikrinta: Apsinuodijimų informacijos biuro numeris; 8 metrų atstumas nuo laido (seno ESO straipsnio ištrauka).
