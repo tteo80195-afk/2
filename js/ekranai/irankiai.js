@@ -3,6 +3,7 @@ import { h, pikt } from '../ui.js';
 import { rastasPo } from '../../turinys/rastai.js';
 
 export const IRANKIAI = {
+  rankoms: { v: 'Rankoms', t: 'Penki išbandymai, kuriuos darai be telefono', sritys: ['pagalba', 'krize', 'igudziai'], po: ['pagalba-7', 'igudziai-2', 'krize-3', 'krize-5'], zodziai: 'išbandymas praktika šoninė padėtis ventilis krepšys radijas' },
   rastai: { v: 'Raštai', t: 'Gatavi laiškai darbdaviui, šeimininkui, savivaldybei, parduotuvei', sritys: ['teises', 'pinigai'], zodziai: 'raštas laiškas prašymas skundas šablonas' },
   ritmas: { v: 'Gaivinimo ritmas', t: 'Paspausk 30 kartų į taktą', sritys: ['pagalba', 'igudziai'], po: ['pagalba-1'], zodziai: 'gaivinti metronomas širdies masažas treniruoklis' },
   seima: { v: 'Šeimos planas', t: 'Kur susitinkam, kas paima vaiką, kas neša krepšį', sritys: ['krize'], po: ['krize-1'], zodziai: 'šeima vaikas vaikai mokykla darželis susitikti planas evakuacija' },

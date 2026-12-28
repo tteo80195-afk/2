@@ -28,7 +28,7 @@ export const pamokos = [
     { tipas: 'aiskink', a: 'Ląstelei reikia pinigų', t: 'Praeitą kartą matei elektrinę – **mitochondriją**. Ji gamina **ATP**: mažas molekules, kuriose sukrauta energija. Jomis ląstelė moka už viską. Už judesį, už šilumą, už naują ląstelę.\nBandelė – tik popierinis banknotas. ATP – monetos, kurias priima visi automatai.' },
     { tipas: 'zaisk', kas: 'energija', a: 'Paleisk elektrinę', t: 'Pirma pabandyk tik su cukrumi. Paskui pridėk deguonies.' },
     { tipas: 'scena', pies: 'z-energija', t: 'Bėgi iš visų jėgų paskui autobusą. Kojos ima degti, kvėpuoji kaip garvežys. Kas vyksta?', v: [
-      { t: 'Raumenims trūksta deguonies, jie dirba ir be jo', g: 2, p: 'Be deguonies ATP išeina vos truputis, užtat greitai. Todėl sprintas trumpas, o ne maratono ilgio.' },
+      { t: 'Raumenims trūksta deguonies, jie dirba ir be jo', g: 2, p: 'Be deguonies iš cukraus išeina vos truputis ATP, užtat greitai. Todėl sprintas trumpas, o ne maratono ilgio.' },
       { t: 'Baigėsi cukrus, reikia skubiai suvalgyti šokoladą', g: 0, p: 'Cukraus raumenyse dar yra. Šiuo metu trūksta ne kuro, o oro jam sudeginti.' },
       { t: 'Kojos pavargo, ir tiek', g: 1, p: 'Pavargo, bet dėl ko? Dėl to, kad elektrinės nespėja, ir raumuo griebiasi atsarginio kelio.' }] },
     { tipas: 'mitas', pies: 'mitochondrija', t: 'Iškvepiamas anglies dioksidas – tai panaudotas maistas', tiesa: true, p: 'Cukruje yra anglies atomų. Ląstelė cukrų suskaido, ir anglis išeina su iškvepiamu dioksidu. Kai žmogus numeta svorio, didelė jo dalis tiesiog iškvepiama.' },
@@ -38,7 +38,7 @@ export const pamokos = [
   issinesk: ['**ATP** – monetos, kuriomis ląstelė moka už viską.', '**Su deguonimi energijos daug**, be jo – vos lašelis.', '**Visa maisto energija** kadaise buvo saulės šviesa.'],
   klausimai: [
     { k: 'Kas yra ATP?', v: ['Molekulės su energija, kuriomis ląstelė moka už darbą', 'Cukraus rūšis, kurios daugiausia randama bandelėse', 'Ląstelės siena', 'Deguonies atsargos raumenyse'], kodel: 'Maistas – banknotas, ATP – monetos.' },
-    { k: 'Kas nutinka, kai raumeniui trūksta deguonies?', v: ['Energijos pagamina vos truputį', 'Jis iškart visai sustoja', 'Jis ima deginti kaulus, kad gautų cukraus', 'Energijos pagamina daugiau nei įprastai'], kodel: 'Dirba atsarginiu keliu: greitai, bet skurdžiai.' },
+    { k: 'Kas nutinka, kai raumeniui trūksta deguonies?', v: ['Iš to paties cukraus gauna mažiau energijos', 'Jis iškart visai sustoja', 'Jis ima deginti kaulus, kad gautų cukraus', 'Iš to paties cukraus gauna daugiau energijos'], kodel: 'Dirba atsarginiu keliu: greitai, bet skurdžiai.' },
     { k: 'Iš kur energija bandelėje?', v: ['Iš saulės šviesos', 'Iš orkaitės karščio', 'Iš dirvos, kurioje augo kviečiai', 'Iš vandens'], kodel: 'Augalas šviesą paverčia cukrumi, o tu cukrų – ATP.' }],
   s: ['OS_CB42', 'OS_CB43', 'OS_CB44', 'OS_CB5', 'BMJ_RIEBALAI'],
 },
@@ -131,7 +131,7 @@ export const pamokos = [
   kabliukas: 'Viduje gyvena kariuomenė, kuri prisimena veidus.',
   zingsniai: [
     { tipas: 'aiskink', a: 'Tuo pačiu keliu – sargyba', t: 'Įsibrovėliai būna dvejopi. **Bakterija** – savarankiška ląstelė. **Virusas** – ne ląstelė, tik svetimas receptas, kurį nukopijuoja tavo ląstelės.\nBet krauju keliauja ne tik kurjeriai. Yra ir **baltosios kraujo ląstelės** – sargyba.\nPirmieji sureaguoja rajūnai: apsupa bet ką įtartino ir tiesiog **suėda**. Greitai, bet be didelio subtilumo.' },
-    { tipas: 'aiskink', pies: 'z-imunitetas', a: 'Specialistai ir jų raktai', t: 'Tada ateina specialistai. Jie gamina **antikūnus** – baltymus, kurių forma tinka tik vienam įsibrovėlio ženklui.\nPrisimeni ketvirtą pamoką: baltymo forma – tai jo darbas. Čia ji gaudo.' },
+    { tipas: 'aiskink', pies: 'z-imunitetas', a: 'Specialistai ir jų raktai', t: 'Tada ateina specialistai. Dalis jų gamina **antikūnus** – baltymus, kurių forma tinka tik vienam įsibrovėlio ženklui.\nPrisimeni ketvirtą pamoką: baltymo forma – tai jo darbas. Čia ji gaudo.' },
     { tipas: 'zaisk', kas: 'imunitetas', a: 'Rask tinkamą raktą', t: 'Raudonas – įsibrovėlis. Parink antikūną pagal ženklo formą.' },
     { tipas: 'scena', pies: 'z-imunitetas', t: 'Vaikystėje persirgai vėjaraupiais. Po dvidešimties metų sergantis vaikas čiaudi tau į veidą. Kas nutinka?', v: [
       { t: 'Atminties ląstelės atpažįsta ir greitai sutvarko', g: 2, p: 'Dalis specialistų po pirmos kovos liko budėti. Antrą kartą atsakas greitas ir stiprus, dažniausiai net nepajunti.' },
@@ -140,7 +140,7 @@ export const pamokos = [
     { tipas: 'mitas', pies: 'karstis', t: 'Kai sergi, karštį sukelia tavo paties kūnas, o ne virusas', tiesa: true, p: 'Temperatūrą pakelia kūnas: daugeliui virusų šilčiau – blogiau. Nemalonu, bet tai gynyba.' },
   ],
   siandien: 'Pasitikrink, kada paskutinį kartą skiepijaisi nuo stabligės. Atminčiai kartais reikia priminti.',
-  issinesk: ['**Rajūnai** ėda viską, **antikūnai** kimba prie vieno ženklo.', '**Atminties ląstelės** antrą kartą atsako greitai.', '**Skiepas** – treniruotė be tikro karo.'],
+  issinesk: ['**Rajūnai** ėda bet ką įtartino, **antikūnai** kimba prie vieno ženklo.', '**Atminties ląstelės** antrą kartą atsako greitai.', '**Skiepas** – treniruotė be tikro karo.'],
   klausimai: [
     { k: 'Kas yra antikūnas?', v: ['Baltymas, kimbantis prie vieno konkretaus ženklo', 'Ląstelė, kuri suėda visus įsibrovėlius iš eilės', 'Silpnas virusas', 'Vaistas nuo bakterijų'], kodel: 'Forma tinka vienam ženklui, kaip raktas vienai spynai.' },
     { k: 'Kodėl antrą kartą ta pačia liga dažnai nesergi?', v: ['Liko atminties ląstelių', 'Virusas tavęs bijo ir renkasi kitus žmones', 'Kraujas būna tirštesnis', 'Kūnas nuolat laiko aukštesnę temperatūrą'], kodel: 'Jos budi ir, pamačiusios pažįstamą ženklą, puola iškart.' },
@@ -174,7 +174,7 @@ export const pamokos = [
   kabliukas: 'Po šitos pamokos tavo galva bus fiziškai kitokia. Truputį.',
   zingsniai: [
     { tipas: 'spek', pies: 'smegenys', k: 'Kiek procentų tavo energijos ramybėje suvalgo smegenys?', min: 1, max: 60, zing: 1, ats: 20, vnt: '%', paklaida: 6, p: 'O sveria vos apie 2 % kūno. Jose apie 86 milijardai neuronų, ir visiems reikia ATP.' },
-    { tipas: 'aiskink', pies: 'z-smegenys', a: 'Žinios gyvena jungtyse', t: 'Penktoje pamokoje tarp neuronų buvo **sinapsė** – jungtis, kurios tarpelį peršoka cheminė žinutė.\nPasirodo, jungtys nevienodos. Kuo dažniau per tokią eina signalas, tuo **lengviau praeina kitas**. Mokytis – reiškia stiprinti jungtis.' },
+    { tipas: 'aiskink', pies: 'z-smegenys', a: 'Žinios gyvena jungtyse', t: 'Penktoje pamokoje tarp neuronų buvo **sinapsė** – jungtis, kurios tarpelį peršoka cheminė žinutė.\nPasirodo, jungtys nevienodos. Kuo dažniau per tokią eina signalas, tuo **lengviau praeina kitas**. Mokytis – reiškia keisti jungtis: vienas stiprinti, kitas silpninti.' },
     { tipas: 'zaisk', kas: 'smegenys', a: 'Nutiesk kelią', t: 'Sujunk „sireną“ su „slėpkis“. O paskui pažiūrėk, ką daro mėnuo be kartojimo.' },
     { tipas: 'scena', pies: 'z-smegenys', t: 'Rytoj egzaminas. Turi tris valandas. Kaip jas panaudosi?', v: [
       { t: 'Užverčiu ir bandau atsiminti, pasitikrinu, kartoju', g: 2, p: 'Kai traukiesi atsakymą iš galvos, signalas bėga tuo pačiu keliu, kuriuo reikės rytoj. O kai tik skaitai, bėga akys.' },
@@ -182,8 +182,8 @@ export const pamokos = [
       { t: 'Nemiegu visą naktį ir kalu', g: 0, p: 'Miegant smegenys sutvarko, ką išmokai. Be miego žinias pili į kiaurą kibirą.' }] },
     { tipas: 'mitas', pies: 'smegenys', t: 'Smegenys ir siunčia hormonus, ir pačios jų klauso', tiesa: true, p: 'Išsigandai – streso hormonas keičia ir tai, ką įsidėmėsi. Abu ryšio būdai iš penktos ir aštuntos pamokų dirba kartu.' },
   ],
-  siandien: 'Prieš miegą be telefono prisimink tris dalykus iš šios dienos. Tiek užtenka vienam keliui pramušti.',
-  issinesk: ['**Mokytis** – stiprinti jungtis tarp neuronų.', '**Traukti iš galvos** veikia geriau, nei skaityti dar kartą.', '**Nenaudojama jungtis silpsta** – todėl čia ir kartojam.'],
+  siandien: 'Prieš miegą be telefono prisimink tris dalykus iš šios dienos. Tai pirmas takelis. Rytoj pakartok.',
+  issinesk: ['**Mokytis** – keisti jungtis tarp neuronų.', '**Traukti iš galvos** veikia geriau, nei skaityti dar kartą.', '**Nenaudojama jungtis silpsta** – todėl čia ir kartojam.'],
   klausimai: [
     { k: 'Kas pasikeičia smegenyse, kai ko nors išmoksti?', v: ['Sustiprėja jungtys tarp neuronų', 'Atsiranda daug naujų neuronų, po vieną kiekvienai minčiai', 'Pailgėja nervai rankose', 'Padaugėja kraujo galvoje'], kodel: 'Dažnai naudojama sinapsė signalą praleidžia lengviau.' },
     { k: 'Kuris mokymosi būdas stipriausias?', v: ['Užversti ir bandyti atsiminti', 'Skaityti tą patį kelis kartus iš eilės', 'Pabraukti svarbiausias vietas', 'Klausytis miegant'], kodel: 'Signalas turi nubėgti tuo keliu, kuriuo reikės vėliau.' },
@@ -201,7 +201,7 @@ export const pamokos = [
       { t: 'Kiaušialąstėje 46, spermatozoide – nė vienos', g: 1, p: 'Suma teisinga! Bet tada visi vaikai būtų vien mamos kopijos.' }] },
     { tipas: 'zaisk', kas: 'dauginimasis', a: 'Sudėk vaiko rinkinį', t: 'Dėl aiškumo – tik keturios poros. Išbandyk bent tris kartus su tais pačiais tėvais.' },
     { tipas: 'mitas', pies: 'z-dauginimasis', t: 'Ar gims berniukas, ar mergaitė, priklauso nuo mamos', tiesa: false, p: 'Lytį paprastai lemia viena iš 23 porų: jos chromosomos vadinamos X ir Y. Mama visada duoda X, o tėtis – X arba Y: su X dažniausiai gimsta mergaitė, su Y – berniukas. Kiek karalienių be reikalo dėl to kaltinta.' },
-    { tipas: 'aiskink', pies: 'z-lastele', a: 'Viena ląstelė', t: 'Dvi pusės susitinka, ir atsiranda **viena ląstelė** su visa knyga. Ji dalijasi: 2, 4, 8… Vienos ląstelės ima skaityti raumens puslapius, kitos – nervo.\nKnyga visose ta pati. Taip iš vieno taško išeina žmogus.' },
+    { tipas: 'aiskink', pies: 'z-lastele', a: 'Viena ląstelė', t: 'Dvi pusės susitinka, ir atsiranda **viena ląstelė** su visa knyga. Ji dalijasi: 2, 4, 8… Vienos ląstelės ima skaityti raumens puslapius, kitos – nervo.\nKnyga beveik visose ta pati. Taip iš vieno taško išeina žmogus.' },
   ],
   siandien: 'Pažiūrėk į brolį, sesę ar senelių nuotrauką ir rask vieną bruožą, kurį „ištraukei“ ir tu.',
   issinesk: ['**23 poros:** pusė iš mamos, pusė iš tėčio.', '**Lytinė ląstelė** turi tik pusę – po vieną iš poros.', '**Tie patys tėvai, bet kaskart kitas rinkinys.**'],
@@ -219,13 +219,13 @@ export const pamokos = [
     { tipas: 'zaisk', kas: 'evoliucija', a: 'Duok antibiotiko', t: '**Evoliucija** – kai iš kartos į kartą kinta, kokių savybių grupėje daugiau. Bakterijos dauginasi greitai, tad ją pamatysi per vieną gydymą.' },
     { tipas: 'scena', pies: 'z-evoliucija', t: 'Kodėl po antibiotikų liko daugiausia atsparių bakterijų?', v: [
       { t: 'Kitos žuvo, o šitos paliko palikuonių', g: 2, p: 'Tai ir yra **natūrali atranka**. Skirtumai jau buvo, aplinka tik išrinko, kas liks.' },
-      { t: 'Bakterijos pajuto vaistą ir prisitaikė tyčia', g: 0, p: 'Taip norisi galvoti, bet bakterija nieko neplanuoja. Atsparumas atsirado anksčiau, per atsitiktinę klaidą.' },
+      { t: 'Bakterijos pajuto vaistą ir prisitaikė tyčia', g: 0, p: 'Taip norisi galvoti, bet bakterija nieko neplanuoja. Atsparumas jau buvo: iš atsitiktinės klaidos arba su kitos bakterijos genu.' },
       { t: 'Vaistas jas užgrūdino, kaip sportas raumenis', g: 1, p: 'Panašiai skamba, bet raumuo keičiasi per gyvenimą, o čia keičiasi **kas gyvena toliau**.' }] },
-    { tipas: 'mitas', pies: 'z-evoliucija', t: 'Žmogus kilo iš šimpanzės', tiesa: false, p: 'Šimpanzė – ne prosenelė, o artimiausia gyva pusseserė. Turėjom bendrą protėvį, o tada kiekvienas nuėjom savo keliu.' },
+    { tipas: 'mitas', pies: 'z-evoliucija', t: 'Žmogus kilo iš šimpanzės', tiesa: false, p: 'Šimpanzė – ne prosenelė, o artimiausia gyva pusseserė, kartu su bonobu. Turėjom bendrą protėvį, o tada kiekvienas nuėjom savo keliu.' },
     { tipas: 'aiskink', pies: 'antibiotikai', a: 'Tau tai praktiška', t: 'Kuo dažniau antibiotikai geriami be reikalo, tuo dažniau atrenkamos atsparios bakterijos. Antibiotikas gadina bakterijos dalis, o virusas tokių neturi – jis juk ne ląstelė. Todėl **nuo viruso jie neveikia visai.**\nTad geri tik paskirtus ir taip, kaip paskirta. Likučių stalčiuje „kitam kartui“ nelaikyk.' },
   ],
   siandien: 'Patikrink vaistų stalčių: ar neguli antibiotikų likučių? Juos priima vaistinė.',
-  issinesk: ['**Mutacija** – kopijavimo klaida. Dažniausiai nieko nekeičia.', '**Natūrali atranka:** kas išgyvena, to vaikų ir daugėja.', '**Niekas neprisitaiko tyčia.** Aplinka tik išrenka.'],
+  issinesk: ['**Mutacija** – DNR pasikeitimas. Dažniausiai jo nė nepajunti.', '**Natūrali atranka:** kas išgyvena ir susilaukia vaikų, to savybių daugėja.', '**Niekas neprisitaiko tyčia.** Aplinka tik išrenka.'],
   klausimai: [
     { k: 'Kaip bakterijos tampa atsparios antibiotikams?', v: ['Išgyvena jau atsparios ir pasidaugina', 'Pajunta vaistą ir tyčia pakeičia savo DNR', 'Vaistas jas užgrūdina', 'Žmogaus kūnas pripranta prie vaisto'], kodel: 'Skirtumai buvo iš anksčiau, vaistas tik atrinko.' },
     { k: 'Kas yra mutacija?', v: ['DNR raidžių pasikeitimas', 'Liga, kuria susergama nuo blogo maisto', 'Naujas organas', 'Greitas prisitaikymas prie šalčio'], kodel: 'Tai naujų skirtumų šaltinis. Atranka renkasi iš jų.' },
@@ -236,17 +236,17 @@ export const pamokos = [
   id: 'lastele-12', v: 'Niekas negyvena atskirai', min: 5, pies: 'z-ekosistema',
   kabliukas: 'Dingo ūdros – ir per kelerius metus nebeliko miško. Po vandeniu.',
   zingsniai: [
-    { tipas: 'aiskink', a: 'Paskutinis laiptelis', t: 'Ląstelė, organas, žmogus. Virš žmogaus yra dar vienas aukštas – **ekosistema**: visi gyvi vienoje vietoje ir tai, kas aplink juos.\nTaisyklė sena, iš antros pamokos: energija ateina iš saulės per augalus.' },
+    { tipas: 'aiskink', a: 'Paskutinis laiptelis', t: 'Ląstelė, organas, žmogus. Virš žmogaus yra dar vienas aukštas – **ekosistema**: visi gyvi vienoje vietoje ir tai, kas aplink juos.\nTaisyklė sena, iš antros pamokos: energija ateina iš saulės per augalus. Jūroje – per dumblius.' },
     { tipas: 'zaisk', kas: 'ekosistema', a: 'Išimk vieną detalę', t: 'Dumblių miškas prie jūros kranto. Ūdros ėda jūrų ežius, o ežiai – dumblius. Pašalink ūdras ir praleisk laiko.' },
     { tipas: 'scena', pies: 'z-ekosistema', t: 'Miške vilkai kelia rūpesčių. Kas nors siūlo: „Išnaikinam, ir bus ramu.“ Ką pirmiausia paklaustum?', v: [
       { t: 'O ką vilkai ėda, ir kas bus, kai to padaugės?', g: 2, p: 'Kaip su ūdromis: plėšrūnas laiko pusiausvyrą. Ar vilkams reikia taisyklių – atskiras ginčas, bet šitas klausimas eina pirmas.' },
       { t: 'Kiek vilkų iš viso yra ir kiek jie kainuoja ūkininkams?', g: 1, p: 'Geras klausimas, jo reikės. Tik jis nieko nesako apie visus kitus, su vilku susietus.' },
       { t: 'Nieko, siūlymas skamba protingai', g: 0, p: 'Dumblių miške irgi atrodė, kad ūdros su dumbliais nesusijusios.' }] },
-    { tipas: 'mitas', pies: 'z-ekosistema', t: 'Energija gamtoje sukasi ratu, kaip vanduo', tiesa: false, p: 'Ratu sukasi **medžiagos**: anglis, vanduo, azotas. O energija eina viena kryptimi – iš saulės per augalus į ėdikus, ir didžioji dalis pakeliui dingsta šiluma. Todėl liūtų mažai, o žolės daug.' },
+    { tipas: 'mitas', pies: 'z-ekosistema', t: 'Energija gamtoje sukasi ratu, kaip vanduo', tiesa: false, p: 'Ratu sukasi **medžiagos**: anglis, vanduo, azotas. O energija eina viena kryptimi – iš saulės per augalus ir dumblius į ėdikus, ir didžioji dalis pakeliui dingsta šiluma. Todėl liūtų mažai, o žolės daug.' },
     { tipas: 'eile', pies: 'z-lastele', k: 'Visas kelias, kurį ką tik nuėjai', v: ['DNR saugo receptą', 'Ribosoma pagal jį surenka baltymą', 'Baltymai dirba ląstelėje', 'Ląstelės sudaro žmogų', 'Žmogus gyvena ekosistemoje'], p: 'Dvylika pamokų vienoje eilutėje. Jei gali ją papasakoti savais žodžiais – biologiją supranti.' },
   ],
   siandien: 'Išeik į lauką ir rask tris gyvus dalykus, kurie priklauso vienas nuo kito.',
-  issinesk: ['**Ekosistemoje viskas surišta:** ištrauk vieną – juda visi.', '**Energija eina viena kryptimi**, medžiagos sukasi ratu.', '**Nuo DNR iki miško – viena istorija.**'],
+  issinesk: ['**Ekosistemoje viskas surišta:** ištrauk vieną – sujuda ir kiti.', '**Energija eina viena kryptimi**, medžiagos sukasi ratu.', '**Nuo DNR iki miško – viena istorija.**'],
   klausimai: [
     { k: 'Kodėl be ūdrų dingo dumblių miškas?', v: ['Padaugėjo jūrų ežių, kurie ėda dumblius', 'Ūdros dumblius laistė ir purendavo jiems dugną', 'Vanduo be ūdrų atšalo', 'Dumbliai pražydo ir nuvyto'], kodel: 'Plėšrūnas laikė ežius. Neliko plėšrūno – neliko ir ribos.' },
     { k: 'Kas gamtoje keliauja viena kryptimi, o ne ratu?', v: ['Energija', 'Vanduo', 'Anglis', 'Azotas'], kodel: 'Didžioji jos dalis pakeliui virsta šiluma, tad saulė turi šviesti kasdien.' },

@@ -10,6 +10,7 @@ import { prognoze } from '../kartojimas.js';
 import { pratybuPriminimas } from './pratybos.js';
 import { issukioKortele } from './issukis.js';
 import { paaiskinkKortele } from './paaiskink.js';
+import { savaitesKortele } from './rankoms.js';
 import { irodymoKortele } from './irodymas.js';
 import { kopijosPriminimas } from './kopija.js';
 import { darbuKorteles } from './darbas.js';
@@ -44,7 +45,7 @@ export function siandien() {
         h('div', { class: 'apie' }, h('p', { class: 'zyma' }, pl.zyma), h('h2', pl.v), h('p', pl.t), h('div', { class: 'eilute' }, h('a', { class: 'pag', href: pl.href }, pl.m, pikt('pirmyn', 20)), kas === 'Prisimink' && p && !dp.pamoka.atlikta && h('a', { class: 'sal', href: `#/pamoka/${p.id}` }, 'Pradėti nuo pamokos')))),
       h('div', { class: 'salia tarpas' },
         pratybuPriminimas(),
-        irodymoKortele(),
+        irodymoKortele() ?? savaitesKortele(),
         ...darbuKorteles(),
         h('section', { class: 'kort', style: 'padding:12px' }, h('h2', { class: 'sr' }, 'Šiandienos planas'),
           h('div', { class: 'eiga3' }, zingsniai.map((z, i) => {

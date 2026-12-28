@@ -55,7 +55,7 @@ export const pamokos = [
       { t: 'Duodu vandens', g: 0, p: 'Vandeniui ten nėra kur tekėti. Tik dar labiau užkimš.' },
       { t: 'Kišu pirštus į burną ir ieškau kąsnio', g: 0, p: 'Taip gali įstumti kąsnį dar giliau. Imk tik tai, ką aiškiai matai.' }] },
     { tipas: 'mitas', pies: 'kosti', t: 'Žmogus kosti garsiai. Reikia skubiai daužyti per nugarą', tiesa: false, p: 'Kol kosti – oras eina, ir kosulys stipresnis už tavo ranką. Sakyk „kosėk, kosėk“ ir būk šalia. Veiki tada, kai kosulys nutyla.' },
-    { tipas: 'aiskink', pies: 'heimlich', a: '5 ir 5', t: 'Iki **5 smūgių tarp menčių**. Nepadėjo – iki **5 pilvo paspaudimų**: stovi už nugaros, kumštis tarp bambos ir krūtinkaulio, trauki į save ir aukštyn.\nKąsnis vis dar ten? 112 ir kaitalioji: 5 ir 5. Neteko sąmonės – guldai ir gaivini.' },
+    { tipas: 'aiskink', pies: 'heimlich', a: '5 ir 5', t: 'Iki **5 smūgių tarp menčių**. Nepadėjo – iki **5 pilvo paspaudimų**: stovi už nugaros, kumštis tarp bambos ir krūtinkaulio, trauki į save ir aukštyn. Nėščiai vietoj pilvo spaudi krūtinės vidurį.\nKąsnis vis dar ten? 112 ir kaitalioji: 5 ir 5. Neteko sąmonės – guldai ir gaivini.' },
     { tipas: 'scena', pies: 'kudikis', t: 'Užspringo sesers 8 mėnesių kūdikis. Nekosti, nerėkia.', v: [
       { t: 'Veidu žemyn ant dilbio ir 5 smūgiai tarp menčių', g: 2, p: 'Taip. Galva žemiau už krūtinę, prilaikai ją ranka. Tada apverti ir spaudi krūtinę dviem nykščiais.' },
       { t: 'Darau pilvo paspaudimus kaip suaugusiajam, tik švelniau', g: 0, p: 'Iki metų – niekada. Mažų vidaus organų nieko nesaugo. Kūdikiui spaudžiam tik krūtinę.' },
@@ -151,7 +151,7 @@ export const pamokos = [
     { tipas: 'aiskink', pies: 'sonas', a: 'Šoninė padėtis: ką ji daro', t: 'Galva atlošta, burna žemyn. Kas turi ištekėti – išteka laukan, o ne suteka į plaučius.\nTai tinka tik tam, kas **kvėpuoja normaliai**. Gargia ar žiopčioja – guldai ant nugaros ir gaivini.' },
     { tipas: 'eile', k: 'Kaip paversti? Sudėk eilę', v: ['Arčiau esančią ranką padėk stačiu kampu', 'Kitos rankos plaštaką priglausk jam prie skruosto', 'Sulenk tolimesnį kelį', 'Trauk už kelio į save', 'Atlošk galvą ir tikrink kvėpavimą'], p: 'Kelis veikia kaip svertas: dviem pirštais apversi ir šimto kilogramų dėdę. Rimtai, išbandyk ant draugo.' },
     { tipas: 'daryk', a: 'Išbandyk ant gyvo žmogaus', t: 'Paprašyk ko nors namie pabūti „be sąmonės“. Pažymėk, kai pavyko.', kas: 'sarasas', v: ['Pavertei be skubos', 'Galva atlošta, burna žemyn', 'Viršutinė koja sulenkta ir laiko', 'Susikeitėt vietomis'] },
-    { tipas: 'mitas', pies: 'sonas', t: 'Nukritusį nuo stogo žmogų irgi reikia iškart versti ant šono', tiesa: false, p: 'Po kritimo ar avarijos gali būti pažeistas stuburas. Nejudink be reikalo, prilaikyk galvą ir lauk pagalbos. Bet jei nekvėpuoja – kvėpavimas svarbesnis už kaklą.' },
+    { tipas: 'mitas', pies: 'sonas', t: 'Nukritusį nuo stogo žmogų irgi reikia iškart versti ant šono', tiesa: false, p: 'Po kritimo ar avarijos gali būti pažeistas stuburas. Nejudink be reikalo, prilaikyk galvą ir lauk pagalbos. Bet kvėpavimas svarbesnis už kaklą. Nekvėpuoja – gaivink. Vemia ar springsta – versk ant šono, galva tiesiai su kūnu.' },
   ],
   siandien: 'Paguldyk ką nors ant kilimo ir paversk ant šono už sulenkto kelio. Dvi minutės ir daug juoko.',
   issinesk: ['**Nepabunda, bet kvėpuoja** – ant šono ir 112.', '**Tikrink kvėpavimą** visą laiką. Dingo – ant nugaros ir gaivink.', '**Po traumos** be reikalo nejudink.'],

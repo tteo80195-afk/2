@@ -3,13 +3,14 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { chromium, serveris } from './bendra.mjs';
-import { visosPamokos, situacijos, kortelesKrizei, keliai } from '../turinys/index.js';
+import { RANKOMS } from '../turinys/rankoms.js';
+import { visosPamokos, situacijos, kortelesKrizei, keliai, ATVEJAI } from '../turinys/index.js';
 import { SRICIU_ID } from '../js/sritys.js';
 import { rastai } from '../turinys/rastai.js';
 const sakos = (v, kelias) => (v.sakos?.v ?? []).flatMap((s) => [[...kelias, s.id], ...sakos(s, [...kelias, s.id])]);
 const M = { '': [''], sritys: [''], sritis: SRICIU_ID, kelias: keliai.map((k) => k.id), dabar: ['', ...kortelesKrizei.map((k) => k.id), ...kortelesKrizei.flatMap((k) => (k.sakos?.v ?? []).map((s) => `${k.id}.${s.id}`))],
   pazanga: [''], nustatymai: [''], pradzia: [''], pamoka: visosPamokos.map((p) => p.id), situacija: situacijos.map((s) => s.id), kartojimas: [''], rastai: ['', ...rastai.map((r) => r.id)], ritmas: [''], pratybos: [''], mano: [''],
-  spauda: ['', 'seima'], seima: [''], paaiskink: keliai.map((k) => k.id), irodymas: [''] };
+  spauda: ['', 'seima'], seima: [''], paaiskink: keliai.map((k) => k.id), irodymas: [''], atvejis: ATVEJAI.map((x) => x.id), rankoms: ['', ...RANKOMS.map((x) => x.id)], riba: [''] };
 const app = await readFile(new URL('../js/app.js', import.meta.url), 'utf8'), kodas = [...app.match(/const KELIAI = \{(.*)\};/)[1].matchAll(/(?:^|, )\s*'?(\w*)'?: \[(?:visi|dabar|pradzia),/g)].map((x) => x[1]);
 assert.deepEqual([...kodas].sort(), Object.keys(M).sort(), 'maršrutai app.js ir teste skiriasi');
 const adresai = Object.entries(M).flatMap(([k, ids]) => ids.map((id) => `#/${k}${id ? `/${id}` : ''}`)), { srv, url } = await serveris(), nar = await chromium.launch(), bedos = []; let n = 0;

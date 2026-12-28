@@ -16,7 +16,7 @@ export function sritys() {
       return h('a', { class: 'plakatas', href: `#/sritis/${id}`, style: { '--sritis': `var(--${id})` } }, svg(srZenklas(id, 52)),
         h('div', { class: 'tarpas', style: 'gap:8px' }, h('h2', s.v), h('p', { class: 'maza' }, pz.baigta ? `${pz.baigta} iš ${pz.viso} pamokų` : s.apie), pz.baigta > 0 && h('div', { class: 'juosta' }, h('i', { style: `width:${100 * pz.baigta / pz.viso}%` }))));
     }));
-  const pa = paieskosLaukas('sritys', 'Ieškok: alga, kraujas, nuoma…', [tinklas, h('h2', { style: 'margin:26px 0 12px' }, 'Vientisi keliai'), h('div', { class: 'keliai' }, keliai.map(kelioKortele)), h('h2', { style: 'margin:26px 0 12px' }, 'Čia ne skaitoma, čia daroma'), h('div', { class: 'irank' }, irankiai())]);
+  const pa = paieskosLaukas('sritys', 'Ieškok: alga, kraujas, nuoma…', [tinklas, h('h2', { style: 'margin:26px 0 12px' }, 'Vientisi keliai'), h('div', { class: 'keliai' }, keliai.map(kelioKortele)), h('h2', { style: 'margin:26px 0 12px' }, 'Čia ne skaitoma, čia daroma'), h('div', { class: 'irank' }, irankiai()), h('a', { class: 'sal', style: 'margin-top:18px', href: '#/riba' }, 'Ko šita programėlė nepakeis')]);
   return { pavadinimas: 'Sritys', el: h('main', { class: 'lapas' }, h('div', { class: 'virsus' }, h('h1', 'Ką nori mokėti?')), ...pa) };
 }
 

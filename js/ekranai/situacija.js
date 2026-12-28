@@ -1,4 +1,5 @@
-import { h, tekstas, pastraipos, maisyk } from '../ui.js';
+import { h, pikt, tekstas, pastraipos, maisyk } from '../ui.js';
+import { SRITYS } from '../sritys.js';
 import { grotuvas } from './grotuvas.js';
 import { situacijaPagal, pamokaPagal } from '../../turinys/index.js';
 import { b, baikSituacija, issaugok } from '../busena.js';
@@ -29,6 +30,7 @@ export function situacija(id) {
         h('p', { class: 'kl' }, 'Kas lėmė'), h('p', tekstas(m.kodel)),
         irankisPo(s.id, mazgas),
         kelias.length > 0 && h('details', h('summary', { style: 'cursor:pointer;font-weight:650;padding:8px 0' }, 'Tavo kelias'), h('div', { class: 'kelias' }, kelias.map((k) => h('p', tekstas(k))))),
+        s.is && h('section', { class: 'is-ko' }, h('p', { class: 'kl' }, 'Iš ko tai sudėta'), h('ul', { class: 'sarasas' }, s.is.map((x) => { const q = pamokaPagal(x); return h('li', h('a', { href: `#/pamoka/${x}` }, h('span', { class: `zenkl ${b.baigtos[x] ? 'yra' : ''}` }, b.baigtos[x] ? pikt('varnele', 20) : '?'), h('span', h('b', q.v), h('br'), h('span', { class: 'maza blankus' }, SRITYS[q.sritis].v)))); }))),
         s.saltiniai && saltiniai(s),
       ].filter(Boolean), veiksmai: [
         m.pabaiga === 'gera' ? h('a', { class: 'pag pilnas', href: '#/' }, 'Į šiandieną') : h('button', { type: 'button', class: 'pag pilnas', onclick: () => { kelias = []; ziedas++; eik('pradzia'); } }, 'Dar kartą, kitaip'),
@@ -39,7 +41,7 @@ export function situacija(id) {
       return;
     }
     gr.rodyk({ i, n: gylis, piesinys: m.pies ?? s.pies, slepk: ISDUODA.has(m.pies ?? s.pies), turinys: [
-      i === 0 && h('p', { class: 'zyma' }, 'Situacija'), i === 0 ? h('h2', { tabindex: '-1' }, s.v) : h('h2', { class: 'sr', tabindex: '-1' }, 'Kas toliau'),
+      i === 0 && h('p', { class: 'zyma' }, s.is ? 'Savaitės atvejis · kelios bėdos iš karto' : 'Situacija'), i === 0 ? h('h2', { tabindex: '-1' }, s.v) : h('h2', { class: 'sr', tabindex: '-1' }, 'Kas toliau'),
       i === 0 && jau(), ...pastraipos(m.t), h('p', { class: 'kl' }, m.k ?? 'Ką darai?'),
       h('div', { class: 'var' }, maisyk(m.v, `${s.id}${mazgas}${ziedas}`).map((p) => h('div', { class: 'v' }, h('button', { type: 'button', onclick: () => { kelias.push(p.t); eik(p.i); } }, h('span', tekstas(p.t)))))),
     ].filter(Boolean) });

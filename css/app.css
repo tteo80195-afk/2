@@ -461,3 +461,18 @@ details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;fo
 [data-sriftas=didelis] .sos-tinklas a{font-size:1em}}
 @media(max-width:345px){.sos-tinklas a span{padding:0 7px}.sos-tinklas a{font-size:1.02em}
 [data-sriftas=didelis] .sos-tinklas{grid-template-columns:1fr}[data-sriftas=didelis] .sos-tinklas a{display:grid;grid-template-columns:96px 1fr;align-items:center;padding:8px 10px;min-height:84px;font-size:1.16em}[data-sriftas=didelis] .sos-tinklas .pies{height:70px;margin:0}[data-sriftas=didelis] .sos-tinklas a span{padding:0}}
+/* 320 px: turinys niekada neplečia stulpelio, jokiu raidžių dydžiu */
+@media(max-width:899px){.siandien,.salia,.dvi,.tarpas,.kort,.grot-t{grid-template-columns:minmax(0,1fr)}.sal,.pag,h1,h2{overflow-wrap:break-word;min-width:0;max-width:100%}.virsus>h1{min-width:0}}
+@media(max-width:345px){[data-sriftas=didelis] :is(.pasir,.planas7){grid-template-columns:minmax(0,1fr)}[data-sriftas=didelis] .seg{flex-wrap:wrap}[data-sriftas=didelis] .seg button{flex:1 1 100%}}
+/* Rankoms ir riba */
+.r-sar{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.r-k{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px;text-decoration:none}.r-k .pies{width:104px;height:78px}.r-k h2{font-size:1.12em}
+.r-z{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:r}.r-z li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;font-weight:650;line-height:1.25;font-size:1.08em}.r-z li::before{content:counter(r);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tusas);color:var(--sritis);font-size:.9em}
+.riba{display:grid;gap:9px;margin:0;padding:0;list-style:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.riba li{background:var(--sritis);color:var(--tusas);border-radius:20px;padding:12px 16px}.riba b{font-size:1.12em}.riba a{color:inherit;font-weight:650}.riba .maza{line-height:1.35}.riba-h{font-size:1.5em}
+@media(max-width:345px){[data-sriftas=didziausias] .virsus h1{font-size:min(1.7em,9.6vw);hyphens:none}[data-sriftas=didelis] .virsus h1{font-size:min(1.7em,10vw)}
+[data-sriftas=didelis] .vert{grid-template-columns:minmax(0,1fr);gap:6px}[data-sriftas=didelis] .vert button{min-height:50px;padding:6px}[data-sriftas=didelis] .vert small{display:inline;margin-left:.5em}
+.eil li{gap:6px;padding-inline:8px}.eil .t{min-width:0;overflow-wrap:break-word}[data-sriftas=didziausias] .eil button{width:42px;min-width:42px;padding:0}}
+@media(max-width:345px){:is([data-sriftas=didelis],[data-sriftas=didziausias]) .stulp{gap:3px}:is([data-sriftas=didelis],[data-sriftas=didziausias]) .stulp div{min-width:0;font-size:13px}
+[data-sriftas=didziausias] .eil li{gap:4px;padding-inline:5px;font-size:.92em}[data-sriftas=didziausias] .eil button{width:38px;min-width:38px}
+[data-sriftas=didziausias] .saka{padding-inline:10px;gap:8px}.saka>*{min-width:0;overflow-wrap:break-word}}
+@media(min-width:900px){.riba{grid-template-columns:1fr 1fr;max-width:900px}}
+@media(max-width:899px) and (max-height:720px){.riba{gap:7px}.riba li{padding:9px 14px}.riba .maza{line-height:1.28}}

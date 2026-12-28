@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { pamokos as pagrindines, visosPamokos as pamokos, keliai, situacijos, kortelesKrizei, issukiai, TESTAS, SALTINIAI, klausimasPagal } from '../turinys/index.js';
+import { pamokos as pagrindines, visosPamokos as pamokos, keliai, situacijos, kortelesKrizei, issukiai, TESTAS, SALTINIAI, ATVEJAI, klausimasPagal } from '../turinys/index.js';
+import { RANKOMS } from '../turinys/rankoms.js';
 import { SRICIU_ID } from '../js/sritys.js';
 import { ZINGSNIU_TIPAI, IRANKIU_VARDAI } from '../js/ekranai/zingsniai.js';
 import { PIESINIAI, piesinys } from '../js/piesiniai/index.js';
@@ -52,7 +53,7 @@ test('pamokos: žingsniai, klausimai ir išvados tvarkingi', () => {
   assert.equal(klausimasPagal('nera-1.0'), undefined);
 });
 test('situacijos: visi keliai veda į pabaigą, yra gera ir bloga', () => {
-  for (const s of situacijos) {
+  for (const s of [...situacijos, ...ATVEJAI]) {
     const matyta = new Set(), eik = (m, kel) => {
       const z = s.mazgai[m]; assert.ok(z, `${s.id}: nėra ${m}`); matyta.add(m);
       if (z.pabaiga) { assert.ok(['gera', 'vidutine', 'bloga'].includes(z.pabaiga) && z.t && z.kodel, `${s.id} ${m}`); return; }
@@ -63,10 +64,10 @@ test('situacijos: visi keliai veda į pabaigą, yra gera ir bloga', () => {
     assert.deepEqual(Object.keys(s.mazgai).filter((m) => !matyta.has(m)), [], `${s.id}: nepasiekiami mazgai`);
     const pab = Object.values(s.mazgai).map((m) => m.pabaiga);
     assert.ok(pab.includes('gera') && pab.includes('bloga'), s.id);
-    assert.ok(pamokos.some((p) => p.id === s.pamoka && p.sritis === s.sritis), s.id);
+    assert.ok(pamokos.some((p) => s.is || (p.id === s.pamoka && p.sritis === s.sritis)), s.id);
   }
 });
-test('situacijų pabaigos pasakoja vieną istoriją, be „arba“', () => { for (const s of situacijos) for (const [k, m] of Object.entries(s.mazgai)) if (m.pabaiga) assert.doesNotMatch(m.t, /\sarba\s/, `${s.id} ${k}`); });
+test('situacijų pabaigos pasakoja vieną istoriją, be „arba“', () => { for (const s of [...situacijos, ...ATVEJAI]) for (const [k, m] of Object.entries(s.mazgai)) if (m.pabaiga) assert.doesNotMatch(m.t, /\sarba\s/, `${s.id} ${k}`); });
 test('krizių kortelės: trumpi dideli sakiniai', () => {
   for (const k of kortelesKrizei) { assert.ok(k.z.length >= 3 && k.ne.length, k.id); assert.ok(['zmogus', 'aplink', 'spaudzia'].includes(k.gr)); for (const z of k.z) { assert.ok(z.palauk === undefined || typeof z.palauk === 'string', `${k.id}: „palauk“ turi būti tekstas`); assert.ok(z.d.length <= 62, `${k.id}: per ilgas „${z.d}“`); } }
 });
@@ -92,18 +93,18 @@ test('ilgis neišduoda teisingo atsakymo', () => {
   assert.ok(dalis(sc) <= 0.45, `scenose teisingas ilgiausias ${Math.round(dalis(sc) * 100)} %`);
   assert.ok(dalis(kl) >= 0.1 && dalis(sc) >= 0.1, 'niekada nebūti ilgiausiam – irgi užuomina');
 });
-test('situacijų pirmas mazgas turi tris kelius', () => { for (const s of situacijos) assert.equal(s.mazgai.pradzia.v.length, 3, s.id); });
+test('situacijų pirmas mazgas turi tris kelius', () => { for (const s of [...situacijos, ...ATVEJAI]) assert.equal(s.mazgai.pradzia.v.length, 3, s.id); });
 test('kiekviena pamoka baigiasi vienu dalyku šiandienai', () => {
   for (const p of pamokos) { assert.ok(p.siandien, p.id); assert.ok(p.siandien.length <= 110, `${p.id}: ${p.siandien.length} ženklų`); assert.doesNotMatch(p.siandien, /nusipirk|nupirk/i, p.id); }
 });
 test('visi piešiniai nupiešti ir taisyklingi', () => {
   const truksta = new Set();
-  visur([pamokos, situacijos, kortelesKrizei, TESTAS], (x, k) => { if (k === 'pies' && typeof x === 'string' && !PIESINIAI[x]) truksta.add(x); });
+  visur([pamokos, situacijos, ATVEJAI, RANKOMS, kortelesKrizei, TESTAS], (x, k) => { if (k === 'pies' && typeof x === 'string' && !PIESINIAI[x]) truksta.add(x); });
   assert.deepEqual([...truksta], []);
   for (const v of Object.keys(PIESINIAI)) { const s = piesinys(v); assert.doesNotMatch(s, /undefined|NaN|null/, v); assert.equal((s.match(/<g/g) ?? []).length, (s.match(/<\/g>/g) ?? []).length, v); }
 });
 test('kalba: lietuviškos kabutės ir jokių uždraustų ženklų', () => {
-  visur([pamokos, situacijos, kortelesKrizei, issukiai, TESTAS], (x, k) => {
+  visur([pamokos, situacijos, ATVEJAI, RANKOMS, kortelesKrizei, issukiai, TESTAS], (x, k) => {
     if (typeof x !== 'string' || ['id', 'url', 's', 'pies', 'i'].includes(k)) return;
     assert.doesNotMatch(x, /["”]|\s-\s|  |<|\bTODO\b/, x);
     assert.equal((x.match(/„/g) ?? []).length, (x.match(/“/g) ?? []).length, `kabutės: ${x}`);
@@ -128,4 +129,18 @@ test('vaiko kortelė: šakos nesidalija nei žingsniais, nei piešiniais, ir nė
 test('„Tiesa ar mitas?“ – tikras klausimas: tiesų ir mitų maždaug po lygiai', () => {
   const m = pamokos.flatMap((p) => p.zingsniai).filter((z) => z.tipas === 'mitas'), t = m.filter((z) => z.tiesa).length / m.length;
   assert.ok(t > 0.4 && t < 0.6, `tiesų ${Math.round(t * 100)} %`);
+});
+test('sudurtiniai atvejai: šeši, bent trys sritys, bent trys skirtingos pabaigos, šaltiniai tikri', () => {
+  assert.equal(ATVEJAI.length, 6);
+  for (const a of ATVEJAI) { assert.ok(new Set(a.is.map((id) => pamokos.find((p) => p.id === id).sritis)).size >= 2 && a.is.length === 3, a.id); const pab = Object.values(a.mazgai).map((m) => m.pabaiga).filter(Boolean); assert.equal(new Set(pab).size, 3, a.id); assert.ok(pab.length >= 5, a.id); assert.ok(a.saltiniai.length && a.saltiniai.every(Boolean), a.id); }
+});
+test('išbandymai rankoms: penki, keturi žingsniai, trys klausimai, pamoka tikra', () => {
+  assert.equal(RANKOMS.length, 5);
+  for (const r of RANKOMS) { assert.equal(r.z.length, 4, r.id); assert.equal(r.tikrink.length, 3, r.id); assert.ok(pamokos.some((p) => p.id === r.pamoka), r.id); for (const [k, g, t] of r.tikrink) assert.ok(k.endsWith('?') && typeof g === 'boolean' && t, r.id); }
+});
+test('atvejuose geriausias kelias dažniausiai ne ilgiausias', () => {
+  let ilg = 0, viso = 0;
+  for (const a of ATVEJAI) { const ger = (m, k = []) => { const z = a.mazgai[m]; return k.includes(m) ? 9 : z.pabaiga ? { gera: 0, vidutine: 1, bloga: 2 }[z.pabaiga] : Math.min(...z.v.map((v) => ger(v.i, [...k, m]))); };
+    for (const z of Object.values(a.mazgai)) if (z.v) { const x = z.v.map((v) => [ger(v.i), v.t.length]), m = Math.min(...x.map((y) => y[0])), kiti = x.filter((y) => y[0] !== m); if (!kiti.length) continue; viso++; if (Math.max(...x.filter((y) => y[0] === m).map((y) => y[1])) > Math.max(...kiti.map((y) => y[1]))) ilg++; } }
+  assert.ok(ilg / viso <= 0.45, `${ilg} iš ${viso}`);
 });

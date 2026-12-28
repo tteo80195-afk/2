@@ -11,6 +11,7 @@ import { SALTINIAI } from './saltiniai.js';
 import { issukiai } from './issukiai.js';
 import { TESTAS } from './testas.js';
 import { KELIAI } from './keliai.js';
+import { ATVEJAI as atv } from './atvejai.js';
 
 const SRITYS = { pagalba, krize, teises, pinigai, mastymas, kunas, igudziai };
 const papildyk = (raktas) => Object.entries(SRITYS).flatMap(([sritis, m]) => [...m[raktas], ...(raktas === 'situacijos' ? antra[sritis] : [])].map((x) => {
@@ -29,7 +30,9 @@ export { issukiai, TESTAS, SALTINIAI };
 const pagal = (sar) => { const m = new Map(sar.map((x) => [x.id, x])); return (id) => m.get(id); };
 export const pamokaPagal = pagal(visosPamokos);
 export const keliasPagal = pagal(keliai);
-export const situacijaPagal = pagal(situacijos);
+/** Sudurtiniai atvejai į `situacijos` neįeina: jie ne vienos srities ir ateina kartą per savaitę. */
+export const ATVEJAI = atv.map((x) => ({ ...x, saltiniai: x.s.map((k) => SALTINIAI[k]) }));
+export const situacijaPagal = pagal([...situacijos, ...ATVEJAI]);
 export const issukisPagal = pagal(issukiai);
 /** „pagalba-1.0“ → { k: klausimas, pamoka } */
 export const klausimasPagal = (id) => {

@@ -12,5 +12,7 @@ export { seima, seimosLapas } from './seima.js';
 export { situacija } from './situacija.js';
 export { rastaiSarasas, rastas } from './rastai.js';
 export { ritmas } from './ritmas.js';
+export { rankoms } from './rankoms.js';
+export { riba } from './riba.js';
 export { pratybos } from './pratybos.js';
 export { kartojimas } from './kartojimas.js';

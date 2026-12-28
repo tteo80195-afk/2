@@ -478,7 +478,7 @@ export const kunas = [
       { t: 'Išjungiu. Kelionę perkeliu į popietę', i: 'vidutine2' }, { t: 'Išmiegosiu savaitgalį, o ryte važiuosiu', i: 'bloga' }] },
     skaiciuoju: { t: '„Jei užmigsiu dabar – penkios. Dabar – keturios su puse.“ Kuo tiksliau skaičiuoji, tuo budriau.', v: [
       { t: 'Nusuku laikrodį į sieną ir atsikeliu paskaityti', i: 'gera2' }, { t: 'Geriu tėvų migdomųjų', i: 'bloga2' }] },
-    gera: { pabaiga: 'gera', t: 'Užmiegi dar mašinoje, keleivio vietoje. Tą dieną paskutinė kava – 13:00, vakare telefonas – virtuvėje. Ketvirta naktis: 23:10 ir tyla.', kodel: 'Kava kraujyje laikosi iki aštuonių valandų, o telefonas žadina. Ir po penkių valandų miego geriau, kai vairuoja kitas.' },
+    gera: { pabaiga: 'gera', t: 'Užmiegi dar mašinoje, keleivio vietoje. Tą dieną paskutinė kava – 13:00, vakare telefonas – virtuvėje. Ketvirta naktis: 23:10 ir tyla.', kodel: 'Kava gali veikti iki aštuonių valandų, o telefonas žadina. Ir po penkių valandų miego geriau, kai vairuoja kitas.' },
     gera2: { pabaiga: 'gera', t: 'Po dvidešimties puslapių grįžti į lovą ir nebeprisimeni, kaip užmigai. Ryte vairuoja kolegė, popiet nebegeri kavos.', kodel: 'Laikrodis lovoje tik kelia įtampą. O kaltininkas buvo popietinė kava, ne tu.' },
     vidutine: { pabaiga: 'vidutine', t: 'Antroje kelio pusėje pabundi nuo ratų dundesio į kelkraščio juostą. Suki į artimiausią aikštelę ir drebančiomis rankomis užleidi vairą kolegei.', kodel: 'Kava paslepia mieguistumą, bet jo nepanaikina. Kai tik ji pasitraukia, visi žetonai susėda iškart.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Klientas suraukia nosį, bet popietė tinka. Miegojai iki dešimtos ir vakare vėl nemiegi.', kodel: 'Gerai, kad ne už vairo. Bet kėlimasis vis kitu laiku kitą naktį vėl pavagia miegą.' },

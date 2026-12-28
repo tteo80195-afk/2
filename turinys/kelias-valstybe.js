@@ -93,7 +93,7 @@ export const pamokos = [
 },
 {
   id: 'valstybe-5', v: 'Vienas žmogus, penkeri metai', min: 5, pies: 'prezidentas',
-  kabliukas: 'Vienintelis, kurį renka visa šalis iš karto. Ir vis tiek negali visko.',
+  kabliukas: 'Jį renka visa šalis iš karto. Ir vis tiek jis negali visko.',
   zingsniai: [
     { tipas: 'citata', patikrinta: true, pies: 'prezidentas', a: 'Pareigų aprašymas', c: '„Respublikos Prezidentas yra valstybės vadovas. Jis atstovauja Lietuvos valstybei ir daro visa, kas jam pavesta Konstitucijos ir įstatymų.“', is: K(77), t: 'Svarbiausia – galas: **kas jam pavesta**. Tai sąrašas su pabaiga.' },
     { tipas: 'aiskink', pies: 'prezidentas', a: 'Kas sąraše', t: 'Renkam **penkeriems metams**, ne daugiau kaip du kartus iš eilės. Kandidatui – bent 40 metų (78 straipsnis).\n84 straipsnis: sprendžia pagrindinius **užsienio politikos** klausimus kartu su Vyriausybe, skiria Ministrą Pirmininką **Seimo pritarimu**, pasirašo įstatymus arba grąžina juos Seimui.' },
@@ -148,7 +148,7 @@ export const pamokos = [
       { t: 'Seimo narys, kurį čia išrinkom', g: 1, p: 'Jis kuria taisykles visai šaliai. Dėl lemputės persiųs laišką… savivaldybei.' },
       { t: 'Kaimynas, kuris viską žino', g: 0, p: 'Žino jis viską, bet kopėčių neturi.' }] },
     { tipas: 'aiskink', pies: 'savivaldybe', a: 'Atskira valdžia', t: '**Savivaldybės taryba** renkama ketveriems metams (119 straipsnis) ir sprendžia. **Meras** renkamas tiesiogiai ir rūpinasi, kad sprendimai virstų darbais. Balsuoja **visi nuolatiniai gyventojai**, ne tik piliečiai.\nTai ne ministerijos skyrius: pagal savo kompetenciją savivaldybė veikia **laisvai ir savarankiškai** (120 straipsnis) ir turi savo biudžetą (127).' },
-    { tipas: 'mitas', pies: 'balsadeze', t: 'Savivaldybės tarybos rinkimuose balsuoti gali ir ne Lietuvos piliečiai', tiesa: true, p: 'Užtenka, kad čia nuolat gyventų. Seimas – valstybės reikalas, o šaligatviu vaikšto visi.' },
+    { tipas: 'mitas', pies: 'balsadeze', t: 'Savivaldybės tarybos rinkimuose balsuoti gali ir ne Lietuvos piliečiai', tiesa: true, p: 'Reikia būti nuolatiniu gyventoju (laikino leidimo gyventi neužtenka). Seimas – valstybės reikalas, o šaligatviu vaikšto visi.' },
     { tipas: 'scena', pies: 'laiskas', t: '**Ką gali?** Savivaldybė nusprendė iškirsti alėją ir, tavo manymu, pažeidė tavo teises. Į laiškus neatsako.', v: [
       { t: 'Skundžiu sprendimą teismui, žiūriu termino', g: 2, p: '124 straipsnis: savivaldybės aktai ir veiksmai, pažeidžiantys žmonių teises, gali būti skundžiami teisme. Terminai trumpi, tad pirma – data.' },
       { t: 'Skundžiuosi Prezidentui, kad jis atšauktų', g: 0, p: 'Savivaldybės sprendimų jis neatšaukia. Prisimeni jo sąrašą?' },
@@ -167,13 +167,13 @@ export const pamokos = [
   id: 'valstybe-8', v: 'Vieta, kur valdžia lygi su tavim', min: 5, pies: 'teismas',
   kabliukas: 'Čia ministerija laukia koridoriuje, kaip ir visi.',
   zingsniai: [
-    { tipas: 'aiskink', a: 'Paskutinis sargas', t: 'Seimas rašo, Vyriausybė vykdo. O jei susiginčijat – tu ir valstybė?\nSprendžia **teismas**, ir niekas kitas. Ne ministras, ne Seimas, ne komentarai internete.' },
+    { tipas: 'aiskink', a: 'Paskutinis sargas', t: 'Seimas rašo, Vyriausybė vykdo. O jei susiginčijat – tu ir valstybė?\nPaskutinį žodį taria **teismas**. Ne ministras, ne Seimas, ne komentarai internete.' },
     { tipas: 'citata', patikrinta: true, pies: 'teismas', a: 'Sakinys, dėl kurio verta kovoti', c: '„Teisėjas ir teismai, vykdydami teisingumą, yra nepriklausomi.“', is: K(109), t: 'Nepriklausomi ir nuo tų, kurie juos skyrė. Ir nuo tų, kurie garsiausiai šaukia.' },
     { tipas: 'scena', pies: 'teismas', t: 'Teisėja mato: byloje reikia taikyti įstatymą, kuris, jos manymu, prieštarauja Konstitucijai. Ką ji daro?', v: [
       { t: 'Sustabdo bylą ir klausia Konstitucinio Teismo', g: 2, p: '110 straipsnis: taikyti įstatymo, prieštaraujančio Konstitucijai, teisėjas negali. Bet pats jo ir nepanaikina – klausia tų, kurie tam ir yra.' },
       { t: 'Taiko: įstatymas yra įstatymas', g: 0, p: 'Prisimeni antrą pamoką? Prieštaraujantis Konstitucijai negalioja. Todėl teisėjas sustoja ir klausia, o ne aklai taiko.' },
       { t: 'Tyliai apeina jį ir sprendžia pagal sąžinę', g: 1, p: 'Sąžinė gerai, bet tyla ne. Kitoje byloje tas pats įstatymas vėl kam nors pakenktų.' }] },
-    { tipas: 'aiskink', pies: 'sulygina', a: 'Konstitucinis Teismas', t: 'Jis nesprendžia, kas pavogė dviratį. Jis klausia vieno: **ar šitas įstatymas neprieštarauja Konstitucijai?** (102 straipsnis)\nPrieštarauja – nebetaikomas (107 straipsnis). Nuo 2019 metų ten gali kreiptis ir žmogus, kai jau perėjo visus kitus teismus.' },
+    { tipas: 'aiskink', pies: 'sulygina', a: 'Konstitucinis Teismas', t: 'Jis nesprendžia, kas pavogė dviratį. Jo pagrindinis klausimas: **ar šitas įstatymas neprieštarauja Konstitucijai?** (102 straipsnis)\nPrieštarauja – nebetaikomas (107 straipsnis). Nuo 2019 metų ten gali kreiptis ir žmogus, kai jau perėjo visus kitus teismus.' },
     { tipas: 'scena', pies: 'skundas', t: '**Ką gali?** Institucija atėmė iš tavęs leidimą. Manai – neteisingai.', v: [
       { t: 'Ieškau termino ir einu į teismą', g: 2, p: '30 straipsnis: kai pažeidžiamos konstitucinės teisės, gali kreiptis į teismą. Ten institucija turės paaiškinti lygiai taip pat, kaip ir tu.' },
       { t: 'Iškart rašau Konstituciniam Teismui', g: 1, p: 'Per anksti. Pirma – paprasti teismai, iki galo. Tik tada ten.' },
