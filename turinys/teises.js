@@ -47,7 +47,7 @@ export const pamokos = [
     { k: 'O dėl neteisėto atleidimo?', v: ['Per 1 mėnesį', 'Per 3 mėnesius', 'Per pusmetį', 'Per metus'], kodel: 'Čia terminas trumpesnis, ir dėl to daug kas pralošia dar prieš pradžią.' },
     { k: 'Kiek kainuoja kreiptis į darbo ginčų komisiją?', v: ['Nieko', '50 eurų', '10 % skolos', 'Advokato honorarą'], kodel: 'Ji veikia prie Darbo inspekcijos, ir advokato nereikia.' },
     { k: 'Pirmas žingsnis, kai alga vėluoja?', v: ['Parašyti darbdaviui su suma ir data', 'Nebeiti į darbą, kol nesumokės visko', 'Paskambinti ir gražiai paprašyti dar kartą', 'Palaukti dar vieną mėnesį'], kodel: 'Raštas tampa įrodymu, o neatėjimas – tavo problema.' }],
-  s: ['DK', 'DK_228', 'VDI_ALGA', 'VDI_DGK', 'VDI_VYKDYMAS'],
+  s: ['DK', 'DK_228', 'DK_232', 'VDI_ALGA', 'VDI_DGK', 'VDI_VYKDYMAS'],
 },
 {
   id: 'teises-3', v: 'Šeimininkas nori, kad išsikraustytum', min: 6, pies: 'nuoma',

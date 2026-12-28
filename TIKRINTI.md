@@ -1,6 +1,6 @@
 # TIKRINTI
 
-Failą kuria `npm run tikrinti`, ranka nekeisk. Čia viskas, kas programėlėje pažymėta „nepatikrinta“: 21 šaltiniai. Mano aplinkoje šių puslapių atidaryti nepavyko (403), o apsaugos neapeidinėjau.
+Failą kuria `npm run tikrinti`, ranka nekeisk. Čia viskas, kas programėlėje pažymėta „nepatikrinta“: 25 šaltiniai. Mano aplinkoje šių puslapių atidaryti nepavyko (403), o apsaugos neapeidinėjau.
 
 **Kaip naudotis.** Atidaryk šaltinį, palygink teiginius. Sutampa – `turinys/saltiniai.js` pakeisk `ne(…)` į `taip(…)` ir datą. Nesutampa – taisyk tekstą nurodytame faile. Tada `npm run sw && npm test`.
 
@@ -13,15 +13,57 @@ Jie remiasi bendra praktika, bet nė vienas atidarytas šaltinis jų nepasako pa
 - [ ] Įsmigusio daikto netraukti, spausti aplink jį
 - [ ] Tamsus šlapimas po didelio krūvio – pas gydytoją tą pačią dieną (situacija kunas-s3)
 
-## Policijos įstatymas, 22 str., e-tar
+## Apsinuodijimų informacijos numeris
+
+https://www.lrvalstybe.lt/kontaktai/farmakologinio-budrumo-ir-apsinuodijimu-informacijos-skyrius-vilnius-20110  
+Numeris iš kontaktų sąrašo, dar nesutikrintas su VVKT
+
+### Krizės kortelė `nuodai`: Prarijo ne tai
+
+- [ ] Pasiimk pakuotę ir skambink 112. Kas, kiek, kada, žmogaus svoris. Pakuotę laikyk rankoje.
+- [ ] Nesukelk vėmimo. Ypač po valiklių: degina antrą kartą. Burną tegul praskalauja ir išspjauna. Gerti ir valgyti neduok.
+- [ ] Nereaguoja, bet kvėpuoja? Ant šono. Nekvėpuoja – gaivink.
+- [ ] Jaučiasi gerai, bet neramu? Paklausk. Pasakys, ar tai pavojinga. Blogėja – 112.
+- [ ] Nedaryk: Jokių „priešnuodžių“: nei pieno, nei druskos.
+- [ ] Nedaryk: Nelauk, kol pablogės.
+
+## ESO patarimai per audrą: 8 metrai nuo nutrūkusio laido
+
+https://alkas.lt/?p=252318  
+Straipsnis senas, bet atstumas sutampa su kitais šaltiniais
+
+### Krizės kortelė `srove`: Trenkė elektra
+
+- [ ] Neliesk žmogaus. Pirma – srovė. Išjunk pagrindinį jungiklį skydinėje arba ištrauk kištuką. Negali? Nesiartink ir skambink 112.
+- [ ] Lauke nukritęs laidas? Nesiartink. Bent 8 metrai, ir sulaikyk kitus. Prie medžio, už kurio laidas užkibo, irgi neik.
+- [ ] Srovės nebėra, o žmogus nekvėpuoja? Gaivink. Nereaguoja, bet kvėpuoja – ant šono ir 112.
+- [ ] Atrodo, viskas gerai? Vis tiek pas gydytoją. Srovė sužaloja viduje, o širdis gali sutrikti vėliau.
+- [ ] Nedaryk: Neliesk, kol neišjungta srovė.
+- [ ] Nedaryk: Nepilk vandens.
+
+## Kelių eismo taisyklės, 219 punktas (spaudos straipsnis)
+
+https://reidasofficial.lt/patarimai-ir-rekomendacijos/keliu-eismo-taisykles-naujienos/ket-219-eismo-ivykis-pareigos-ka-daryti/  
+Straipsnis perskaitytas, bet pačių taisyklių teksto iš čia atverti nepavyko
+
+### Krizės kortelė `avarija`: Avarija kelyje
+
+- [ ] Sustok. Avarinės šviesos. Liemenė. Išlipk ten, kur nevažiuoja. Tada pastatyk trikampį.
+- [ ] Visi už atitvaro. Tada 112. Kelias, kryptis, kiek sužeistų, ar kas įstrigęs.
+- [ ] Sužeistas? Be reikalo neištrauk. Tegul pats nejudina galvos. Trauk tik jei dega, skęsta ar reikia gaivinti.
+- [ ] Visi sveiki ir sutariat, kas kaltas? Nufotografuokit, užpildykit deklaraciją. Nesutariat – policija.
+- [ ] Nedaryk: Neišvažiuok vien palikus raštelį ant stiklo.
+- [ ] Nedaryk: Jokio alkoholio „nuo streso“, kol viskas neaišku.
+
+## Policijos įstatymas
 
 https://www.e-tar.lt/portal/lt/legalAct/TAR.CA89372D00AA/asr  
-Matyta tik paieškos ištrauka
+Straipsnio, kuriame rašoma apie prisistatymą, pačiame įstatyme atverti nepavyko
 
 ### Pamoka `teises-1`: Sustabdė policija. Ir ką dabar?
 
 - [ ] Eini vakare namo. Prie tavęs prieina du žmonės: „Policija. Dokumentus.“ Vienas be uniformos. → „Gal galit parodyti pažymėjimą?“. Normalus, teisėtas prašymas. Pareigūnas turi prisistatyti, o be uniformos ar tau paprašius – parodyti pažymėjimą. Perskaityk pavardę.
-- [ ] Klausk trijų dalykų: Kas jūs? Kodėl mane sustabdėt? Ar mane sulaikot, ar galiu eiti? Trečias klausimas svarbiausias. Jei ne – atsisveikini ir eini. Jei taip – nuo tos minutės skaičiuojamas laikas ir atsiranda tavo teisės.
+- [ ] Klausk trijų dalykų: Kas jūs? Kodėl mane sustabdėt? Ar mane sulaikot, ar galiu eiti? Trečias klausimas svarbiausias. Nesulaiko – atsisveikini ir eini. Sulaiko – nuo tos minutės skaičiuojamas laikas ir atsiranda tavo teisės.
 - [ ] CITATA, Konstitucijos 20 straipsnis: „Žmogaus laisvė neliečiama. […] Niekam neturi būti atimta laisvė kitaip, kaip tokiais pagrindais ir pagal tokias procedūras, kokias yra nustatęs įstatymas.“
 - [ ] Žmonių kalba: „nes man taip atrodo“ – ne pagrindas. Turi būti įstatymas ir tvarka.
 - [ ] Įtaria nusikaltimu ir sulaiko. Per kiek valandų turi atvežti pas teisėją arba paleisti? – 48 val.. Bet tai nusikaltimo atvejis. Dėl smulkaus nusižengimo laikoma daug trumpiau: paprastai iki 5 valandų, o jei reikia surašyti protokolą – iki 7.
@@ -67,24 +109,18 @@ Matyta tik paieškos ištrauka
 - [ ] Nedaryk: Nesipriešink fiziškai, net jei tiesa tavo pusėje.
 - [ ] Nedaryk: Nesiūlyk pinigų.
 
-## Baudžiamojo proceso kodeksas, 21 ir 140 str.
+## Darbo inspekcijos atmintinė, kai darbdavys nevykdo sprendimo
 
-https://www.infolex.lt/ta/10708:str140  
-Matyta tik paieškos ištrauka
-
-Taip pat žr. aukščiau: `teises-1`, `teises-7`, `teises-s3`, `teises-s5`, `policija`
-
-## Valstybinė darbo inspekcija, darbo ginčų komisijos
-
-https://vdi.lrv.lt/lt/darbo-gincai/apie-dgk/apie-darbo-gincu-komisijas/  
-Matyta tik paieškos ištrauka
+https://vdi.lrv.lt/public/canonical/1767621383/2768/DGK%20sprendimo%20vykdymas%20ir%20nevykdymo%20pasekm%C4%97s.pdf  
+Skaitė projekto vadovas; iš čia neatsidaro
 
 ### Pamoka `teises-2`: Alga vėluoja jau trečią savaitę
 
 - [ ] Alga vėluoja. Vadovas: „Klientas nesumokėjo, palauk dar savaitėlę, mes gi šeima.“ → Parašau el. laišką: kiek skolingi, už kokį mėnesį, iki kada prašau sumokėti. Taip. Pokalbis virtuvėje išgaruoja, laiškas lieka. Rašai mandagiai, bet su skaičiais ir data.
 - [ ] Kada alga jau vėluoja: Mokėti turi ne rečiau kaip du kartus per mėnesį, nebent prašei mokėti kartą. Jei sutartyje neparašyta kitaip, už praėjusį mėnesį – ne vėliau kaip per 10 darbo dienų jam pasibaigus. Todėl pirma atsidaryk savo sutartį.
 - [ ] Jei klientas nesumokėjo įmonei, įmonė gali nemokėti tau – MITAS. Verslo rizika – savininko. Jis ir pelnu su tavim nesidalija, kai klientas sumoka laiku. Už kiekvieną pavėluotą dieną dar priklauso delspinigiai. Jų dydis 2026 m. lapkritį keitėsi, tad pasitikrink vdi.lrv.lt.
-- [ ] Darbo ginčų komisija: nemokama: Tai ne teismas ir be togų. Užpildai prašymą internetu, pridedi sutartį, laiškus, banko išrašą. Advokato nereikia. Sprendimas paprastai per mėnesį. Darbdavys nevykdo – išieško antstolis.
+- [ ] Darbo ginčų komisija: nemokama: Tai ne teismas, togų nebus. Užpildai prašymą internetu, pridedi sutartį, laiškus, banko išrašą. Advokato nereikia. Turi išspręsti per mėnesį. Kartais pratęsia dar vienu.
+- [ ] Laimėjai, o pinigų vis tiek nėra?: Sprendimas įsiteisėja po mėnesio, jei niekas nepadavė į teismą. Tada tu neši jį antstoliui: pats jis neateis. Dar gali prašyti komisijos skirti darbdaviui baudą: iki 500 eurų už kiekvieną praleistą savaitę, ne ilgiau kaip už 6 mėnesius. Ji atitenka tau.
 - [ ] Per kiek mėnesių turi kreiptis dėl nesumokėtos algos? – 3 mėn.. Trys mėnesiai nuo tada, kai sužinojai. O jei ginčiji atleidimą – tik vienas mėnuo. Čia nemažai kas ir pavėluoja.
 - [ ] Kreipsiuosi į komisiją – iškart atleis – MITAS. Atleisti dėl to, kad gyniesi, negalima. Žinoma, visko pasitaiko. Todėl laiškų apie algą kopijas laikyk ir asmeniniame pašte, ne tik darbo.
 
@@ -94,6 +130,13 @@ Matyta tik paieškos ištrauka
 - [ ] Tyla nėra sutikimas, ir tai gerai žinoti. Bet pasiūlymas buvo pradžia derėtis.
 - [ ] Persigalvoti gali per 3 darbo dienas nuo prašymo padavimo, bet tik kol sutartis dar nenutraukta. Todėl niekada nesutik su „nuo šiandien“. O šalių susitarimo atšaukti įstatymas nenumato.
 - [ ] „Savo noru“ reiškia, kad išeiti nusprendei tu. Jei išeiti nori jie – tegul taip ir parašo.
+
+## Valstybinė darbo inspekcija, darbo ginčų komisijos
+
+https://vdi.lrv.lt/lt/darbo-gincai/apie-dgk/apie-darbo-gincu-komisijas/  
+Matyta tik paieškos ištrauka
+
+Taip pat žr. aukščiau: `teises-2`, `teises-s1`
 
 ## Valstybinė darbo inspekcija, darbo apmokėjimas
 
@@ -113,7 +156,7 @@ Matyta tik paieškos ištrauka
 - [ ] Iškelti gali tik teismas: Ne savininkas, ne jo pusbrolis, ne policija jo prašymu. Teismo sprendimas, o tada antstolis. Spynos keitimas, daiktai laiptinėje, išjungtas vanduo – ne „priemonės“, o savavaliavimas.
 - [ ] Sutartis neterminuota. Prieš kiek mėnesių savininkas turi įspėti raštu? – 6 mėn.. Pusmetis jam. O tau, jei nori išeiti tu, užtenka įspėti prieš vieną mėnesį.
 - [ ] Nuomos kainą šeimininkas gali kelti kada nori – MITAS. Ne dažniau kaip kartą per metus ir tik jei taip numatyta sutartyje. Punktas „keisiu, kada panorėsiu“ negalioja, net jei pasirašei.
-- [ ] Grįžti namo. Raktas nebetinka. Viduje tavo daiktai ir katė. → Filmuoju spyną, skambinu 112: neįleidžia į namus. Taip. Turėk po ranka sutartį ir mokėjimo išrašą. O pirmadienį – į savivaldybę dėl nemokamos teisinės pagalbos.
+- [ ] Grįžti namo. Raktas nebetinka. Viduje tavo daiktai ir katė. → Filmuoju spyną, skambinu 112: neįleidžia į namus. Turėk po ranka sutartį ir mokėjimo išrašą. O pirmadienį – į savivaldybę dėl nemokamos teisinės pagalbos.
 - [ ] Penkios minutės, kurios išgelbės: Jei nuomojiesi, padaryk dabar. Jei ne – perduok draugui. Sutartis nufotografuota ir išsaugota; Mokėjimai eina pavedimu, ne grynais; Buto nuotraukos iš įsikėlimo dienos; Skaitiklių rodmenys užrašyti
 
 ### Situacija `teises-s2`: Grįžti namo, o raktas netinka
@@ -130,12 +173,12 @@ Matyta tik paieškos ištrauka
 
 ### Pamoka `krize-2`: Kur slėptis, jei neturi bunkerio
 
-- [ ] Telefonas rėkia: oro pavojus, raudona. Tu ketvirtame aukšte. Priedanga už dešimties minučių kelio. → Einu į koridorių ar vonią, kur tarp manęs ir lauko dvi sienos. Taip. Pirma siena sustabdo smūgį, antra – tai, kas pralėkė pro pirmą. Priedanga geriau, bet tik jei spėji. O jei tavo aukštas paskutinis – pirma nulipk laiptais žemiau.
-- [ ] Dviejų sienų taisyklė: Nuo lauko tave turi skirti bent dvi sienos. Koridorius, vonia, sandėliukas. Be langų. Gyveni paskutiniame aukšte? Jis netinka. Nulipk laiptais žemiau. Atsistok dabar ir pasirodyk pirštu: kuri vieta tavo namuose tokia? Štai ir viskas, planą jau turi.
+- [ ] Telefonas rėkia: oro pavojus, raudona. Tu ketvirtame aukšte. Priedanga už dešimties minučių kelio. → Einu į koridorių ar vonią, kur tarp manęs ir lauko dvi sienos. Pirma siena sustabdo smūgį, antra – tai, kas pralėkė pro pirmą. Priedanga geriau, bet tik jei spėji. O jei tavo aukštas paskutinis – pirma nulipk laiptais žemiau.
+- [ ] Dviejų sienų taisyklė: Nuo lauko tave turi skirti bent dvi sienos. Koridorius, vonia, sandėliukas. Be langų. Gyveni paskutiniame aukšte? Jis netinka. Nulipk laiptais žemiau. Atsistok dabar ir parodyk pirštu: kuri vieta tavo namuose tokia? Štai ir viskas, planą jau turi.
 - [ ] Du ženklai, dvi reikšmės: Geltonas „Priedanga“ – trumpam, kelioms valandoms. Rūsys, požeminė aikštelė. Oranžinis su mėlynu trikampiu – kolektyvinės apsaugos statinys. Čia ilgiau: mokykla ar sporto salė, kur duos maisto ir vandens. „Slėptuvės“ skirtos tarnyboms, tad jų neieškok.
-- [ ] Važiuoji užmiestyje. Raudona. Aplink laukai. → Sustoju, guluosi griovyje, dengiu galvą. Taip. Skeveldros lekia į šonus ir aukštyn. Griovys tau geriau nei skarda.
+- [ ] Važiuoji užmiestyje. Raudona. Aplink laukai. → Sustoju, guluosi griovyje, dengiu galvą. Taip. Skeveldros lekia į šonus ir aukštyn. Griovys saugo geriau nei skarda.
 - [ ] Rūsys tinka nuo bet kokio pavojaus – MITAS. Svarbiausia šios pamokos išimtis. Nuo oro pavojaus – tinka. O jei pasklido chemikalai, daug jų kaupiasi žemai, tad eini aukštyn, uždarai langus ir išjungi ventiliaciją.
-- [ ] Pievoje guli nukritęs dronas. Draugas jau traukia telefoną. → Traukiuosi, atitraukiu draugą, skambinu 112. Taip. Gali sprogti. O nuotraukos internete padeda tam, kas jį paleido.
+- [ ] Pievoje guli nukritęs dronas. Draugas jau traukia telefoną. → Traukiuosi, atitraukiu draugą, skambinu 112. Jis gali sprogti. O nuotraukos internete padeda tam, kas jį paleido.
 
 ### Situacija `krize-s1`: Sirena prekybos centre
 
@@ -152,7 +195,7 @@ Matyta tik paieškos ištrauka
 
 ### Pamoka `krize-3`: Trys dienos be parduotuvės
 
-- [ ] Dingo elektra visame mieste. Kortelės neveikia, parduotuvės uždarytos, iš krano – nieko. Kas namie svarbiausia? → Vandens. Taip. Be maisto iškęsi ilgai, be vandens – ne. Todėl atsargos prasideda nuo butelių.
+- [ ] Dingo elektra visame mieste. Kortelės neveikia, parduotuvės uždarytos, iš krano – nieko. → Vandens. Be maisto iškęsi ilgai, be vandens – ne. Todėl atsargos prasideda nuo butelių.
 - [ ] Kiek litrų vandens vienam žmogui trims dienoms namuose? – 12 l. Taip rašoma LT72 ir KAM leidiniuose: gerti, virti, praustis. Kituose oficialiuose tekstuose rasi ir mažiau, nuo 3 iki 6 litrų. Namie laikyk 12, o kuprinėje – kiek paneši.
 - [ ] Namų lentyna: Pažymėk, ką jau turi. Likusį pirk po vieną daiktą per savaitę, kai ir taip būni parduotuvėje. Vanduo: 12 litrų žmogui; Maistas, kurio nereikia virti, ir rankinis atidarytuvas; Vaistai, kuriuos geri nuolat, – savaitei; Žibintuvėlis, radijas ir baterijos; Grynieji smulkiais; Išorinė baterija telefonui; Pirmosios pagalbos rinkinys; Šiukšlių maišai, tualetinis popierius, drėgnos servetėlės
 - [ ] Kuprinė prie durų: Jei tektų išeiti per dešimt minučių. Dokumentai ir jų kopijos, vaistai, vanduo, užkandžiai, šilti drabužiai, radijas, baterija. Ir popierinis lapelis su artimųjų numeriais. Prisipažink: kiek jų moki mintinai?
@@ -162,7 +205,7 @@ Matyta tik paieškos ištrauka
 
 - [ ] Šešiametė prieš miegą: „O jei ateis karas, mes mirsim?“ → „Kas tau baisiausia?“ Ir klausausi. Taip. Dažnai baisiausia ne karas, o kad liks viena arba neras meškiuko. Į tai atsakyti gali.
 - [ ] Sakinys, kuris ramina: „Mes tai aptarėme ir žinome, ką daryti.“ Vaikui nereikia garantijų. Jam reikia matyti, kad suaugęs turi planą ir nekelia balso. Ir išjunk foninį televizorių: tą patį sprogimą vaikas palaiko dešimčia skirtingų.
-- [ ] Oro pavojus. Vaikas mokykloje, tu darbe, už penkių kilometrų. → Lieku saugioje vietoje ir laukiu pranešimo. Sunkiausias teisingas atsakymas visoje programėlėje. Mokykla veda vaikus į priedangą. Tu kelyje tik pavojingai blaškaisi.
+- [ ] Oro pavojus. Vaikas mokykloje, tu darbe, už penkių kilometrų. → Lieku saugioje vietoje ir laukiu pranešimo. Sunkiausias teisingas atsakymas visoje programėlėje. Mokykla veda vaikus į priedangą, o tu kelyje liktum be jos.
 - [ ] Vaiko kortelė: Ant jos vaiko vardas ir pavardė, tėvų vardai ir telefonai. Laminuota, kuprinėje ar kišenėje. Pasimetęs vaikas dažnai pamiršta net savo pavardę. Kortelė – ne.
 - [ ] Pratybos kaip žaidimas: Vieną kartą, šeštadienį, be rimtų veidų. Kas greičiau ras vietą namuose be langų?; Vaikas pats susideda savo kuprinėlę (taip, su meškiuku); Išmoksta tavo telefono numerį kaip dainelę; Žino, prie kokio medžio susitinkat
 
@@ -184,7 +227,7 @@ Taip pat žr. aukščiau: `krize-7`
 
 ### Pamoka `krize-4`: Reikia išvykti. Per valandą
 
-- [ ] Pranešimas: tavo rajonas evakuojamas. Turi valandą. Automobilis yra, bako – ketvirtis. → Imu dokumentus, vaistus ir važiuoju nurodytu keliu. Taip. Nurodytas maršrutas parinktas ne šiaip: kitas gali būti užtvertas arba pavojingas.
+- [ ] Pranešimas: tavo rajonas evakuojamas. Turi valandą. Automobilis yra, kuro – ketvirtis bako. → Imu dokumentus, vaistus ir važiuoju nurodytu keliu. Nurodytas maršrutas parinktas ne šiaip: kitas gali būti užtvertas arba pavojingas.
 - [ ]  Žmonės, gyvūnai ir kuprinė prie durų; Išjungti elektrą; Užsukti dujas ir vandenį; Uždaryti langus; Užrakinti duris
 - [ ] Neturi automobilio – lauk namie, kol kas nors atvažiuos – MITAS. Eini į savivaldybės nurodytą surinkimo punktą. Ten registruoja ir veža. Kur jis tavo rajone – LT72 žemėlapyje. Pasižiūrėk šiandien.
 - [ ] Dvi susitikimo vietos: Viena šalia namų – prie to didelio ąžuolo, ne „kažkur kieme“. Kita toliau – pas tetą kitame mieste. Jei telefonai tyli, visi ten ir važiuoja. Susitarti užtenka vienos vakarienės, ir jokios programėlės nereikia.
@@ -213,7 +256,7 @@ Taip pat žr. aukščiau: `krize-7`
 
 - [ ] Žmonės. Vaistai. Dokumentai. Tada vanduo, telefonas su krovikliu, grynieji, šilti drabužiai. Viskas kita – daiktai.
 - [ ] Išjunk elektrą. Užsuk dujas ir vandenį. Uždaryk langus, užrakink duris.
-- [ ] Pasiimk gyvūną ir pabelsk kaimynui. Ypač tam, kas gyvena vienas ar sunkiai vaikšto. Nepalik šuns pririšto ar uždaryto.
+- [ ] Pasiimk gyvūną ir pabelsk kaimynui. Ypač tam, kas gyvena vienas ar sunkiai vaikšto. Gyvūno pasiimti negali? Nepalik pririšto, skambink savivaldybei.
 - [ ] Važiuok tik nurodytu keliu. Be automobilio – į surinkimo punktą. Parašyk žinutę: kas, kur, su kuo.
 - [ ] Nedaryk: Negrįžk ko nors pasiimti.
 - [ ] Nedaryk: Netikėk maršrutu iš persiųstos žinutės: tik oficialūs kanalai.
@@ -225,12 +268,12 @@ Matyta tik paieškos ištrauka
 
 ### Pamoka `krize-1`: Kaukia sirena. Kas dabar?
 
-- [ ] Antradienis, 14:20. Lauke pradeda kaukti: garsas kyla, nutyla, vėl kyla. → Skaitau perspėjimą ir įsijungiu LRT. Taip. Sirena sako tik „dėmesio“. O ką daryti, pasako žinutė telefone ir nacionalinis transliuotojas.
+- [ ] Antradienis, 14:20. Lauke pradeda kaukti: garsas kyla, nutyla, vėl kyla. → Skaitau perspėjimą ir įsijungiu LRT. Sirena sako tik „dėmesio“. O ką daryti, pasako žinutė telefone ir nacionalinis transliuotojas.
 - [ ] „Dėmesio visiems“: Pulsuojantis signalas, trunka 3 minutes. Reiškia: įsijunk radiją ar televizorių ir klausyk. Kartais tai tik patikrinimas, dažniausiai du kartus per metus. Apie jį praneša iš anksto.
 - [ ] Trys oro pavojaus spalvos: Geltona – pavojus tikėtinas. Nusimatyk, kur eisi. Raudona – pavojus čia. Slėpkis dabar. Balta – viskas, galima išeiti. Geltona po raudonos? Dar neišeik. Lauk baltos. Kur priedanga, kaip evakuotis? 1856, visą parą. O 112 – kai yra sužeistų arba tikras pavojus.
 - [ ] Kiek iš šimto Lietuvos gyventojų išgirstų sireną? – 69 iš 100. Maždaug kas trečias neišgirs. Todėl perspėjimas telefone – ne papildymas, o pagrindinis planas.
 - [ ] Sirena nutilo – vadinasi, galima lauk – MITAS. Tyla nėra atšaukimas. Apie pabaigą praneša atskirai. Kol nepranešė – sėdi, kur sėdi.
-- [ ] Ar tavo telefonas perspės?: Tai ne SMS, o atskira telefono funkcija. Patikrink dabar, užtruks minutę. iPhone: Nustatymai → Pranešimai → pačioje apačioje įjunk visus perspėjimus; Android: nustatymų paieškoje įrašyk „įspėjimai“ ir įjunk nepaprastuosius; Telefonas atnaujintas; Dvi SIM? Lietuviška turi būti pirmoji
+- [ ] Ar tavo telefonas perspės?: Tai ne SMS, o atskira telefono funkcija. Patikrink dabar, užtruks minutę. Nerandi? lt72.lt turi atskirą puslapį tavo telefono markei. iPhone: Nustatymai → Pranešimai → pačioje apačioje įjunk visus perspėjimus; Android: nustatymų paieškoje įrašyk „įspėjimai“ ir įjunk nepaprastuosius; Telefonas atnaujintas; Dvi SIM? Lietuviška turi būti pirmoji
 
 ### Situacija `krize-s5`: Kirpykloje, pusė galvos
 
@@ -249,17 +292,17 @@ Matyta tik paieškos ištrauka
 
 ### Pamoka `krize-5`: Kai dingsta internetas
 
-- [ ] Interneto nėra. Ryšio – viena padala, dingsta ir grįžta. Mama kitame mieste nerimauja. → SMS: „Man viskas gerai, namie. Parašysiu 18 val.“. Taip. Žinutei reikia akimirkos ryšio, o skambučiui – viso pokalbio. Sutartas laikas ramina abu ir taupo bateriją.
-- [ ] Į 112 galima parašyti SMS – TIESA. Galima, bet skirta tiems, kurie negali kalbėti. Žinutė lėtesnė. Gali kalbėti – skambink. Rašai? Tada vardas, tikslus adresas, kas nutiko, ko reikia. Veikia tik su lietuviška SIM kortele.
-- [ ] Radijas su baterijomis: Per krizę nurodymus skelbia LRT radijas. Jam nereikia nei interneto, nei mobiliojo ryšio. Susirask savo miesto LRT dažnį ir užrašyk ant paties radijo. Neturi radijo? Jis yra automobilyje. Tik neklausyk uždarytame garaže.
+- [ ] Interneto nėra. Ryšio – viena padala, dingsta ir grįžta. Mama kitame mieste nerimauja. → SMS: „Man viskas gerai, namie. Parašysiu 18 val.“. Žinutei reikia akimirkos ryšio, o skambučiui – viso pokalbio. Sutartas laikas ramina abu ir taupo bateriją.
+- [ ] Į 112 galima parašyti SMS – TIESA. Galima, bet SMS skirta tiems, kurie negali kalbėti. Žinutė lėtesnė. Gali kalbėti – skambink. Rašai? Tada vardas, tikslus adresas, kas nutiko, ko reikia. Veikia tik su lietuviška SIM kortele.
+- [ ] Radijas su baterijomis: Per krizę nurodymus skelbia LRT radijas. Jam nereikia nei interneto, nei mobiliojo ryšio. Susirask savo miesto LRT dažnį ir užrašyk ant paties radijo. Neturi radijo? Jis yra automobilyje. Tik garaže variklio nejunk, net atvirais vartais.
 - [ ] Numeriai ant popieriaus: Telefonas išsikraus, o su juo – ir visa tavo atmintis. Padaryk lapelį į piniginę. Trijų artimų žmonių numeriai; Vienas žmogus kitame mieste; Darbo ar vaiko mokyklos numeris; Šeimos susitikimo vieta; LRT radijo dažnis tavo mieste
-- [ ] Kad telefonas gyventų tris dienas: Skrydžio režimas – tik jei šalia veikia radijas: perspėjimų tada telefonas negauna. Ekranas tamsus. Vaizdo įrašai – kitam gyvenimui. Tikrini sutartu laiku, pavyzdžiui, kas tris valandas. Čia ne oficialus nurodymas, o paprasta fizika: daugiausia ryja ekranas ir ryšio paieška.
+- [ ] Kad telefonas gyventų tris dienas: Skrydžio režimas – tik jei šalia veikia radijas: perspėjimų tada telefonas negauna. Ekranas tamsus. Vaizdo įrašai – kai grįš elektra. Tikrini sutartu laiku, pavyzdžiui, kas tris valandas. Čia ne oficialus nurodymas, o paprasta fizika: daugiausia ryja ekranas ir ryšio paieška.
 
 ### Pamoka `krize-8`: Seneliai, kaimynai ir tu
 
-- [ ] Dingo elektra ir šildymas. Virš tavęs vienas gyvena 82 metų ponas Antanas. Liftas neveikia. → Užlipu ir pasibeldžiu: „Kaip laikotės?“. Taip. Penktas aukštas be lifto jam – tas pats, kas sala. Tau – dvi minutės.
+- [ ] Dingo elektra ir šildymas. Virš tavęs vienas gyvena 82 metų ponas Antanas. Liftas neveikia. → Užlipu ir pasibeldžiu: „Kaip laikotės?“. Penktas aukštas be lifto jam – tas pats, kas sala. Tau – dvi minutės.
 - [ ] Pagalbos ratas: Kiekvienam vyresniam ar sunkiau judančiam žmogui reikia kelių padėjėjų, ne vieno. Vienas gali būti išvykęs. Sutarkit iš anksto: kas užlipa, kas neša vandenį, kas turi raktą.
-- [ ] Močiutės stalčius: Kitą kartą, kai lankysiesi, patikrinkit kartu. Prie arbatos ir be revizoriaus veido. Vaistų – savaitei į priekį; Vaistų sąrašas su dozėmis piniginėje; Atsarginės baterijos klausos aparatui; Tavo numeris dideliais skaitmenimis prie telefono; Žibintuvėlis prie lovos, ne spintoje; Vandens, kurį ji pati pakelia: mažuose buteliuose
+- [ ] Močiutės stalčius: Kitą kartą, kai lankysiesi, patikrinkit kartu. Prie arbatos ir be revizoriaus veido. Vaistų atsarga savaitei; Vaistų sąrašas su dozėmis piniginėje; Atsarginės baterijos klausos aparatui; Tavo numeris dideliais skaitmenimis prie telefono; Žibintuvėlis prie lovos, ne spintoje; Vandens, kurį ji pati pakelia: mažuose buteliuose
 - [ ] Dingus elektrai geriausia – žvakės – MITAS. Žvakė, vyresnis žmogus ir užuolaida – prastas derinys. Žibintuvėlis pigesnis už naują butą. Ir jokių kepsninių ar generatorių viduje: smalkės žudo tyliai.
 - [ ] Reikia eiti į priedangą, o močiutė sako: „Aš niekur neisiu, savo atgyvenau.“ → „Man bus ramiau, kai būsi šalia. Padėk su vaikais“. Veikia dažniau nei argumentai. Žmogus, kuris yra reikalingas, pakyla. Nespėjat? Tada kartu į koridorių.
 
@@ -282,10 +325,10 @@ Taip pat žr. aukščiau: `krize-1`
 
 ### Krizės kortelė `sirena`: Oro pavojus
 
-- [ ] Raudona – slėpkis dabar. Geltona – ruoškis. Geltona po raudonos – dar neišeik. Balta – viskas. Sirena be žinutės – elkis kaip per raudoną.
+- [ ] Raudona – slėpkis dabar. Geltona – ruoškis. Geltona po raudonos – dar neišeik. Balta – viskas. Sirena be žinutės – eik į vidų ir įsijunk LRT.
 - [ ] Namie: rūsys arba vieta be langų. Tarp tavęs ir gatvės – dvi sienos. Ne prie lango, ne balkone, ne lifte. Viršutinis aukštas netinka.
 - [ ] Lauke: priedanga, perėja, tvirtas pastatas. Sprogsta – gulk, denk galvą ir kaklą. Griovys geriau nei lygus laukas. Automobilis neapsaugo: sustok, išjunk variklį, išlipk.
-- [ ] Vaikas mokykloje? Nevažiuok. Mokykla veda jį į saugią vietą. Pasiimsi po baltos arba kai mokykla parašys.
+- [ ] Vaikas mokykloje? Nevažiuok. Mokykla veda jį į saugią vietą. Pasiimsi po baltos, kai mokykla parašys.
 - [ ] Nedaryk: Neik prie lango žiūrėti.
 - [ ] Nedaryk: Nefilmuok ir nekelk į internetą.
 - [ ] Nedaryk: Neik prie nukritusio drono ar nuolaužų.
@@ -299,7 +342,7 @@ Matyta tik paieškos ištrauka
 
 ### Pamoka `krize-6`: „Skubiai! Persiųsk visiems!“
 
-- [ ] Šeimos grupėje: „SKUBIAI!!! Pusbrolio žmona dirba ministerijoje – vanduo užnuodytas, valdžia slepia. PERSIŲSK VISIEMS!“ → Nepersiunčiu. Tikrinu oficialiuose puslapiuose. Taip. Jei vanduo tikrai užnuodytas, tai skelbs visi: savivaldybė, LRT, perspėjimas telefone. Ne pusbrolio žmona.
+- [ ] Šeimos grupėje: „SKUBIAI!!! Pusbrolio žmona dirba ministerijoje – vanduo užnuodytas, valdžia slepia. PERSIŲSK VISIEMS!“ → Nepersiunčiu. Tikrinu oficialiuose puslapiuose. Jei vanduo tikrai užnuodytas, tai skelbs visi: savivaldybė, LRT, perspėjimas telefone. Ne pusbrolio žmona.
 - [ ] Keturi pavojaus signalai: Skuba: „kol neištrynė“. Pyktis ar siaubas jau pirmame sakinyje. Šaltinis – pažįstamo pažįstamas. Prašymas persiųsti. Tikroms žinioms tavo pagalbos nereikia.
 - [ ] Nuotrauka – jau įrodymas – MITAS. Nuotrauka gali būti iš kitos šalies, kitų metų arba nupiešta kompiuterio. Klausk ne „ar tikra?“, o „kur ir kada daryta?“.
 - [ ]  Sustoti ir pastebėti, ką jauti; Pažiūrėti, kas ir kada paskelbė; Surasti tą patį dar keliuose šaltiniuose; Tik tada spręsti, ar dalintis
@@ -324,11 +367,11 @@ Taip pat žr. aukščiau: `krize-5`, `krize-8`, `krize-s8`
 
 - [ ] Pažiūrėk pro langą: tik tu ar visi? Tik tu – skydinė. Visi – laukiam ir taupom.
 - [ ] Išjunk viryklę, lygintuvą, šildytuvą. Kad nieko neužsidegtų, kai elektra grįš tau miegant.
-- [ ] Telefonui – taupymo režimas. Artimiesiems – SMS. Žinutė praeina ten, kur skambutis stringa. 112 bandyk ir be ryšio padalų.
+- [ ] Telefonui – taupymo režimas. Artimiesiems – SMS. Tavo tinklo nėra? 112 vis tiek bandyk: telefonas ieško kito operatoriaus. Nėra jokio – eik į aukštesnę, atviresnę vietą.
 - [ ] Prisipilk vandens. Šaldytuvo neatidarinėk. Uždarytas laiko apie 4 valandas, pilnas šaldiklis – apie dvi paras.
-- [ ] Naujienos – radijas su baterijomis. Arba automobilyje, tik ne uždarytame garaže. Pasibelsk vienišam kaimynui.
+- [ ] Naujienos – radijas su baterijomis. Arba automobilyje, bet lauke: garaže variklio nejunk, net atvirais vartais. Pasibelsk vienišam kaimynui.
 - [ ] Nedaryk: Kepsninės ir generatoriaus viduje nenaudok: smalkės.
-- [ ] Nedaryk: Žvakės nepalik be priežiūros.
+- [ ] Nedaryk: Nepalik degančios žvakės. Geriau žibintuvėlis.
 
 ## PAGD, kaip elgtis esant cheminei taršai
 
@@ -340,11 +383,11 @@ Taip pat žr. aukščiau: `krize-2`, `krize-s1`
 ### Krizės kortelė `chemija`: Cheminis debesis, aitrus kvapas
 
 - [ ] Į vidų ir aukštyn. NE į rūsį. Daug pavojingų dujų renkasi žemai.
-- [ ] Uždaryk langus, duris, orlaides. Išjunk ventiliaciją. Plyšius – šlapiu rankšluosčiu ar lipnia juosta.
-- [ ] Lauke? Eik skersai vėjo. Burną ir nosį prisidenk drėgnu audiniu.
-- [ ] Pateko ant odos? Drabužius žemyn, daug vandens. Akis plauk 10–15 minučių. Paskui radijas ir nurodymai.
+- [ ] Uždaryk langus, duris, orlaides. Išjunk ventiliaciją. Plyšius užsandarink, kuo turi. Liepė išvykti – išvyk.
+- [ ] Lauke? Eik skersai vėjo. Venk daubų. Burną ir nosį prisidenk drėgnu audiniu.
+- [ ] Pateko ant odos? Drabužius žemyn, daug vandens. Akis plauk 15–20 minučių. Paskui radijas ir nurodymai.
 - [ ] Nedaryk: Nevažiuok „pažiūrėti, kas ten“.
-- [ ] Nedaryk: Neuždek ugnies.
+- [ ] Nedaryk: Ten nevalgyk, negerk ir nerūkyk.
 
 ## Bendrasis pagalbos centras, SMS į 112
 
@@ -398,9 +441,9 @@ Skaityta per infolex, ne oficialų e-tar
 ### Pamoka `pinigai-2`: Kiek kainuoja „tik trys mygtukai“
 
 - [ ] Pasiskolini 1000 € metams su 40 % palūkanų. Kiek palūkanų sumokėsi, jei grąžini lygiomis dalimis? – 230 €. Ne 400, nes skola kas mėnesį mažėja. Bet prie palūkanų dar gali prisidėti mokesčiai, ir bendra kaina paauga iki maždaug 370 €.
-- [ ] Žiūrėk į vieną skaičių: Reklama rašo „tik 29 € per mėnesį“. Ieškok bendros grąžinamos sumos: kiek eurų atiduosi iš viso. Nuo 2026 m. lapkričio palūkanos virš 40 % laikomos neprotingomis. Tai lubos, o ne gera kaina.
-- [ ] Pasirašei kreditą vakar vakare. Šiandien ryte supranti: nesąmonė. → Rašau atsisakymą: turiu 14 dienų. Taip. Vartojimo kredito gali atsisakyti per 14 dienų be jokios priežasties. Per pirmas 2 dienas – visai nemokamai. Vėliau grąžini pinigus ir palūkanas už tas dienas, viskas.
-- [ ] Jei pavėluosi įmoką, delspinigiai gali augti be galo – MITAS. Yra riba: ne daugiau kaip 0,05 % pavėluotos sumos per dieną ir ne ilgiau kaip 180 dienų. Bet pavėlavimas gadina kredito istoriją, o ją matys bankas, kai norėsi būsto.
+- [ ] Žiūrėk į vieną skaičių: Reklama rašo „tik 29 € per mėnesį“. Ieškok bendros grąžinamos sumos: kiek eurų atiduosi iš viso. Nuo 2026 m. lapkričio didesnės kaip 40 % palūkanos laikomos neprotingomis. Tai lubos, o ne gera kaina.
+- [ ] Pasirašei kreditą vakar vakare. Šiandien ryte supranti: nesąmonė. → Rašau atsisakymą: turiu 14 dienų. Vartojimo kredito gali atsisakyti per 14 dienų be jokios priežasties. Per pirmas 2 dienas – visai nemokamai. Vėliau grąžini pinigus ir palūkanas už tas dienas, ir viskas.
+- [ ] Jei pavėluosi sumokėti įmoką, delspinigiai gali augti be galo – MITAS. Yra riba: ne daugiau kaip 0,05 % pavėluotos sumos per dieną ir ne ilgiau kaip 180 dienų. Bet pavėlavimas gadina kredito istoriją, o ją matys bankas, kai norėsi būsto.
 - [ ] Jau turi kelias skolas?: Surašyk visas: suma, palūkanos, įmoka. Pirma mušk tą, kurios palūkanos didžiausios. Kitoms mokėk minimumą. Ir paskambink kreditoriui prieš pavėluojant: atidėti ar perskaičiuoti sutinka dažniau, nei atrodo.
 
 ### Situacija `pinigai-s2`: Naujas telefonas „tik už 39 € per mėnesį“

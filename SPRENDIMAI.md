@@ -34,3 +34,14 @@
 - Klausimai iš kelių patenka į tą patį kartojimą, su ta pačia dienos riba.
 - Kiekvienoje biologijos pamokoje – vienas žaislas (`js/piesiniai/zaislai.js`). Logika be DOM, tad tikrinama testu.
 - Konstitucijos tekstas skaitytas WIPO bibliotekoje: lietuviškas, bet 2006 m. redakcija, tad šaltinis pažymėtas „nepatikrinta“. Pažodžiui cituojami tik 2, 7, 77 ir 109 straipsniai; 2 ir 7 pažymėti matomai. Tiesioginių mero rinkimų ir kitų vėliau keistų vietų pamokose nėra.
+
+## 12-28 16:10 – popietė
+- **Kai susikaupia 20 ir daugiau klausimų, nauja pamoka kas antrą dieną palaukia**, o klausimų tą dieną iki 16 vietoj 10. Kodėl: 60 dienų simuliacija parodė, kad klystant kas trečią klausimą krūva auga be galo (iki 66). Dabar ji tirpsta, o diena vis tiek telpa į 15 min. Dvi dienos iš eilės be pamokos nebūna.
+- **Savaitės įrodymas – vieną kartą.** Klausimai turi būti nematyti, o antrą kartą jie jau matyti. Palyginimas vadinamas apytikriu: klausimai kiti, po vieną sričiai. Vieno taško skirtumo laimėjimu nevadinam.
+- **Šeimos planas ir „Mano kortelė“ dalijasi laukais** (telefonai, susitikimo vietos, ventilis), kad niekas nerašytų dusyk.
+- **Kartojimas be variantų** nuo trečio karto, krizei ir pirmajai pagalbai – nuo antro. Suklydai – kitą kartą variantai grįžta. Nustatymuose galima palikti variantus visada.
+- **Kopiją primena vieną kartą po 14 dienų.** „Nereikia, žinau“ nutildo iki kitos kopijos.
+- **Vienas failas** (`dist/atrama.html`) slepia tai, kas jame neveiktų: diegimą ir nuorodos į kortelę siuntimą.
+- **Kai kortelės nėra, paieška taip ir sako**, o erkei, šuns įkandimui, apiplėšimui ir gimdymui duoda trumpą atsakymą vietoj apsimetimo.
+- **Avarijos kortelėje trikampio atstumo nėra**: šaltiniai rašo skirtingai.
+- **teises-2**: bauda iki 500 € per savaitę (DK 232 str.) perskaityta „Infolex“; antstolio dalis – iš vadovo skaitytos VDI atmintinės, todėl „nepatikrinta“.

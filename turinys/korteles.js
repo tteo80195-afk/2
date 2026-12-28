@@ -377,7 +377,7 @@ export const korteles = [
 {
   id: 'avarija', v: 'Avarija kelyje', sritis: 'igudziai', gr: 'aplink', skambink: true, ik: 'avarija',
   z: [
-    { d: 'Sustok. Avarinės šviesos. Liemenė.', t: 'Išlipk ten, kur nevažiuoja. Tada pastatyk trikampį.', pies: 'avariniai', palauk: true },
+    { d: 'Sustok. Avarinės šviesos. Liemenė.', t: 'Išlipk ten, kur nevažiuoja. Tada pastatyk trikampį.', pies: 'avariniai', palauk: '112 – kai stovėsi saugiai nuo eismo' },
     { d: 'Visi už atitvaro. Tada 112.', t: 'Kelias, kryptis, kiek sužeistų, ar kas įstrigęs.', pies: 'uzAtvaro' },
     { d: 'Sužeistas? Be reikalo neištrauk.', t: 'Tegul pats nejudina galvos. Trauk tik jei dega, skęsta ar reikia gaivinti.', pies: 'galvosNejudink' },
     { d: 'Visi sveiki ir sutariat, kas kaltas?', t: 'Nufotografuokit, užpildykit deklaraciją. Nesutariat – policija.', pies: 'dviDeklaracija', nepatikrinta: 'Žiūrėta spaudos straipsnyje, ne pačiose Kelių eismo taisyklėse.' },

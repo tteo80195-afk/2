@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import { chromium, serveris } from './bendra.mjs';
 import { rastai } from '../turinys/rastai.js';
 import { tekstu, iso } from '../js/rastai.js';
-const { srv, url } = await serveris(), nar = await chromium.launch(), out = process.argv[2];
+const { srv, url } = await serveris(), out = process.argv[2];
 const V = { vardas: 'Rūta Rūtaitė', menuo: 'lapkritį', suma: '1250', data: '2026-12-31', padaviau: iso(new Date()), adresas: 'Liepų g. 3-12', sutarties: '2025-03-01', vieta: 'Taikos g. 5 kieme', nuoKada: 'nuo lapkričio pradžios', kas: 'nedega trys žibintai', prasau: 'pakeisti lempas', kontaktas: 'ruta@pavyzdys.lt', rasiau: '2026-12-01', nr: 'S-12', preke: 'Ausinės „Tylu“', uzsakymas: '77', gauta: iso(new Date()), pirkta: '2026-04-02', nutiko: 'negroja', iki: '2027-01-11' };
+const narsykles = [];
 try {
   await Promise.all([[390, 844], [1440, 900]].map(async ([width, height]) => {
+    const nar = await chromium.launch(); narsykles.push(nar); // kiekvienam langui sava iškarpinė
     const kt = await nar.newContext({ viewport: { width, height }, deviceScaleFactor: out ? 2 : 1, permissions: ['clipboard-read', 'clipboard-write'], locale: 'lt-LT', reducedMotion: 'reduce' }), p = await kt.newPage(); p.setDefaultTimeout(6000);
     const kls = [], svetimos = []; p.on('pageerror', (e) => kls.push(e.message)); 
     await p.addInitScript(() => { localStorage['atrama.v1'] ??= JSON.stringify({ versija: 1, testas: { kada: 1 } }); }); await p.goto(url); await p.locator('h1').first().waitFor();
@@ -32,4 +34,4 @@ try {
     assert.deepEqual(kls, []);
   }));
   console.log('Raštai: gerai');
-} finally { await nar.close(); srv.closeAllConnections(); srv.close(); }
+} finally { await Promise.all(narsykles.map((n) => n.close())); srv.closeAllConnections(); srv.close(); }

@@ -68,7 +68,7 @@ test('situacijos: visi keliai veda į pabaigą, yra gera ir bloga', () => {
 });
 test('situacijų pabaigos pasakoja vieną istoriją, be „arba“', () => { for (const s of situacijos) for (const [k, m] of Object.entries(s.mazgai)) if (m.pabaiga) assert.doesNotMatch(m.t, /\sarba\s/, `${s.id} ${k}`); });
 test('krizių kortelės: trumpi dideli sakiniai', () => {
-  for (const k of kortelesKrizei) { assert.ok(k.z.length >= 3 && k.ne.length, k.id); assert.ok(['zmogus', 'aplink', 'spaudzia'].includes(k.gr)); for (const z of k.z) assert.ok(z.d.length <= 62, `${k.id}: per ilgas „${z.d}“`); }
+  for (const k of kortelesKrizei) { assert.ok(k.z.length >= 3 && k.ne.length, k.id); assert.ok(['zmogus', 'aplink', 'spaudzia'].includes(k.gr)); for (const z of k.z) { assert.ok(z.palauk === undefined || typeof z.palauk === 'string', `${k.id}: „palauk“ turi būti tekstas`); assert.ok(z.d.length <= 62, `${k.id}: per ilgas „${z.d}“`); } }
 });
 
 test('kur skambinti dar negalima, 112 mygtuko nėra; nuorodos ir numeriai tikri', () => {

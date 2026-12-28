@@ -74,3 +74,31 @@ Kita:
 - Padaryta: paieška supranta „neatsibunda“, „prievarta“, „užtvindė kaimynas“. Kortelė, kurioje žodis tik paminėtas, nebeapsimeta atsakymu: „pavogė telefoną“ rodydavo „Oro pavojų“.
 - Kortelės avarijai kelyje, gyvatės įkandimui ir kaulo lūžiui nėra. Tada ekranas taip ir pasako ir siūlo skambinti 112.
 - Dabar: naujas dalis (raštus, ritmą, pratybas, naujas korteles) skaito skaitytojas, kuris jų nematė (modelis, ne žmogus).
+
+## 12-28 16:10
+Savininko patikra 13:50:
+- 1, 2 – padaryta anksčiau: visi piešiniai yra, kiekviena kortelė atpažįstama, metronomas su garsu ir vibracija.
+- 3 – padaryta. Krizių kortelių žingsniai sulyginti su šaltiniais, prie kortelės yra šaltinis ir data. Raudonojo Kryžiaus puslapiai iš čia neatsidaro (403), todėl jų vietoje – ERC, RCUK ir NHS. Kur šaltinio neatidariau, parašyta „nepatikrinta“.
+- 4 – padaryta iš dalies: Vikipedija pakeista pirminiais šaltiniais. Kai kurių oficialių puslapių atidaryti nepavyko, jų sąrašas – TIKRINTI.md.
+- 5 – padaryta, ir rasta tikra klaida: klystant kas trečią klausimą krūva augo iki 66. Pataisyta. Dabar 60 dienų su 1, 3 ir 14 dienų pertraukomis: ilgiausia diena 15 min., grįžus 5 klausimai, tekste nėra priekaištų. Tikrina `testai/savaite.test.mjs`. Minutės skaičiuotos (25 s klausimui, 3 min. situacijai), o ne matuotos su žmogumi.
+- 6 – padaryta. Skaitė modelis, ne žmogus.
+- 7 – padaryta: „Padariau“ ir „Ką pastebėjai? Vienas sakinys sau.“
+
+Savininko patikra 14:40:
+- 1 – padaryta: pirmas pasirinkimas „iki metų / vyresnis“, tada tik tam vaikui skirti žingsniai.
+- 2 – padaryta: mygtukas toje pačioje vietoje, ekranas neužgęsta, balsas. **Lietuviško balso čia nėra, todėl jo negirdėjau** – patikrinta tik tai, kad be jo programėlė tyli ir tai pasako.
+- 3 – padaryta: „Savaitės įrodymas“ po 7 dienų.
+- 4, 5 – padaryta: 12 biologijos pamokų su žaislais, 8 pamokos apie valstybę. Konstitucijos tekstas skaitytas WIPO bibliotekoje (2006 m. redakcija), todėl „nepatikrinta“.
+- 6 – padaryta: „Šeimos planas“ („Kas dabar?“ apačioje), telpa į vieną A4, duomenys lieka įrenginyje.
+
+Vadovo užduotys:
+- 22 – padaryta. `dist/atrama.html`, 1 MB. „iPhone“ programėlės „Failai“ peržiūroje neveikia (README).
+- 23 – padaryta: galva, lūžis, perkaitimas, sušalimas, gyvatė, avarija, dingęs vaikas. Iš viso 36 kortelės.
+- 24 – padaryta: jei kortelės nėra, paieška taip ir sako.
+- 25 – padaryta: „Tokio puslapio nėra“ su dviem mygtukais; sena kortelės nuoroda veda į „Kas dabar?“.
+- 26 – padaryta: kartojimas be variantų.
+- 27 – padaryta: pilna būsena iš failo sugrįžta laukas į lauką, sena kopija atsidaro.
+- 28 – padaryta.
+
+Neišbandyta: tikras telefonas ir „Safari“ (tik Chromium).
+- Patikrų metu rasta ir pataisyta: po naujos „Avarijos“ kortelės „Atsispausdink viską“ ekranas buvo visai tuščias. Dabar visos 36 kortelės telpa į 5 A4 lapus, o testas neleis klaidai sugrįžti.

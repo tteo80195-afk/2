@@ -21,12 +21,13 @@ try {
       for (const [s, id, k, html, m] of r) if (!bedos.has(`${s} ${id} ${m}`)) bedos.set(`${s} ${id} ${m}`, `${tema} ${v} ×${k}: ${html}`); };
     const eik = async (h) => { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(60); };
     if (d === 0) {
-      for (const h of ['#/', '#/sritys', '#/sritis/krize', '#/pazanga', '#/nustatymai', '#/dabar', '#/mano', '#/spauda', '#/rastai', '#/rastai/alga', '#/rastai/nuoma', '#/rastai/pasirase', '#/ritmas', '#/pratybos', '#/neratokio']) { await eik(h); await tikr(h); }
+      for (const h of ['#/', '#/sritys', '#/sritis/krize', '#/pazanga', '#/nustatymai', '#/dabar', '#/mano', '#/spauda', '#/seima', '#/spauda/seima', '#/kelias/lastele', '#/kelias/valstybe', '#/rastai', '#/rastai/alga', '#/rastai/nuoma', '#/rastai/pasirase', '#/ritmas', '#/pratybos', '#/neratokio']) { await eik(h); await tikr(h); }
       await eik('#/rastai/grazinu'); await p.locator('[data-k=gauta]').fill('2020-01-01'); await tikr('raštas, terminas praėjo');
       await eik('#/ritmas'); await p.getByRole('button', { name: 'Iškart be garso' }).click(); await tikr('ritmas eina'); for (let i = 0; i < 30; i++) { await p.keyboard.press(' '); await p.waitForTimeout(20); } await p.waitForTimeout(750); await tikr('ritmo pabaiga');
       await eik('#/pratybos'); await p.getByRole('button', { name: 'Pradėti tyliai' }).click(); await tikr('pratybos eina'); await p.getByRole('button', { name: 'Visi vietoje' }).click(); await tikr('pratybų klausimas'); for (const x of ['Ne', 'Ne', 'Taip']) await p.getByRole('button', { name: x, exact: true }).click(); await tikr('pratybų pabaiga');
       for (const q of ['dega', 'nuoma', 'zzzz']) { await eik('#/sritys'); await p.locator('.paieska').fill(q); await tikr(`paieška ${q}`); }
       await eik('#/kartojimas'); await tikr('kartojimas'); await p.getByRole('button', { name: 'Rodyk variantus' }).click(); assert.ok(await p.evaluate(() => document.activeElement.closest('.var')), 'fokusas variantuose'); await p.locator('.var button').first().click(); await p.waitForTimeout(150); assert.match(await p.locator('#balsas').textContent(), /^(Taip|Ne)\./); await tikr('kartojimas, atsakyta');
+      await eik('#/irodymas'); await tikr('įrodymas'); for (let i = 0; i < 7; i++) { await p.locator('.var button').first().click(); if (!i) await tikr('įrodymas, atsakyta'); await p.locator('.grot-a .pag').click(); } await p.locator('.ir-l').waitFor(); await tikr('įrodymo galas');
       await p.evaluate(() => { sessionStorage.nauja = 1; localStorage.clear(); }); await p.goto('about:blank'); await p.goto(url); await p.getByText('Pradedam').first().waitFor(); await tikr('pradžia');
     } else if (d === 1) {
       for (const k of kortelesKrizei) { await eik(`#/dabar/${k.id}`); await tikr(`kortelė ${k.id}`); if (!k.sakos) { await p.getByRole('button', { name: 'Visi žingsniai' }).click({ timeout: 800 }).catch(() => {}); await tikr(`kortelė ${k.id}, visi`); } }

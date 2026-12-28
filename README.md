@@ -3,7 +3,10 @@
 Programėlė telefonui ir kompiuteriui: 10–15 minučių per dieną apie tai, ko mokykloje pritrūko. Teisės, kūnas, krizės, pirmoji pagalba, pinigai, mąstymas ir rankų darbai. Veikia be interneto, be paskyros, be sekimo: viskas, ką darai, lieka tik tavo įrenginyje.
 
 - **Šiandien** – klausimai, kuriuos pradedi pamiršti, viena pamoka ir viena situacija su pasekmėmis.
-- **Kas dabar?** – 29 krizių kortelės didelėmis raidėmis. Veikia be ryšio.
+- **Kas dabar?** – 36 krizių kortelės didelėmis raidėmis, vienam pirštui, su balsu (jei telefone yra lietuviškas). Veikia be ryšio.
+- **Šeimos planas** – kur susitinkam, kas paima vaiką, kas neša krepšį. Vienas A4 lapas ant šaldytuvo.
+- **Du vientisi keliai** – „Nuo ląstelės iki žmogaus“ (12 pamokų su žaislais) ir „Kaip veikia valstybė“ (8 pamokos).
+- **Savaitės įrodymas** – po septynių dienų nematytos situacijos ir palyginimas su pirma diena.
 - **Raštai** – gatavi laiškai darbdaviui, šeimininkui, savivaldybei, parduotuvei. Lieka įrašyti sumą ir nukopijuoti.
 - **Gaivinimo ritmas** ir **Pratybos** – kad mokėtų ne tik galva.
 - **Pažanga** – ne taškai, o tai, ką dar prisimeni.
@@ -16,17 +19,23 @@ npm start
 
 Tada atsidaryk `http://localhost:8080`. Kūrimo žingsnio ir priklausomybių nėra: paprastas HTML, CSS ir JS moduliai.
 
+### Vienas failas telefonui
+
+`dist/atrama.html` – visa programėlė viename faile, be serverio. Perkuriamas komanda `npm run vienas`. „Android“ telefone atidaryk jį su „Chrome“. „iPhone“ programėlėje „Failai“ jis tik parodomas, bet neveikia: peržiūra nepaleidžia programos. Vieno failo versijoje pažanga gali neišlikti, tad kasdieniam naudojimui geriau tikra svetainė.
+
 ## Patikros
 
 | Komanda | Ką tikrina |
 |---|---|
-| `npm test` | Turinys, kartojimo variklis, dienos planas, paieška, neutralus kreipinys |
+| `npm test` | Turinys, kartojimo variklis, dienos planas, 60 dienų su pertraukomis, atsarginė kopija, paieška, neutralus kreipinys |
 | `npm run narsykle` | Visas kelias naršyklėje, ir be ryšio (reikia Playwright) |
 | `npm run ekranai` | Visi ekranai: ar niekas neišlipa už krašto |
 | `npm run atsparumas` | Sugadinti duomenys, klaviatūra, kontrastas, ar krizės žingsnis telpa |
 | `npm run dienos`, `npm run oro` | Priminimas po pamokos; „Oro pavojaus“ šakos |
 | `npm run krizes`, `npm run pabaigos` | Kortelės ir pamokų pabaigos telpa be slinkimo |
 | `npm run rastai`, `npm run irankiai` | Raštai raidė raidėn; ritmo tempas; pratybos |
+| `npm run savaite` | Savaitės įrodymas, šeimos planas viename A4, kartojimas be variantų, kopija laukas į lauką |
+| `npm run vienas-tikrink` | Vieno failo versija atsidaro iš disko ir nieko nesiunčia |
 | `npm run greitis` | Pirmas vaizdas lėtame telefone ir lėtame ryšyje |
 | `npm run prieinamumas` | axe-core visiems ekranams. Paties įrankio projekte nėra: `AXE=/kelias/axe.min.js` |
 | `npm run tikrinti` | Perrašo `TIKRINTI.md`: ką dar turi patvirtinti žmogus |

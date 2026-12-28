@@ -56,4 +56,14 @@ Programėlė **„Atrama“**: 10–15 min. per dieną, kad tikrame gyvenime bū
 - [x] Visų ekranų peržiūra akimis po šios dienos pakeitimų
 - [x] Pirmoji savaitė svetimomis akimis: 24 pastabos, visos sutvarkytos
 - [ ] Bandymas tikrame „iPhone“ (garsas, įsidėjimas, tylos jungiklis) – iš čia neįmanoma
-- [ ] Antras žvilgsnis svetimomis akimis: raštai, treniruoklis, pratybos, naujos krizių kortelės
+- [x] Antras žvilgsnis svetimomis akimis: raštai, treniruoklis, pratybos, naujos krizių kortelės
+
+## 9. Popietė (savininko patikros 13:50 ir 14:40, vadovo 22–28)
+- [x] Krizių kortelės sulygintos su šaltiniais; vaikas ir kūdikis atskirai; viena ranka, balsas, ekranas neužgęsta
+- [x] „Nuo ląstelės iki žmogaus“ – 12 pamokų su žaislais; „Kaip veikia valstybė“ – 8 pamokos
+- [x] Savaitės įrodymas: septynios nematytos situacijos ir palyginimas su pirma diena
+- [x] Šeimos planas ir jo lapas ant šaldytuvo
+- [x] 60 dienų simuliacija su 1, 3 ir 14 dienų pertraukomis – nuolatinis testas
+- [x] Iššūkis: „Ką pastebėjai? Vienas sakinys sau.“
+- [x] 22–28: vienas failas, 7 kortelės, sąžininga paieška, nerastas puslapis, kartojimas be variantų, kopija, teises-2
+- [ ] Išgirsti lietuvišką balsą tikrame telefone – iš čia neįmanoma
