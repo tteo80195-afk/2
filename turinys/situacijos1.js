@@ -1,7 +1,7 @@
 // Antra situacijų pusė: kad kiekviena pamoka turėtų savo istoriją. Faktai – tik iš tos pačios pamokos.
 export const pagalba = [
 {
-  id: 'pagalba-s5', v: 'Trečias kėlinys', pamoka: 'pagalba-2', pies: 'aed', kabliukas: 'Teisėjas guli vidury aikštelės. Ant sienos – dėžutė su širdele.',
+  id: 'pagalba-s5', v: 'Trečias kėlinys', pamoka: 'pagalba-2', pies: 'aikstele', kabliukas: 'Teisėjas guli vidury aikštelės. Ant sienos – dėžutė su širdele.',
   mazgai: {
     pradzia: { t: 'Teisėjas sukniumba vidury aikštelės. Nereaguoja, nekvėpuoja. Kolega jau kalba su 112, tu spaudi krūtinę. Ant sienos kabo dėžutė su širdele.', v: [
       { t: '„Atnešk ir įjunk!“ O aš spaudžiu', i: 'atnesa' }, { t: 'Metu spausti ir bėgu dėžutės', i: 'begu' }, { t: 'Dėžutės neliečiam, čia medikams', i: 'laukia' }] },
@@ -27,7 +27,7 @@ export const pagalba = [
   s: ['ERC', 'RCUK_BLS'],
 },
 {
-  id: 'pagalba-s6', v: 'Sriuba ant kelių', pamoka: 'pagalba-5', pies: 'kranas', kabliukas: 'Trys metai, sriuba ir vienas staigus judesys.',
+  id: 'pagalba-s6', v: 'Sriuba ant kelių', pamoka: 'pagalba-5', pies: 'sriuba', kabliukas: 'Trys metai, sriuba ir vienas staigus judesys.',
   mazgai: {
     pradzia: { t: 'Trimetis trukteli staltiesę. Karšta sriuba – ant šlaunies. Rėkia. Tu rėki. Šuo irgi.', v: [
       { t: 'Šlaunį po vėsiu vandeniu', i: 'vanduo' }, { t: 'Visą vaiką į šaltą vonią', i: 'vonia' }, { t: 'Tepu riebiu kremu ir pučiu', i: 'kremas' }] },
@@ -70,7 +70,7 @@ export const pagalba = [
   s: ['SJA_SONAS', 'ERC', 'RCUK_FA'],
 },
 {
-  id: 'pagalba-s8', v: 'Keistas Dariaus rytas', pamoka: 'pagalba-8', pies: 'cukrus', kabliukas: 'Kolega kalba nesąmones, o darbo diena dar neprasidėjo.',
+  id: 'pagalba-s8', v: 'Keistas Dariaus rytas', pamoka: 'pagalba-8', pies: 'darius', kabliukas: 'Kolega kalba nesąmones, o darbo diena dar neprasidėjo.',
   mazgai: {
     pradzia: { t: 'Darius prie kompiuterio prakaituoja, dreba ir ginčijasi su spausdintuvu. Ant jo rankos – diabetiko apyrankė.', v: [
       { t: '„Dariau, gal cukrus?“ Ir duodu sulčių', i: 'sultys' }, { t: 'Nešu „Zero“, kitos nėra', i: 'zero' }, { t: 'Pagirios. Nelendu', i: 'pagirios' }] },
@@ -93,7 +93,7 @@ export const pagalba = [
 
 export const krize = [
 {
-  id: 'krize-s5', v: 'Kirpykloje, pusė galvos', pamoka: 'krize-1', pies: 'signalas', kabliukas: 'Vienas šonas jau trumpas. Lauke kaukia.',
+  id: 'krize-s5', v: 'Kirpykloje, pusė galvos', pamoka: 'krize-1', pies: 'kirpykla', kabliukas: 'Vienas šonas jau trumpas. Lauke kaukia.',
   mazgai: {
     pradzia: { t: 'Sėdi kirpykloje, vienas šonas jau nukirptas. Lauke ima kaukti: kyla, nutyla, vėl kyla. Kirpėja sustingsta su žirklėmis.', v: [
       { t: 'Žiūriu į telefoną ir prašau įjungti LRT', i: 'zinute' }, { t: 'Einam prie vitrinos pažiūrėti', i: 'vitrina' }, { t: '„Turbūt tikrina. Kirpkit toliau“', i: 'kirpkit' }] },
@@ -116,7 +116,7 @@ export const krize = [
   s: ['LT72_SIGNALAI', 'LT72_ORO', 'LT72_ZINUTES'],
 },
 {
-  id: 'krize-s6', v: 'Viena padala', pamoka: 'krize-5', pies: 'baterija', kabliukas: '23 procentai, viena ryšio padala ir labai nerami mama.',
+  id: 'krize-s6', v: 'Viena padala', pamoka: 'krize-5', pies: 'padala', kabliukas: '23 procentai, viena ryšio padala ir labai nerami mama.',
   mazgai: {
     pradzia: { t: 'Visame rajone nėra elektros nei interneto. Telefone 23 %, viena ryšio padala. Mama kitame mieste tikrai jau vaikšto ratais.', v: [
       { t: 'SMS mamai ir sutartas laikas', i: 'sms' }, { t: 'Skambinu, kol prisiskambinsiu', i: 'skambina' }, { t: 'Naršau, gal kur atsiras žinių', i: 'narso' }] },
@@ -139,7 +139,7 @@ export const krize = [
   s: ['BPC_SMS', 'BEREC', 'LRT_DAZNIAI'],
 },
 {
-  id: 'krize-s7', v: 'Klausimas iš galinės sėdynės', pamoka: 'krize-7', pies: 'vaikasK', kabliukas: 'Šviesoforas, lietus ir penkiametė su pačiu sunkiausiu klausimu.',
+  id: 'krize-s7', v: 'Klausimas iš galinės sėdynės', pamoka: 'krize-7', pies: 'galine', kabliukas: 'Šviesoforas, lietus ir penkiametė su pačiu sunkiausiu klausimu.',
   mazgai: {
     pradzia: { t: 'Per radiją – žinios. Iš galinės sėdynės, penkerių metų balsu: „O jei mus susprogdins, kas maitins Rainį?“', v: [
       { t: '„Kas tau čia baisiausia?“', i: 'klauso' }, { t: '„Ko tu čia prisigalvojai. Nieko nebus“', i: 'nebus' }, { t: 'Papasakoju viską sąžiningai, su detalėmis', i: 'viskas' }] },
@@ -186,7 +186,7 @@ export const krize = [
 
 export const teises = [
 {
-  id: 'teises-s5', v: 'Klubas, trečia nakties', pamoka: 'teises-1', pies: 'policija', kabliukas: 'Muštynėse nedalyvavai. Bet stovėjai per arti.',
+  id: 'teises-s5', v: 'Klubas, trečia nakties', pamoka: 'teises-1', pies: 'klubas', kabliukas: 'Muštynėse nedalyvavai. Bet stovėjai per arti.',
   mazgai: {
     pradzia: { t: 'Prie klubo – muštynės. Tu tik laukei taksi. Du vyrai be uniformų: „Policija. Einam su mumis.“', v: [
       { t: '„Gal galit parodyti pažymėjimą?“', i: 'pazymejimas' }, { t: 'Traukiuosi ir bandau dingti minioje', i: 'dingsta' }, { t: 'Einu ir nieko neklausiu', i: 'eina' }] },
@@ -210,7 +210,7 @@ export const teises = [
   s: ['KONSTITUCIJA', 'POLICIJOS_IST', 'BPK'],
 },
 {
-  id: 'teises-s6', v: 'Tamsi gatvė prie mokyklos', pamoka: 'teises-4', pies: 'skundas', kabliukas: 'Trys žibintai nedega. Trys valdžios. Kuri kalta?',
+  id: 'teises-s6', v: 'Tamsi gatvė prie mokyklos', pamoka: 'teises-4', pies: 'zibintai', kabliukas: 'Trys žibintai nedega. Trys valdžios. Kuri kalta?',
   mazgai: {
     pradzia: { t: 'Prie mokyklos jau mėnesį nedega trys žibintai. Vaikai eina per tamsą. Tėvų grupė verda: „Reikia rašyti!“ Kam?', v: [
       { t: 'Savivaldybei: adresas, nuotrauka, terminas', i: 'savivaldybe' }, { t: 'Seimo nariui, jis mums per rinkimus žadėjo', i: 'seimas' }, { t: 'Prezidentui. Tegul žino', i: 'prezidentas' }] },
@@ -230,7 +230,7 @@ export const teises = [
   s: ['KONSTITUCIJA'],
 },
 {
-  id: 'teises-s7', v: 'Vestuvės ir politika', pamoka: 'teises-5', pies: 'prezidentas', kabliukas: 'Dėdė Algis žino, kas kaltas dėl visko. Taurė pilna.',
+  id: 'teises-s7', v: 'Vestuvės ir politika', pamoka: 'teises-5', pies: 'vestuves', kabliukas: 'Dėdė Algis žino, kas kaltas dėl visko. Taurė pilna.',
   mazgai: {
     pradzia: { t: 'Vestuvės. Dėdė Algis per visą stalą: „Jei prezidentas norėtų, rytoj pat sumažintų mokesčius! Bet nenori!“ Visi žiūri į tave.', v: [
       { t: '„O kas pas mus tvirtina mokesčius?“', i: 'klausimas' }, { t: '„Dėde, tu visai nieko nesupranti“', i: 'pyktis' }, { t: '„Prezidentas čia išvis nieko nesprendžia“', i: 'nieko' }] },
@@ -250,7 +250,7 @@ export const teises = [
   s: ['KONSTITUCIJA'],
 },
 {
-  id: 'teises-s8', v: 'Įrašas apie vaikų aikštelę', pamoka: 'teises-8', pies: 'burbulai', kabliukas: '340 patiktukų ir vienas skambutis iš savivaldybės.',
+  id: 'teises-s8', v: 'Įrašas apie vaikų aikštelę', pamoka: 'teises-8', pies: 'supynes', kabliukas: '340 patiktukų ir vienas skambutis iš savivaldybės.',
   mazgai: {
     pradzia: { t: 'Įkeli nuotrauką: sulūžusios sūpynės ir tekstas „Taip savivaldybė rūpinasi mūsų vaikais“. 340 patiktukų. Skambina: „Trinkit, čia šmeižtas.“', v: [
       { t: '„Atsiųskit prašymą raštu. Ir kada sutaisysit?“', i: 'rastu' }, { t: 'Ištrinu, nenoriu bėdų', i: 'trinu' }, { t: 'Prirašau: „Pinigus tikrai pasivogė“', i: 'vagys' }] },
@@ -292,7 +292,7 @@ export const pinigai = [
   },
 },
 {
-  id: 'pinigai-s6', v: 'Pokalbis, kurio bijai', pamoka: 'pinigai-4', pies: 'derybos', kabliukas: 'Dveji metai, ta pati alga ir vis brangesnis pienas.',
+  id: 'pinigai-s6', v: 'Pokalbis, kurio bijai', pamoka: 'pinigai-4', pies: 'tyla', kabliukas: 'Dveji metai, ta pati alga ir vis brangesnis pienas.',
   mazgai: {
     pradzia: { t: 'Dvejus metus alga ta pati, 1700 € ant popieriaus. Kainos – ne tos pačios. Rytoj metinis pokalbis su vadove.', v: [
       { t: 'Užsirašau du padarytus darbus ir sumą', i: 'pasiruosta' }, { t: 'Sakysiu, kad viskas brangu', i: 'brangu' }, { t: 'Nieko. Pati turėtų matyti', i: 'tyliu' }] },
@@ -311,7 +311,7 @@ export const pinigai = [
   },
 },
 {
-  id: 'pinigai-s7', v: 'Vokelis su šypsena', pamoka: 'pinigai-6', pies: 'vokelis', kabliukas: 'Šefas draugiškas, kolektyvas šaunus, sutartyje – mažiau.',
+  id: 'pinigai-s7', v: 'Vokelis su šypsena', pamoka: 'pinigai-6', pies: 'kavine', kabliukas: 'Šefas draugiškas, kolektyvas šaunus, sutartyje – mažiau.',
   mazgai: {
     pradzia: { t: 'Naujas darbas kavinėje. Savininkas draugiškas: „Žodžiu tariam 1400. Popieriuje – pusė etato, likusius duosiu vokelyje. Visi taip dirba.“', v: [
       { t: '„Man reikia, kad visa suma būtų sutartyje“', i: 'prasau' }, { t: 'Sutinku, komanda juk gera', i: 'sutinku' }, { t: 'Sutinku, bet viską užsirašau', i: 'uzsirasau' }] },
@@ -329,7 +329,7 @@ export const pinigai = [
   },
 },
 {
-  id: 'pinigai-s8', v: 'Ausinės, kurios nutilo', pamoka: 'pinigai-8', pies: 'telefonasG', kabliukas: '89 €, aštuoni mėnesiai ir labai mandagus „negalim“.',
+  id: 'pinigai-s8', v: 'Ausinės, kurios nutilo', pamoka: 'pinigai-8', pies: 'ausines', kabliukas: '89 €, aštuoni mėnesiai ir labai mandagus „negalim“.',
   mazgai: {
     pradzia: { t: 'Internetu pirktos ausinės už 89 € po aštuonių mėnesių nutilo. Pardavėjas atrašo: „Garantija šiai prekei – 6 mėnesiai. Labai apgailestaujam.“', v: [
       { t: '„Įstatyme – bent dveji metai. Prašau sutaisyti“', i: 'istatymas' }, { t: 'Išardau, gal ten tik laidelis', i: 'ardau' }, { t: 'Perku naujas, nervai brangesni', i: 'naujos' }] },
@@ -351,7 +351,7 @@ export const pinigai = [
 
 export const mastymas = [
 {
-  id: 'mastymas-s5', v: 'Naujokė ir trys pavėlavimai', pamoka: 'mastymas-2', pies: 'svarstykles', kabliukas: 'Tavo galva jau nusprendė. Liko surasti įrodymų.',
+  id: 'mastymas-s5', v: 'Naujokė ir trys pavėlavimai', pamoka: 'mastymas-2', pies: 'velavimas', kabliukas: 'Tavo galva jau nusprendė. Liko surasti įrodymų.',
   mazgai: {
     pradzia: { t: 'Naujokė Ieva trečią kartą vėluoja. Galvoje jau užrašas: „Neatsakinga.“ Vadovas klausia, ką apie ją manai.', v: [
       { t: '„Vėlavo tris kartus. Kodėl – dar nežinau“', i: 'faktas' }, { t: '„Neatsakinga, visi tai mato“', i: 'verdiktas' }, { t: 'Pasižiūriu, ką dar blogo padarė', i: 'ieskau' }] },
@@ -370,7 +370,7 @@ export const mastymas = [
   },
 },
 {
-  id: 'mastymas-s6', v: '„Rizika perpus mažesnė!“', pamoka: 'mastymas-4', pies: 'proc', kabliukas: 'Vaistinėje šypsosi plakatas ir prašo 49 € per mėnesį.',
+  id: 'mastymas-s6', v: '„Rizika perpus mažesnė!“', pamoka: 'mastymas-4', pies: 'plakatas', kabliukas: 'Vaistinėje šypsosi plakatas ir prašo 49 € per mėnesį.',
   mazgai: {
     pradzia: { t: 'Vaistinėje tėtis rodo į plakatą: „Papildas sumažina ligos riziką 50 %! Tik 49 € per mėnesį.“ Jau traukia kortelę.', v: [
       { t: '„Tėti, 50 procentų nuo ko?“', i: 'nuoko' }, { t: '„Imam, sveikata svarbiausia“', i: 'imam' }, { t: '„Čia viskas apgavystė“', i: 'apgavyste' }] },
@@ -389,7 +389,7 @@ export const mastymas = [
   },
 },
 {
-  id: 'mastymas-s7', v: 'Stebuklingi rytiniai pratimai', pamoka: 'mastymas-5', pies: 'trys3', kabliukas: 'Direktorius atrado sėkmės paslaptį. Ji prasideda 6 ryto.',
+  id: 'mastymas-s7', v: 'Stebuklingi rytiniai pratimai', pamoka: 'mastymas-5', pies: 'manksta', kabliukas: 'Direktorius atrado sėkmės paslaptį. Ji prasideda 6 ryto.',
   mazgai: {
     pradzia: { t: 'Direktorius rodo skaidrę: „Skyrius, kuris mankštinasi 6 ryto, parduoda 30 % daugiau. Nuo pirmadienio mankštinamės VISI.“ Salė sustingsta.', v: [
       { t: '„O kiek jie pardavė prieš pradėdami?“', i: 'pries' }, { t: 'Ploju. Direktorius geriau žino', i: 'ploju' }, { t: '„Koreliacija – ne priežastis!“', i: 'pamoka' }] },
@@ -408,7 +408,7 @@ export const mastymas = [
   },
 },
 {
-  id: 'mastymas-s8', v: 'Treti studijų metai', pamoka: 'mastymas-7', pies: 'inkaras', kabliukas: 'Dveji metai jau praėjo. Klausimas, kieno bus kiti dveji.',
+  id: 'mastymas-s8', v: 'Treti studijų metai', pamoka: 'mastymas-7', pies: 'sasiuvinis', kabliukas: 'Dveji metai jau praėjo. Klausimas, kieno bus kiti dveji.',
   mazgai: {
     pradzia: { t: 'Treti teisės studijų metai. Per paskaitas sąsiuvinio kraštuose vis atsiranda nupiešti namai. Brolis: „Bet tu jau dvejus metus įdėjai!“', v: [
       { t: 'Klausiu: ar šiandien vėl rinkčiausi teisę?', i: 'klausimas' }, { t: 'Baigsiu. Dveji metai juk nedingsta', i: 'baigsiu' }, { t: 'Rytoj pat metu viską', i: 'metu' }] },
@@ -430,7 +430,7 @@ export const mastymas = [
 
 export const kunas = [
 {
-  id: 'kunas-s5', v: '„Detoksas ląstelėms“', pamoka: 'kunas-1', pies: 'lastele', kabliukas: 'Pusseserė nustojo valgyti, nes taip liepė influencerė.',
+  id: 'kunas-s5', v: '„Detoksas ląstelėms“', pamoka: 'kunas-1', pies: 'detoksas', kabliukas: 'Pusseserė nustojo valgyti, nes taip liepė influencerė.',
   mazgai: {
     pradzia: { t: 'Pusseserė trečią dieną geria tik citrinų vandenį už 60 €: „Ląstelės valosi!“ Balta kaip popierius, lipant laiptais sustoja antrame aukšte.', v: [
       { t: '„O iš ko tavo ląstelės dabar gamina energiją?“', i: 'klausimas' }, { t: '„Duok, ir aš pabandysiu“', i: 'bandau' }, { t: '„Tu gal visai…“', i: 'tyciojuosi' }] },
@@ -468,7 +468,7 @@ export const kunas = [
   },
 },
 {
-  id: 'kunas-s7', v: 'Trečia naktis be miego', pamoka: 'kunas-4', pies: 'miegas', kabliukas: '01:40. Lubos labai įdomios. Rytoj – vairuoti.',
+  id: 'kunas-s7', v: 'Trečia naktis be miego', pamoka: 'kunas-4', pies: 'nemiga', kabliukas: '01:40. Lubos labai įdomios. Rytoj – vairuoti.',
   mazgai: {
     pradzia: { t: 'Trečia naktis: 01:40, o tu spoksai į lubas. Popiet buvo dvi kavos, lovoje – telefonas. Ryte tris valandas vairuoti.', v: [
       { t: 'Telefoną į virtuvę, šviesą prigesinu, skaitau popierinę knygą', i: 'knyga' }, { t: 'Dar viena serija, vis tiek nemiegu', i: 'serija' }, { t: 'Skaičiuoju, kiek valandų dar liko', i: 'skaiciuoju' }] },
@@ -487,7 +487,7 @@ export const kunas = [
   },
 },
 {
-  id: 'kunas-s8', v: 'Biuro saldainių dubuo', pamoka: 'kunas-7', pies: 'bandele', kabliukas: 'Dubuo stovi strategiškai: pakeliui visur.',
+  id: 'kunas-s8', v: 'Biuro saldainių dubuo', pamoka: 'kunas-7', pies: 'dubuo', kabliukas: 'Dubuo stovi strategiškai: pakeliui visur.',
   mazgai: {
     pradzia: { t: 'Naujame biure dubuo saldainių stovi pakeliui į viską. Trečią savaitę kasdien ketvirtą popiet „nulūžti“. Pusryčiai – kava ir sausainis.', v: [
       { t: 'Rytoj pusryčiams avižos ir kiaušinis', i: 'avizos' }, { t: 'Nuo rytojaus jokio cukraus. Niekada', i: 'niekada' }, { t: 'Reikia energetinio, ir viskas', i: 'energetinis' }] },
@@ -509,7 +509,7 @@ export const kunas = [
 
 export const igudziai = [
 {
-  id: 'igudziai-s5', v: 'Spragt, ir tamsu', pamoka: 'igudziai-1', pies: 'skydine', kabliukas: 'Relė krenta. Pakeli – vėl krenta. Kažkas namuose kaltas.',
+  id: 'igudziai-s5', v: 'Spragt, ir tamsu', pamoka: 'igudziai-1', pies: 'spragt', kabliukas: 'Relė krenta. Pakeli – vėl krenta. Kažkas namuose kaltas.',
   mazgai: {
     pradzia: { t: 'Šeštadienis, skalbi. Spragt – tamsu. Skydinėje nukritusi relė su mygtuku „T“. Pakeli – vėl krenta.', v: [
       { t: 'Ištraukiu viską iš lizdų ir pakeliu vėl', i: 'traukiu' }, { t: 'Laikau pakeltą pirštu', i: 'laikau' }, { t: 'Skambinu elektrikui, lai atvažiuoja', i: 'elektrikas' }] },
@@ -528,7 +528,7 @@ export const igudziai = [
   },
 },
 {
-  id: 'igudziai-s6', v: 'Palapinė, vėjas ir virvė', pamoka: 'igudziai-6', pies: 'mazgas', kabliukas: 'Tentas plaikstosi, lyja, visi žiūri į tave.',
+  id: 'igudziai-s6', v: 'Palapinė, vėjas ir virvė', pamoka: 'igudziai-6', pies: 'tentas', kabliukas: 'Tentas plaikstosi, lyja, visi žiūri į tave.',
   mazgai: {
     pradzia: { t: 'Stovyklavietė prie ežero. Vėjas plėšia tentą, lyja. Draugas ištiesia virvę: „Tu gi moki mazgus?“', v: [
       { t: 'Rišu kilpą: urvas, triušis, medis, atgal', i: 'kilpa' }, { t: 'Batų mazgas, tris kartus', i: 'batu' }, { t: 'Tiesiog apvynioju aplink medį', i: 'apvynioju' }] },
@@ -547,7 +547,7 @@ export const igudziai = [
   },
 },
 {
-  id: 'igudziai-s7', v: 'Mišrainė po gimtadienio', pamoka: 'igudziai-7', pies: 'saldytuvas', kabliukas: 'Trys kilogramai baltos mišrainės. Nuo pietų ant stalo.',
+  id: 'igudziai-s7', v: 'Mišrainė po gimtadienio', pamoka: 'igudziai-7', pies: 'misraine', kabliukas: 'Trys kilogramai baltos mišrainės. Nuo pietų ant stalo.',
   mazgai: {
     pradzia: { t: 'Močiutės gimtadienis baigėsi 21 valandą. Ant stalo trys kilogramai baltos mišrainės. Stovi nuo 15:00. „Nešk namo, vaikeli, nebus kam valgyti!“', v: [
       { t: '„Ta, kur šaldytuve, – mielai. Šita stovėjo per ilgai“', i: 'sakau' }, { t: 'Imu, namie paragausiu', i: 'imu' }, { t: 'Imu ir iškepsiu, karštis viską užmuš', i: 'kepsiu' }] },
@@ -566,7 +566,7 @@ export const igudziai = [
   },
 },
 {
-  id: 'igudziai-s8', v: 'Trečias tas pats beržas', pamoka: 'igudziai-8', pies: 'miskas', kabliukas: 'Pilnas krepšys baravykų. Mašinos nėra niekur.',
+  id: 'igudziai-s8', v: 'Trečias tas pats beržas', pamoka: 'igudziai-8', pies: 'berzas', kabliukas: 'Pilnas krepšys baravykų. Mašinos nėra niekur.',
   mazgai: {
     pradzia: { t: 'Krepšys pilnas baravykų, o beržą su dviguba viršūne matai trečią kartą. 17:10, temsta, telefone 18 %, ryšio nėra.', v: [
       { t: 'Atsisėdu ir klausausi', i: 'sedu' }, { t: 'Einu greitai viena kryptimi', i: 'einu' }, { t: 'Šaukiu, kol užkimstu', i: 'saukiu' }] },

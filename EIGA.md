@@ -48,3 +48,4 @@ Projekto chato užduotys (numeriai kaip UZDUOTYS.md):
 - Padaryta: peržiūrėti visi pamokų piešiniai. Rasta ir pataisyta: prie „ledų ir nusikaltimų“ buvo nupieštas skęstantis žmogus; linijų bandyme visi sakė „A“, o turi „C“; ląstelės „siena“ (gyvūnų ląstelės sienos neturi) dabar „membrana“.
 - Padaryta: piešinių užrašai, kurie pasako atsakymą („neliesk“, „20 minučių“), pasislepia, kol nepasirenki.
 - Neišbandyta: naujus situacijų tekstus kol kas skaičiau tik aš.
+- Padaryta: 24 naujos scenos istorijoms (kirpykla, aikštelė, vestuvės, beržas miške…), nes senieji piešiniai istorijoms netiko: prie ausinių buvo telefonas, prie sirenos kirpykloje užrašas jau sakė atsakymą. 390x844 peržiūrėjau visas 28 naujas istorijas.
