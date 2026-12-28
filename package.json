@@ -23,6 +23,7 @@
     "marsrutai": "node testai/marsrutai.mjs",
     "zodziai": "node testai/zodziai.mjs",
     "plotis": "node testai/plotis.mjs",
+    "ekranai320": "for t in sviesi tamsi; do for r in vidutinis didelis didziausias; do node testai/visi-ekranai.mjs '' 320x568 $r $t || exit 1; done; done",
     "rankoms": "node testai/rankoms.mjs",
     "telpa": "node testai/telpa.mjs",
     "viskas": "node irankiai/viskas.mjs",

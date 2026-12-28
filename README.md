@@ -46,6 +46,9 @@ npm run viskas
 | `npm run krizes`, `npm run pabaigos` | Kortelės ir pamokų pabaigos telpa be slinkimo |
 | `npm run rastai`, `npm run irankiai` | Raštai raidė raidėn; ritmo tempas; pratybos |
 | `npm run savaite` | Savaitės įrodymas, šeimos planas viename A4, kartojimas be variantų, kopija laukas į lauką |
+| `npm run plotis` | 320 px ekrane niekas neslenka į šoną: 3 raidžių dydžiai × 3 temos × 3 būsenos, ir robotas, kuris spaudinėja bet ką |
+| `npm run ekranai320` | Kiekvienas pamokos, situacijos ir atvejo žingsnis 320 px ekrane, visomis raidžių ir temos poromis |
+| `npm run rankoms` | Atvejai iki kiekvienos pabaigos, išbandymai rankoms, ribos puslapis viename ekrane |
 | `npm run zodziai` | Kortelių pavadinimai mažame telefone nelūžta per žodžio vidurį |
 | `npm run dideles` | Krizės kortelės su „Didelėmis“ ir „Didžiausiomis“ raidėmis: telpa, žodžiai nelūžta, šaltinis nenukirstas |
 | `npm run telpa` | Mažas telefonas: žaislo mygtukai ir pirmas atsakymas visada matosi; šeimos lapas viename A4 |

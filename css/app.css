@@ -462,7 +462,7 @@ details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;fo
 @media(max-width:345px){.sos-tinklas a span{padding:0 7px}.sos-tinklas a{font-size:1.02em}
 [data-sriftas=didelis] .sos-tinklas{grid-template-columns:1fr}[data-sriftas=didelis] .sos-tinklas a{display:grid;grid-template-columns:96px 1fr;align-items:center;padding:8px 10px;min-height:84px;font-size:1.16em}[data-sriftas=didelis] .sos-tinklas .pies{height:70px;margin:0}[data-sriftas=didelis] .sos-tinklas a span{padding:0}}
 /* 320 px: turinys niekada neplečia stulpelio, jokiu raidžių dydžiu */
-@media(max-width:899px){.siandien,.salia,.dvi,.tarpas,.kort,.grot-t{grid-template-columns:minmax(0,1fr)}.sal,.pag,h1,h2{overflow-wrap:break-word;min-width:0;max-width:100%}.virsus>h1{min-width:0}}
+@media(max-width:899px){.siandien,.salia,.dvi,.tarpas,.kort,.grot-t{grid-template-columns:minmax(0,1fr)}h1,h2{overflow-wrap:break-word;min-width:0}.sal,.pag{max-width:100%}.virsus>h1{min-width:0}}
 @media(max-width:345px){[data-sriftas=didelis] :is(.pasir,.planas7){grid-template-columns:minmax(0,1fr)}[data-sriftas=didelis] .seg{flex-wrap:wrap}[data-sriftas=didelis] .seg button{flex:1 1 100%}}
 /* Rankoms ir riba */
 .r-sar{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.r-k{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px;text-decoration:none}.r-k .pies{width:104px;height:78px}.r-k h2{font-size:1.12em}
@@ -476,3 +476,5 @@ details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;fo
 [data-sriftas=didziausias] .saka{padding-inline:10px;gap:8px}.saka>*{min-width:0;overflow-wrap:break-word}}
 @media(min-width:900px){.riba{grid-template-columns:1fr 1fr;max-width:900px}}
 @media(max-width:899px) and (max-height:720px){.riba{gap:7px}.riba li{padding:9px 14px}.riba .maza{line-height:1.28}}
+@media(max-width:345px){[data-sriftas=didziausias] .grot-a .eilute{flex-wrap:wrap}[data-sriftas=didziausias] .grot-a .eilute>*{flex:1 1 auto!important}}
+@media(max-width:345px){[data-sriftas=didziausias] .gale .grot-a :is(.sal,.pag){padding-inline:6px;font-size:.84em;white-space:normal}}

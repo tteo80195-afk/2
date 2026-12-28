@@ -170,3 +170,19 @@ Rastos klaidos, pataisyta:
 ### Kas neišbandyta
 - Tikras telefonas, „Safari“, lietuviškas balsas. Viskas tikrinta tik Chromium.
 - Nė vienas tikras žmogus programėlės dar nebandė. „Penki žmonės“ buvo modelio vaidmenys.
+
+## 12-28 17:45
+Savininko patikra 16:55:
+- **Slinkimas į šoną 320 px.** Kaltos „Didelės“ ir „Didžiausios“ raidės, tema nesvarbi. Robotas rado 345 vaizdus šešiose vietose: nustatymų jungiklis, sričių pasirinkimas pradžioje, antraštė šalia mygtuko, „Žinojau / Maždaug“, žingsnių rikiavimas, kartojimo stulpeliai. Dabar – 4212 vaizdų, bėdų 0. Tikrina `npm run plotis` (įtraukta į `npm run viskas`) ir `npm run ekranai320`.
+- **Šeši sudurtiniai atvejai**, kiekviename – trys sritys ir šešios pabaigos. Siūlo „Šiandien“ po trijų pamokų, po vieną per savaitę. Gale – trys pamokos, iš kurių atvejis sudėtas.
+- **Penki išbandymai rankoms**: šoninė padėtis, vandens ventilis, krepšys per 15 min., susitikimo vieta, radijas be interneto. Perskaitai, padedi telefoną, padarai, atsakai į tris klausimus. Kas nepavyko, pasiūloma vėl; po dviejų mėnesių – pakartoti.
+- **„Ko šita programėlė nepakeis“** – vienas ekranas, iš „Sričių“ ir nustatymų.
+- **Trys skaitytojai** (biologijos mokytoja, teisininkas, paramedikas – **modelio vaidmenys, ne tikri specialistai**) perskaitė visą savo dalį ir pataisė apie 40 vietų pagal šaltinius. Svarbiausios:
+  - Žmogų po kritimo, jei vemia ar springsta, versti ant šono reikia, galvą laikant tiesiai. Kortelė sakė neversti niekada.
+  - Be sąmonės: 112 garsiakalbiu jau pirmame žingsnyje, ne ketvirtame.
+  - Užspringus nėščiai pilvo nespausti, spausti krūtinės vidurį. Pridėta, ką daryti, kai dūsti be nieko šalia.
+  - Skubi kontracepcija gali padėti iki 5 parų, ne 3.
+  - Nuomos kaina keliama tik abiem sutarus. Savivaldos rinkimuose balsuoja tik nuolatiniai gyventojai. Kasacija – ne visose bylose.
+  - Atminčiai svarbus ir gilus miegas, ne tik sapnai. Dalis baltųjų kūnelių gamina antikūnus, ne visi.
+- **Šių pataisymų medikas nematė.** Dalis jų (vertimas po traumos, spaudimas sau) – pagal „St John Ambulance“ ir „MedlinePlus“, nes Europos gairės to neaptaria.
+- Neperžiūrėta pagal šaltinį: sirenos, chemijos, evakuacijos ir drono kortelės (lt72.lt iš čia neatsidaro), telefonų numeriai, administracinių bylų tvarka.
