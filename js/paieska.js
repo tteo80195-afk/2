@@ -34,7 +34,7 @@ const SUNKU = [
 ];
 export const arSunku = (uzklausa) => { const t = zodziai(uzklausa).join(' '); return SUNKU.some((r) => r.test(t)); };
 /** Žodis sutampa, o bėda ne ta: kai čiaupas tuščias, niekas neskęsta. */
-const NE_TA = { nudege: /\b(nera|nebera|dingo|neteka|nebeteka)\b/, srove: /^(?!.*(srov|elektr|laid|rozet)).*\bkrato\b/, gaisras: /\bkarsci/, insultas: /\bvaik|\bsu manim|tin(o|sta|usi)\b/, nekvepuoja: /\b(nukritau|griuvau|parkritau|pargriuvau)\b|sird\w* (dauz|plak|permu)/, vaikas: /sird\w* (dauz|plak|permu)/, samone: /\b(nukritau|griuvau|parkritau|pargriuvau)\b/, skesta: /verdan|\bkarst\w* vand|\b(nera|nebera|dingo|neteka|nebeteka|isjung\w*|atjung\w*|baigesi)\b.*\bvand|\bvand\w* (nera|nebera|dingo|neteka|nebeteka|baigesi)/, dingo: /\bvand/, vanduo: /\b(nera|nebera|dingo|neteka|isjung\w*|atjung\w*)\b.*\bvand/, elektra: /\bpameciau\b|\bvand/ };
+const NE_TA = { susalo: /prakait/, nudege: /\b(nera|nebera|dingo|neteka|nebeteka)\b/, srove: /^(?!.*(srov|elektr|laid|rozet)).*\bkrato\b/, gaisras: /\bkarsci/, insultas: /\bvaik|\bsu manim|tin(o|sta|usi)\b/, nekvepuoja: /\b(nukritau|griuvau|parkritau|pargriuvau)\b|sird\w* (dauz|plak|permu)/, vaikas: /sird\w* (dauz|plak|permu)/, samone: /\b(nukritau|griuvau|parkritau|pargriuvau)\b/, skesta: /verdan|\bkarst\w* vand|\b(nera|nebera|dingo|neteka|nebeteka|isjung\w*|atjung\w*|baigesi)\b.*\bvand|\bvand\w* (nera|nebera|dingo|neteka|nebeteka|baigesi)/, dingo: /\bvand/, vanduo: /\b(nera|nebera|dingo|neteka|isjung\w*|atjung\w*)\b.*\bvand/, elektra: /\bpameciau\b|\bvand/ };
 
 /** Randa tuos, kuriuose yra visi užklausos žodžiai; geriausi – pirmi. Neradus – bando trumpesnę žodžio pradžią. */
 export function ieskok(ind, uzklausa, kiek = 12) {
@@ -46,7 +46,8 @@ export function ieskok(ind, uzklausa, kiek = 12) {
 const pazymek = (sar, n) => Object.defineProperty(sar, 'tikros', { value: n });
 
 function rask(ind, uzklausa, kiek, trumpink) {
-  const visi = zodziai(uzklausa).filter((z) => z.length > 1), svarbus = visi.filter((z) => !TUSTI.has(z)), q = svarbus.length ? svarbus : visi;
+  // „Kvepia“ be varnelės virstų „kvėpuoja“.
+  const visi = zodziai(uzklausa).map((z) => (/^kvepi(a|antis|ancia)?$/.test(z) ? 'smirda' : z)).filter((z) => z.length > 1), svarbus = visi.filter((z) => !TUSTI.has(z)), q = svarbus.length ? svarbus : visi;
   if (!q.length) return [];
   const r = [], fraze = visi.join(' ');
   for (const x of ind) {

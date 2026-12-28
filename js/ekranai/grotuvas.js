@@ -33,7 +33,7 @@ export function grotuvas({ sritis, isKur, pavadinimas, zingsniu = 0, vienas = fa
   // Tekstas tęsiasi po mygtuku? Tada virš mygtuko matyti, kad dar yra. Paslinkus iki galo – dingsta.
   const dar = () => { const a = el.lastChild; a.classList.toggle('dar', el.isConnected && innerWidth <= 899 && turinys.getBoundingClientRect().bottom - a.getBoundingClientRect().top > 24); };
   const perziurek = () => { telpa(); dar(); }; addEventListener('resize', perziurek); addEventListener('scroll', dar, { passive: true }); new ResizeObserver(dar).observe(turinys); el.addEventListener('zaista', () => telpa(true));
-  document.fonts?.ready.then(perziurek);
+  requestAnimationFrame(perziurek); document.fonts?.ready.then(perziurek); // pirmas žingsnis nupiešiamas dar neprikabintas prie puslapio
   const isvalyk = () => { valymai.splice(0).forEach((f) => f()); };
   return {
     el, valymas: (f) => valymai.push(f),

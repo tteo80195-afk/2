@@ -71,3 +71,8 @@ test('Panikos frazės: pirma – ta kortelė, kurios reikia', () => {
   for (const [q, id] of Object.entries({ 'apsipylė verdančiu vandeniu': 'nudege', 'sutino veidas': 'alergija', 'krato žmogų': 'traukuliai', 'peršovė': 'kraujas', 'negali kvėpuoti': 'uzspringo', 'skęsta': 'skesta', 'perkreipė veidą': 'insultas', 'širdis sustojo': 'nekvepuoja' })) assert.equal(pirmi(q)[0], id, q);
   assert.ok(!pirmi('širdis daužosi').includes('nekvepuoja'));
 });
+test('Dujos visada prieš gaisrą; degėsiai – gaisras; „kvepia“ nėra „kvėpuoja“', () => {
+  for (const q of ['smirda dujomis', 'kvepia dujomis', 'dujų kvapas', 'smirda', 'dujos']) assert.equal(pirmi(q)[0], 'dujos', q);
+  assert.equal(pirmi('kvepia degėsiais')[0], 'gaisras'); assert.ok(!pirmi('kvepia').includes('nekvepuoja'));
+  assert.equal(pirmi('pjovė ranką')[0], 'kraujas'); assert.equal(pirmi('nutirpo ranka')[0], 'insultas'); assert.equal(trumpai('dulkės akyse')?.id, 'akis');
+});
