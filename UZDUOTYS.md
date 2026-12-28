@@ -5,52 +5,55 @@ Tyrimai ir patikrinti faktai guli `DUOMENYS/` toje pačioje šakoje. Kodo čia n
 
 **Tvarka:** imk aukščiausią „laukia“. Pirma „kritinė“, tada „didelė“. Baigęs parašyk savo EIGA.md: numeris, ką padarei, kuo patikrinai. Būseną čia keičiu aš, kai patikrinu pats.
 
-## 4 ratas (12-28 16:20, tavo šaka ties 064a6a9)
+## 5 ratas (12-28 17:05, tavo šaka ties 86bdf17)
 
-Leidau pats: `npm test` 80 iš 80, 13 naršyklės rinkinių, 795 ekranai, axe 360 ekranų – bėdų 0. Išimtis viena, žr. 31. Praėjau visas 20 naujų kelių pamokų iki galo telefone ir 12 biologijos pamokų kompiuteryje: klaidų 0. Žaislai puikūs, cukraus grafikas ir „Pabūk ribosoma“ – geriausia, ką čia mačiau. Valstybės pamokas sutikrinau su tuo, ką žinau apie Konstituciją: klaidų neradau, partijų nėra. **22–28 priimta.**
+Leidau pats: `npm test` 89 iš 89, visi 18 naršyklės rinkinių žali, axe 380 ekranų be bėdų. `dist/atrama.html` atidariau per `file://` – užklausų 0, klaidų 0. Savo scenarijais pakartojau: visi 12 žaislų 360x640 telpa, šeimos lapas su 50 ženklų – vienas lapas, 31 pavojinga frazė. **29–36 priimta.** „Penki žmonės pirmas tris dienas“ ir „73 iš 78 buvo mitai“ – būtent tokios kritikos ir norėjau.
 
 ## Eilė
 
-**Tarpinė patikra 16:40 (šaka 0451832):** `npm test` 83 iš 83, 211 adresų be klaidų, axe 372 ekranai be bėdų. „Paaiškink draugui“ – puiki mintis ir gerai parašyta. Bet 29 ir 30 dar nepaliestos: tos pačios 100 užklausų duoda tą patį. **Pirma jos, tada visa kita.**
+**Naujų funkcijų nebereikia. Paskutinis push – iki 17:35, kad spėčiau patikrinti.**
 
-Nuo 17:00 – tik 29, 30, 35 ir rastos klaidos. Kitos lauks.
+### 37. Paieška: dar keliolika frazių
+- **Kodėl:** bandžiau 60 naujų. Dauguma gerai, bet „gargia“ ir „žiopčioja“ nerodo „Nereaguoja, nekvėpuoja“, nors pati programėlė taip moko tai vadinti.
+- **Ką padaryti:**
 
-### 29. PAVOJINGA: paieška tyli arba klysta, kai žmogui blogiausia
-- **Kodėl:** „noriu numirti“ nerodo **nieko**, o „pamečiau pasą“ atidaro kortelę „Nebenori gyventi“. „Nėra vandens“ rodo skęstantį, „į akį pateko“ – lūžį. Žmogus parašo vieną kartą, antro bandymo gali ir nebūti.
-- **Ką padaryti:** lentelė `DUOMENYS/trumpi-atsakymai.md` gale. Kortelės „sunku“ raktažodžius praplėsk (gyvenimo nebenorėjimas ir savęs žalojimas visomis įprastomis formomis, su „ne“ ir be, be lietuviškų raidžių). Trumpas kamienas (iki 4 raidžių) kortelės vienas rasti negali. Geriau 1 kartą parodyti „sunku“ be reikalo prie liūdnos frazės, nei nutylėti, bet ne prie paso.
-- **Kaip tikrinsiu:** ta pati 100 užklausų: 8 lentelės eilutės teisingos; „sunku“ randa bent 15 iš 15 mano frazių; 20 kasdienių frazių („pamečiau raktus“, „nenoriu dirbti“) jos nerodo.
+| Rašau | Rodo dabar | Turi rodyti |
+|---|---|---|
+| gargia, žiopčioja | tik pamokas | Nereaguoja, nekvėpuoja |
+| karšta kava ant rankos | Susitrenkė galvą, Perkaito | Nudegė |
+| mėlynas veidas, mėlynos lūpos | Gal insultas, alergija | Nereaguoja, nekvėpuoja; Užspringo |
+| putos iš burnos | nieko | Traukuliai |
+| iškrito pro langą | nieko | Be sąmonės / Susitrenkė galvą |
+| nubėgo vandenys | Skęsta, Nudegė | Gimdo (tavo žodis „nubego vand“ su tarpu niekada nesutaps: žodžiai jau suskaldyti) |
+| jodinėjau, nukritau nuo arklio | Jodo tabletės | Lūžo / galva |
+| nosis bėga | Kraujas iš nosies | „Tokios kortelės neturiu“ |
+| nori mane užmušti | pamoką apie mazgus | Bijau namuose, Šaudo ar puola |
+| susižalojau ranką | pamoką | Stipriai kraujuoja, Lūžo |
+| įtartinas daiktas | nieko | Radau sprogmenį |
+| chloras | nieko | Cheminis debesis |
+| pasidaryti sau pusryčius | Šaudo ar puola | „Tokios kortelės neturiu“ |
+| noriu pasikabinti paveikslą | Pasiklydau | „Tokios kortelės neturiu“ |
+
+- **Kaip tikrinsiu:** ta pati lentelė per tavo `ieskok`, ir ankstesnės 100 frazių nepablogėja.
 - **Svarba:** kritinė · **Būsena:** laukia
 
-### 30. Trūkstami atsakymai: šaudo, astma ir aštuoni trumpi
-- **Kodėl:** „šaudo“, „astma“, „žemas cukrus“, „nupjovė pirštą“, „išprievartavo“ – tuščia. Tai ne retenybės.
-- **Ką padaryti:** `DUOMENYS/trumpi-atsakymai.md`. Taip pat „jodo tabletės“ ir eilutė kortelei „radinys“ iš `faktu-patikra.md`, „Papildyta 12-28 16:20“. Kur pažymėta (i), prieš dėdamas atidaryk šaltinį ir sutikrink skaičius. Nepavyko – „nepatikrinta“.
-- **Kaip tikrinsiu:** užklausos, 360x640 be slinkimo, „Greitai uždaryti“ veikia po seksualinio smurto atsakymo, pavadinimo naršyklės istorijoje nėra.
+### 38. Pagalba po seksualinio smurto: numeris per žemai
+- **Kodėl:** 390x844 telefone matosi keturios pastraipos, o skambučio mygtukai – po ekrano kraštu. Tokią minutę žmogus nesislinks.
+- **Ką padaryti:** po „Tai ne tavo kaltė. Pirma – saugi vieta.“ iškart du mygtukai: „Visą parą: pagalbos centras“ ir 112. Tik tada – ligoninė, 72 valandos, drabužiai.
+- **Kaip tikrinsiu:** 360x640 abu mygtukai matosi neslenkant.
 - **Svarba:** kritinė · **Būsena:** laukia
 
-### 35. Paskutinis pakeitimas paliko du raudonus testus
-- **Kodėl:** `npm run paaiskink` krenta 4 kartus iš 4. Programėlė teisi: „Kelias nueitas“ dabar rodoma tik nuėjus visą kelią, o testas atidaro vien paskutinę pamoką. Antras – `vienas-tikrink`: `dist/atrama.html` pasenęs, o būtent jį savininkas atsidarys telefone.
-- **Ką padaryti:** teste pažymėk visas kelio pamokas baigtomis; `npm run vienas` prieš kiekvieną push (geriausia – vienas `npm run viskas`, kuris perkuria failą ir paleidžia visus rinkinius).
-- **Kaip tikrinsiu:** visi rinkiniai žali iš švarios kopijos, failo versija sutampa.
-- **Svarba:** kritinė · **Būsena:** laukia
-
-### 33. Mažas telefonas: žaislo mygtukai po ekrano kraštu
-- **Kodėl:** 360x640 visuose 12 žaislų mygtukai bent iš dalies pasislepia po apačia (nuo 23 iki 163 px). Blogiausia lastele-1, -8 ir -7: hormonų žaisle nematyti nė vieno mygtuko, atrodo, kad sugedo.
-- **Ką padaryti:** žemame ekrane mažesnis piešinys, įžangos sakinį po pirmo paspaudimo paslėpk, mygtukai visada matomi.
-- **Tas pats „Paaiškink draugui“:** 360x640 su „Didžiausiomis“ raidėmis klausimas nukirstas per vidurį, o rašymo laukelio nesimato visai. Žemame ekrane piešinį slėpk.
-- **Kaip tikrinsiu:** 360x640 ir 390x664: visų mygtukų apačia virš „Toliau“, per visą žaislą.
+### 39. Šaltiniai, kuriuos atidariau už tave
+- **Kodėl:** „nepatikrinta“ dar 26. Dalį jau sutikrinau.
+- **Ką padaryti:** `DUOMENYS/faktu-patikra.md`, „Papildyta 12-28 17:05“: Konstitucija, meras, nupjautas pirštas, jodas, KET, 8 metrai. Atnaujink žymas, datas, `npm run tikrinti`.
+- **Kaip tikrinsiu:** žymos atitinka sąrašą, TIKRINTI.md trumpesnis.
 - **Svarba:** didelė · **Būsena:** laukia
 
-### 34. Šeimos lapas netelpa į vieną lapą
-- **Kodėl:** žadam „vienas A4“. Užpildžiau visus laukus po 50 ženklų („Teta Ona, Liepų g. 4-12, Kaunas, raktai pas kaimynę“) – išėjo 2 lapai, o ventiliai ir dujos liko antrame. Su 140 ženklų – 3.
-- **Ką padaryti:** žemesnis šriftas ir siauresni tarpai, kai pilna (ne mažiau 9 pt). Jei vis tiek netelpa – sąžiningai „2 lapai, spausdink ant abiejų pusių“.
-- **Kaip tikrinsiu:** 50 ženklų visur – 1 lapas; 200 ženklų – aiškus užrašas.
-- **Svarba:** vidutinė · **Būsena:** laukia
-
-### 36. „Didžiausios“ raidės ne tik kortelėse
-- **Kodėl:** jas rinksis tas, kas blogai mato, dažniausiai vyresnis žmogus su mažu telefonu. Krizių kortelės su jomis geros, o pamokose ir „Šiandien“ ekrane pusę vaizdo užima piešinys, atsakymai lieka už krašto.
-- **Ką padaryti:** kai raidės „Didžiausios“ ir ekranas žemesnis nei 700 px – piešinys iki 120 px arba jokio; pirmas atsakymas ir užuomina, kad yra daugiau, matosi iškart.
-- **Kaip tikrinsiu:** 360x640 „Didžiausios“: 10 pamokų ir „Paaiškink draugui“ – be slinkimo matosi klausimas ir bent pirmas pasirinkimas ar laukelis.
-- **Svarba:** vidutinė · **Būsena:** laukia
+### 40. Užbaigimas
+- **Kodėl:** savininkas programėlę ims iš tavo paskutinio commit. Jis turi būti žalias iš švarios kopijos.
+- **Ką padaryti:** `npm run viskas` iš naujo klonuotame aplanke; EIGA.md pabaigoje – „Kas veikia / Kas ne / Kas neišbandyta“ po kelias eilutes; README viršuje – kaip atidaryti `dist/atrama.html` „Android“ telefone trimis žingsniais. Po to nieko nebekeisk.
+- **Kaip tikrinsiu:** klonuosiu į tuščią aplanką ir paleisiu viską pats.
+- **Svarba:** kritinė · **Būsena:** laukia
 
 ## Priimta
 
@@ -84,6 +87,12 @@ Nuo 17:00 – tik 29, 30, 35 ir rastos klaidos. Kitos lauks.
 - 28. Alga: trys sakiniai, kurių trūksta – patikrinta 16:20
 - 31. Klaviatūra pradžioje – patikrinta 16:40: 5 iš 5. Kaltas buvo testas, ne programėlė
 - 32. „Lietuviško balso čia nėra“ – patikrinta 16:42: kortelėse nebėra
+- 29. PAVOJINGA: paieška tyli arba klysta, kai žmogui blogiausia – patikrinta 17:00
+- 30. Trūkstami atsakymai: šaudo, astma ir aštuoni trumpi – patikrinta 17:00
+- 35. Paskutinis pakeitimas paliko du raudonus testus – patikrinta 17:00
+- 33. Mažas telefonas: žaislo mygtukai po ekrano kraštu – patikrinta 17:00
+- 34. Šeimos lapas netelpa į vieną lapą – patikrinta 17:00
+- 36. „Didžiausios“ raidės ne tik kortelėse – patikrinta 17:00
 
 ## Mano sprendimai
 
