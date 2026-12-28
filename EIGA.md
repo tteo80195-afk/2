@@ -146,6 +146,8 @@ Vadovo 37–40:
 - 38 – padaryta. Abu numeriai matosi neslenkant 360x640, ir su „Didžiausiomis“.
 - 39 – padaryta, ir daugiau. Atsidarė dabartinė Konstitucija, Civilinis, Darbo kodeksas, Policijos ir Vartojimo kredito įstatymai (Infolex). Sulyginti visi pamokose minimi Konstitucijos straipsniai – sutampa. Nuomos, algos ir policijos pamokos – taip pat.
 - 40 – `npm run viskas` paleista iš švariai klonuotos kopijos, žalia. README pradžioje – trys žingsniai „Android“ telefonui.
+- 41 – padaryta. Mažame telefone kortelių pavadinimai nebelūžta per žodžio vidurį. Buvo blogiau, nei rašyta: 320 px su „Didelėmis“ raidėmis lūžo beveik visi, ir sąraše, ir paieškoje. Tikrina `npm run zodziai`: 38 kortelės, trys ekranai, trys raidžių dydžiai.
+- 42–45 – laukia žmogaus: tikras telefonas, tikri žmonės, TIKRINTI.md ir medikas, kuris peržiūrėtų pirmąją pagalbą. **Iki tol kitiems žmonėms programėlės neduok.**
 
 Rastos klaidos, pataisyta:
 - Kredito pamoka žadėjo, kad per pirmas dvi dienas atsisakyti galima nemokamai. Nuo 2026-11-20 galiojančioje redakcijoje to nebėra: grąžini sumą ir palūkanas už tas dienas.

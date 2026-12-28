@@ -21,6 +21,7 @@
     "pabaigos": "node testai/pabaigos.mjs",
     "dideles": "node testai/dideles.mjs",
     "marsrutai": "node testai/marsrutai.mjs",
+    "zodziai": "node testai/zodziai.mjs",
     "telpa": "node testai/telpa.mjs",
     "viskas": "node irankiai/viskas.mjs",
     "klaidos": "node testai/klaidos.mjs",

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="lt">
-<!-- Atrama, vieno failo versija 3f22050685e3. Šaltinis – ta pati repozicija, npm run vienas. -->
+<!-- Atrama, vieno failo versija f81d0a25f457. Šaltinis – ta pati repozicija, npm run vienas. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -464,6 +464,13 @@ details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;fo
 /* Po smurto: antraštė ir viršutinis 112 užleidžia vietą, kad abu numeriai matytųsi neslenkant (112 yra ir pačioje kortelėje) */
 .sos:has(.rimtas)>.virsus,.sos:has(.rimtas)>.k112,.sos:has(.rimtas)>p{display:none}
 .rimtas h2{font-size:1.25em;margin:12px 0 6px}.rimtas .pag{min-height:48px;padding:8px 14px}.rimtas p{margin:.4em 0}
+/* Kortelės pavadinimas telefone – sveiki žodžiai: vietą užleidžia piešinys, ne raidės */
+@media(max-width:430px){.rad-kr a,.rad-kr .pirma{gap:10px;padding:12px}.rad-kr :is(a,.pirma) .pies{width:64px;height:58px}.rad-kr .pirma b{font-size:1.25em}[data-sriftas=didziausias] .rad-kr .pirma b{font-size:1.15em}}
+@media(max-width:345px){:is([data-sriftas=didelis],[data-sriftas=didziausias]) .rad-kr .pies{display:none}:is([data-sriftas=didelis],[data-sriftas=didziausias]) .rad-kr a{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:375px){.sos-tinklas a span{padding:0 10px}.sos-tinklas a{font-size:1.06em}
+[data-sriftas=didelis] .sos-tinklas a{font-size:1em}}
+@media(max-width:345px){.sos-tinklas a span{padding:0 7px}.sos-tinklas a{font-size:1.02em}
+[data-sriftas=didelis] .sos-tinklas{grid-template-columns:1fr}[data-sriftas=didelis] .sos-tinklas a{display:grid;grid-template-columns:96px 1fr;align-items:center;padding:8px 10px;min-height:84px;font-size:1.16em}[data-sriftas=didelis] .sos-tinklas .pies{height:70px;margin:0}[data-sriftas=didelis] .sos-tinklas a span{padding:0}}
 </style>
 </head>
 <body>
