@@ -84,4 +84,4 @@ Leidau pats: `npm test` 45/45, `narsykle`, `ekranai`, `atsparumas`, `dienos`, `o
 | 12-28 | Vanduo: paliekam 12 litrų trims paroms | LT72 atsargų puslapis taip ir rašo, atidariau pats |
 | 12-28 | Raštai ir treniruoklis svarbiau nei dar daugiau pamokų | 56 pamokų užteks dviem mėnesiams. Trūksta to, kas veikia už ekrano |
 | 12-28 | Savižudybės ir smurto kortelės – be humoro, su numeriais viršuje | Čia tonas gali ir pakenkti |
-| 12-28 | Pagalbos linijų numeriai rodomi, bet su žyma „nepatikrinta“ | Mačiau juos savivaldybių dokumentų ištraukose, pačių linijų puslapių dar ne |
+| 12-28 | Pagalbos linijų numeriai – „patikrinta“ | Sutampa bent dviejuose nepriklausomuose 2025–2026 m. sąrašuose |
