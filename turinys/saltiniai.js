@@ -64,11 +64,11 @@ export const SALTINIAI = {
   // Teisės
   KONSTITUCIJA: taip('Lietuvos Respublikos Konstitucija, lrs.lt', 'https://www.lrs.lt/docs2/SLFGGGFD.DOC', '36, 55, 56 ir 140 straipsniai sulyginti su dabartine redakcija (Infolex)'),
   KT: taip('Visuotinė lietuvių enciklopedija, Konstitucinis Teismas', 'https://www.vle.lt/straipsnis/lietuvos-respublikos-konstitucinis-teismas'),
-  POLICIJOS_IST: ne('Policijos įstatymas', 'https://www.e-tar.lt/portal/lt/legalAct/TAR.CA89372D00AA/asr', 'Straipsnio, kuriame rašoma apie prisistatymą, pačiame įstatyme atverti nepavyko'),
+  POLICIJOS_IST: taip('Policijos įstatymas, 25 str.: pareigūnas prisistato ir parodo pažymėjimą (Infolex)', 'https://www.infolex.lt/ta/100125:str25'),
   ANK: taip('Administracinių nusižengimų kodeksas, 597 str.', 'https://lrvalstybe.lt/istatymai/straipsnis/597-straipsnis-administracinis-sulaikymas'),
   BPK_147: taip('Baudžiamojo proceso kodeksas, 147 str., poėmis', 'https://lrvalstybe.lt/index.php/istatymai/straipsnis/147-straipsnis-poemis'),
   BPK: taip('Baudžiamojo proceso kodeksas, 21 str. (Infolex)', 'https://www.infolex.lt/ta/10708:str21', 'Apie sulaikymo terminus (140 str.) – tik paieškos ištrauka'),
-  DK: taip('Darbo kodeksas, 54, 55, 146 ir 220 str.', 'https://www.infolex.lt/ta/368200:str55'),
+  DK: taip('Darbo kodeksas, 54, 55, 146, 147 ir 220 str. (Infolex)', 'https://www.infolex.lt/ta/368200:str55'),
   DK_228: taip('Darbo kodeksas, 228 str.: komisijos terminas – mėnuo, galima pratęsti dar vienu', 'https://www.lrvalstybe.lt/index.php/istatymai/straipsnis/228-straipsnis-darbo-gincu-komisijos-sprendimo-priemimas', 'Siūloma šį terminą keisti, tad 2027 m. pasitikrink iš naujo'),
   DK_232: taip('Darbo kodeksas, 232 str.: bauda darbdaviui, kuris nevykdo sprendimo (Infolex)', 'https://www.infolex.lt/ta/368200:str232'),
   VDI_VYKDYMAS: ne('Darbo inspekcijos atmintinė, kai darbdavys nevykdo sprendimo', 'https://vdi.lrv.lt/public/canonical/1767621383/2768/DGK%20sprendimo%20vykdymas%20ir%20nevykdymo%20pasekm%C4%97s.pdf', 'Skaitė projekto vadovas; iš čia neatsidaro'),
