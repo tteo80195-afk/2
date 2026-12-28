@@ -1,7 +1,6 @@
 // „Kas dabar?“ – krizių kortelės. Viskas veikia be ryšio, vienas žingsnis – vienas ekranas, didelės raidės.
 import { h, svg, pikt, tekstas } from '../ui.js';
 import { kortelesKrizei, kortelePagal } from '../../turinys/index.js';
-import { srZenklas } from '../sritys.js';
 import { piesinys } from '../piesiniai/index.js';
 import { b } from '../busena.js';
 import { saltiniai } from './pamoka.js';
@@ -9,7 +8,7 @@ import { saltiniai } from './pamoka.js';
 const k112 = (t = 'Skambinti 112') => h('a', { class: 'k112', href: 'tel:112' }, pikt('telefonas', 30), t);
 
 export function kasDabar() {
-  const gr = (v, sar) => [h('h2', v), h('div', { class: 'sos-tinklas' }, sar.map((k) => h('a', { href: `#/dabar/${k.id}`, style: { '--sritis': `var(--${k.sritis})` } }, svg(srZenklas(k.sritis, 36)), k.v)))];
+  const gr = (v, sar) => [h('h2', v), h('div', { class: 'sos-tinklas' }, sar.map((k) => h('a', { href: `#/dabar/${k.id}`, style: { '--sritis': `var(--${k.sritis})` } }, svg(piesinys(k.ik ?? k.z[0].pies)), h('span', k.v))))];
   return { pavadinimas: 'Kas dabar?', el: h('main', { class: 'lapas sos' },
     h('div', { class: 'virsus' }, h('h1', 'Kas nutiko?')),
     k112(), h('p', { class: 'maza blankus', style: 'margin-top:9px' }, '112 veikia be SIM kortelės ir su užrakintu telefonu. Kortelės apačioje veikia be interneto.'),

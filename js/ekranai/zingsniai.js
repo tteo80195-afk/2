@@ -24,6 +24,7 @@ export function variantai(v, sekla, { onPirmas, vienas = false }) {
         for (const kt of dez.children) if (kt !== el) { if (vienas) { kt.firstChild.disabled = true; } kt.classList.add('blanki'); }
         onPirmas(p);
       }
+      parodyk(el);
     } }, tasku, h('span', tekstas(p.t)));
     const el = h('div', { class: 'v' }, mygt);
     dez.append(el);
@@ -53,7 +54,7 @@ const Z = {
         for (const x of dez.children) x.firstChild.disabled = true;
         b.parentElement.classList.add(ok ? 'g2' : 'g0');
         ats.append(h('div', { class: `ats g${ok ? 2 : 0}` }, h('b', { class: 'v1' }, ok ? 'Taip, pagavai.' : z.tiesa ? 'Ne, tai tiesa.' : 'Ne, tai mitas.'), tekstas(z.p)));
-        leisk(true);
+        leisk(true); parodyk(ats);
       } }, t);
       return h('div', { class: 'v' }, b);
     };
@@ -80,7 +81,7 @@ const Z = {
       pies(); tikr.remove();
       ats.append(h('div', { class: `ats g${ok ? 2 : 1}` }, h('b', { class: 'v1' }, ok ? 'Tiksliai tokia eilė.' : 'Beveik. Teisinga eilė tokia:'),
         !ok && h('ol', { style: 'padding-left:1.3em;margin-bottom:8px' }, z.v.map((x) => h('li', tekstas(x)))), tekstas(z.p)));
-      leisk(true);
+      leisk(true); parodyk(ats);
     } }, 'Tikrinu');
     pies();
     return [antr(z.k), ol, tikr, ats];
@@ -94,8 +95,8 @@ const Z = {
     const b = h('button', { type: 'button', class: 'sal', onclick: () => {
       r.disabled = true; b.remove();
       const arti = Math.abs(r.value - z.ats) <= (z.paklaida ?? (z.max - z.min) * 0.12);
-      ats.append(h('div', { class: `ats g${arti ? 2 : 1}` }, h('b', { class: 'v1' }, `${arti ? 'Beveik į dešimtuką.' : r.value < z.ats ? 'Daugiau.' : 'Mažiau.'} Tikras atsakymas: ${z.atsT ?? f(z.ats)}.`), tekstas(z.p)));
-      leisk(true);
+      ats.append(h('div', { class: `ats g${arti ? 2 : 1}` }, h('b', { class: 'v1' }, `${arti ? 'Beveik į dešimtuką.' : r.value < z.ats ? 'Daugiau.' : 'Mažiau.'} Tikras atsakymas: ${(z.atsT ?? f(z.ats)).replace(/\.$/, '')}.`), tekstas(z.p)));
+      leisk(true); parodyk(ats);
     } }, 'Spėju');
     return [h('p', { class: 'blankus' }, 'Spėk iš akies'), antr(z.k), h('div', { class: 'spek' }, out, r, h('div', { class: 'skale maza blankus' }, h('span', f(z.min)), h('span', f(z.max)))), b, ats];
   },
@@ -147,5 +148,8 @@ const IRANKIAI = {
 };
 export const IRANKIU_VARDAI = Object.keys(IRANKIAI);
 export const ZINGSNIU_TIPAI = Object.keys(Z);
+
+/** Atsakymas po mygtuku nesimato – pastumiam jį į akis. */
+export const parodyk = (el) => requestAnimationFrame(() => el?.isConnected && el.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }));
 
 export function zingsnis(z, aplinka) { return Z[z.tipas](z, aplinka).flat().filter(Boolean); }
