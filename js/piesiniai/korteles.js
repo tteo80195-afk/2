@@ -3,7 +3,7 @@ import { T, B, F, S, R, G, g, lin, plot, ap, el, st, tx, rod, galva, zm, guli, z
 
 const VANDUO = '#8fd0ff';
 /** Gulinčio vaiko galva iš šono ir gelbėtojo galva virš jos. */
-const burna = () => zeme(196) + plot('M126 156Q180 142 244 154Q252 172 242 190H126Z', G) + lin('M244 180H300', { st: 9 }) + galva(98, 170, { r: 25, veidas: 'o' })
+const burna = (vaiko) => zeme(196) + (vaiko ? lin('M196 168L236 176M194 184H232', { st: 9 }) + plot('M122 160Q160 146 200 158Q206 174 198 190H122Z', G) + lin('M150 164L176 142', { st: 8 }) : plot('M126 156Q180 142 244 154Q252 172 242 190H126Z', G) + lin('M244 180H300', { st: 9 })) + galva(98, 170, { r: 25, veidas: 'o' })
   + plot('M20 196Q16 128 52 104L88 112L96 196Z', R) + galva(92, 106, { r: 25, veidas: 'tiesus', plauk: 'kuodas' }) + lin('M126 140q10 -8 6 -20', { k: 'sv-mirk' }) + lin('M62 146L84 166', { st: 8 });
 /** Kūdikis ant nugaros iš šono: didelė galva, trumpas kūnas. (x, y) – galvos centras. */
 const maziukas = (x, y, { veidas = 'o', r = 0 } = {}) => g(plot('M20 -8Q58 -18 92 -4Q100 10 90 20Q56 26 22 18Z', G) + lin('M90 2L112 -8M92 14L116 16', { st: 8 }) + lin('M44 -10Q52 -26 66 -26', { st: 7 }) + g(ap(0, 0, 27, B) + lin('M-2 -27q6 -8 10 0', { st: 3 }) + g((veidas === 'o' ? el(0, 9, 4, 5, T, { st: 0 }) : lin('M-5 9q5 4 10 0', { st: 3 })) + `<circle cx="-8" cy="-3" r="2.6" fill="${T}" stroke="none"/><circle cx="8" cy="-3" r="2.6" fill="${T}" stroke="none"/>`, { r: 0 }), { r }), { x, y });
@@ -53,10 +53,13 @@ export default {
   poKrypti: () => zm(160, 150, { f: R, plauk: 'kuodas', veidas: 'o', kr: [-26, -52], dr: [26, -52] }) + rod(122, 122, 44, 74, { sp: G, st: 5 }) + rod(198, 122, 276, 74, { sp: G, st: 5 }) + rod(120, 168, 40, 186, { sp: G, st: 5 }) + rod(200, 168, 280, 186, { sp: G, st: 5 }) + tx(160, 30, '„Jonai!“', { d: 20, sv: 700 }),
   linija116: () => telefonas(98, 112, { s: 1.9, turinys: tx(0, -4, '116', { d: 15, sv: 700 }) + tx(0, 14, '000', { d: 15, sv: 700 }) }) + galva(222, 84, { r: 34, plauk: 'kuodas', veidas: 'ramus' }) + plot('M168 200Q172 134 222 132Q272 134 276 200Z', G) + lin('M190 72Q188 44 222 42Q256 44 254 72', { st: 6 }) + st(182, 74, 16, 26, T, { r: 6 }) + lin('M192 100Q196 112 210 110', { st: 4 }),
   jungiklisP: () => st(40, 26, 170, 160, B, { r: 10 }) + st(54, 42, 142, 128, F, { r: 5, st: 2.5 }) + st(62, 54, 40, 58, B, { r: 3, st: 5, sp: R }) + `<g class="sv-mirk">${st(74, 82, 16, 22, R, { r: 2, st: 0 })}</g>` + [0, 1, 2].map((i) => st(110 + i * 27, 58, 22, 46, B, { r: 3 }) + st(116 + i * 27, 64, 10, 14, T, { r: 2, st: 0 })).join('') + lin('M64 130H186M64 146H150', { st: 3 }) + rod(256, 30, 108, 62, { lank: 0.22 }) + tx(262, 60, 'šitą,', { d: 22, sv: 700 }) + tx(262, 84, 'didžiausią', { d: 17 }) + tx(262, 108, 'žemyn', { d: 17 }),
+  vaikasPusk5: () => burna(true) + ap(240, 60, 40, B) + tx(240, 76, '5', { d: 46, sv: 700 }) + tx(240, 122, 'nosį užspausk', { d: 17 }),
+  vaikasPusk2: () => burna(true) + ap(240, 60, 40, B) + tx(240, 76, '2', { d: 46, sv: 700 }) + tx(240, 122, 'ir vėl 30', { d: 20, sv: 700 }),
+  // Stambiai: vienas delnas ant apatinės krūtinkaulio pusės, ranka tiesi.
+  vaikas30: () => zeme(196) + `<g class="sv-spaud">${plot('M112 178Q106 92 126 82Q150 72 174 82Q194 92 188 178Z', R) + galva(150, 50, { r: 26, veidas: 'tiesus', plauk: 'garbanos' })}</g>` + lin('M224 168L276 175M222 184H274', { st: 9 }) + plot('M100 152Q160 138 226 154Q234 172 226 190H100Z', G) + galva(72, 164, { r: 28, veidas: 'o', plauk: 'trumpi' })
+    + `<g class="sv-spaud">${lin('M122 96Q98 118 112 142', { st: 9 }) + lin('M172 92L160 136', { st: 12 }) + el(158, 146, 17, 9, B)}</g>` + ap(256, 56, 38, B) + tx(256, 71, '30', { d: 42, sv: 700 }) + tx(256, 116, 'viena ranka,', { d: 16 }) + tx(256, 135, 'didesniam – dvi', { d: 16 }),
   ipusk5: () => burna() + ap(236, 72, 40, B) + tx(236, 88, '5', { d: 46, sv: 700 }) + tx(236, 134, 'įpūtimai', { d: 18 }),
   ipusk2: () => burna() + tx(236, 66, '2 įpūtimai', { d: 24, sv: 700 }) + rod(236, 78, 236, 104, { p: false }) + tx(236, 128, 'vėl 30', { d: 24, sv: 700 }),
-  spausk30: () => zeme(196) + `<g class="sv-spaud">${zm(122, 154, { f: R, plauk: 'garbanos', veidas: 'tiesus', kr: [-2, 14], dr: [4, 14], kk: [-14, 24], dk: [14, 24], ties: true })}</g>` + g(guli(0, 0, { f: G }), { x: 102, y: 182, s: 0.72 })
-    + ap(246, 84, 42, B) + tx(246, 99, '30', { d: 42, sv: 700 }) + tx(246, 148, 'paspaudimų', { d: 17 }),
   kudikisKrutine: () => apimta(tx(48, 70, '×5', { d: 34, sv: 700 }) + tx(252, 84, 'dviem', { d: 16 }) + tx(252, 104, 'nykščiais', { d: 16 })),
   kudikis30: () => apimta(ap(50, 60, 40, B) + tx(50, 75, '30', { d: 42, sv: 700 }) + tx(262, 84, 'dviem', { d: 17 }) + tx(262, 105, 'nykščiais', { d: 17 })),
   kudikisPusk5: () => apzioja() + ap(246, 66, 40, B) + tx(246, 82, '5', { d: 46, sv: 700 }) + tx(246, 126, 'burna + nosis', { d: 17 }),

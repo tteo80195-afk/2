@@ -115,3 +115,13 @@ test('index.html iš anksto kviečia tik tikrus failus', () => {
   const x = readFileSync(new URL('../index.html', import.meta.url), 'utf8'), sar = [...x.matchAll(/modulepreload" href="([^"]+)"/g)].map((m) => m[1]).concat([...x.matchAll(/'((?:js|turinys)\/[^']+)'/g)].flatMap((m) => m[1].split(' ').map((f) => `${f}.js`)));
   assert.ok(sar.length > 25); for (const f of sar) assert.ok(readFileSync(new URL(`../${f}`, import.meta.url)).length, f);
 });
+
+test('vaiko kortelė: šakos nesidalija nei žingsniais, nei piešiniais, ir nė viena nemini kito amžiaus', () => {
+  const [k, v] = kortelesKrizei.find((x) => x.id === 'vaikas').sakos.v;
+  assert.deepEqual([k.id, v.id], ['ikimetu', 'vyresnis']);
+  const pies = (x) => x.z.map((z) => z.pies).filter((p) => p !== 'telefonas112'), txt = (x) => JSON.stringify([x.z.map((z) => [z.d, z.t]), x.ne]);
+  assert.equal(pies(k).filter((p) => pies(v).includes(p)).length, 0, 'bendri piešiniai');
+  assert.ok(pies(k).every((p) => p.startsWith('kudikis')) && pies(v).every((p) => p.startsWith('vaikas')));
+  assert.doesNotMatch(txt(k), /vyresn|didesn|delno pagrind|atlošk galvą|paaugl/i); assert.doesNotMatch(txt(v), /kūdik|nykšč|iki metų/i);
+  assert.ok(k.ne.length === 2 && v.ne.length === 2);
+});

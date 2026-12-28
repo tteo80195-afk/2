@@ -49,25 +49,25 @@ export const korteles = [
   ne: ['Nelauk, „gal atsigaus“.', 'Neieškok pulso, tik kvėpavimo.', 'Nebijok sulaužyti šonkaulio.'], s: ['ERC', 'RCUK_BLS'],
 },
 {
-  id: 'vaikas', v: 'Vaikas nekvėpuoja', ik: 'ipusk5', sritis: 'pagalba', gr: 'zmogus', skambink: true, ciklas: 3,
+  id: 'vaikas', v: 'Vaikas nekvėpuoja', ik: 'vaikasPusk5', sritis: 'pagalba', gr: 'zmogus', skambink: true, ciklas: 3,
   // Pirmas ir vienintelis klausimas – amžius. Toliau kiekvienas mato tik savo žingsnius ir piešinius.
   sakos: { k: 'Kiek vaikui?', t: 'Nežinai tiksliai? Rinkis iš akies.', v: [
-    { id: 'ikimetu', v: 'Iki metų', t: 'Kūdikis', pies: 'ikiMetu', z: [
+    { id: 'ikimetu', v: 'Iki metų', t: 'Kūdikis', pies: 'ikiMetu', ne: ['Nesustok, jei nemoki įpūsti: tada tik spausk krūtinę.', 'Nėra nei žmonių, nei telefono? 5 įpūtimai, minutė gaivinimo, tada eik skambinti. Kūdikį neškis kartu.'], z: [
       { d: 'Nereaguoja? 112 ir garsiakalbis.', t: 'Garsiai pašauk, pakutenk padą. Nepurtyk. Dispečeris ves tave už rankos.', pies: 'telefonas112' },
       { d: 'Nosis į lubas. Ar kvėpuoja?', t: 'Galva tiesiai, neatlošta, smakras truputį pakeltas. Žiūrėk iki 10 sekundžių. Žiopčioja – tai ne kvėpavimas.', pies: 'kudikisGalva' },
       { d: '5 įpūtimai. Apžiok burną ir nosį.', t: 'Po sekundę, švelniai: tik tiek, kad krūtinė pakiltų.', pies: 'kudikisPusk5' },
       { d: '30 paspaudimų dviem nykščiais.', t: 'Apimk krūtinę delnais, nykščiai ant apatinės krūtinkaulio pusės. Gylis – trečdalis krūtinės, apie 4 cm. Kas kartą visai atleisk.', pies: 'kudikis30', ritmas: 30 },
       { d: '2 įpūtimai. Ir vėl 30.', t: 'Nesustok, kol atsigaus ar perims medikai. Defibriliatorius: vaikiškas režimas, nėra – tinka paprastas. Lipdukai ant krūtinės ir nugaros.', pies: 'kudikisPusk2' },
     ] },
-    { id: 'vyresnis', v: 'Vyresnis nei metai', t: 'Iki paauglystės', pies: 'vyresnis', z: [
+    { id: 'vyresnis', v: 'Vyresnis nei metai', t: 'Iki paauglystės', pies: 'vyresnis', ne: ['Nesustok, jei nemoki įpūsti: tada tik spausk krūtinę.', 'Nėra nei žmonių, nei telefono? 5 įpūtimai, minutė gaivinimo, tada eik skambinti. Jei pakeli – neškis kartu.'], z: [
       { d: 'Nereaguoja? 112 ir garsiakalbis.', t: 'Pašauk vardu, patapšnok per petį. Dispečeris ves tave už rankos.', pies: 'telefonas112' },
       { d: 'Atlošk galvą, pakelk smakrą.', t: 'Ar kvėpuoja? Žiūrėk iki 10 sekundžių. Žiopčioja – tai ne kvėpavimas.', pies: 'vaikasGalva' },
-      { d: '5 įpūtimai. Užspausk nosį, pūsk į burną.', t: 'Po sekundę: tik tiek, kad krūtinė pakiltų.', pies: 'ipusk5' },
-      { d: '30 paspaudimų delno pagrindu.', t: 'Apatinė krūtinkaulio pusė. Mažesniam – viena ranka, didesniam – dviem. Gylis – trečdalis krūtinės, apie 5 cm. Kas kartą visai atleisk.', pies: 'spausk30', ritmas: 30 },
-      { d: '2 įpūtimai. Ir vėl 30.', t: 'Nesustok, kol atsigaus ar perims medikai. Defibriliatorius: iki 25 kg (apie 8 m.) įjunk vaikišką režimą. Nėra – tinka paprastas.', pies: 'ipusk2' },
+      { d: '5 įpūtimai. Užspausk nosį, pūsk į burną.', t: 'Po sekundę: tik tiek, kad krūtinė pakiltų.', pies: 'vaikasPusk5' },
+      { d: '30 paspaudimų delno pagrindu.', t: 'Apatinė krūtinkaulio pusė. Mažesniam – viena ranka, didesniam – dviem. Gylis – trečdalis krūtinės, apie 5 cm. Kas kartą visai atleisk.', pies: 'vaikas30', ritmas: 30 },
+      { d: '2 įpūtimai. Ir vėl 30.', t: 'Nesustok, kol atsigaus ar perims medikai. Defibriliatorius: iki 25 kg (apie 8 m.) įjunk vaikišką režimą. Nėra – tinka paprastas.', pies: 'vaikasPusk2' },
     ] },
   ] },
-  ne: ['Nesustok, jei nemoki įpūsti: tada tik spausk krūtinę.', 'Nėra nei žmonių, nei telefono? 5 įpūtimai, minutė gaivinimo, tada eik skambinti. Mažą neškis.'], s: ['RCUK_PLS', 'ERC'],
+  ne: ['Nesustok, jei nemoki įpūsti: tada tik spausk krūtinę.', 'Nėra nei žmonių, nei telefono? 5 įpūtimai, minutė gaivinimo, tada eik skambinti. Kūdikį ar mažą vaiką neškis kartu.'], s: ['RCUK_PLS', 'ERC'],
 },
 {
   id: 'uzspringo', v: 'Užspringo', sritis: 'pagalba', gr: 'zmogus', skambink: true, ciklas: 1,
