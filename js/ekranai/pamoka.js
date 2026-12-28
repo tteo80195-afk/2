@@ -38,7 +38,7 @@ export function pamoka(id) {
     baikPamoka(p);
     const dp = dienosPlanas(b, { pamokos, situacijos }, Date.now());
     const sit = dp.situacija.id && !dp.situacija.atlikta ? dp.situacija.id : null;
-    gr.rodyk({ i, piesinys: p.pies, turinys: [
+    gr.rodyk({ i, gale: true, piesinys: p.pies, turinys: [
       h('h2', { tabindex: '-1' }, 'Išsinešk tai'),
       h('ul', { class: 'issinesk' }, p.issinesk.map((x, j) => h('li', h('span', { 'aria-hidden': 'true' }, j + 1), h('span', tekstas(x))))),
       darboKortele(p),

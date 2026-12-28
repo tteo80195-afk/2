@@ -20,7 +20,8 @@ export function grotuvas({ sritis, isKur, pavadinimas, zingsniu = 0, vienas = fa
   const isvalyk = () => { valymai.splice(0).forEach((f) => f()); };
   return {
     el, valymas: (f) => valymai.push(f),
-    rodyk({ i, n = zingsniu, piesinys: p, slepk = false, turinys: t, veiksmai: v = [], fokusas = true }) {
+    rodyk({ i, n = zingsniu, piesinys: p, slepk = false, turinys: t, veiksmai: v = [], fokusas = true, gale = false }) {
+      el.classList.toggle('gale', gale);
       eiga.replaceChildren(...Array.from({ length: n }, (_, j) => h('i', { class: j <= i ? 'yra' : '' })));
       eiga.setAttribute('aria-label', `${Math.min(i + 1, n)} iš ${n}`);
       pies.classList.toggle('slepk', slepk);
