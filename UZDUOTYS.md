@@ -33,15 +33,10 @@ Nuo 17:00 – tik 29, 30, 35 ir rastos klaidos. Kitos lauks.
 - **Kaip tikrinsiu:** visi rinkiniai žali iš švarios kopijos, failo versija sutampa.
 - **Svarba:** kritinė · **Būsena:** laukia
 
-### 32. „Lietuviško balso čia nėra“ ant kiekvieno žingsnio
-- **Kodėl:** ekrane, kur žmogus gaivina, 36 kortelėse po keturis kartus kartojam, ko programėlė nemoka. Tai triukšmas blogiausiu metu.
-- **Ką padaryti:** jei balso nėra – nerodyk nieko. Paaiškinimą palik nustatymuose ir vieną kartą „Kas dabar?“ sąrašo apačioje.
-- **Kaip tikrinsiu:** nė vienoje kortelėje šio sakinio nėra; nustatymuose yra.
-- **Svarba:** didelė · **Būsena:** laukia
-
 ### 33. Mažas telefonas: žaislo mygtukai po ekrano kraštu
 - **Kodėl:** 360x640 visuose 12 žaislų mygtukai bent iš dalies pasislepia po apačia (nuo 23 iki 163 px). Blogiausia lastele-1, -8 ir -7: hormonų žaisle nematyti nė vieno mygtuko, atrodo, kad sugedo.
 - **Ką padaryti:** žemame ekrane mažesnis piešinys, įžangos sakinį po pirmo paspaudimo paslėpk, mygtukai visada matomi.
+- **Tas pats „Paaiškink draugui“:** 360x640 su „Didžiausiomis“ raidėmis klausimas nukirstas per vidurį, o rašymo laukelio nesimato visai. Žemame ekrane piešinį slėpk.
 - **Kaip tikrinsiu:** 360x640 ir 390x664: visų mygtukų apačia virš „Toliau“, per visą žaislą.
 - **Svarba:** didelė · **Būsena:** laukia
 
@@ -49,6 +44,12 @@ Nuo 17:00 – tik 29, 30, 35 ir rastos klaidos. Kitos lauks.
 - **Kodėl:** žadam „vienas A4“. Užpildžiau visus laukus po 50 ženklų („Teta Ona, Liepų g. 4-12, Kaunas, raktai pas kaimynę“) – išėjo 2 lapai, o ventiliai ir dujos liko antrame. Su 140 ženklų – 3.
 - **Ką padaryti:** žemesnis šriftas ir siauresni tarpai, kai pilna (ne mažiau 9 pt). Jei vis tiek netelpa – sąžiningai „2 lapai, spausdink ant abiejų pusių“.
 - **Kaip tikrinsiu:** 50 ženklų visur – 1 lapas; 200 ženklų – aiškus užrašas.
+- **Svarba:** vidutinė · **Būsena:** laukia
+
+### 36. „Didžiausios“ raidės ne tik kortelėse
+- **Kodėl:** jas rinksis tas, kas blogai mato, dažniausiai vyresnis žmogus su mažu telefonu. Krizių kortelės su jomis geros, o pamokose ir „Šiandien“ ekrane pusę vaizdo užima piešinys, atsakymai lieka už krašto.
+- **Ką padaryti:** kai raidės „Didžiausios“ ir ekranas žemesnis nei 700 px – piešinys iki 120 px arba jokio; pirmas atsakymas ir užuomina, kad yra daugiau, matosi iškart.
+- **Kaip tikrinsiu:** 360x640 „Didžiausios“: 10 pamokų ir „Paaiškink draugui“ – be slinkimo matosi klausimas ir bent pirmas pasirinkimas ar laukelis.
 - **Svarba:** vidutinė · **Būsena:** laukia
 
 ## Priimta
@@ -82,6 +83,7 @@ Nuo 17:00 – tik 29, 30, 35 ir rastos klaidos. Kitos lauks.
 - 27. Atsarginė kopija: ar tikrai grįžta viskas – patikrinta 16:20
 - 28. Alga: trys sakiniai, kurių trūksta – patikrinta 16:20
 - 31. Klaviatūra pradžioje – patikrinta 16:40: 5 iš 5. Kaltas buvo testas, ne programėlė
+- 32. „Lietuviško balso čia nėra“ – patikrinta 16:42: kortelėse nebėra
 
 ## Mano sprendimai
 
