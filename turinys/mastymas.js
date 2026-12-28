@@ -58,7 +58,7 @@ export const pamokos = [
     { tipas: 'mitas', pies: 'gincas', t: 'Jei kitas nepripažino, kad klydo, ginčas buvo veltui', tiesa: false, p: 'Nuomonės keičiasi tyliai, namie, po savaitės. Niekas nesako „tu mane perkalbėjai“. Bet kartais išgirsi savo argumentą iš jo lūpų. Nusišypsok ir patylėk.' },
   ],
   siandien: 'Kai kas nors šiandien su tavim nesutiks, pirma perpasakok jo mintį. Tik tada sakyk savo.',
-  issinesk: ['**Pirma perpasakok jo mintį**, kad pasakytų „būtent!“.', '**Kalbėk su stipriausia versija**, ne su kaliause.', '**Kaista ausys? Pertrauka.**'],
+  issinesk: ['**Pirma perpasakok jo mintį**, kad pasakytų „būtent!“.', '**Kalbėk su stipriausia versija**, ne su kaliause.', '**Jokio „visada“ ir „niekada“:** juos sugriauna vienas pavyzdys. Kaista ausys? Pertrauka.'],
   klausimai: [
     { k: 'Ką padaryti prieš sakant, kad nesutinki?', v: ['Perpasakoti jo mintį taip, kad jis sutiktų', 'Išvardyti klaidas nuo didžiausios iki mažiausios', 'Paklausti, iš kur jis tai ištraukė', 'Surasti ką nors, kas tau pritars'], kodel: 'Suprastas žmogus nustoja gintis.' },
     { k: 'Kas yra „šiaudinė kaliausė“ ginče?', v: ['Iškreipta, silpna kito minties versija', 'Argumentas, kurio neįmanoma paneigti', 'Žmogus, kuris pritaria abiem', 'Tylus stebėtojas'], kodel: 'Nugalėti ją lengva, tik kitas žmogus to niekada nesakė.' },

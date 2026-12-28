@@ -15,8 +15,8 @@ export const pamokos = [
       { t: 'Kojinėje', g: 1, p: 'Šiek tiek grynųjų namie – gerai. Visus – ne: vagis, gaisras ir infliacija jos adresą žino.' }] },
     { tipas: 'daryk', pies: 'pagalve', a: 'Padaryk dabar, trys minutės', t: 'Rimtai, dabar. Atsidaryk banką kitame lange.', kas: 'sarasas', v: ['Atidariau atskirą taupomąją sąskaitą', 'Pavadinau ją „Neliesk“', 'Įjungiau automatinį pavedimą algos dieną', 'Suma tokia maža, kad net juokinga'] },
   ],
-  siandien: 'Nustatyk automatinį pervedimą algos dieną. Kad ir dešimt eurų.',
-  issinesk: ['**Pirma 500 eurų**, tik tada visa kita.', '**Algos dieną, automatiškai.** Ne „kas liks“.', '**Atskira nuobodi sąskaita**, ne akcijos.'],
+  siandien: 'Pervesk į atskirą sąskaitą bent 5 eurus. Dabar, kol nepamiršai, kam.',
+  issinesk: ['**Pirma 500 eurų**, tik tada visa kita.', '**Algos dieną, automatiškai.** Ne „kas liks“.', '**Atskira nuobodi sąskaita**, ne akcijos. Banke apdrausta iki 100 000 eurų.'],
   klausimai: [
     { k: 'Kada geriausia atidėti pinigus?', v: ['Algos dieną, automatiškai', 'Mėnesio gale, kas liks nuo išlaidų', 'Kai alga bus didesnė', 'Prieš atostogas'], kodel: 'Ko nematai sąskaitoje, to neišleidi.' },
     { k: 'Kur laikyti pinigus juodai dienai?', v: ['Atskiroje taupomojoje sąskaitoje', 'Kortelėje, kartu su kasdieniais pinigais', 'Akcijose, kad bent augtų', 'Namuose, tarp patalynės'], kodel: 'Jų vertė neturi svyruoti tą dieną, kai prireikia.' },
@@ -145,7 +145,7 @@ export const pamokos = [
     { tipas: 'aiskink', pies: 'krepsys', a: 'Nuobodu yra gerai', t: 'Vienos įmonės akcija gali dingti. Šimtų įmonių krepšelis – vargiai visas iškart. Todėl žmonės perka plačius fondus ir žiūri **mokesčius**: vienas procentas per metus per 30 metų suvalgo didelį kąsnį.\nČia ne patarimas, ką pirkti. Čia patarimas, ko klausti.' },
   ],
   siandien: 'Paklausk žmogaus, kuris gyrėsi uždirbęs: „O kiek kartų praradai?“ Tik klausyk.',
-  issinesk: ['**„Kol nevėlu“ = vėlu.** Neskubėk niekada.', '**Pagalvė pirma**, investicijos paskui.', '**Kris perpus – ar miegosi?** Tiek ir dėk.'],
+  issinesk: ['**„Kol nevėlu“ = vėlu.** Neskubėk niekada.', '**Pagalvė pirma**, investicijos paskui.', '**Kris perpus – ar miegosi?** Tiek ir dėk. Laimėtojai rėkia, pralaimėję tyli.'],
   klausimai: [
     { k: 'Suma krito 50 %. Kiek turi pakilti, kad grįžtum į pradžią?', v: ['100 %', '50 %', '75 %', '150 %'], kodel: 'Iš 500 vėl padaryti 1000 – tai dvigubinti.' },
     { k: 'Kokių pinigų nedėti į akcijas?', v: ['Kurių prireiks po metų ar dvejų', 'Kurių neprireiks dar dvidešimt metų', 'Kurie lieka atidėjus juodai dienai', 'Gautų gimtadienio proga'], kodel: 'Kritimas gali užtrukti ilgiau nei tavo planai.' },
@@ -212,7 +212,7 @@ export const situacijos = [
   },
 },
 {
-  id: 'pinigai-s3', v: 'Draugas prašo 300 eurų', pamoka: 'pinigai-1', pies: 'draugas', kabliukas: '„Iki penktadienio, prisiekiu.“',
+  id: 'pinigai-s3', v: 'Draugas prašo 300 eurų', pamoka: 'pinigai-1', pies: 'draugas', s: [], kabliukas: '„Iki penktadienio, prisiekiu.“',
   mazgai: {
     pradzia: { t: 'Mantas: „Gelbėk, 300 iki penktadienio, kredito įmoka dega.“ Praeitą kartą „penktadienis“ užtruko keturis mėnesius. Turi 420 €, nuoma už savaitės.', v: [
       { t: '„300 negaliu. Galiu 50, ir jų negrąžink“', i: 'penk' }, { t: 'Skolinu 300, nepatogu atsakyti', i: 'skolina' }, { t: 'Neatrašau', i: 'tyli' }] },

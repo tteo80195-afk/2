@@ -64,7 +64,7 @@ export function ivertink(kortele, g, dabar) {
   const po = g === KLYDAU ? 1 : riba(Math.round(S), 1, MAX_DIENU);
   return {
     S: +S.toFixed(3), D: +D.toFixed(3), paskut: dabar, kitas: pridekDienu(dabar, po),
-    kartai: kortele.kartai + 1, klaidos: kortele.klaidos + (g === KLYDAU ? 1 : 0),
+    kartai: kortele.kartai + 1, pamirsta: g === KLYDAU, klaidos: kortele.klaidos + (g === KLYDAU ? 1 : 0),
   };
 }
 
@@ -81,7 +81,7 @@ export function laikasKartoti(korteles, dabar, max = Infinity) {
 /** Vidutinė tikimybė prisiminti dabar (0…1) arba null, jei kortelių nėra. */
 export function atmintis(sarasas, dabar) {
   if (!sarasas.length) return null;
-  return sarasas.reduce((s, k) => s + tikimybe(dienuTarp(k.paskut, dabar), k.S), 0) / sarasas.length;
+  return sarasas.reduce((s, k) => s + (k.pamirsta && dienuTarp(k.paskut, dabar) === 0 ? 0 : tikimybe(dienuTarp(k.paskut, dabar), k.S)), 0) / sarasas.length;
 }
 
 /** Kiek kortelių ateina kiekvieną iš artimiausių `n` dienų (vėluojančios priskiriamos šiandienai). */

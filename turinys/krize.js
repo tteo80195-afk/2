@@ -14,7 +14,7 @@ export const pamokos = [
     { tipas: 'daryk', pies: 'telefonasP', a: 'Ar tavo telefonas perspės?', t: 'Tai ne SMS, o atskira telefono funkcija. Patikrink dabar, užtruks minutę.', kas: 'sarasas', v: ['iPhone: Nustatymai → Pranešimai → pačioje apačioje įjunk visus perspėjimus', 'Android: nustatymų paieškoje įrašyk „įspėjimai“ ir įjunk nepaprastuosius', 'Telefonas atnaujintas', 'Dvi SIM? Lietuviška turi būti pirmoji'] },
   ],
   siandien: 'Telefono nustatymuose rask „Įspėjimai apie pavojų“ ir pažiūrėk, ar įjungta.',
-  issinesk: ['**Sirena = įsijunk žinias**, ne eik prie lango.', '**Raudona – slėpkis. Balta – išeik.** Tyla dar nieko nereiškia.', '**Patikrink perspėjimus telefone** šiandien, ne tada.'],
+  issinesk: ['**Sirena = įsijunk žinias**, ne eik prie lango.', '**Raudona – slėpkis. Balta – išeik.** Tyla dar nieko nereiškia.', '**Artimiesiems – žinutė**, ne skambutis. Tinklą palik tiems, kam reikia pagalbos.'],
   klausimai: [
     { k: 'Išgirdai „Dėmesio visiems“. Ką darai pirmiausia?', v: ['Skaitau perspėjimą ir įsijungiu LRT', 'Skambinu 112 paklausti, kas čia vyksta', 'Einu prie lango pažiūrėti, ar kas matyti', 'Sėdu į automobilį ir važiuoju iš miesto'], kodel: 'Sirena tik pažadina. Nurodymai ateina per žinias ir telefoną.' },
     { k: 'Po raudonos paskelbė geltoną. Ar jau galima išeiti?', v: ['Dar ne, laukiu baltos', 'Taip, pavojus baigėsi', 'Taip, bet tik bėgte', 'Tik su šalmu'], kodel: 'Geltona reiškia, kad pavojus vis dar tikėtinas.' },
@@ -134,7 +134,7 @@ export const pamokos = [
       { t: 'Nieko nesakau, tik tyliai ištrinu žinutę iš jos telefono', g: 1, p: 'Šitos žinutės nebeliks, bet rytoj ateis kita. Atpažinti ji išmoks tik tada, kai patikrinsit kartu.' }] },
   ],
   siandien: 'Paimk paskutinę žinią, kuri tave supykdė, ir rask, kas pirmas ją paskelbė.',
-  issinesk: ['**Skuba + siaubas + „persiųsk“** = tikrink.', '**Nesidalyk net su prierašu** „gal netiesa“.', '**Pirma jausmas, tada faktai.** Ypač su artimais.'],
+  issinesk: ['**Skuba + siaubas + „persiųsk“** = palygink bent tris skirtingus šaltinius.', '**Nesidalyk net su prierašu** „gal netiesa“.', '**Pirma jausmas, tada faktai.** Ypač su artimais.'],
   klausimai: [
     { k: 'Abejoji žinute, bet bijai, kad tiesa. Ar persiųsti su prierašu „gal netiesa“?', v: ['Ne, nesidalyti visai', 'Taip, dėl viso pikto', 'Taip, bet tik šeimai', 'Taip, jei daug šauktukų'], kodel: 'Prierašas pasimeta, o baimė lieka.' },
     { k: 'Kiek šaltinių verta palyginti?', v: ['Bent tris skirtingus', 'Vieną, jei jis patinka', 'Dešimt komentarų', 'Nė vieno, užtenka nuojautos'], kodel: 'KAM prašo daugiau nei vieno, trys – mūsų atsarga. Ir skirtingus: trys puslapiai, nurašę vienas nuo kito, yra vienas šaltinis.' },

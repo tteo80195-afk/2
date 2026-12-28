@@ -66,3 +66,6 @@ const DIEN = ['sekmadienis', 'pirmadienis', 'antradienis', 'trečiadienis', 'ket
 export const data = (d) => { const x = new Date(d); return `${MEN[x.getMonth()]} ${x.getDate()} d.`; };
 export const savDiena = (d) => DIEN[new Date(d).getDay()];
 export const dienomis = (n) => (n <= 1 ? 'rytoj' : n < 14 ? `po ${kiek(n, 'dienos', 'dienų', 'dienų')}` : n < 60 ? `po ${kiek(Math.round(n / 7), 'savaitės', 'savaičių', 'savaičių')}` : `po ${kiek(Math.round(n / 30), 'mėnesio', 'mėnesių', 'mėnesių')}`);
+
+/** Data su metais: „2026 m. gruodžio 28 d.“ */
+export const dataM = (x) => `${new Date(x).getFullYear()} m. ${data(x)}`;

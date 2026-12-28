@@ -18,15 +18,15 @@ const BLOGI = {
 await Promise.all([
   ...Object.entries(BLOGI).map(([v, d]) => seka(`sugadinti duomenys: ${v}`, async () => {
     const p = await naujas(); await p.addInitScript(([r, x]) => { if (!sessionStorage.dbl) { localStorage[r] = x; sessionStorage.dbl = 1; } }, [R, d]);
-    for (const k of KELIAI) { await p.goto(url + k); await p.reload(); await p.waitForTimeout(40); assert.ok((await p.locator('#app h1,#app h2,#app h3,#app .v').count()) > 0, `${k} tuščias; ${p.klaidos}`); assert.deepEqual(p.klaidos, [], k); }
+    for (const k of KELIAI) { await p.goto(url + k); await p.reload(); await p.locator('#app h1,#app h2,#app h3,#app .v').first().waitFor({ state: 'attached', timeout: 4000 }).catch(() => {}); assert.ok((await p.locator('#app h1,#app h2,#app h3,#app .v').count()) > 0, `${k} tuščias; ${p.klaidos}`); assert.deepEqual(p.klaidos, [], k); }
   })),
   seka('kopija: išsaugoti, ištrinti, grąžinti, atkurti', async () => {
     const p = await naujas(); await p.goto(url); await p.evaluate(([r, x]) => { localStorage[r] = x; }, [R, JSON.stringify(geraBusena)]); await p.goto(`${url}#/nustatymai`); await p.reload();
     const [f] = await Promise.all([p.waitForEvent('download'), p.getByText('Išsaugoti kopiją').click()]);
     const kelias = await f.path(), turinys = JSON.parse(await readFile(kelias, 'utf8')); assert.ok(turinys.baigtos['pagalba-1']);
-    await p.getByText('Ištrinti viską').click(); await p.waitForURL(/pradzia/); assert.equal(await p.evaluate((r) => localStorage[r] ?? null, R), null);
+    await p.getByText('Ištrinti viską').click(); await p.getByText('Taip, ištrinti').click(); await p.waitForURL(/pradzia/); assert.equal(await p.evaluate((r) => localStorage[r] ?? null, R), null);
     await p.getByRole('button', { name: 'Grąžinti' }).click(); await p.waitForTimeout(80); assert.ok(await p.evaluate((r) => JSON.parse(localStorage[r]).baigtos['pagalba-1'], R));
-    await p.goto(`${url}#/nustatymai`); await p.getByText('Ištrinti viską').click(); await p.waitForURL(/pradzia/); await p.goto(`${url}#/nustatymai`);
+    await p.goto(`${url}#/nustatymai`); await p.getByText('Ištrinti viską').click(); await p.getByText('Taip, ištrinti').click(); await p.waitForURL(/pradzia/); await p.goto(`${url}#/nustatymai`);
     await p.setInputFiles('input[type=file]', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('labas') }); await p.getByText('perskaityti nepavyko').waitFor();
     await p.setInputFiles('input[type=file]', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') }); await p.getByText('Tai ne „Atramos“').waitFor();
     await p.setInputFiles('input[type=file]', kelias); await p.getByText('Atkurta iš failo').waitFor(); assert.ok(await p.evaluate((r) => JSON.parse(localStorage[r]).baigtos['pagalba-1'], R)); assert.deepEqual(p.klaidos, []);
@@ -38,7 +38,7 @@ await Promise.all([
     await p.goto(`${url}#/spauda`); assert.ok(await p.getByText('Mama <b>').count()); assert.ok(await p.locator('.sp-k').count() > 23); const n = ((await p.pdf({ preferCSSPageSize: true })).toString('latin1').match(/\/Type\s*\/Page\b/g) ?? []).length; console.log('   spaudos lapų:', n); assert.ok(n >= 1 && n <= 5); assert.deepEqual(p.klaidos, []);
   }),
   seka('be localStorage vis tiek veikia', async () => {
-    const p = await naujas(); await p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('ne'); } })); await p.goto(`${url}#/dabar`); assert.ok(await p.locator('.sos-tinklas a').count() > 20); await p.goto(`${url}#/nustatymai`); await p.getByText('neleidžia saugoti').waitFor(); assert.deepEqual(p.klaidos, []);
+    const p = await naujas(); await p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('ne'); } })); await p.goto(`${url}#/dabar`); await p.locator('.sos-tinklas a').first().waitFor(); assert.ok(await p.locator('.sos-tinklas a').count() > 20); await p.goto(`${url}#/nustatymai`); await p.getByText('neleidžia saugoti').waitFor(); assert.deepEqual(p.klaidos, []);
   }),
   seka('vien klaviatūra: pradžia → testas → pamoka iki galo', async () => {
     const p = await naujas(); await p.goto(url); await p.waitForSelector('.pag');

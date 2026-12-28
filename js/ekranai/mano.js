@@ -1,7 +1,7 @@
 // „Mano kortelė“: tai, ką per krizę reikia rasti be interneto ir be atminties. Lieka tik šiame įrenginyje.
-import { h, pikt, tekstas, data } from '../ui.js';
+import { h, pikt, tekstas, dataM } from '../ui.js';
 import { b, issaugok } from '../busena.js';
-import { kortelesKrizei } from '../../turinys/index.js';
+import { kortelesKrizei } from '../../turinys/krizes.js';
 
 export const LAUKAI = [
   ['Kam skambinti', [['v1', 'Pirmas žmogus', 'Vardas'], ['t1', 'Pirmo telefonas', '+370…', 'tel'], ['v2', 'Antras žmogus', 'Vardas'], ['t2', 'Antro telefonas', '+370…', 'tel'], ['v3', 'Kas nors kitame mieste', 'Vardas'], ['t3', 'Telefonas', '+370…', 'tel']]],
@@ -45,6 +45,6 @@ export function spauda() {
       h('p', { class: 'sp-112' }, 'Bėda? ', h('b', '112'), '. Pasakyk: kur, kas nutiko, kiek žmonių. Nepadėk ragelio pirmas.'),
       turi.length > 0 && h('section', { class: 'sp-k sp-mano' }, h('h2', 'Mano kortelė'), turi.map(([v, l]) => h('div', h('h3', v), h('dl', { class: 'mano-dl' }, l.map(([k, vardas]) => [h('dt', vardas), h('dd', b.mano[k])]))))),
       // Slaptos kortelės ant šaldytuvo nekabinam.
-      kortelesKrizei.filter((k) => !k.slapta).map((k) => h('section', { class: 'sp-k' }, h('h2', k.v), h('ol', k.z.map((z) => h('li', h('b', tekstas(z.d)), z.t && [' ', tekstas(z.t)], z.palauk && [' ', h('b', `(${z.palauk.split('. ')[0]}.)`)], z.tel && [' ', h('b', z.tel.map((x) => `${x.v} ${x.r}`).join(', '), '.')]))), k.ne && h('p', { class: 'sp-ne' }, h('b', 'Ne: '), k.ne.map((x, i) => [i > 0 && ' ', tekstas(x)])))),
-      h('p', { class: 'sp-pab' }, `„Atrama“, ${data(Date.now())} ${new Date().getFullYear()}. Dalis patarimų dar laukia sutikrinimo su oficialiais šaltiniais – žr. programėlėje. Mokytis geriausia gyvai, pirmosios pagalbos kursuose.`))) };
+      kortelesKrizei.filter((k) => !k.slapta).map((k) => h('section', { class: 'sp-k' }, h('h2', k.v), h('ol', k.z.map((z) => h('li', h('b', tekstas(z.d)), z.t && [' ', tekstas(z.t)], z.palauk && [' ', h('b', `(${z.palauk.split('. ')[0]}.)`)], z.tel && [' ', h('b', z.tel.map((x) => `${x.v} ${x.r}`).join(', '), '.')]))), k.ne && h('p', { class: 'sp-ne' }, h('b', 'Atsargiai: '), k.ne.map((x, i) => [i > 0 && ' ', tekstas(x)])))),
+      h('p', { class: 'sp-pab' }, `„Atrama“, ${dataM(Date.now())}. Dalis patarimų dar laukia sutikrinimo su oficialiais šaltiniais – žr. programėlėje. Mokytis geriausia gyvai, pirmosios pagalbos kursuose.`))) };
 }

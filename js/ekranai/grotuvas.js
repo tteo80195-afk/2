@@ -30,6 +30,9 @@ export function grotuvas({ sritis, isKur, pavadinimas, zingsniu = 0, vienas = fa
       turinys.replaceChildren(...t); turinys.scrollTop = 0;
       veiksmai.replaceChildren(...v);
       scrollTo({ top: 0, behavior: 'instant' });
+      // Pamokos gale svarbiausia – ką daryti šiandien. Jei netelpa, užleidžia vietą piešinys.
+      pies.classList.remove('be-pies');
+      if (gale) { const e = turinys.querySelector('.salt-d summary'); if (e && e.getBoundingClientRect().bottom > innerHeight - el.lastChild.offsetHeight) pies.classList.add('be-pies'); }
       if (fokusas) turinys.querySelector('h2')?.focus({ preventScroll: true });
     },
     /** Užrašai piešinyje pasirodo tik atsakius – kitaip jie pasako atsakymą. */

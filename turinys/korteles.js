@@ -12,7 +12,7 @@ export const korteles = [
     { d: 'Atlošk galvą. Žiūrėk į krūtinę iki 10 sekundžių.', t: 'Gargia, kriokia, žiopčioja – **tai ne kvėpavimas**. Abejoji? Gaivink.', pies: 'gargia' },
     { d: 'Spausk krūtinės vidurį. Stipriai ir greitai.', t: '5–6 cm gylio, rankos tiesios. Leisk krūtinei pakilti. Moki įpūsti – 30 paspaudimų ir 2 įpūtimai. Nemoki – tik spausk.', pies: 'gaivinimas', ritmas: true },
     { d: 'Atnešė defibriliatorių? Įjunk ir klausyk balso.', t: 'Lipdukai ant nuogos krūtinės: po dešiniu raktikauliu ir kairiame šone po pažastimi. Per klaidą jis netrenks.', pies: 'lipdukai' },
-    { d: 'Nesustok, kol perims medikai.', t: 'Arba kol žmogus pabus ir ims normaliai kvėpuoti. Pavargai – keiskitės kas dvi minutes.', pies: 'gaivinimas', ritmas: true },
+    { d: 'Nesustok, kol perims medikai.', t: 'Arba kol žmogus ims normaliai kvėpuoti. Pavargai – keiskitės kas dvi minutes.', pies: 'gaivinimas', ritmas: true },
   ],
   ne: ['Nelauk, „gal atsigaus“.', 'Neieškok pulso: sugaiši.', 'Nebijok sulaužyti šonkaulio. Blogiau nepadarysi.'], s: ['ERC', 'RCUK_BLS'],
 },

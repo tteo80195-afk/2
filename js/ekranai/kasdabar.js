@@ -1,9 +1,9 @@
 // „Kas dabar?“ – krizių kortelės. Viskas veikia be ryšio, vienas žingsnis – vienas ekranas, didelės raidės.
 import { h, svg, pikt, tekstas } from '../ui.js';
-import { kortelesKrizei, kortelePagal } from '../../turinys/index.js';
+import { kortelesKrizei, kortelePagal } from '../../turinys/krizes.js';
 import { piesinys } from '../piesiniai/index.js';
 import { b } from '../busena.js';
-import { saltiniai } from './pamoka.js';
+import { saltiniai } from './saltiniai.js';
 import { manoSantrauka } from './mano.js';
 import { paieskosLaukas, pamirskPaieska } from './paieska.js';
 
@@ -69,7 +69,7 @@ export function krizesKortele(id) {
       h('div', { class: 'krk-t' }, z.pies && svg(piesinys(z.pies)), h('p', { class: 'zyma' }, `${kelias.length ? `${kelias.map((x) => x.v).join(' · ')} · ` : ''}${i + 1} iš ${Z.length}`), did, z.ritmas && ritmas(valymai), z.t && h('p', { class: 'pap' }, tekstas(z.t)), numeriai(z.tel), kitaKortele(z), pask && nes() && nedaryk({ ne: nes() }), z.skelbk && skelbk(z.skelbk)),
       h('div', { class: 'krk-a' }, sk, pask && kelias.length > 1 && linija, h('div', { class: i > 0 || kelias.length ? 'du' : '' },
         (i > 0 || kelias.length > 0) && h('button', { type: 'button', class: 'sal', 'aria-label': i > 0 ? 'Ankstesnis žingsnis' : 'Atgal, pasirinkti kitaip', onclick: atgal }, pikt('atgal', 30)),
-        pask ? (k.ciklas !== undefined ? h('button', { type: 'button', class: 'pag pilnas', onclick: () => { i = k.ciklas; pies(); } }, 'Kartoti') : h('a', { class: 'pag pilnas', href: b.testas || k.rimta ? '#/dabar' : '#/pradzia', ...i_sarasa }, k.rimta ? 'Uždaryti' : 'Baigta')) : h('button', { type: 'button', class: 'pag pilnas', onclick: () => { i++; pies(); } }, 'Toliau'))));
+        pask ? (k.ciklas !== undefined ? h('button', { type: 'button', class: 'pag pilnas', onclick: () => { i = k.ciklas; pies(); } }, 'Kartoti') : h('a', { class: 'pag pilnas', href: b.testas || k.rimta ? '#/dabar' : '#/pradzia', ...(k.slapta ? i_sarasa : { onclick: pamirskPaieska }) }, k.rimta ? 'Uždaryti' : 'Baigta')) : h('button', { type: 'button', class: 'pag pilnas', onclick: () => { i++; pies(); } }, 'Toliau'))));
     scrollTo(0, 0); did.focus({ preventScroll: true });
     talpink();
   };
@@ -85,7 +85,7 @@ function pasirink(s, { linija, sk, atgal, eik }) {
   h('div', { class: 'krk-a' }, sk, h('div', { class: atgal ? 'du' : '' }, atgal && h('button', { type: 'button', class: 'sal', 'aria-label': 'Atgal, pasirinkti kitaip', onclick: atgal }, pikt('atgal', 30)), linija))];
 }
 
-const nedaryk = (k) => h('div', { class: 'ats', style: 'background:var(--popierius);color:var(--tusas)' }, h('b', { class: 'v1' }, 'Tik nedaryk šito'), h('ul', { style: 'padding-left:1.1em' }, k.ne.map((x) => h('li', tekstas(x)))));
+const nedaryk = (k) => h('div', { class: 'ats', style: 'background:var(--popierius);color:var(--tusas)' }, h('b', { class: 'v1' }, 'Atsargiai'), h('ul', { style: 'padding-left:1.1em' }, k.ne.map((x) => h('li', tekstas(x)))));
 
 /** Tekstas, kurį galima perskaityti garsiai policijai, bankui ar 112. */
 const skelbk = (t) => h('blockquote', { style: '--kortele:#fff;background:var(--popierius)' }, h('p', t));

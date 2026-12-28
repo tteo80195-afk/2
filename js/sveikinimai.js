@@ -11,7 +11,7 @@ export function sveikinimas(busena, dp, dabar) {
   if (!Object.keys(busena.baigtos).length) return 'Na, pradedam.';
   const pamoka = dp.pamoka.atlikta || !dp.pamoka.id, situacija = dp.situacija.atlikta || !dp.situacija.id;
   if (pamoka && situacija && !dp.kartojimas.kiek) return isEiles(v >= 21 || v < 5 ? SVEIKINIMAI.baigtaVelai : SVEIKINIMAI.baigta, dabar);
-  if (dp.grizta) return 'Seniai nesimatėm.';
+  if (dp.grizta && dp.kartojimas.kiek) return 'Seniai nesimatėm.';
   return isEiles(SVEIKINIMAI[metas(v)], dabar);
 }
 

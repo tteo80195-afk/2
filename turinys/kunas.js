@@ -115,7 +115,7 @@ export const pamokos = [
     { tipas: 'mitas', pies: 'panika', t: 'Pirmą kartą gyvenime skauda ir spaudžia krūtinę. Turbūt panika', tiesa: false, p: 'Nespėliok. Panikos ataka ir infarktas gali atrodyti vienodai. Pirmą kartą – 112. Geriau dešimt kartų be reikalo nei vieną per vėlai.' },
   ],
   siandien: 'Penkias minutes kvėpuok: 5 sekundes įkvėpk, 5 iškvėpk. Tinka autobuse ir eilėje.',
-  issinesk: ['**Kūnas neskiria tigro nuo laiško.**', '**Kvėpavimas – pultelis:** 5 įkvėpti, 5 iškvėpti.', '**Pirmą kartą skauda krūtinę – 112**, ne „turbūt panika“.'],
+  issinesk: ['**Kūnas neskiria tigro nuo laiško.**', '**Kvėpavimas – pultelis:** 5 įkvėpti, 5 iškvėpti.', '**Panika praeina per 5–20 minučių.** Pirmą kartą skauda krūtinę – 112, ne „turbūt panika“.'],
   klausimai: [
     { k: 'Kuris stresas kenkia labiausiai?', v: ['Tas, kuris nesibaigia', 'Trumpas prieš egzaminą', 'Kiekvienas', 'Joks'], kodel: 'Trumpas mobilizuoja, ilgas dėvi.' },
     { k: 'Kiek dažniausiai trunka panikos ataka?', v: ['5–20 minučių', '2–3 dienas', 'Kelias valandas', 'Kol išgeri vaistų'], kodel: 'Žinojimas, kad ji baigsis, jau padeda.' },

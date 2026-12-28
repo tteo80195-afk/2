@@ -4,7 +4,7 @@ import { variantai } from './zingsniai.js';
 import { klausimasPagal, pamokos } from '../../turinys/index.js';
 import { b, atsakyk, issaugok } from '../busena.js';
 import { laikasKartoti, ivertink, dienuTarp, tikimybe, KLYDAU, SPEJAU, PRISIMINIAU, LENGVA } from '../kartojimas.js';
-import { kartojimoEile, kitaPamoka } from '../planas.js';
+import { kartojimoEile, kitaPamoka, griztama } from '../planas.js';
 
 export function kartojimas() {
   const ke = kartojimoEile(b, Date.now(), klausimasPagal, !kitaPamoka(b, pamokos)), eile = ke.eile.slice(0, ke.kiek || ke.riba).map((id) => ({ id }));
@@ -24,15 +24,16 @@ export function kartojimas() {
         gr.atverk();
         const ok = p.g === 2;
         if (!ok) for (const v of po.querySelectorAll('.v')) if (v.textContent.includes(k.v[0].replaceAll('**', ''))) { v.classList.remove('blanki'); v.classList.add('g2'); }
-        po.append(h('div', { class: 'ats', role: 'status' }, h('b', { class: 'v1' }, ok ? 'Taip.' : `Ne. Teisingai: ${k.v[0]}`), tekstas(k.kodel)));
-        if (antras) { veik.replaceChildren(h('button', { type: 'button', class: 'pag pilnas', onclick: kitas }, 'Toliau')); return; }
+        const ats = h('div', { class: 'ats', role: 'status' }, h('b', { class: 'v1' }, ok ? 'Taip.' : `Ne. Teisingai: ${k.v[0]}`), tekstas(k.kodel)); po.append(ats);
+        if (antras) { veik.replaceChildren(h('button', { type: 'button', class: 'pag pilnas', onclick: kitas }, 'Toliau')); return ats; }
         if (!ok) {
           atsakyk(id, KLYDAU); pamirsta.push(id); eile.push({ id, antras: 1 });
           veik.replaceChildren(h('button', { type: 'button', class: 'pag pilnas', onclick: kitas }, 'Supratau. Paklausk dar kartą vėliau'));
-          return;
+          return ats;
         }
         const g = (v, t) => { const po2 = dienuTarp(Date.now(), ivertink(b.korteles[id], v, Date.now()).kitas); return h('button', { type: 'button', onclick: () => { atsakyk(id, v); atsiminta++; kitas(); } }, t, h('small', dienomis(po2))); };
         veik.replaceChildren(h('p', { class: 'maza blankus', style: 'text-align:center' }, 'Kaip ėjosi prisiminti?'), h('div', { class: 'vert' }, g(SPEJAU, 'Spėjau'), g(PRISIMINIAU, 'Prisiminiau'), g(LENGVA, 'Be vargo')));
+        return ats;
       } }));
     } }, 'Rodyk variantus');
     veik.append(rodykV);
@@ -49,7 +50,7 @@ export function kartojimas() {
         : pamirsta.length === 0 ? `${kiek(viso, 'klausimas', 'klausimai', 'klausimų')}, nė vieno pro šalį. Kitą kartą paklausiu vėliau.`
           : `Prisiminei ${atsiminta} iš ${viso}. Tai, ką pamiršai, sugrįš rytoj – ir tai normalu: būtent po klaidos įsimena geriausiai.`),
       pamirsta.length > 0 && h('ul', { class: 'issinesk' }, pamirsta.map((id) => { const { k } = klausimasPagal(id); return h('li', h('span', '↺'), h('span', h('b', k.v[0]), h('br'), h('span', { class: 'blankus maza' }, k.k))); })),
-    ].filter(Boolean), veiksmai: [liko ? h('a', { class: 'pag pilnas', href: '#/kartojimas', onclick: () => dispatchEvent(new HashChangeEvent('hashchange')) }, `Dar ${kiek(liko, 'klausimas', 'klausimai', 'klausimų')}`) : null, h('a', { class: liko ? 'sal pilnas' : 'pag pilnas', href: '#/' }, 'Į šiandieną')].filter(Boolean) });
+    ].filter(Boolean), veiksmai: [liko ? h('a', { class: griztama(b, Date.now()) ? 'sal pilnas' : 'pag pilnas', href: '#/kartojimas', onclick: () => dispatchEvent(new HashChangeEvent('hashchange')) }, `Dar ${kiek(liko, 'klausimas', 'klausimai', 'klausimų')}`) : null, h('a', { class: liko && !griztama(b, Date.now()) ? 'sal pilnas' : 'pag pilnas', href: '#/' }, 'Į šiandieną')].filter(Boolean) });
   };
   viso ? klausk() : pabaiga();
   return { el: gr.el, baik: () => { gr.baik(); issaugok(); }, pavadinimas: 'Kartojimas', pilnas: true };

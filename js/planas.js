@@ -14,9 +14,9 @@ export function sriciuEile(atsakymai = {}, aktualu = []) {
   return [...BAZINE].sort((a, b) => balas(b) - balas(a) || BAZINE.indexOf(a) - BAZINE.indexOf(b));
 }
 
-/** 7 dienos: po pirmą pamoką iš kiekvienos srities. */
-export function septynios(eile, pamokos) {
-  return eile.map((s) => pamokos.find((p) => p.sritis === s)?.id).filter(Boolean);
+/** 7 dienos: po pirmą dar nebaigtą pamoką iš kiekvienos srities. */
+export function septynios(eile, pamokos, baigtos = {}) {
+  return eile.map((s) => (pamokos.find((p) => p.sritis === s && !baigtos[p.id]) ?? pamokos.find((p) => p.sritis === s))?.id).filter(Boolean);
 }
 
 export const tosPaciosDienos = (a, b) => dienosPradzia(a) === dienosPradzia(b);
@@ -106,13 +106,16 @@ export function dienosPlanas(busena, { pamokos, situacijos }, dabar) {
     forma, grizta: griztama(busena, dabar),
     kartojimas: { pirma: k.eile[0] ?? null, kiek: k.kiek, viso: k.viso, atlikta: Boolean(siandien(busena.kartota)) && !k.kiek },
     pamoka: { id: pamokaSiandien ?? nauja ?? senaPamoka(busena, pamokos, dabar), atlikta: Boolean(pamokaSiandien), sena: forma },
-    situacija: { id: situacijaSiandien ?? kitaSituacija(busena, situacijos, pamokos, dabar), atlikta: Boolean(situacijaSiandien) },
+    // Kol pamoka laukia, rodom istoriją, kuri ateis po jos.
+    situacija: { id: situacijaSiandien ?? kitaSituacija(pamokaSiandien || !nauja ? busena : { ...busena, baigtos: { ...busena.baigtos, [nauja]: { kada: dabar } } }, situacijos, pamokos, dabar), atlikta: Boolean(situacijaSiandien), poPamokos: !pamokaSiandien && Boolean(nauja) },
   };
 }
 
 /** Vienas sakinys iš anksčiau baigtos pamokos – kasdien vis kitas. Null, kol nėra iš ko rinktis. */
 export function dienosPriminimas(busena, pamokos, dabar) {
-  const sar = pamokos.filter((p) => busena.baigtos[p.id] && !tosPaciosDienos(busena.baigtos[p.id].kada, dabar))
+  // Pamokos, kurių klausimai šiandien dar laukia, tyli: kitaip pats ekranas pasakytų atsakymą.
+  const laukia = new Set(laikasKartoti(busena.korteles ?? {}, dabar).map((id) => id.split('.')[0]));
+  const sar = pamokos.filter((p) => busena.baigtos[p.id] && !laukia.has(p.id) && !tosPaciosDienos(busena.baigtos[p.id].kada, dabar))
     .flatMap((p) => (p.issinesk ?? []).map((t) => ({ t, p })));
   if (!sar.length) return null;
   const d = Math.round(dienosPradzia(dabar) / 86400000);
@@ -123,7 +126,8 @@ export function dienosPriminimas(busena, pamokos, dabar) {
 export function sritiesPazanga(busena, sritis, pamokos, dabar) {
   const visos = pamokos.filter((p) => p.sritis === sritis);
   const ids = visos.flatMap((p) => p.klausimai.map((_, i) => `${p.id}.${i}`));
-  const turimos = ids.map((id) => busena.korteles[id]).filter(Boolean);
+  // Dar neklaustos kortelės nieko nepasako apie atmintį, o šiandien pamiršta – pamiršta.
+  const turimos = ids.map((id) => busena.korteles[id]).filter((k) => k?.kartai > 0);
   return {
     baigta: visos.filter((p) => busena.baigtos[p.id]).length, viso: visos.length,
     korteliu: turimos.length, atmintis: atmintis(turimos, dabar),

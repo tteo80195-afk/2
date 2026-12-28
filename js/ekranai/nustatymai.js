@@ -1,21 +1,8 @@
-import { h, pikt, data } from '../ui.js';
+import { h, pikt, dataM, kiek } from '../ui.js';
 import { b, issaugok, pakeisk, sutvarkyk, istrinkViska, saugoma } from '../busena.js';
+import { taikykTema, zinute } from '../tema.js';
 import { diegimoKortele, priminimas } from '../diegimas.js';
 import { pamokos, situacijos, kortelesKrizei, SALTINIAI } from '../../turinys/index.js';
-
-export function taikykTema() {
-  const { tema, sriftas } = b.nustatymai, r = document.documentElement;
-  const tamsi = tema === 'tamsi' || (tema === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches);
-  r.dataset.tema = tamsi ? 'tamsi' : 'sviesi'; r.dataset.sriftas = sriftas;
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', tamsi ? '#14131d' : '#eceef5');
-}
-
-export function zinute(t, veiksmas) {
-  document.querySelector('.zinute')?.remove();
-  const z = h('div', { class: 'zinute', role: 'status' }, t, veiksmas && h('button', { type: 'button', onclick: () => { z.remove(); veiksmas.f(); } }, veiksmas.t));
-  document.body.append(z);
-  setTimeout(() => z.remove(), veiksmas ? 9000 : 4000);
-}
 
 export function nustatymai(perpiesk) {
   const seg = (k, v) => h('div', { class: 'seg', role: 'group' }, v.map(([id, t]) => h('button', { type: 'button', 'aria-pressed': String(b.nustatymai[k] === id), onclick: () => { b.nustatymai[k] = id; issaugok(); taikykTema(); perpiesk(); } }, t)));
@@ -35,8 +22,19 @@ export function nustatymai(perpiesk) {
           h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'sal', onclick: () => {
             const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' })), download: `atrama-${new Date().toISOString().slice(0, 10)}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); zinute('Kopija išsaugota failu.');
           } }, 'Išsaugoti kopiją'), h('button', { type: 'button', class: 'sal', onclick: () => failas.click() }, 'Atkurti iš failo'), failas),
-          h('button', { type: 'button', class: 'sal', style: 'color:var(--blogai);justify-self:start', onclick: () => { const sena = structuredClone(b); istrinkViska(); taikykTema(); location.hash = '#/pradzia'; zinute('Ištrinta.', { t: 'Grąžinti', f: () => { pakeisk(sena); taikykTema(); location.hash = '#/'; } }); } }, 'Ištrinti viską'))),
+          trinti())),
       h('div', { class: 'tarpas' },
-        h('section', { class: 'kort tarpas' }, h('h3', 'Kuo čia tikėti'), h('p', { class: 'maza' }, `Prie kiekvienos pamokos parašyta, iš kur ji ir kada tikrinta. „Patikrinta“ reiškia, kad šaltinis atidarytas ir perskaitytas. „Nepatikrinta“ – kad tekstas dar laukia palyginimo su originalu.`), h('p', { class: 'maza' }, `Dabar: ${taip} iš ${viso.length} šaltinių patikrinti. ${pamokos.length} pamokos, ${situacijos.length} situacijos, ${kortelesKrizei.length} krizių kortelės.`), h('p', { class: 'maza blankus' }, `Naujausias tikrinimas: ${data(viso.map((s) => s.data).sort().at(-1))}`)),
+        h('section', { class: 'kort tarpas' }, h('h3', 'Kuo čia tikėti'), h('p', { class: 'maza' }, `Prie kiekvienos pamokos parašyta, iš kur ji ir kada tikrinta. „Patikrinta“ reiškia, kad šaltinis atidarytas ir perskaitytas. „Nepatikrinta“ – kad tekstas dar laukia palyginimo su originalu.`), h('p', { class: 'maza' }, `Dabar: ${taip} iš ${viso.length} šaltinių patikrinti. ${pamokos.length} pamokos, ${situacijos.length} situacijos, ${kortelesKrizei.length} krizių kortelės.`), h('p', { class: 'maza blankus' }, `Naujausias tikrinimas: ${dataM(viso.map((s) => s.data).sort().at(-1))}`)),
         h('section', { class: 'kort tarpas' }, h('h3', 'Sąžiningai'), h('p', { class: 'maza' }, 'Tai ne gydytojas ir ne advokatas. Pirmąją pagalbą išmok gyvai: kursai trunka dieną, o rankos prisimena geriau nei akys. Kai bėda didelė – 112, teisininkas arba žmogus, kuris tuo užsiima.'), h('a', { class: 'sal', style: 'justify-self:start', href: 'https://redcross.lt/pirmosios-pagalbos-mokymai-gyventojams-nemokamai/', target: '_blank', rel: 'noopener noreferrer' }, 'Raudonojo Kryžiaus mokymai', pikt('nuoroda', 18)), h('a', { class: 'sal', style: 'justify-self:start', href: '#/pradzia' }, 'Perdaryti pradinį testą'))))) };
+}
+
+/** Trinam per du kartus: pirma parodom, kas dings. */
+function trinti() {
+  const dez = h('div', { class: 'tarpas' });
+  const klausk = () => { dez.replaceChildren(h('p', { role: 'alert' }, `Dings ${kiek(Object.keys(b.baigtos).length, 'pamoka', 'pamokos', 'pamokų')}, visas kartojimas${Object.keys(b.mano).length ? ', „Mano kortelė“' : ''} ir raštai. Kopijos niekur nėra, nebent ją išsaugojai.`),
+    h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'sal', style: 'color:var(--blogai)', onclick: istrink }, 'Taip, ištrinti'), h('button', { type: 'button', class: 'sal', onclick: ramu }, 'Palikti'))); dez.querySelector('button:last-child').focus(); };
+  const ramu = () => dez.replaceChildren(h('button', { type: 'button', class: 'sal', style: 'color:var(--blogai);justify-self:start', onclick: klausk }, 'Ištrinti viską'));
+  const istrink = () => { const sena = structuredClone(b); istrinkViska(); taikykTema(); location.hash = '#/pradzia'; zinute('Ištrinta.', { t: 'Grąžinti', f: () => { pakeisk(sena); taikykTema(); location.hash = '#/'; } }); };
+  ramu();
+  return dez;
 }

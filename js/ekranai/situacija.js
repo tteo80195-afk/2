@@ -2,7 +2,7 @@ import { h, tekstas, pastraipos, maisyk } from '../ui.js';
 import { grotuvas } from './grotuvas.js';
 import { situacijaPagal, pamokaPagal } from '../../turinys/index.js';
 import { b, baikSituacija, issaugok } from '../busena.js';
-import { saltiniai } from './pamoka.js';
+import { saltiniai } from './saltiniai.js';
 import { ISDUODA } from '../piesiniai/index.js';
 
 const PAB = { gera: ['g2', 'Gerai išsisukai.'], vidutine: ['g1', 'Praslydai, bet brangiai.'], bloga: ['g0', 'Baigėsi prastai. Gerai, kad čia tik telefonas.'] };

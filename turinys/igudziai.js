@@ -173,7 +173,7 @@ export const pamokos = [
     { tipas: 'daryk', pies: 'miskas', a: 'Prieš kitą grybavimą', t: 'Penkios minutės automobilyje.', kas: 'sarasas', v: ['Pasakiau kam nors, kur einu ir kada grįšiu', 'Telefonas įkrautas, žemėlapis atsisiųstas ir veikia be ryšio', 'Pažymėjau automobilio vietą', 'Švilpukas, vanduo, ryški striukė'] },
   ],
   siandien: 'Atsisiųsk į telefoną savo rajono žemėlapį, kad jis veiktų be interneto.',
-  issinesk: ['**Sustok ir sėsk.** Neik greičiau.', '**112 bandyk net be ryšio padalų.**', '**Izoliuokis nuo žemės**, nusivilk šlapią, jokio alkoholio.'],
+  issinesk: ['**Sustok ir sėsk.** Neik greičiau.', '**112 bandyk net be ryšio padalų.**', '**Izoliuokis nuo žemės**, nusivilk šlapią. Alkoholis nešildo: šiluma nuo jo išeina per odą.'],
   klausimai: [
     { k: 'Supratai, kad pasiklydai. Pirmas veiksmas?', v: ['Sustoti ir atsisėsti', 'Eiti greičiau, kol dar šviesu', 'Sukti atgal ta kryptimi, kuri atrodo teisinga', 'Lipti į medį ir apsižvalgyti'], kodel: 'Be plano tik tolsti nuo vietos, kur tavęs ieškos.' },
     { k: 'Tavo operatorius ryšio nerodo. Ar verta skambinti 112?', v: ['Taip, padės kito operatoriaus tinklas', 'Ne, be savo operatoriaus neveiks', 'Tik jei veikia internetas', 'Tik jei telefone yra lietuviška SIM'], kodel: '112 veikia net be SIM kortelės.' },

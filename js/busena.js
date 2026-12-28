@@ -5,7 +5,7 @@ import { pertrauka, PERTRAUKA } from './planas.js';
 const RAKTAS = 'atrama.v1';
 export const tuscia = () => ({
   versija: 1, pradzia: null, testas: null, eile: [], planas: [], baigtos: {}, situacijos: {}, korteles: {},
-  kartota: null, issukis: null, issukiai: [], dienos: {}, mano: {}, darbai: {}, grizo: null, nustatymai: { tema: 'auto', sriftas: 'vidutinis' },
+  kartota: null, issukis: null, issukiai: [], dienos: {}, mano: {}, darbai: {}, grizo: null, pradeta: null, rastai: {}, ritmas: null, pratybos: [], nustatymai: { tema: 'auto', sriftas: 'vidutinis' },
 });
 
 const arObjektas = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -28,6 +28,10 @@ export function sutvarkyk(x) {
   r.dienos = Object.fromEntries(Object.entries(r.dienos).filter(([, s]) => Number.isFinite(s)));
   r.mano = Object.fromEntries(Object.entries(r.mano).filter(([, t]) => typeof t === 'string').map(([k, t]) => [k, t.slice(0, 200)]));
   r.darbai = Object.fromEntries(Object.entries(r.darbai).filter(([, d]) => arObjektas(d) && Number.isFinite(d.kada) && ['vakare', 'padaryta', 'ne'].includes(d.b)));
+  if (!(arObjektas(r.pradeta) && typeof r.pradeta.id === 'string' && Number.isInteger(r.pradeta.i) && Number.isFinite(r.pradeta.kada))) r.pradeta = null;
+  r.rastai = Object.fromEntries(Object.entries(r.rastai).filter(([, x]) => arObjektas(x)).map(([k, x]) => [k, Object.fromEntries(Object.entries(x).filter(([, t]) => typeof t === 'string').map(([l, t]) => [l, t.slice(0, 600)]))]));
+  if (!(arObjektas(r.ritmas) && ['tempas', 'pataike', 'kada'].every((f) => Number.isFinite(r.ritmas[f])))) r.ritmas = null;
+  r.pratybos = r.pratybos.filter((x) => arObjektas(x) && Number.isFinite(x.kada) && Number.isFinite(x.sek));
   r.planas = r.planas.filter((s) => typeof s === 'string');
   r.eile = r.eile.filter((s) => typeof s === 'string');
   r.issukiai = r.issukiai.filter((i) => arObjektas(i) && typeof i.id === 'string' && Number.isFinite(i.kada));
@@ -69,8 +73,12 @@ export function pridekLaiko(sek, dabar = Date.now()) {
 /** Prisimenam dieną, kai grįžta po pertraukos: tą dieną krūvis mažesnis. */
 const grizk = (dabar) => { if (pertrauka(b, dabar) >= PERTRAUKA) b.grizo = dabar; };
 
+/** Kurį žingsnį žmogus paliko vidury pamokos (0 – niekur). Po dviejų parų pradedam iš naujo. */
+export const pradetaPamoka = (id, dabar = Date.now()) => (b.pradeta?.id === id && b.pradeta.i > 0 && dabar - b.pradeta.kada < 2 * 86400000 ? b.pradeta.i : 0);
+export function zymekZingsni(id, i, dabar = Date.now()) { b.pradeta = i > 0 ? { id, i, kada: dabar } : b.pradeta?.id === id ? null : b.pradeta; issaugok(); }
+
 export function baikPamoka(p, dabar = Date.now()) {
-  grizk(dabar);
+  grizk(dabar); b.pradeta = null;
   const buvo = b.baigtos[p.id];
   b.baigtos[p.id] = { kada: dabar, kartai: (buvo?.kartai ?? 0) + 1 };
   p.klausimai.forEach((_, i) => { b.korteles[`${p.id}.${i}`] ??= nauja(dabar); });

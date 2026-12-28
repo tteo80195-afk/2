@@ -3,6 +3,12 @@ const be = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '
 const zodziai = (t) => be(t).split(/[^a-z0-9]+/).filter(Boolean);
 /** Žodžiai, be kurių klausimo prasmė nesikeičia: „ką daryti, jei dega“ → „dega“. */
 const TUSTI = new Set(['ka', 'kas', 'daryti', 'darau', 'jei', 'jeigu', 'kai', 'kaip', 'man', 'mane', 'yra', 'ar', 'su', 'is', 'del', 'labai', 'dabar', 'padekit', 'gelbekit']);
+/** Kas ar kur – svarbu tik rikiuojant: „dega butas“ ir „dūsta žmogus“ turi rasti tą patį, ką „dega“ ir „dūsta“. */
+const KAS_KUR = 'zmog vaik butas bute buto nam kambar gatv kiem namuo namie namai namas rank koja kojos kojai mama mamai tet tev teve vyr zmon dukr sun sunus brol ses draug kolega senel mociut kaimyn katin mano musu cia jis ji jam jai kazk kudik'.split(' ');
+const papildomas = (z) => KAS_KUR.some((k) => (k.length > 3 ? z.startsWith(k) : z === k));
+/** Žodžiai, kurie vieni nieko nepasako apie krizę. */
+const SILPNI = ['noriu', 'nenor', 'nebenor', 'viskas', 'nera', 'nebegal', 'negal', 'gyven', 'bijau', 'skauda', 'daug', 'stipr'];
+const stiprus = (z) => !papildomas(z) && !SILPNI.some((s) => z.startsWith(s));
 /** Galūnė lietuviškai keičiasi, tad lyginam pradžią: „nuomos“ → „nuom“, „kraujuoja“ → „krauju“. */
 export const kamienas = (z) => (z.length >= 8 ? z.slice(0, -3) : z.length >= 6 ? z.slice(0, -2) : z.length >= 4 ? z.slice(0, -1) : z);
 
@@ -26,25 +32,28 @@ function rask(ind, uzklausa, kiek, trumpink) {
   if (!q.length) return [];
   const r = [];
   for (const x of ind) {
-    let viso = 0;
+    let viso = 0, dalis = false;
     for (const z of q) {
       const k = trumpink(z); let b = 0;
       for (const [svoris, zz] of x.laukai) {
         const tiksliai = zz.filter((w) => w.startsWith(z)).length, apytiksliai = zz.filter((w) => w.startsWith(k)).length;
         b += svoris * (Math.min(tiksliai, 4) + 0.6 * Math.min(apytiksliai, 4));
       }
+      if (!b && x.rusis === 'dabar') { dalis ||= !papildomas(z); continue; }
       if (!b) { viso = 0; break; }
       viso += b;
     }
-    if (viso) r.push([viso, x]);
+    if (viso) r.push([dalis ? viso * 0.3 : viso, x, dalis]);
   }
   r.sort((a, b) => b[0] - a[0]);
   // Kas dabar kraujuoja, tam pamokos nereikia: krizės kortelė, tinkanti pagal pavadinimą ar raktažodžius, visada pirma.
-  const kortele = ([, x]) => x.rusis === 'dabar' && q.every((z) => x.laukai.some(([svoris, zz]) => svoris >= 6 && zz.some((w) => w.startsWith(trumpink(z)))));
+  // Užtenka vieno stipraus žodžio: panikoje rašoma fraze.
+  const tinka = (x, z) => x.laukai.some(([svoris, zz]) => svoris >= 6 && zz.some((w) => w.startsWith(trumpink(z))));
+  const kortele = ([, x]) => x.rusis === 'dabar' && (q.every((z) => tinka(x, z)) || q.some((z) => stiprus(z) && tinka(x, z)));
   // Kai žmogus rašo „nenoriu gyventi“, jokių pamokų šalia: tik ši kortelė.
   const sunku = r.find((x) => x[1].id === 'sunku' && kortele(x));
   if (sunku) return [sunku[1]];
-  const [pirmos, kitos] = [r.filter(kortele), r.filter((x) => !kortele(x))];
+  const [pirmos, kitos] = [r.filter(kortele), r.filter((x) => !kortele(x) && !x[2])];
   // Atsitiktinis paminėjimas tekste neverta vietos šalia tikro radinio.
   return [...pirmos, ...kitos.filter(([v]) => v >= kitos[0][0] * 0.2)].slice(0, kiek).map(([, x]) => x);
 }

@@ -1,32 +1,41 @@
 import { h, pikt } from './ui.js';
 import { b, klausykKitu } from './busena.js';
-import { siandien } from './ekranai/siandien.js';
-import { sritys, sritis } from './ekranai/sritys.js';
-import { kasDabar, krizesKortele } from './ekranai/kasdabar.js';
-import { pazanga } from './ekranai/pazanga.js';
-import { nustatymai, taikykTema, zinute } from './ekranai/nustatymai.js';
-import { pradzia } from './ekranai/pradzia.js';
-import { pamoka } from './ekranai/pamoka.js';
-import { mano, spauda } from './ekranai/mano.js';
-import { situacija } from './ekranai/situacija.js';
-import { kartojimas } from './ekranai/kartojimas.js';
+import { taikykTema, zinute } from './tema.js';
 
 const saknis = document.getElementById('app');
 const NAV = [['#/', 'siandien', 'Šiandien'], ['#/sritys', 'sritys', 'Sritys'], ['#/pazanga', 'pazanga', 'Pažanga'], ['#/dabar', 'dabar', 'Kas dabar?']];
-const KELIAI = { '': siandien, sritys, sritis, dabar: (id) => (id ? krizesKortele(id) : kasDabar()), pazanga, nustatymai: () => nustatymai(piesk), pradzia, pamoka, situacija, kartojimas, mano, spauda };
-let ekranas = null;
+// Pirmam vaizdui užtenka mažo gabalo; likę ekranai ir visas turinys atkeliauja iškart po jo.
+const pradzia = () => import('./ekranai/pradzia.js'), dabar = () => import('./ekranai/kasdabar.js'), visi = () => import('./ekranai/visi.js');
+const KELIAI = { '': [visi, (m) => m.siandien()], sritys: [visi, (m) => m.sritys()], sritis: [visi, (m, id) => m.sritis(id)], dabar: [dabar, (m, id) => (id ? m.krizesKortele(id) : m.kasDabar())], pazanga: [visi, (m) => m.pazanga()], nustatymai: [visi, (m) => m.nustatymai(piesk)], pradzia: [pradzia, (m) => m.pradzia()], pamoka: [visi, (m, id) => m.pamoka(id)], situacija: [visi, (m, id) => m.situacija(id)], kartojimas: [visi, (m) => m.kartojimas()], mano: [visi, (m) => m.mano()], spauda: [visi, (m) => m.spauda()] };
+const ikelta = new Map();
+const krauk = (gauk) => gauk().then((m) => { ikelta.set(gauk, m); return m; });
+let ekranas = null, bandymas = 0;
 
 function piesk() {
   const [vardas = '', id] = location.hash.replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
   // Be pradinio testo pasiekiamos tik krizių kortelės, nustatymai ir tiesiogiai atidaryta pamoka ar situacija.
   if (!b.testas && ['', 'sritys', 'sritis', 'pazanga', 'kartojimas'].includes(vardas)) { location.replace('#/pradzia'); return; }
+  const [gauk, kurk] = Object.hasOwn(KELIAI, vardas) ? KELIAI[vardas] : [], n = ++bandymas;
+  if (gauk && !ikelta.has(gauk)) { krauk(gauk).then(() => { if (n === bandymas) piesk(); }, () => { if (n === bandymas) nepavyko(); }); return; }
   ekranas?.baik?.();
-  ekranas = (Object.hasOwn(KELIAI, vardas) && KELIAI[vardas](id)) || { pavadinimas: 'Nerasta', el: h('main', { class: 'lapas tarpas' }, h('h1', 'Tokio puslapio nėra'), h('p', 'Nuoroda sena arba su klaida.'), h('a', { class: 'pag', style: 'justify-self:start', href: '#/' }, 'Į šiandieną')) };
+  ekranas = (gauk && kurk(ikelta.get(gauk), id)) || { pavadinimas: 'Nerasta', el: h('main', { class: 'lapas tarpas' }, h('h1', 'Tokio puslapio nėra'), h('p', 'Nuoroda sena arba su klaida.'), h('a', { class: 'pag', style: 'justify-self:start', href: '#/' }, 'Į šiandieną')) };
+  rodyk(vardas);
+}
+
+function rodyk(vardas) {
   document.title = `${ekranas.pavadinimas} · Atrama`;
   const akt = `#/${vardas === 'sritis' ? 'sritys' : vardas}`;
   const nav = h('nav', { class: 'nav', 'aria-label': 'Pagrindinis meniu' }, h('div', { class: 'zyme' }, 'Atrama'), NAV.map(([href, z, t]) => h('a', { href, class: z === 'dabar' ? 'sos' : '', 'aria-current': href === akt ? 'page' : null }, pikt(z), t)));
   saknis.replaceChildren(ekranas.pilnas ? ekranas.el : h('div', { class: 'rem' }, nav, ekranas.el));
   scrollTo(0, 0);
+}
+
+/** Pirmas atidarymas be ryšio arba ryšys nutrūko pusiaukelėje. */
+function nepavyko() {
+  ekranas?.baik?.();
+  ekranas = { pavadinimas: 'Nėra ryšio', pilnas: true, el: h('main', { class: 'lapas tarpas', style: 'padding-top:40px' }, h('h1', 'Neatsisiuntė iki galo'), h('p', 'Ryšys nutrūko. Atsiųsim vieną kartą – paskui veiks ir be interneto.'),
+    h('button', { type: 'button', class: 'pag', style: 'justify-self:start', onclick: () => location.reload() }, 'Bandyti dar kartą'), h('a', { class: 'k112', href: 'tel:112' }, 'Skambinti 112')) };
+  rodyk('');
 }
 
 taikykTema();
@@ -36,9 +45,14 @@ klausykKitu(() => { taikykTema(); if (!ekranas?.pilnas) piesk(); });
 addEventListener('pagehide', () => ekranas?.baik?.());
 piesk();
 
-if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('be-sw')) {
+// Kai pirmas vaizdas jau yra: likęs turinys, o tada – kopija darbui be ryšio.
+const poPirmo = async () => {
+  await krauk(visi).catch(() => {}); await krauk(dabar).catch(() => {});
+  if (!('serviceWorker' in navigator) || new URLSearchParams(location.search).has('be-sw')) return;
   const buvo = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.register('sw.js').catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (buvo) zinute('Atsirado naujesnė versija.', { t: 'Įkelti', f: () => location.reload() }); });
-}
+};
+new MutationObserver((_, o) => { if (ekranas) { o.disconnect(); setTimeout(poPirmo, 60); } }).observe(saknis, { childList: true });
+if (ekranas) setTimeout(poPirmo, 60);
 navigator.storage?.persist?.().catch(() => {});

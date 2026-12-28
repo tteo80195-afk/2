@@ -9,7 +9,6 @@ import * as igudziai from './igudziai.js';
 import * as antra from './situacijos1.js';
 import { SALTINIAI } from './saltiniai.js';
 import { issukiai } from './issukiai.js';
-import { korteles } from './korteles.js';
 import { TESTAS } from './testas.js';
 
 const SRITYS = { pagalba, krize, teises, pinigai, mastymas, kunas, igudziai };
@@ -20,13 +19,12 @@ const papildyk = (raktas) => Object.entries(SRITYS).flatMap(([sritis, m]) => [..
 
 export const pamokos = papildyk('pamokos');
 export const situacijos = papildyk('situacijos');
-export const kortelesKrizei = korteles.map((k) => ({ ...k, saltiniai: k.s.map((x) => SALTINIAI[x]) }));
+export { kortelesKrizei, kortelePagal } from './krizes.js';
 export { issukiai, TESTAS, SALTINIAI };
 
 const pagal = (sar) => { const m = new Map(sar.map((x) => [x.id, x])); return (id) => m.get(id); };
 export const pamokaPagal = pagal(pamokos);
 export const situacijaPagal = pagal(situacijos);
-export const kortelePagal = pagal(kortelesKrizei);
 export const issukisPagal = pagal(issukiai);
 /** „pagalba-1.0“ → { k: klausimas, pamoka } */
 export const klausimasPagal = (id) => {

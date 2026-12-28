@@ -29,7 +29,7 @@ async function darbininkas(n, is) {
   };
   for (let i = n; i < darbai.length; i += is) {
     const [t, x] = darbai[i];
-    await p.evaluate((h) => { location.hash = h; }, `#/${t}/${x.id}`); await p.waitForFunction((h) => location.hash === h && document.querySelector('.grot,.krk'), `#/${t}/${x.id}`); await p.waitForTimeout(30);
+    await p.evaluate((h) => { location.hash = h; }, `#/${t}/${x.id}`); await p.waitForFunction(([h, v]) => location.hash === h && (document.querySelector('.krk h1')?.textContent ?? v).replace(/\s+/g, ' ') === v && document.querySelector('.grot,.krk'), [x.slapta ? '#/dabar' : `#/${t}/${x.id}`, x.v.replace(/\s+/g, ' ')]); await p.waitForTimeout(30);
     if (t === 'pamoka') for (let z = 0; z <= x.zingsniai.length; z++) {
       await p.evaluate(() => { const g = document.querySelector('.grot-t'); ([...g.querySelectorAll('.var button,.tn button')].at(-1) ?? [...g.querySelectorAll('button')].find((b) => /^(Tikrinu|Spėju)$/.test(b.textContent)))?.click(); });
       await tikrink(`${x.id}-${z}`); if (z < x.zingsniai.length) await p.evaluate(() => document.querySelector('.grot-a .pag').click());

@@ -9,11 +9,29 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikonos/ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikonos/ikona-180.png">
-<link rel="preload" href="sriftai/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css">
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/busena.js">
+<link rel="modulepreload" href="js/tema.js">
+<link rel="modulepreload" href="js/kartojimas.js">
+<link rel="modulepreload" href="js/planas.js">
+<style>
+body{margin:0;background:#eceef5;color:#1b1a2b;font-family:Bricolage,system-ui,sans-serif}
+.kev{min-height:80vh;display:grid;align-content:center;gap:18px;padding:24px;max-width:460px;margin:auto}
+.kev b{font-size:34px;letter-spacing:-.03em}.kev p{margin:0;font-size:18px;line-height:1.45}
+.kev a{display:grid;place-items:center;min-height:72px;border-radius:20px;background:#c4161f;color:#fff;font-size:26px;font-weight:700;text-decoration:none}
+.buvo .kev{animation:kev .2s .9s both}@keyframes kev{from{opacity:0}}
+@media(prefers-color-scheme:dark){body{background:#14131d;color:#f2f0f9}}
+</style>
+<script>
+// Kas jau lankėsi, tam programėlė atsidaro iš atminties – laukimo ekrano nerodom. Kas ateina iš nuorodos į kortelę, tam iškart siunčiam ją.
+try{if(localStorage['atrama.v1'])document.documentElement.className='buvo'}catch(e){}
+for(var f of (location.hash.indexOf('#/dabar')===0?'js/ekranai/kasdabar js/ekranai/saltiniai js/ekranai/mano js/ekranai/paieska js/paieska js/sritys js/piesiniai/index js/piesiniai/pagrindas js/piesiniai/pagalba js/piesiniai/krize js/piesiniai/teises js/piesiniai/pinigai js/piesiniai/mastymas js/piesiniai/kunas js/piesiniai/igudziai js/piesiniai/bendri js/piesiniai/korteles js/piesiniai/istorijos js/piesiniai/tylus turinys/krizes turinys/korteles turinys/saltiniai turinys/raktazodziai':'js/ekranai/pradzia js/piesiniai/pagrindas js/piesiniai/bendri').split(' ')){var l=document.createElement('link');l.rel='modulepreload';l.href=f+'.js';document.head.append(l)}
+</script>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><main class="kev"><b>Atrama</b><p>Tuoj atsidarys. Jei bėda dabar, nelauk:</p><a href="tel:112">Skambinti 112</a><p>Skambutis veikia ir be interneto.</p></main></div>
+<link rel="stylesheet" href="css/app.css">
 <noscript><p style="padding:24px">Programėlei reikia „JavaScript“. Jei bėda dabar – skambink 112.</p></noscript>
 <script type="module" src="js/app.js"></script>
 </body>

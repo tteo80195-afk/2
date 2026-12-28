@@ -104,7 +104,7 @@ export const pamokos = [
       { t: 'Klausau mamos: ji visus taip gydė, ir visi gyvi', g: 0, p: 'Riebalai užrakina karštį viduje. Paskui gydytojui dar reikės tą sviestą nugramdyti.' },
       { t: 'Dedu ledą: kuo šalčiau, tuo geriau', g: 0, p: 'Per šalta: ant nudegimo gausi dar ir nušalimą. Vėsu – gerai, ledas – ne.' }] },
     { tipas: 'spek', k: 'Kiek minučių laikyti po vandeniu?', min: 1, max: 40, zing: 1, ats: 20, vnt: 'min.', paklaida: 3, p: 'Taip, dvidešimt. Tai viena serialo serija. Dauguma ištveria dvi minutes ir mano, kad užteko. Vėsinti verta net praėjus kelioms valandoms, iki trijų.' },
-    { tipas: 'aiskink', pies: 'plevele', a: 'Paskui – maistinė plėvelė', t: 'Nuimk žiedus ir laikrodį, kol neištino. Prilipusio drabužio **neplėšk**.\nUždėk maistinės plėvelės lapą – uždėk, o ne apvyniok aplink: ranka tins. Pūslių nesprogdink.' },
+    { tipas: 'aiskink', pies: 'plevele', a: 'Paskui – maistinė plėvelė', t: 'Nuimk žiedus ir laikrodį, kol neištino. Prilipusio drabužio **neplėšk**.\nUždėk maistinės plėvelės lapą – uždėk, o ne apvyniok aplink: ranka tins. Pūslių nesprogdink. Ledo nedėk: jis odą pažeidžia dar kartą, tik šalčiu.' },
     { tipas: 'mitas', pies: 'plevele', t: 'Vaiką su dideliu nudegimu geriausia visą įkišti į šaltą vonią', tiesa: false, p: 'Vėsinam nudegimą, o ne vaiką. Mažas kūnas sušąla per kelias minutes. Patį vaiką šiltai apklok.' },
     { tipas: 'aiskink', pies: 'kranas', a: 'Kada į ligoninę', t: 'Didelis ar gilus. Ant **veido, plaštakų, pėdų, tarpkojo**. Nuo **elektros ar chemikalų**. Arba žmogus prisikvėpavo dūmų.\nČia ne „pažiūrėsim rytoj“, čia dabar.' },
   ],
@@ -178,7 +178,7 @@ export const pamokos = [
     { tipas: 'mitas', pies: 'cukrus', t: 'Tinka ir „Cola Zero“', tiesa: false, p: 'Ten nulis cukraus, o reikia būtent cukraus. Vienas iš retų kartų, kai cukrus etiketėje – gera žinia.' },
   ],
   siandien: 'Paklausk trijų artimų žmonių: „Ar tu kam nors alergiškas?“ Atsakymus užsirašyk telefone.',
-  issinesk: ['**Švokščia ir tinsta** – adrenalinas į šlaunį, 112, neleisk stotis.', '**Traukuliai** – saugok galvą, žiūrėk laiką, nieko į burną.', '**Mažas cukrus** – saldžiai, bet tik jei ryja.'],
+  issinesk: ['**Švokščia ir tinsta** – adrenalinas į šlaunį, 112, neleisk stotis.', '**Traukuliai** – saugok galvą, nieko į burną. Ilgiau nei 5 minutes ar pirmą kartą – 112.', '**Mažas cukrus** – saldžiai, bet tik jei ryja.'],
   klausimai: [
     { k: 'Kur duriamas adrenalino švirkštukas?', v: ['Į išorinę šlaunies pusę', 'Į petį, kaip skiepą', 'Į pilvą, šalia bambos', 'Kuo arčiau įgėlimo vietos'], kodel: 'Ten didelis raumuo, vaistas greitai pasklinda. Tinka ir per drabužius.' },
     { k: 'Žmogų tampo traukuliai. Ką kišti į burną?', v: ['Nieko', 'Šaukštą', 'Diržą', 'Savo pirštus, kad neprarytų liežuvio'], kodel: 'Liežuvio praryti neįmanoma, o susilaužyti dantis – dar ir kaip.' },

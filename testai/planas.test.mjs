@@ -27,10 +27,10 @@ test('visos 56 pamokos ateina po vieną ir nesikartoja, paskui – null', () => 
 test('diena: pamoka → situacija → rytoj kartojimas', () => {
   pakeisk({ ...tuscia(), eile: BAZINE, planas: septynios(BAZINE, pamokos) });
   let d = dienosPlanas(b, { pamokos, situacijos }, T);
-  assert.equal(d.kartojimas.kiek, 0); assert.equal(d.situacija.id, null); assert.equal(d.pamoka.id, 'pagalba-1');
+  assert.equal(d.kartojimas.kiek, 0); assert.equal(d.pamoka.id, 'pagalba-1'); assert.ok(d.situacija.poPamokos && d.situacija.id.startsWith('pagalba-'), 'iš anksto rodoma istorija, kuri ateis po pamokos'); const zadeta = d.situacija.id;
   baikPamoka(pamokos.find((p) => p.id === 'pagalba-1'), T);
   d = dienosPlanas(b, { pamokos, situacijos }, T);
-  assert.ok(d.pamoka.atlikta); assert.ok(d.situacija.id.startsWith('pagalba-'));
+  assert.ok(d.pamoka.atlikta); assert.equal(d.situacija.id, zadeta);
   baikSituacija(d.situacija.id, 'gera', T);
   assert.ok(dienosPlanas(b, { pamokos, situacijos }, T).situacija.atlikta);
   const R = pridekDienu(T, 1) + 1, r = dienosPlanas(b, { pamokos, situacijos }, R);

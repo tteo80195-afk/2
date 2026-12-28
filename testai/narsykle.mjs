@@ -72,7 +72,7 @@ async function kelias(kur, tema) {
     if (i === 0) await foto('testas-ats');
     await pirmyn(i === 6 ? 'Rodyk planą' : 'Toliau');
   }
-  assert.equal(await p.locator('.planas7 li').count(), 7);
+  await p.locator('.planas7 li').first().waitFor(); assert.equal(await p.locator('.planas7 li').count(), 7);
   await foto('planas');
   const planas = await p.evaluate(() => JSON.parse(localStorage['atrama.v1']).planas);
   assert.equal(new Set(planas.map((x) => x.split('-')[0])).size, 7, 'po vieną iš srities');

@@ -18,7 +18,7 @@ test('po 8 pamokas ir 8 situacijas kiekvienai sričiai, po vieną pamokai, ID un
 });
 test('kiekviena pamoka, situacija ir kortelė turi šaltinį su nuoroda, data ir tikrinimo būsena', () => {
   for (const x of [...pamokos, ...situacijos, ...kortelesKrizei]) {
-    assert.ok(x.saltiniai.length, x.id);
+    assert.ok(x.saltiniai.length || (x.mazgai && Array.isArray(x.s)), x.id); // istorija gali būti be šaltinio, bet tada tai pasakoma atvirai
     for (const s of x.saltiniai) { assert.ok(s, `${x.id}: nežinomas šaltinis`); assert.match(s.url, /^https?:\/\//); assert.match(s.data, /^\d{4}-\d\d-\d\d$/); assert.equal(typeof s.patikrinta, 'boolean'); assert.ok(s.v); }
   }
 });
@@ -73,7 +73,7 @@ test('kur skambinti dar negalima, 112 mygtuko nėra; nuorodos ir numeriai tikri'
   for (const x of kortelesKrizei) for (const z of x.z) if (z.i) assert.ok(k(z.i[0]), x.id);
   for (const x of kortelesKrizei.filter((y) => y.sakos)) visur(x.sakos, (t, r) => { if (r === 'd') assert.ok(t.length <= 62, t); });
 });
-test('po „Tik nedaryk šito“ – tik draudimai, ne patarimai', () => {
+test('po „Atsargiai“ – tik draudimai, ne patarimai', () => {
   for (const k of kortelesKrizei) for (const n of k.ne) assert.match(n.replace(/\*\*/g, '').split(/[.!?:]/)[0], /(^|\s)(ne|jok|niek)/i, `${k.id}: „${n}“`);
 });
 test('ilgis neišduoda teisingo atsakymo', () => {
@@ -105,3 +105,7 @@ test('kalba: lietuviškos kabutės ir jokių uždraustų ženklų', () => {
   });
 });
 test('sw.js sąrašas naujas (npm run sw)', () => assert.equal(readFileSync(new URL('../sw.js', import.meta.url), 'utf8'), kurk()));
+test('index.html iš anksto kviečia tik tikrus failus', () => {
+  const x = readFileSync(new URL('../index.html', import.meta.url), 'utf8'), sar = [...x.matchAll(/modulepreload" href="([^"]+)"/g)].map((m) => m[1]).concat([...x.matchAll(/'((?:js|turinys)\/[^']+)'/g)].flatMap((m) => m[1].split(' ').map((f) => `${f}.js`)));
+  assert.ok(sar.length > 25); for (const f of sar) assert.ok(readFileSync(new URL(`../${f}`, import.meta.url)).length, f);
+});

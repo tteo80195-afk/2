@@ -16,7 +16,7 @@ test('randa pagal kitą galūnę ir be lietuviškų raidžių', () => {
   for (const [q, id] of [['alga', 'teises-2'], ['kraujas', 'kraujas'], ['sirena', 'sirena'], ['insultas', 'insultas'], ['kava', 'kunas'], ['smalkės', 'smalkes'], ['policija', 'policija'], ['mazgas', 'igudziai'], ['nudegimas', 'nudeg'], ['nuomotojas', 'teises-3'], ['infarktas', 'krutine'], ['sukčiai', 'skambutis'], ['darbdavys nemoka', 'teises-2'], ['imunitetas', 'kunas-2']]) assert.ok(pirmi(q).some((x) => x.startsWith(id)), `${q}: ${pirmi(q)}`);
 });
 test('visi žodžiai turi tikti, o tuščia užklausa nieko negrąžina', () => {
-  assert.deepEqual(ieskok(ind, ''), []); assert.deepEqual(ieskok(ind, ' ? '), []); assert.deepEqual(ieskok(ind, 'kraujas zzzzqq'), []);
+  assert.deepEqual(ieskok(ind, ''), []); assert.deepEqual(ieskok(ind, ' ? '), []); assert.deepEqual(ieskok(ind, 'nuoma zzzzqq'), []); assert.equal(pirmi('kraujas zzzzqq')[0], 'kraujas', 'krizei užtenka vieno stipraus žodžio');
 });
 
 test('krizė: pirma visada tinkama „Kas dabar?“ kortelė', () => {
@@ -33,4 +33,9 @@ test('naujos krizės: tinkama kortelė pirma', () => {
   for (const [q, id] of Object.entries(Q)) assert.equal(ieskok(ind, q)[0]?.id, id, `${q}: ${pirmi(q)}`);
   for (const q of ['nenoriu gyventi', 'savizudybe', 'nusižudyti', 'nebegaliu', 'viskas beprasmiška']) assert.deepEqual(pirmi(q, 9), ['sunku'], q);
   assert.notEqual(pirmi('negaliu kvėpuoti')[0], 'sunku');
+});
+test('panikoje rašoma fraze: kortelė vis tiek pirma', () => {
+  const Q = { 'dega butas': ['gaisras'], 'namuose dega': ['gaisras'], 'dūsta žmogus': ['uzspringo', 'alergija'], 'vaikas dūsta': ['uzspringo', 'vaikas', 'kudikis'], nukrito: ['nekvepuoja', 'samone'], 'žmogus nukrito': ['nekvepuoja', 'samone'], griuvo: ['nekvepuoja'], uždūsta: ['uzspringo'], 'mamai skauda krūtinę': ['krutine'], 'draugas nenori gyventi': ['sunku'], 'kraujuoja ranka': ['kraujas'], 'stipriai kraujuoja koja': ['kraujas'], 'vyras muša': ['namai'], 'nebegaliu kvėpuoti': ['alergija', 'uzspringo', 'panika', 'krutine'] };
+  for (const [q, id] of Object.entries(Q)) assert.ok(id.includes(pirmi(q)[0]), `${q}: ${pirmi(q)}`);
+  assert.deepEqual(pirmi('noriu valgyti').includes('sunku'), false);
 });
