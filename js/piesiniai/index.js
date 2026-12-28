@@ -8,8 +8,9 @@ import mastymas from './mastymas.js';
 import kunas from './kunas.js';
 import igudziai from './igudziai.js';
 import bendri from './bendri.js';
+import korteles from './korteles.js';
 
-export const PIESINIAI = { ...pagalba, ...krize, ...teises, ...pinigai, ...mastymas, ...kunas, ...igudziai, ...bendri };
+export const PIESINIAI = { ...pagalba, ...krize, ...teises, ...pinigai, ...mastymas, ...kunas, ...igudziai, ...bendri, ...korteles };
 const talpykla = new Map();
 export function piesinys(vardas) {
   if (!talpykla.has(vardas)) talpykla.set(vardas, pies(PIESINIAI[vardas]?.() ?? g(zvaigzdute(160, 110, 40))));

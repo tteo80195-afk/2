@@ -314,4 +314,18 @@ textarea:focus{outline:none;border-color:var(--tekstas)}
 /* Žemas telefono ekranas krizės metu: viskas glausčiau, kad žingsnis tilptų be slinkimo. */
 @media(max-height:720px) and (max-width:700px){.krk-t{padding:4px 18px 10px;gap:11px}.krk-t .did{font-size:clamp(25px,calc(7.4vw*var(--d)),44px)}.krk-t .pap{font-size:clamp(17px,calc(4.7vw*var(--d)),24px);line-height:1.28}.krk-t .pies{max-height:22dvh}.krk-a{gap:8px;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}.krk .pag,.krk .k112,.krk-a .sal{min-height:56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pais{stroke-dashoffset:0;stroke-dasharray:none}}
-@media print{.nav{display:none}}
+
+/* mano kortelė ir spauda */
+.laukai{border:0;min-width:0}.laukai legend{font-weight:750;font-size:1.1em;float:left;width:100%;margin-bottom:4px}
+.laukai label{display:grid;gap:4px;font-size:.92em;font-weight:600}
+.laukai input{font:inherit;font-weight:500;font-size:1.06em;color:var(--tekstas);background:var(--fonas);border:2px solid transparent;border-radius:14px;padding:10px 14px;min-height:50px;width:100%;min-width:0}
+.laukai input::placeholder{color:var(--blankus);opacity:.85}.laukai input:focus{outline:none;border-color:var(--tekstas)}
+.mano-tuscia{display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;line-height:1.35}
+.mano-dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 14px;line-height:1.35}.mano-dl dt{color:var(--blankus);font-size:.9em}.mano-dl dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+.spauda{max-width:1000px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px 40px}
+.lapai{background:#fff;color:#1b1a2b;--blankus:#4a495e;border-radius:22px;padding:22px;margin-top:20px;columns:2 320px;column-gap:26px;font-size:14px;line-height:1.36}
+.sp-112{column-span:all;font-size:1.25em;border:2.5px solid;border-radius:14px;padding:10px 14px;margin-bottom:14px}.sp-112 b{font-size:1.3em}
+.sp-k{break-inside:avoid;border-top:2.5px solid;padding:7px 0 12px}.sp-k h2{font-size:1.2em;margin-bottom:4px}.sp-k h3{font-size:1em;margin:6px 0 3px}.sp-k ol{padding-left:1.35em}.sp-k li{margin:2px 0}.sp-ne{margin-top:4px}
+.sp-mano{border:2.5px solid;border-radius:14px;padding:10px 14px;margin-bottom:12px}.sp-pab{column-span:all;font-size:.85em;margin-top:10px}
+@page{size:A4;margin:11mm}
+@media print{.nav,.neprint,.zinute{display:none!important}body{background:#fff}.spauda{padding:0;max-width:none}.lapai{margin:0;padding:0;border-radius:0;columns:2;font-size:9.4pt}}

@@ -15,36 +15,36 @@ export const korteles = [
 {
   id: 'vaikas', v: 'Vaikas nekvėpuoja', sritis: 'pagalba', gr: 'zmogus', skambink: true, ciklas: 2,
   z: [
-    { d: 'Nereaguoja? 112 ir garsiakalbis.', t: 'Dispečeris ves tave už rankos. Tikrink kvėpavimą iki 10 sekundžių.', pies: 'vaikas' },
-    { d: 'Pradėk nuo 5 įpūtimų.', t: 'Vaikui – į burną. Kūdikiui – apžiok burną ir nosį kartu, galvos beveik neatlošk. Pūsk, kol krūtinė pakils.', pies: 'kudikis' },
-    { d: '30 paspaudimų.', t: 'Per trečdalį krūtinės. Kūdikiui – dviem nykščiais, apėmus krūtinę. Vaikui – viena arba dviem rankomis.', pies: 'vaikas', ritmas: true },
-    { d: '2 įpūtimai. Ir vėl 30.', t: 'Defibriliatorių naudok ir vaikui. Jei vaikiško režimo nėra, tinka paprastas.', pies: 'vaikas', ritmas: true },
+    { d: 'Nereaguoja? 112 ir garsiakalbis.', t: 'Dispečeris ves tave už rankos. Tikrink kvėpavimą iki 10 sekundžių.', pies: 'telefonas112' },
+    { d: 'Pradėk nuo 5 įpūtimų.', t: 'Vaikui – į burną, užspaudęs nosį. Kūdikiui – apžiok burną ir nosį kartu, galvos beveik neatlošk. Pūsk, kol krūtinė pakils.', pies: 'ipusk5' },
+    { d: '30 paspaudimų.', t: 'Per trečdalį krūtinės. Kūdikiui – dviem nykščiais, apėmus krūtinę. Vaikui – viena arba dviem rankomis.', pies: 'spausk30', ritmas: true },
+    { d: '2 įpūtimai. Ir vėl 30.', t: 'Defibriliatorių naudok ir vaikui. Jei vaikiško režimo nėra, tinka paprastas.', pies: 'ipusk2', ritmas: true },
   ],
-  ne: ['Negali ar nemoki įpūsti? Vis tiek spausk.', 'Esi vienas be telefono – minutę gaivink, tada bėk pagalbos.'], s: ['RCUK_PLS', 'ERC'],
+  ne: ['Nesustok, jei nemoki įpūsti: tada tik spausk krūtinę.', 'Nebėk pagalbos iškart, jei esi vienas be telefono: pirma minutę gaivink.'], s: ['RCUK_PLS', 'ERC'],
 },
 {
   id: 'uzspringo', v: 'Užspringo', sritis: 'pagalba', gr: 'zmogus', skambink: true, ciklas: 1,
   z: [
     { d: 'Gali kosėti? Tegul kosti.', t: 'Kosulys stipresnis už tave. Stovėk šalia.', pies: 'kosti' },
     { d: 'Nebegali? Palenk ir 5 kartus trenk tarp menčių.', t: 'Delno pagrindu, stipriai. Po kiekvieno pažiūrėk, ar neiškrito.', pies: 'uzspringo' },
-    { d: '5 kartus staigiai paspausk pilvą.', t: 'Atsistok už nugaros, kumštis virš bambos, trauk į save ir aukštyn.', pies: 'heimlich' },
+    { d: '5 kartus staigiai paspausk pilvą.', t: '**Ne kūdikiui iki metų:** jam atskira kortelė. Atsistok už nugaros, kumštis virš bambos, trauk į save ir aukštyn.', pies: 'heimlich' },
     { d: 'Neišėjo? 112. Ir vėl 5 + 5.', t: 'Neteko sąmonės – guldyk, 112 ir gaivink.', pies: 'uzspringo' },
   ],
-  ne: ['Neieškok kąsnio pirštais aklai: nustumsi gilyn.', '**Kūdikiui iki metų pilvo nespausk.** Jam atskira kortelė.', 'Po pilvo paspaudimų – pas gydytoją, net jei viskas gerai.'], s: ['RCUK_FA', 'ERC'],
+  ne: ['Neieškok kąsnio pirštais aklai: nustumsi gilyn.', '**Kūdikiui iki metų pilvo nespausk.** Jam atskira kortelė.', 'Nepraleisk gydytojo po pilvo paspaudimų, net jei viskas gerai.'], s: ['RCUK_FA', 'ERC'],
 },
 {
   id: 'kudikis', v: 'Kūdikis užspringo', sritis: 'pagalba', gr: 'zmogus', skambink: true, ciklas: 0,
   z: [
     { d: 'Veidu žemyn ant dilbio. 5 smūgiai tarp menčių.', t: 'Dilbis ant tavo kojos, galva žemiau krūtinės, žandikaulį prilaikai.', pies: 'kudikis' },
-    { d: 'Apversk. 5 paspaudimai į krūtinę.', t: 'Dviem nykščiais krūtinės viduryje, apėmus rankomis. Staigiau nei gaivinant.', pies: 'kudikis' },
+    { d: 'Apversk. 5 paspaudimai į krūtinę.', t: 'Dviem nykščiais krūtinės viduryje, apėmus rankomis. Staigiau nei gaivinant.', pies: 'kudikisKrutine' },
     { d: '112. Ir vėl: 5 smūgiai, 5 paspaudimai.', t: 'Suglebo, nereaguoja – 5 įpūtimai ir gaivink.', pies: 'kudikis' },
   ],
-  ne: ['**Pilvo nespausk.**', 'Nepurtyk ir nelaikyk už kojų.', 'Trauk tik tai, ką aiškiai matai.'], s: ['RCUK_PLS'],
+  ne: ['**Pilvo nespausk.**', 'Nepurtyk ir nelaikyk už kojų.', 'Netrauk to, ko aiškiai nematai.'], s: ['RCUK_PLS'],
 },
 {
   id: 'kraujas', v: 'Stipriai kraujuoja', sritis: 'pagalba', gr: 'zmogus', skambink: true,
   z: [
-    { d: 'Spausk tiesiai ant žaizdos. Visu svoriu.', t: 'Marška, marškinėliai, kas švaraus yra po ranka. 112 per garsiakalbį.', pies: 'spaudimas' },
+    { d: 'Spausk tiesiai ant žaizdos. Visu svoriu.', t: 'Rankšluostis, marškinėliai, kas švaraus yra po ranka. Kyšo daiktas? Netrauk, spausk aplink jį. 112 per garsiakalbį.', pies: 'spaudimas' },
     { d: 'Neatleisk pažiūrėti.', t: 'Permirko – dėk dar vieną sluoksnį ant viršaus ir spausk.', pies: 'spaudimas' },
     { d: 'Ranka ar koja, ir nesustoja? Turniketas.', t: '5–7 cm virš žaizdos, ne ant sąnario. Veržk, kol sustos. Skaudės – taip ir turi būti.', pies: 'turniketas' },
     { d: 'Užrašyk laiką. Paguldyk, apklok.', t: 'Turniketo neatleisk pats, tai daro medikai.', pies: 'laikrodis' },
@@ -54,9 +54,9 @@ export const korteles = [
 {
   id: 'samone', v: 'Be sąmonės, bet kvėpuoja', sritis: 'pagalba', gr: 'zmogus', skambink: true,
   z: [
-    { d: 'Ar tikrai kvėpuoja normaliai? 10 sekundžių.', t: 'Gargia ar abejoji – čia jau ne ta kortelė: **gaivink**.', pies: 'gargia' },
-    { d: 'Artimesnė ranka į šoną. Kita – po skruostu.', t: 'Atsiklaupk šalia, ištiesk jam kojas.', pies: 'sonas' },
-    { d: 'Sulenk tolimesnį kelį ir versk į save.', t: 'Viršutinė koja lieka sulenkta, kad nesiverstų. Galvą atlošk, kad oras eitų laisvai.', pies: 'sonas' },
+    { d: 'Ar tikrai kvėpuoja normaliai? 10 sekundžių.', t: 'Gargia ar abejoji – čia jau ne ta kortelė: **gaivink**. Po avarijos ar kritimo iš aukščio neversk: 112 ir stebėk, ar kvėpuoja.', pies: 'gargia' },
+    { d: 'Artimesnė ranka į šoną. Kita – po skruostu.', t: 'Atsiklaupk šalia, ištiesk jam kojas.', pies: 'rankaSkruostas' },
+    { d: 'Sulenk tolimesnį kelį ir versk į save.', t: 'Viršutinė koja lieka sulenkta, kad nesiverstų. Galvą atlošk, kad oras eitų laisvai.', pies: 'versk' },
     { d: '112. Ir žiūrėk, ar kvėpuoja.', t: 'Kas minutę. Nustojo – ant nugaros ir gaivink.', pies: 'sonas' },
   ],
   ne: ['Po avarijos ar kritimo iš aukščio nejudink, jei kvėpuoja ir negresia kitas pavojus.', 'Neduok gerti.'], s: ['SJA_SONAS', 'ERC', 'RCUK_FA'],
@@ -65,7 +65,7 @@ export const korteles = [
   id: 'insultas', v: 'Gal insultas?', sritis: 'pagalba', gr: 'zmogus', skambink: true,
   z: [
     { d: 'Nusišypsok. Pakelk abi rankas. Pasakyk sakinį.', t: 'Kreiva šypsena, krenta ranka, painiojasi kalba – **užtenka vieno**.', pies: 'insultas' },
-    { d: '112 iškart. Ir pasakyk, kada prasidėjo.', t: 'Laikas čia yra smegenys. Net jei po minutės praėjo – vis tiek skambink.', pies: 'laikrodis' },
+    { d: '112 iškart. Ir pasakyk, kada prasidėjo.', t: 'Kol lauki, žūsta smegenų ląstelės. Net jei po minutės praėjo – vis tiek skambink.', pies: 'laikrodis' },
     { d: 'Paguldyk patogiai ir būk šalia.', t: 'Nereaguoja ir nekvėpuoja – gaivink.', pies: 'sonas' },
   ],
   ne: ['Jokio maisto, gėrimo ir aspirino.', 'Nevežk pats, jei gali atvažiuoti greitoji.'], s: ['NHS_INSULTAS', 'RCUK_FA'],
@@ -74,8 +74,8 @@ export const korteles = [
   id: 'krutine', v: 'Spaudžia krūtinę', sritis: 'pagalba', gr: 'zmogus', skambink: true,
   z: [
     { d: '112. Nelauk, kol praeis.', t: 'Spaudimas, skausmas į ranką, kaklą ar žandikaulį, šaltas prakaitas.', pies: 'krutine' },
-    { d: 'Pasodink. Atlaisvink apykaklę.', t: 'Patogiai, atrėmus nugarą. Jei turi **savo** širdies vaistų – padėk išgerti.', pies: 'krutine' },
-    { d: 'Klausk dispečerio dėl aspirino.', t: 'Jei nealergiškas. Kramtyti, ne nuryti. Dozę pasakys 112.', pies: 'telefonas112' },
+    { d: 'Pasodink. Atlaisvink apykaklę.', t: 'Patogiai, atrėmus nugarą. Jei žmogus turi **savo** nitroglicerino – padėk juo pasinaudoti.', pies: 'pasodink' },
+    { d: 'Klausk dispečerio dėl aspirino.', t: 'Jei nealergiškas. Sukramtyti, o ne praryti visą. Dozę pasakys 112.', pies: 'telefonas112' },
     { d: 'Nepalik vieno.', t: 'Sukniubo ir nekvėpuoja – gaivink iškart.', pies: 'aed' },
   ],
   ne: ['Neleisk vaikščioti ir vairuoti.', 'Nespėliok „turbūt panika“, jei taip pirmą kartą.'], s: ['ERC', 'RCUK_FA'],
@@ -85,10 +85,10 @@ export const korteles = [
   z: [
     { d: 'Turi adrenalino švirkštiklį? Durk į šlaunies šoną.', t: 'Tuoj pat, galima per kelnes. Laikyk, kaip parašyta ant jo.', pies: 'bite' },
     { d: '112. Pasakyk: „anafilaksija“.', t: 'Net jei po dūrio pagerėjo.', pies: 'telefonas112' },
-    { d: 'Paguldyk. Dūsta – tegul sėdi ištiestomis kojomis.', t: 'Stotis ir vaikščioti negalima, net jei jau geriau.', pies: 'bite' },
+    { d: 'Paguldyk. Dūsta – tegul sėdi ištiestomis kojomis.', t: 'Stotis ir vaikščioti negalima, net jei jau geriau.', pies: 'paguldyk' },
     { d: 'Po 5 minučių ne geriau? Antra dozė.', t: 'Geriausia į kitą koją.', pies: 'laikrodis' },
   ],
-  ne: ['Nelauk, kol „išsidės“ tabletė nuo alergijos.', 'Nestatyk ant kojų.'], s: ['NHS_ANAFILAKSIJA', 'RCUK_FA'],
+  ne: ['Nelauk, kol suveiks tabletė nuo alergijos.', 'Nestatyk ant kojų.'], s: ['NHS_ANAFILAKSIJA', 'RCUK_FA'],
 },
 {
   id: 'traukuliai', v: 'Traukuliai', sritis: 'pagalba', gr: 'zmogus', skambink: true,
@@ -103,7 +103,7 @@ export const korteles = [
   id: 'nudege', v: 'Nudegė', sritis: 'pagalba', gr: 'zmogus', skambink: 'Didelis ar veidas? 112',
   z: [
     { d: 'Po vėsiu tekančiu vandeniu. 20 minučių.', t: 'Ne ledinis, tiesiog vėsus. Dabar pat, kalbos vėliau.', pies: 'kranas' },
-    { d: 'Nuimk žiedus ir laikrodį.', t: 'Kol nesutino. Prilipusio drabužio neplėšk.', pies: 'kranas' },
+    { d: 'Nuimk žiedus ir laikrodį.', t: 'Kol nesutino. Prilipusio drabužio neplėšk.', pies: 'ziedas' },
     { d: 'Uždenk maistine plėvele.', t: 'Padėk ant viršaus, neapvyniok aplink. Patį žmogų laikyk šiltai.', pies: 'plevele' },
     { d: '112 arba ligoninė, jei…', t: 'didelis, gilus, veidas, plaštakos, lytiniai organai, elektra, cheminė medžiaga ar mažas vaikas.', pies: 'telefonas112' },
   ],
@@ -113,7 +113,7 @@ export const korteles = [
   id: 'sirena', v: 'Kaukia sirena, oro pavojus', sritis: 'krize', gr: 'aplink',
   z: [
     { d: 'Į priedangą. Toli? Į vietą be langų.', t: 'Rūsys, koridorius, vonia: nuo gatvės turi skirti **bent dvi sienos**. Liftu nevažiuok.', pies: 'sienos' },
-    { d: 'Lauke? Dauba, griovys, požeminė perėja.', t: 'Jau sprogsta – griūk ten, kur stovi, ir užsidenk galvą bei kaklą.', pies: 'signalas' },
+    { d: 'Lauke? Dauba, griovys, požeminė perėja.', t: 'Jau sprogsta – griūk ten, kur stovi, ir užsidenk galvą bei kaklą.', pies: 'griovys' },
     { d: 'Automobilyje? Sustok saugiai ir išlipk.', t: 'Automobilis nėra priedanga. Ne ant tilto, ne prie degalinės.', pies: 'automobilis' },
     { d: 'Įjunk LRT radiją. Lauk atšaukimo.', t: 'Artimiesiems – žinutę, ne skambutį. Eik lauk tik gavęs pranešimą, kad pavojaus nebėra.', pies: 'radijas' },
   ],
@@ -124,8 +124,8 @@ export const korteles = [
   z: [
     { d: 'Į vidų ir aukštyn. NE į rūsį.', t: 'Daug pavojingų dujų renkasi žemai.', pies: 'aukstyn' },
     { d: 'Uždaryk langus, duris, orlaides.', t: 'Išjunk ventiliaciją. Plyšius – šlapiu rankšluosčiu ar lipnia juosta.', pies: 'sienos' },
-    { d: 'Lauke? Eik skersai vėjui.', t: 'Burną ir nosį prisidenk drėgnu audiniu.', pies: 'signalas' },
-    { d: 'Pateko ant odos? Drabužius žemyn, daug vandens.', t: 'Akis plauk 10–15 minučių. Paskui radijas ir nurodymai.', pies: 'vanduo' },
+    { d: 'Lauke? Eik skersai vėjo.', t: 'Burną ir nosį prisidenk drėgnu audiniu.', pies: 'skersaiVejo' },
+    { d: 'Pateko ant odos? Drabužius žemyn, daug vandens.', t: 'Akis plauk 10–15 minučių. Paskui radijas ir nurodymai.', pies: 'nusiplauk' },
   ],
   ne: ['Nevažiuok „pažiūrėti, kas ten“.', 'Neuždek ugnies.'], s: ['PAGD_CHEM'],
 },
@@ -133,8 +133,8 @@ export const korteles = [
   id: 'evakuacija', v: 'Reikia skubiai išvykti', sritis: 'krize', gr: 'aplink',
   z: [
     { d: 'Žmonės. Vaistai. Dokumentai.', t: 'Tada vanduo, telefonas su krovikliu, grynieji, šilti drabužiai. Viskas kita – daiktai.', pies: 'kuprine' },
-    { d: 'Išjunk elektrą. Užsuk dujas ir vandenį.', t: 'Uždaryk langus, užrakink duris.', pies: 'spyna' },
-    { d: 'Pasiimk gyvūną ir pabelsk kaimynui.', t: 'Ypač tam, kas gyvena vienas ar sunkiai vaikšto. Nerišk ir neuždaryk šuns.', pies: 'suo' },
+    { d: 'Išjunk elektrą. Užsuk dujas ir vandenį.', t: 'Uždaryk langus, užrakink duris.', pies: 'uzsuk' },
+    { d: 'Pasiimk gyvūną ir pabelsk kaimynui.', t: 'Ypač tam, kas gyvena vienas ar sunkiai vaikšto. Nepalik šuns pririšto ar uždaryto.', pies: 'suo' },
     { d: 'Važiuok tik nurodytu keliu.', t: 'Be automobilio – į surinkimo punktą. Parašyk žinutę: kas, kur, su kuo.', pies: 'evakuacija' },
   ],
   ne: ['Negrįžk ko nors pasiimti.', 'Netikėk maršrutu iš persiųstos žinutės: tik oficialūs kanalai.'], s: ['LT72_ATSAKYMAI', 'KAM_LEIDINYS'],
@@ -143,8 +143,8 @@ export const korteles = [
   id: 'radinys', v: 'Radau sprogmenį ar droną', sritis: 'krize', gr: 'aplink', skambink: true,
   z: [
     { d: 'Sustok. Neliesk.', t: 'Surūdijęs ar sulūžęs vis tiek gali sprogti.', pies: 'dronas' },
-    { d: 'Grįžk tuo pačiu keliu, kuriuo atėjai.', t: 'Sustabdyk kitus, ypač vaikus.', pies: 'signalas' },
-    { d: 'Toliau – 112.', t: 'Kur, kaip atrodo, kas šalia. Lauk pareigūnų saugiu atstumu.', pies: 'telefonas112' },
+    { d: 'Grįžk tuo pačiu keliu, kuriuo atėjai.', t: 'Sustabdyk kitus, ypač vaikus.', pies: 'pedos' },
+    { d: 'Saugiai atsitraukei? Skambink 112.', t: 'Kur, kaip atrodo, kas šalia. Lauk pareigūnų saugiu atstumu.', pies: 'telefonas112' },
   ],
   ne: ['Nejudink, neardyk ir nenešk į policiją.', 'Nuotraukų nekelk į internetą.'], s: ['SPROGMENYS', 'LT72_DRONAI'],
 },
@@ -157,24 +157,24 @@ export const korteles = [
     { d: 'Prisipilk vandens. Šaldytuvo neatidarinėk.', t: 'Uždarytas laiko apie 4 valandas, pilnas šaldiklis – apie dvi paras.', pies: 'vanduo' },
     { d: 'Naujienos – radijas su baterijomis.', t: 'Arba automobilyje, tik ne uždarytame garaže. Pasibelsk vienišam kaimynui.', pies: 'radijas' },
   ],
-  ne: ['**Kepsninės ir generatoriaus viduje nekurk:** smalkės.', 'Žvakės nepalik be priežiūros.'], s: ['PAGD_ELEKTRA', 'FDA_ELEKTRA', 'CDC_CO'],
+  ne: ['**Kepsninės ir generatoriaus viduje nenaudok:** smalkės.', 'Žvakės nepalik be priežiūros.'], s: ['PAGD_ELEKTRA', 'FDA_ELEKTRA', 'CDC_CO'],
 },
 {
   id: 'gaisras', v: 'Dega', sritis: 'igudziai', gr: 'aplink', skambink: true,
   z: [
-    { d: 'Visi laukan. Uždaryk duris paskui save.', t: 'Dūmai? Pažemiui. Laiptais, ne liftu.', pies: 'dumai' },
-    { d: 'Rankena karšta? Neatidaryk.', t: 'Užkamšyk plyšį šlapiu rankšluosčiu, prie lango, 112, rodyk šviesą.', pies: 'dumai' },
-    { d: 'Aliejus keptuvėje? Išjunk ir uždenk.', t: 'Tik jei liepsna maža ir dangtis po ranka. Ir nekelk bent pusvalandį.', pies: 'keptuve' },
+    { d: 'Visi laukan. Uždaryk duris paskui save.', t: 'Dūmai? Pažemiui. Laiptais, ne liftu.', pies: 'laukan' },
+    { d: 'Rankena karšta? Neatidaryk.', t: 'Užkamšyk plyšį šlapiu rankšluosčiu. Eik prie lango, skambink 112 ir šviesk, kad pamatytų.', pies: 'dumai' },
+    { d: 'Aliejus keptuvėje? Išjunk ir uždenk.', t: 'Tik jei liepsna maža ir dangtis po ranka. Dangčio nekelk bent pusvalandį.', pies: 'keptuve' },
     { d: 'Dega drabužiai? Sustok, krisk, voliokis.', t: 'Kitam – apmesk stora antklode. Paskui vėsink vandeniu.', pies: 'liepsna' },
     { d: '112 jau iš lauko. Ir negrįžk.', t: 'Pasakyk adresą ir ar viduje kas nors liko.', pies: 'telefonas112' },
   ],
-  ne: ['**Degančio aliejaus nepilk vandeniu.**', 'Negrįžk dėl telefono, katės ar dokumentų. Pasakyk ugniagesiams.'], s: ['LONDONAS', 'USFA_VIRTUVE'],
+  ne: ['**Degančio aliejaus negesink vandeniu.**', 'Negrįžk dėl telefono, katės ar dokumentų. Pasakyk ugniagesiams.'], s: ['LONDONAS', 'USFA_VIRTUVE'],
 },
 {
   id: 'smalkes', v: 'Smalkės ar dujų kvapas', sritis: 'igudziai', gr: 'aplink', skambink: true,
   z: [
     { d: 'Visi laukan. Dabar.', t: 'Skauda galvą, pykina keliems iškart – smalkės. Kvapo jos **neturi**.', pies: 'smalkes' },
-    { d: 'Kvepia dujomis? Jokių jungiklių.', t: 'Nei šviesos, nei skambučio, nei degtuko. Eidamas atidaryk langą.', pies: 'langas' },
+    { d: 'Kvepia dujomis? Jokių jungiklių.', t: 'Nei šviesos, nei skambučio, nei degtuko. Eidamas atidaryk langą.', pies: 'jungiklis' },
     { d: '112 – jau iš lauko.', t: 'Pasakyk, kiek žmonių ir ar kas nors be sąmonės.', pies: 'telefonas112' },
     { d: 'Nekvėpuoja? Gaivink gryname ore.', t: 'Visiems, kas buvo viduje, reikia medikų. Net jei jau geriau.', pies: 'gaivinimas' },
   ],
@@ -195,8 +195,8 @@ export const korteles = [
   z: [
     { d: 'Sustok. Atsisėsk. Iškvėpk.', t: 'Neik greičiau. Dabar svarbiausia – netolti.', pies: 'miskas' },
     { d: 'Kiek baterijos? Skambink 112.', t: 'Net jei ryšio nerodo. Sakyk, ką matai: kelią, liniją, ežerą, kvartalo stulpelį.', pies: 'telefonas112' },
-    { d: 'Lik vietoje ir būk matomas.', t: 'Trys švilptelėjimai, pauzė, vėl trys. Ryškus drabužis ant šakos.', pies: 'miskas' },
-    { d: 'Šlapią nusivilk. Sėsk ant sausų šakų.', t: 'Žemė atima šilumą greičiau už orą. Uždenk galvą.', pies: 'saltis' },
+    { d: 'Lik vietoje ir būk matomas.', t: 'Trys švilptelėjimai, pauzė, vėl trys. Ryškus drabužis ant šakos.', pies: 'svilpk' },
+    { d: 'Šlapius drabužius pakeisk sausais. Sėsk ant sausų šakų.', t: 'Žemė atima šilumą greičiau už orą. Uždenk galvą.', pies: 'saltis' },
   ],
   ne: ['Jokio alkoholio „sušilti“.', 'Neik tamsoje.', 'Telefono nenaudok žibintuvėliui.'], s: ['DEC_MISKAS', 'BPC', 'NHS_SALTIS'],
 },
@@ -205,7 +205,7 @@ export const korteles = [
   z: [
     { d: 'Ramiai. Rankos matomos.', t: 'Tikslas šiandien – ne laimėti ginčą, o ramiai eiti namo.', pies: 'policija' },
     { d: 'Paklausk trijų dalykų.', skelbk: '„Gal galit prisistatyti? Kodėl mane sustabdėt? Ar aš sulaikytas, ar galiu eiti?“', pies: 'policija2' },
-    { d: 'Vardą pasakyk. Apie įvykį gali tylėti.', t: 'Prieš save, šeimą ir artimus giminaičius liudyti neprivalai. Tik nemeluok.', skelbk: '„Noriu advokato. Iki tol parodymų neduosiu.“', pies: 'tyliu' },
+    { d: 'Vardą pasakyk. Įtaria tave? Gali tylėti.', t: 'Prieš save, šeimą ir artimus giminaičius liudyti neprivalai. Esi tik liudytojas – apie kitus papasakoti paprastai reikia. Tik nemeluok.', skelbk: '„Noriu advokato. Iki tol parodymų neduosiu.“', pies: 'tyliu' },
     { d: 'Protokolą pirma perskaityk.', t: 'Nesutinki – įrašyk „nesutinku“ ir kodėl. Paprašyk kopijos.', pies: 'pasirasyk' },
     { d: 'Užsirašyk: laikas, vieta, pavardės.', t: 'Manai, kad elgtasi neteisėtai – skundas raštu, ne gatvėje.', pies: 'skundas' },
   ],
@@ -214,21 +214,21 @@ export const korteles = [
 {
   id: 'skambutis', v: 'Skambina „bankas“ ar „policija“', sritis: 'pinigai', gr: 'spaudzia',
   z: [
-    { d: 'Padėk ragelį.', t: 'Tikras bankas neįsižeis. Skuba tik sukčius.', pies: 'telefonasG' },
+    { d: 'Padėk ragelį.', t: 'Tikras bankas neįsižeis. Skuba tik sukčius.', pies: 'padek' },
     { d: 'Nespausk nieko telefone.', t: 'Smart-ID ar kodo, kurio pats neprašei, netvirtink. **PIN2 – tai tavo parašas.**', pies: 'pin' },
-    { d: 'Pats surink banko numerį.', t: 'Iš kortelės kitos pusės arba svetainės, ne iš žinutės.', pies: 'skambutis' },
+    { d: 'Pats surink banko numerį.', t: 'Iš kortelės kitos pusės arba svetainės, ne iš žinutės.', pies: 'bankoNr' },
     { d: 'Jau suvedei ar pervedei? Skambink bankui dabar.', t: 'Blokuok kortelę ir prieigą, prašyk stabdyti mokėjimą. Paskui pranešk policijai. Kaltinti save bus laiko vėliau.', pies: 'laikrodis' },
   ],
   ne: ['Nediek jokios programėlės „saugumui“.', 'Nevežk grynųjų „tyrėjui“.'], s: ['SMARTID', 'EBI', 'FTC'],
 },
 {
-  id: 'panika', v: 'Panikos ataka', sritis: 'kunas', gr: 'spaudzia', skambink: 'Pirmą kartą ar skauda krūtinę? 112',
+  id: 'panika', v: 'Panikos ataka', sritis: 'kunas', gr: 'spaudzia', skambink: 'Skauda krūtinę? 112',
   z: [
-    { d: 'Tu nemiršti. Tai praeis.', t: 'Dažniausiai per 5–20 minučių. Nereikia nugalėti, tik palaukti.', pies: 'panika' },
-    { d: 'Iškvėpk. Lėtai. Ilgiau nei įkvėpei.', t: 'Įkvėpk skaičiuodamas iki 4 ar 5. Iškvėpk bent tiek pat. Penkias minutes.', pies: 'kvepuoja' },
-    { d: 'Įvardyk penkis daiktus, kuriuos matai.', t: 'Garsiai arba mintyse. Atsiremk į sieną, pajusk grindis.', pies: 'panika' },
+    { d: 'Tu nemiršti. Tai praeis.', t: 'Dažniausiai per 5–20 minučių. Pirmą kartą ar skauda krūtinę – geriau 112.', pies: 'panika' },
+    { d: 'Kvėpuok lėtai ir tolygiai.', t: 'Įkvėpk skaičiuodamas iki 5. Iškvėpk skaičiuodamas iki 5. Taip penkias minutes.', pies: 'kvepuoja' },
+    { d: 'Įvardyk penkis daiktus, kuriuos matai.', t: 'Garsiai arba mintyse. Atsiremk į sieną, pajusk grindis.', pies: 'penkiDaiktai' },
     { d: 'Būk čia, kol banga nusileis.', t: 'Jei gali, nebėk. Paskui atsigerk vandens ir kam nors parašyk.', pies: 'kvepuoja' },
   ],
-  ne: ['Nekvėpuok greitai ir giliai: svaigs labiau.', 'Kartojasi – pasikalbėk su gydytoju. Tai gydoma.'], s: ['NHS_PANIKA', 'NIMH_PANIKA', 'NHS_KVEPAVIMAS'],
+  ne: ['Nekvėpuok greitai ir giliai: svaigs labiau.', 'Nenumok ranka, jei kartojasi: pasikalbėk su gydytoju. Tai gydoma.'], s: ['NHS_PANIKA', 'NIMH_PANIKA', 'NHS_KVEPAVIMAS'],
 },
 ];

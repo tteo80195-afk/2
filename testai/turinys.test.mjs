@@ -61,6 +61,10 @@ test('situacijos: visi keliai veda į pabaigą, yra gera ir bloga', () => {
 test('krizių kortelės: trumpi dideli sakiniai', () => {
   for (const k of kortelesKrizei) { assert.ok(k.z.length >= 3 && k.ne.length, k.id); assert.ok(['zmogus', 'aplink', 'spaudzia'].includes(k.gr)); for (const z of k.z) assert.ok(z.d.length <= 62, `${k.id}: per ilgas „${z.d}“`); }
 });
+
+test('po „Tik nedaryk šito“ – tik draudimai, ne patarimai', () => {
+  for (const k of kortelesKrizei) for (const n of k.ne) assert.match(n.replace(/\*\*/g, '').split(/[.!?:]/)[0], /(^|\s)(ne|jok|niek)/i, `${k.id}: „${n}“`);
+});
 test('visi piešiniai nupiešti ir taisyklingi', () => {
   const truksta = new Set();
   visur([pamokos, situacijos, kortelesKrizei, TESTAS], (x, k) => { if (k === 'pies' && typeof x === 'string' && !PIESINIAI[x]) truksta.add(x); });

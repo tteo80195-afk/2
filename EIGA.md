@@ -22,3 +22,9 @@
 - Padaryta: paieška (randa ir su kita galūne, ir be lietuviškų raidžių), „Kas nori išsprūsti“, dienos klausimas plakate, „Įsidėk į pradžios ekraną“, priminimas per kalendoriaus failą.
 - Padaryta: piešinių užrašai slepiami, kol neatsakei. Anksčiau piešinys su „12 l“ pats pasakydavo atsakymą.
 - Neišbandyta: diegimas ir kalendoriaus failas tikrame telefone.
+
+## 12-28 14:20
+- Padaryta: „Mano kortelė“ (kam skambinti, alergijos, vaistai, kur ventilis) – lieka tik įrenginyje; visos krizių kortelės spausdinamos ant 4 A4 lapų.
+- Padaryta: du nepriklausomi skaitytojai perskaitė visą turinį ir rado 182 vietas – beveik visos pataisytos. Rimčiausios: teisingi patarimai („vis tiek spausk“) buvo po antrašte „Tik nedaryk šito“; pamoka siūlė sūpynes rišti mazgu, kuris gali atsirišti; įspėjimai apie kūdikį ir traumą ateidavo jau po pavojingo žingsnio.
+- Padaryta: 20 naujų krizių kortelių piešinių. Peržiūrėjęs nuotraukas radau, kad keli piešiniai rodė ne tą veiksmą (vaiko įpūtimai – smūgius užspringusiam kūdikiui).
+- Neveikia / neaišku: šaltinių būklė ta pati – 32 „nepatikrinta“.

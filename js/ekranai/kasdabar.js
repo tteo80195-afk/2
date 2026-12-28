@@ -4,6 +4,7 @@ import { kortelesKrizei, kortelePagal } from '../../turinys/index.js';
 import { piesinys } from '../piesiniai/index.js';
 import { b } from '../busena.js';
 import { saltiniai } from './pamoka.js';
+import { manoSantrauka } from './mano.js';
 
 const k112 = (t = 'Skambinti 112') => h('a', { class: 'k112', href: 'tel:112' }, pikt('telefonas', 30), t);
 
@@ -12,7 +13,8 @@ export function kasDabar() {
   return { pavadinimas: 'Kas dabar?', el: h('main', { class: 'lapas sos' },
     h('div', { class: 'virsus' }, h('h1', 'Kas nutiko?')),
     k112(), h('p', { class: 'maza blankus', style: 'margin-top:9px' }, '112 veikia be SIM kortelės ir su užrakintu telefonu. Kortelės apačioje veikia be interneto.'),
-    ...gr('Žmogui blogai', kortelesKrizei.filter((k) => k.gr === 'zmogus')), ...gr('Pavojus aplink', kortelesKrizei.filter((k) => k.gr === 'aplink')), ...gr('Spaudžia ar gąsdina', kortelesKrizei.filter((k) => k.gr === 'spaudzia'))) };
+    ...gr('Žmogui blogai', kortelesKrizei.filter((k) => k.gr === 'zmogus')), ...gr('Pavojus aplink', kortelesKrizei.filter((k) => k.gr === 'aplink')), ...gr('Spaudžia ar gąsdina', kortelesKrizei.filter((k) => k.gr === 'spaudzia')),
+    h('div', { class: 'dvi', style: 'margin-top:22px' }, manoSantrauka(), h('a', { class: 'kort mano-tuscia', href: '#/spauda' }, h('span', h('b', 'Atsispausdink viską'), h('br'), h('span', { class: 'maza blankus' }, 'Visos kortelės popieriuje, ant šaldytuvo. Kai telefonas išsikrovęs.')), pikt('pirmyn')))) };
 }
 
 export function krizesKortele(id) {

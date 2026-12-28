@@ -4,7 +4,7 @@ import { nauja, ivertink, dienosPradzia } from './kartojimas.js';
 const RAKTAS = 'atrama.v1';
 export const tuscia = () => ({
   versija: 1, pradzia: null, testas: null, eile: [], planas: [], baigtos: {}, situacijos: {}, korteles: {},
-  kartota: null, issukis: null, issukiai: [], dienos: {}, nustatymai: { tema: 'auto', sriftas: 'vidutinis' },
+  kartota: null, issukis: null, issukiai: [], dienos: {}, mano: {}, nustatymai: { tema: 'auto', sriftas: 'vidutinis' },
 });
 
 const arObjektas = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -25,6 +25,7 @@ export function sutvarkyk(x) {
     r[k] = Object.fromEntries(Object.entries(r[k]).filter(([, b]) => arObjektas(b) && Number.isFinite(b.kada)));
   }
   r.dienos = Object.fromEntries(Object.entries(r.dienos).filter(([, s]) => Number.isFinite(s)));
+  r.mano = Object.fromEntries(Object.entries(r.mano).filter(([, t]) => typeof t === 'string').map(([k, t]) => [k, t.slice(0, 200)]));
   r.planas = r.planas.filter((s) => typeof s === 'string');
   r.eile = r.eile.filter((s) => typeof s === 'string');
   r.issukiai = r.issukiai.filter((i) => arObjektas(i) && typeof i.id === 'string' && Number.isFinite(i.kada));

@@ -40,5 +40,8 @@ Programėlė **„Atrama“**: 10–15 min. per dieną, kad tikrame gyvenime bū
 - [x] Pažangoje: „Kas nori išsprūsti“
 - [x] Įsidėjimas į telefoną ir priminimas per kalendorių
 - [x] Paieška: „nuoma“, „kraujas“, „alga“
-- [ ] Vienas nepriklausomas skaitytojas (kalba, tonas, logika) ir pataisos
+- [x] Nepriklausomi skaitytojai (kalba, tonas, logika) ir pataisos
+- [x] „Mano kortelė“ ir krizių kortelės popieriuje
+- [x] Kiekvienas krizės žingsnis turi savo piešinį
+- [ ] Pamokų piešiniai: ar rodo tai, kas parašyta
 - [ ] Oficialūs šaltiniai: kai projekto chatas patvirtins, žymas pakeisti į „patikrinta“

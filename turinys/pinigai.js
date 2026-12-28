@@ -7,10 +7,10 @@ export const pamokos = [
       { t: 'Imu iš atidėtų juodai dienai', g: 2, p: 'Taip. Skalbyklė su atsargomis – nemalonus antradienis. Be atsargų – finansinė krizė.' },
       { t: 'Greitasis kreditas, juk tik trys mygtukai', g: 0, p: 'Trys mygtukai šiandien, vienuolika įmokų paskui. Skalbyklė kainuos gerokai brangiau.' },
       { t: 'Skolinuosi iš draugo ir sutariam datą', g: 1, p: 'Geriau nei kreditas, jei data tikra. Bet draugystė irgi turi limitą.' }] },
-    { tipas: 'aiskink', a: 'Pirmas tikslas: 500 eurų', t: 'Ne „pusės metų išlaidos“ – nuo tokio skaičiaus visi iškart pasiduoda.\n**500 eurų** uždengia dantį, padangą ir skalbyklę. Paskui – vieno mėnesio išlaidos. Paskui – trijų. Po truputį.' },
+    { tipas: 'aiskink', a: 'Pirmas tikslas: 500 eurų', t: 'Ne „pusės metų išlaidos“ – nuo tokio skaičiaus visi iškart pasiduoda.\n**500 eurų** uždengia dantį, padangą arba skalbyklę. Paskui – vieno mėnesio išlaidos. Paskui – trijų. Po truputį.' },
     { tipas: 'mitas', t: 'Atidėti reikia tai, kas lieka mėnesio gale', tiesa: false, p: 'Mėnesio gale nelieka niekada, niekam. Atidėk **algos dieną**, automatiniu pavedimu, kol dar nepamatei. Kad ir 20 eurų.' },
     { tipas: 'scena', pies: 'stalcius', t: 'Kur tą pagalvę laikyti?', k: 'Kur?', v: [
-      { t: 'Atskiroje taupomojoje sąskaitoje', g: 2, p: 'Taip. Pasiekiama per dieną, bet ne kiekvieną kartą, kai atsidarai banko programėlę. Bankuose saugoma iki 100 000 eurų vienam žmogui.' },
+      { t: 'Atskiroje taupomojoje sąskaitoje', g: 2, p: 'Taip. Pasiekiama per dieną, bet ne kiekvieną kartą, kai atsidarai banko programėlę. Viename banke apdrausta iki 100 000 eurų vienam žmogui.' },
       { t: 'Akcijose, tegul auga', g: 0, p: 'Akcijos ir skalbyklės mėgsta gesti tą pačią savaitę. Pagalvė turi būti nuobodi.' },
       { t: 'Kojinėje', g: 1, p: 'Šiek tiek grynųjų namie – gerai. Visus – ne: vagis, gaisras ir infliacija jos adresą žino.' }] },
     { tipas: 'daryk', pies: 'pagalve', a: 'Padaryk dabar, trys minutės', t: 'Rimtai, dabar. Atsidaryk banką kitame lange.', kas: 'sarasas', v: ['Atidariau atskirą taupomąją sąskaitą', 'Pavadinau ją „Neliesk“', 'Įjungiau automatinį pavedimą algos dieną', 'Suma tokia maža, kad net juokinga'] },
@@ -49,16 +49,16 @@ export const pamokos = [
     { tipas: 'spek', k: 'Kas mėnesį atidedi 50 € ir gauni 5 % per metus. Kiek turėsi po 30 metų? Pats įdėjai 18 000 €.', min: 18000, max: 80000, zing: 1000, ats: 42000, vnt: '€', paklaida: 6000, atsT: 'apie 41 600 €', p: 'Daugiau nei pusė – ne tavo įnašai, o palūkanos nuo palūkanų. 5 % čia pavyzdys, o ne pažadas.' },
     { tipas: 'aiskink', a: 'Sniego gniūžtė', t: 'Pirmais metais uždirba tavo pinigai. Vėliau uždirba ir tai, ką jie uždirbo.\nPradžioje atrodo, kad nevyksta **nieko**. Čia dauguma ir meta. O įdomiausia dalis – pabaigoje.' },
     { tipas: 'scena', pies: 'du', t: 'Rūta taupo nuo 20 iki 30 metų ir sustoja. Tomas pradeda 30-ies ir taupo iki 60-ies. Suma ta pati, grąža ta pati. Kas 60-ies turės daugiau?', k: 'Kaip manai?', v: [
-      { t: 'Gali būti, kad Rūta, nors įdėjo tris kartus mažiau', g: 2, p: 'Taip. Jei grąža apie 7–8 %, Rūta aplenkia. Jei mažesnė – laimi Tomas, bet nedaug. Dešimt ankstyvų metų sveria kaip trisdešimt vėlyvų.' },
-      { t: 'Tomas, ir labai daug', g: 1, p: 'Logiška: jis įdėjo tris kartus daugiau. Bet Rūtos pinigai turėjo 30 metų pranašumą.' }] },
-    { tipas: 'aiskink', pies: 'tavi72', a: 'Triukas: 72', t: 'Padalyk **72 iš palūkanų** – gausi, per kiek metų suma padvigubės.\n6 % → 12 metų. 9 % → 8 metai.\nTas pats veikia ir prieš tave: skola su 40 %, jei nieko nemoki, padvigubėja maždaug per dvejus metus.' },
+      { t: 'Gali būti, kad Rūta, nors įdėjo tris kartus mažiau', g: 2, p: 'Taip. Jei grąža apie 7–8 %, Rūta aplenkia. Jei apie 5 % – laimi Tomas, bet tik truputį. Dešimt ankstyvų metų sveria kaip trisdešimt vėlyvų.' },
+      { t: 'Tomas, ir labai daug', g: 1, p: 'Logiška: jis įdėjo tris kartus daugiau. Bet Rūtos pinigai pradėjo dirbti dešimčia metų anksčiau.' }] },
+    { tipas: 'aiskink', pies: 'tavi72', a: 'Triukas: 72', t: 'Padalyk **72 iš palūkanų** – gausi, per kiek metų suma padvigubės.\n6 % → 12 metų. 9 % → 8 metai.\nTas pats veikia ir prieš tave: skola su 40 %, jei nieko nemoki, o palūkanos dedasi prie skolos, padvigubėja maždaug per dvejus metus.' },
     { tipas: 'mitas', pies: 'sniegas', t: 'Su mažomis sumomis pradėti neverta', tiesa: false, p: 'Verta dėl dviejų dalykų: laikas pradeda skaičiuotis ir atsiranda įprotis. Padidinti nuo 20 iki 200 lengviau nei nuo nulio iki 20.' },
   ],
   issinesk: ['**Anksčiau svarbiau nei daugiau.**', '**72 ÷ palūkanos** = metai iki padvigubėjimo.', '**Skoloms galioja tas pats dėsnis**, tik prieš tave.'],
   klausimai: [
     { k: 'Per kiek metų padvigubėja suma su 6 % per metus?', v: ['Per 12', 'Per 6', 'Per 20', 'Per 72'], kodel: '72 ÷ 6 = 12.' },
     { k: 'Kas svarbiausia sudėtinėms palūkanoms?', v: ['Laikas', 'Banko pavadinimas', 'Didelė pirma suma', 'Savaitės diena'], kodel: 'Įdomiausia dalis visada pabaigoje, tad reikia ilgos pradžios.' },
-    { k: 'Kodėl sudėtinės palūkanos pavojingos skolininkui?', v: ['Nemokama skola auga nuo pačios savęs', 'Bankas jų nesako', 'Jos draudžiamos', 'Nepavojingos'], kodel: 'Tas pats sniego gniūžtės efektas, tik rieda į tave.' }],
+    { k: 'Kodėl sudėtinės palūkanos pavojingos skolininkui?', v: ['Nemokant skola auga pati nuo savęs', 'Bankas jų nesako', 'Jos draudžiamos', 'Nepavojingos'], kodel: 'Tas pats sniego gniūžtės efektas, tik rieda į tave.' }],
   s: ['TAISYKLE72'],
 },
 {
@@ -71,12 +71,12 @@ export const pamokos = [
       { t: 'Lygiai taip pat', g: 1, p: 'Beveik. Trūksta pusantro procento, o per kelerius metus jie susideda.' }] },
     { tipas: 'spek', k: 'Kojinėje guli 1000 €. Po metų su 6,6 % infliacija jie pirks tiek, kiek šiandien…', min: 700, max: 1100, zing: 5, ats: 940, vnt: '€', paklaida: 25, atsT: 'apie 938 €', p: 'Niekas nepavogė, o šešiasdešimties eurų nebėra. 6,6 % – Lietuvos metinė infliacija 2026 m. lapkritį.' },
     { tipas: 'aiskink', pies: 'derybos', a: 'Pokalbis dėl algos', t: 'Neik su „man brangu gyventi“. Eik su trim dalykais:\n**Ką padariau** – du konkretūs darbai.\n**Kiek pakilo kainos** – vienas skaičius.\n**Kiek noriu** – konkreti suma. Ir tada tylėk. Kas pirmas prabyla po sumos, tas nusileidžia.' },
-    { tipas: 'mitas', pies: 'infliacija', t: 'Infliacija visiems vienoda', tiesa: false, p: 'Vidurkis – kaip vidutinė ligoninės temperatūra. Jei pusė tavo išlaidų yra nuoma ir maistas, tavo infliacija kitokia nei to, kuris kasmet keičia automobilį.' },
+    { tipas: 'mitas', pies: 'infliacija', t: 'Infliacija visiems vienoda', tiesa: false, p: 'Vidurkis – kaip vidutinė ligonių temperatūra ligoninėje. Jei pusė tavo išlaidų yra nuoma ir maistas, tavo infliacija kitokia nei to, kuris kasmet keičia automobilį.' },
   ],
   issinesk: ['**Skaičiuok ne eurais, o krepšeliu.**', '**Alga kilo mažiau nei kainos?** Tau ją sumažino.', '**Derybos:** darbai, skaičius, suma. Ir tyla.'],
   klausimai: [
     { k: 'Alga pakilo 3 %, kainos 6 %. Kas nutiko?', v: ['Gali nusipirkti mažiau nei pernai', 'Gali nusipirkti daugiau', 'Niekas nepasikeitė', 'Reikia mokėti daugiau mokesčių'], kodel: 'Svarbu ne skaičius, o kiek jis perka.' },
-    { k: 'Kas nutinka pinigams kojinėje, kai yra infliacija?', v: ['Kasmet perka vis mažiau', 'Nieko', 'Jų padaugėja', 'Juos nurašo bankas'], kodel: 'Todėl kojinėje laikyk tik atsargą, ne santaupas.' },
+    { k: 'Kas nutinka pinigams kojinėje, kai yra infliacija?', v: ['Kasmet perka vis mažiau', 'Nieko', 'Jų padaugėja', 'Juos nurašo bankas'], kodel: 'Todėl kojinėje laikyk truputį grynųjų, o ne santaupas.' },
     { k: 'Su kuo eiti prašyti didesnės algos?', v: ['Su konkrečiais darbais ir konkrečia suma', 'Su skundu, kad brangu', 'Su grasinimu išeiti iškart', 'Su kolegos alga'], kodel: 'Vadovui reikia argumento, kurį jis galėtų perpasakoti savo vadovui.' }],
   s: ['INFLIACIJA'],
 },
@@ -108,15 +108,15 @@ export const pamokos = [
   kabliukas: 'Sutartyje viena, kortelėje kita. Kur skirtumas?',
   zingsniai: [
     { tipas: 'spek', k: '2027 m. minimali alga „ant popieriaus“ – 1245 €. Kiek į rankas?', min: 600, max: 1245, zing: 5, ats: 900, vnt: '€', paklaida: 40, atsT: '902 €', p: 'Skaičius be antros pensijų pakopos. Su ja į rankas truputį mažiau, nes dalis keliauja tavo pensijai.' },
-    { tipas: 'aiskink', a: 'Du kąsniai', t: '**„Sodra“, 19,5 %**: ligoninė, pensija, nedarbingumas, motinystė. Tavo paties draudimas.\n**Pajamų mokestis, 20 %**: mokyklos, keliai, kariuomenė. Tik nuo dalies algos, nes yra neapmokestinama suma – didžiausia 747 € per mėnesį.' },
+    { tipas: 'aiskink', a: 'Du kąsniai', t: '**„Sodra“, 19,5 %** (2026 m.): ligoninė, pensija, nedarbingumas, motinystė. Tavo paties draudimas.\n**Pajamų mokestis, 20 %**: mokyklos, keliai, kariuomenė. Tik nuo dalies algos, nes yra neapmokestinama suma – didžiausia 747 € per mėnesį.' },
     { tipas: 'scena', pies: 'vokelis', t: 'Darbdavys siūlo: „Oficialiai minimumas, likusius – vokelyje. Tau daugiau į rankas.“', v: [
-      { t: 'Ne, noriu visos algos oficialiai', g: 2, p: 'Taip. Susirgsi, neteksi darbo, eisi vaiko atostogų ar į banką dėl paskolos – visur skaičiuos tik oficialią dalį.' },
+      { t: 'Ne, noriu visos algos oficialiai', g: 2, p: 'Taip. Susirgsi, neteksi darbo, eisi vaiko priežiūros atostogų ar į banką dėl paskolos – visur skaičiuos tik oficialią dalį.' },
       { t: 'Sutinku, daugiau pinigų', g: 0, p: 'Kol sveikas ir reikalingas – taip. O vokelio nesumokėjus skųstis neturėsi kuo.' },
       { t: 'Sutinku, bet trumpam', g: 1, p: 'Trumpam dažnai tampa trejais metais. Ir vokelis dingsta pirmas, kai įmonei sunku.' }] },
     { tipas: 'mitas', pies: 'lapelis2', t: 'Jei uždirbsi daugiau ir pateksi į didesnį mokestį, į rankas gausi mažiau', tiesa: false, p: 'Populiariausias mokesčių mitas. Didesnis tarifas taikomas tik tai daliai, kuri viršija ribą. Dėl priedo ar pakėlimo nenuskursi.' },
     { tipas: 'daryk', pies: 'lapelis2', a: 'Atsiversk savo algalapį', t: 'Tikrą, šio mėnesio. Rask šituos keturis dalykus.', kas: 'sarasas', v: ['Suma „ant popieriaus“', '„Sodros“ dalis', 'Pajamų mokestis', 'Kiek liko atostogų dienų'] },
   ],
-  issinesk: ['**Derėkis dėl sumos į rankas ir žinok abi.**', '**Vokelis = nulis**, kai susergi, netenki darbo ar prašai paskolos.', '**Didesnis tarifas – tik daliai virš ribos.**'],
+  issinesk: ['**Derėdamasis žinok abi sumas:** „ant popieriaus“ ir į rankas.', '**Vokelis = nulis**, kai susergi, netenki darbo ar prašai paskolos.', '**Didesnis tarifas – tik daliai virš ribos.**'],
   klausimai: [
     { k: 'Kodėl alga vokelyje pavojinga tau pačiam?', v: ['Ligos, nedarbo išmokos ir pensija skaičiuojamos tik nuo oficialios', 'Vokelis gali suplyšti', 'Bankas neskaičiuoja grynųjų', 'Nepavojinga'], kodel: 'Ir jei jos nesumokės, įrodyti beveik neturėsi kuo.' },
     { k: 'Pakėlė algą, daliai jos dabar didesnis tarifas. Ar į rankas gausi mažiau?', v: ['Ne, didesnis tarifas tik daliai virš ribos', 'Taip, todėl geriau atsisakyti', 'Taip, bet tik pirmą mėnesį', 'Priklauso nuo banko'], kodel: 'Visa kita dalis apmokestinama kaip anksčiau.' },
@@ -133,7 +133,7 @@ export const pamokos = [
       { t: 'Imu paskolą ir dedu', g: 0, p: 'Moneta gali nukristi iki nulio, paskola – ne.' }] },
     { tipas: 'spek', k: 'Kiek procentų nuo viršūnės nukrito 500 didžiausių JAV įmonių akcijos per 2007–2009 m. krizę?', min: 5, max: 95, zing: 1, ats: 57, vnt: '%', paklaida: 8, p: 'Tūkstantis virto 430. Paskui atsigavo, bet tik tiems, kas nepardavė iš baimės. Jei tie pinigai būtų reikėję būstui 2009-aisiais – liūdna istorija.' },
     { tipas: 'aiskink', a: 'Trys klausimai prieš dedant eurą', t: '**Kada prireiks?** Per trejus–penkerius metus – ne akcijoms.\n**Ar suprantu, iš ko uždirbama?** Jei negali paaiškinti močiutei – nedėk.\n**Kas bus, jei kris perpus?** Jei nemiegosi – suma per didelė.' },
-    { tipas: 'mitas', pies: 'kreive', t: 'Nukrito 50 %, paskui pakilo 50 % – grįžau į nulį', tiesa: false, p: '1000 → 500 → 750. Kad grįžtum po kritimo perpus, reikia **dvigubai**. Todėl didelis nuostolis skauda daugiau, nei džiugina toks pat pelnas.' },
+    { tipas: 'mitas', pies: 'kreive', t: 'Nukrito 50 %, paskui pakilo 50 % – grįžau į pradžią', tiesa: false, p: '1000 → 500 → 750. Kad grįžtum po kritimo perpus, reikia **dvigubai**. Todėl didelis nuostolis skauda daugiau, nei džiugina toks pat pelnas.' },
     { tipas: 'aiskink', pies: 'krepsys', a: 'Nuobodu yra gerai', t: 'Vienos įmonės akcija gali dingti. Šimtų įmonių krepšelis – vargiai visas iškart. Todėl žmonės perka plačius fondus ir žiūri **mokesčius**: vienas procentas per metus per 30 metų suvalgo didelį kąsnį.\nČia ne patarimas, ką pirkti. Čia patarimas, ko klausti.' },
   ],
   issinesk: ['**„Kol nevėlu“ = vėlu.** Neskubėk niekada.', '**Pagalvė pirma**, investicijos paskui.', '**Kris perpus – ar miegosi?** Tiek ir dėk.'],
@@ -153,7 +153,7 @@ export const pamokos = [
       { t: 'Nešioju ir kenčiu', g: 0, p: 'Nuospauda už 120 €. Prabangu.' }] },
     { tipas: 'mitas', t: 'Lygiai taip pat per 14 dienų gali grąžinti ir parduotuvėje pirktą daiktą, nes persigalvojai', tiesa: false, p: 'ES teisė persigalvoti galioja **nuotoliniams** pirkiniams: ten daikto nematei. Parduotuvėje priklauso nuo prekės ir parduotuvės taisyklių, tad klausk prieš mokėdamas.' },
     { tipas: 'scena', pies: 'telefonasG', t: 'Telefonas sugedo po 14 mėnesių. Pardavėjas: „Mūsų garantija – 12 mėnesių.“', v: [
-      { t: '„Pagal įstatymą – ne mažiau kaip dveji metai“', g: 2, p: 'Taip. ES galioja bent dvejų metų garantija, ir pardavėjo lapelis jos nesutrumpina.' },
+      { t: '„Pagal įstatymą – ne mažiau kaip dveji metai“', g: 2, p: 'Taip. ES galioja bent dvejų metų garantija, ir pardavėjo lapelis jos nesutrumpina. Tik pirmais metais įrodinėti nieko nereikia, o vėliau gali paprašyti parodyti, kad telefonas sugedo ne dėl tavęs.' },
       { t: 'Perku naują', g: 0, p: 'Būtent to jis ir tikėjosi.' },
       { t: 'Vežu taisyti pas pažįstamą', g: 1, p: 'Tada pardavėjas pasakys, kad sugadinai pats. Pirma garantija, paskui pažįstamas.' }] },
     { tipas: 'aiskink', pies: 'miegas24', a: 'Vienos nakties taisyklė', t: 'Įdėk į krepšelį. **Neperk iki ryto.**\nVakare perka pavargusi galva, ryte sprendžia tu. Jei po pusryčių vis dar nori – pirk ramia sąžine. Pusė dalykų iki pusryčių neišgyvena.' },
@@ -172,14 +172,14 @@ export const situacijos = [
 {
   id: 'pinigai-s1', v: 'Skambutis 17:20', pamoka: 'pinigai-5', pies: 'skambutis', kabliukas: 'Malonus vyriškis žino tavo vardą, banką ir kad skubi.',
   mazgai: {
-    pradzia: { t: '„Laba diena, čia banko saugumo skyrius. Iš jūsų sąskaitos dabar vedama 1900 € į Ispaniją. Ar tai jūs?“ Širdis ima daužytis.', v: [
+    pradzia: { t: '„Laba diena, čia banko saugumo skyrius. Iš jūsų sąskaitos dabar pervedama 1900 € į Ispaniją. Ar tai jūs?“ Širdis ima daužytis.', v: [
       { t: '„Ne! Ką daryti?“', i: 'iklimpo' }, { t: '„Perskambinsiu pats“, ir padedu ragelį', i: 'padejo' }] },
     padejo: { t: 'Po sekundės skambina vėl, jau griežčiau: „Jei padėsit, už pinigus atsakysit pats!“', v: [{ t: 'Blokuoju, skambinu numeriu nuo kortelės', i: 'gera' }, { t: 'Gerai, klausau', i: 'iklimpo' }] },
     iklimpo: { t: '„Atsiųsiu atšaukimą. Įveskit PIN2.“ Ekrane „Smart-ID“ langas: „Mokėjimas 1900 EUR“.', v: [
       { t: 'Perskaitau ekraną. Spaudžiu „Atšaukti“', i: 'atsauke' }, { t: 'Vedu PIN2', i: 'suvede' }] },
     atsauke: { t: 'Balsas pasikeičia: „Ką jūs darot?!“', v: [{ t: 'Padedu ir skambinu bankui', i: 'gera' }, { t: 'Atsiprašau ir bandau dar kartą', i: 'suvede' }] },
     suvede: { t: '„Ačiū, viskas sutvarkyta.“ Tyla. Sąskaitoje 41 euras.', v: [{ t: 'Iškart skambinu bankui, paskui policijai', i: 'vidutine' }, { t: 'Gėda. Niekam nesakau', i: 'bloga' }] },
-    gera: { pabaiga: 'gera', t: 'Tikras banko darbuotojas: „Jokio pavedimo nebuvo. Gerai padarėt.“ Rankos dar dreba, pinigai vietoje.', kodel: 'Perskaitei, ką patvirtini, ir skambinai pats. Daugiau nieko nereikia.' },
+    gera: { pabaiga: 'gera', t: 'Tikras banko darbuotojas: „Jokio pavedimo nebuvo. Gerai padarėt.“ Rankos dar dreba, pinigai vietoje.', kodel: 'Nepatikėjai balsu ir paskambinai pats. Daugiau nieko nereikia.' },
     vidutine: { pabaiga: 'vidutine', t: 'Bankas spėja sulaikyti dalį sumos. 700 eurų dingo, 1200 grįžo.', kodel: 'Greitis. Pirmos minutės po klaidos vertingesnės nei visos vėlesnės dienos.' },
     bloga: { pabaiga: 'bloga', t: 'Po trijų dienų paaiškėja, kad tavo vardu paimtas ir kreditas.', kodel: 'Gėda – geriausia sukčiaus draugė. Skambink iškart, bankas tokių istorijų girdi kasdien.' },
   },
@@ -198,13 +198,13 @@ export const situacijos = [
     gera2: { pabaiga: 'gera', t: 'Po mėnesio nebeprisimeni, kad jo norėjai.', kodel: 'Dauguma norų turi galiojimo laiką. Tau tereikėjo palaukti.' },
     vidutine: { pabaiga: 'vidutine', t: 'Kredito atsisakei, bet dėl dėžutės, kurią atplėšei, teko derėtis atskirai.', kodel: '14 dienų gelbsti nuo kredito. Bet parduotuvėje pirktas daiktas – atskira istorija.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Dvejus metus moki už telefoną, kuris guli stalčiuje.', kodel: 'Skola gyvena ilgiau nei daiktas – blogas ženklas. Pasitikrink prieš pirkdamas.' },
-    bloga: { pabaiga: 'bloga', t: 'Penkeri metai, trys telefonai, viena vis auganti skola.', kodel: 'Maža mėnesio įmoka slepia didelę sumą. Visada klausk, kiek iš viso.' },
+    bloga: { pabaiga: 'bloga', t: 'Metai bėga, įmoka lieka. Už telefoną sumoki gerokai daugiau, nei jis kainavo, o pardavėjas jau siūlo kitą.', kodel: 'Maža mėnesio įmoka slepia didelę sumą. Visada klausk, kiek iš viso.' },
   },
 },
 {
   id: 'pinigai-s3', v: 'Draugas prašo 300 eurų', pamoka: 'pinigai-1', pies: 'draugas', kabliukas: '„Iki penktadienio, prisiekiu.“',
   mazgai: {
-    pradzia: { t: 'Mantas: „Gelbėk, 300 iki penktadienio.“ Praeitą kartą „penktadienis“ užtruko keturis mėnesius. Turi 420 €, nuoma už savaitės.', v: [
+    pradzia: { t: 'Mantas: „Gelbėk, 300 iki penktadienio, kredito įmoka dega.“ Praeitą kartą „penktadienis“ užtruko keturis mėnesius. Turi 420 €, nuoma už savaitės.', v: [
       { t: '„300 negaliu. Galiu 50, ir jų negrąžink“', i: 'penk' }, { t: 'Skolinu 300, nepatogu atsakyti', i: 'skolina' }, { t: 'Neatrašau', i: 'tyli' }] },
     penk: { t: '„Tik 50? Tai koks tu draugas…“', v: [{ t: '„Toks, kuris pasako tiesą. Padėsiu paskambinti kreditoriui, jei nori“', i: 'gera' }, { t: 'Gerai jau, imk 300', i: 'skolina' }] },
     skolina: { t: 'Penktadienis praėjo. Nuoma rytoj. Mantas nekelia.', v: [{ t: 'Rašau: „Man reikia dėl nuomos. Kada tiksliai?“', i: 'vidutine' }, { t: 'Imu greitąjį kreditą nuomai', i: 'bloga' }] },
@@ -227,7 +227,7 @@ export const situacijos = [
     isima: { t: '„Išėmimui reikia sumokėti 15 % mokestį.“', v: [{ t: 'Nieko nebemoku. Bankas, policija, ekrano nuotraukos', i: 'vidutine' }, { t: 'Moku mokestį', i: 'bloga' }] },
     du: { t: 'Ekrane – 2900 €. Klasiokė neatsako. Pasirodo, jos paskyra nulaužta prieš mėnesį.', v: [{ t: 'Skambinu bankui dabar pat', i: 'vidutine' }, { t: 'Vadybininkas sako palaukti…', i: 'bloga' }] },
     gera: { pabaiga: 'gera', t: 'Leidimo nėra. Parašai klasiokei kitu kanalu, ir paaiškėja, kad jos paskyra nulaužta.', kodel: 'Žodis „garantuota“ šalia didelio pelno. Tikrose investicijose tokio žodžio nebūna.' },
-    vidutine: { pabaiga: 'vidutine', t: 'Dalis pinigų dingo, bet sustojai. Daugelis nesustoja.', kodel: 'Kai reikia mokėti, kad atgautum savo, – tai jau ne investicija. Nustoji mokėti iškart.' },
+    vidutine: { pabaiga: 'vidutine', t: 'Dalis pinigų dingo, bet sustojai. Daugelis nesustoja.', kodel: 'Kai tave ragina mokėti vis daugiau, tai jau ne investicija. Tokiu atveju nebemokėk ir iškart skambink bankui.' },
     bloga: { pabaiga: 'bloga', t: 'Platforma neatsidaro. Vadybininko numeris nebeegzistuoja.', kodel: 'Skaičiai ekrane buvo piešinys. Tikras testas vienas: ar gali išsiimti be jokio mokesčio.' },
   },
 },

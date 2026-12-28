@@ -7,12 +7,13 @@ import { pazanga } from './ekranai/pazanga.js';
 import { nustatymai, taikykTema, zinute } from './ekranai/nustatymai.js';
 import { pradzia } from './ekranai/pradzia.js';
 import { pamoka } from './ekranai/pamoka.js';
+import { mano, spauda } from './ekranai/mano.js';
 import { situacija } from './ekranai/situacija.js';
 import { kartojimas } from './ekranai/kartojimas.js';
 
 const saknis = document.getElementById('app');
 const NAV = [['#/', 'siandien', 'Šiandien'], ['#/sritys', 'sritys', 'Sritys'], ['#/pazanga', 'pazanga', 'Pažanga'], ['#/dabar', 'dabar', 'Kas dabar?']];
-const KELIAI = { '': siandien, sritys, sritis, dabar: (id) => (id ? krizesKortele(id) : kasDabar()), pazanga, nustatymai: () => nustatymai(piesk), pradzia, pamoka, situacija, kartojimas };
+const KELIAI = { '': siandien, sritys, sritis, dabar: (id) => (id ? krizesKortele(id) : kasDabar()), pazanga, nustatymai: () => nustatymai(piesk), pradzia, pamoka, situacija, kartojimas, mano, spauda };
 let ekranas = null;
 
 function piesk() {

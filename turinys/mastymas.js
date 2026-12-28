@@ -27,7 +27,7 @@ export const pamokos = [
       { t: '5, 3, 1', g: 2, p: 'Puikus ėjimas: bandai **sugriauti** savo spėjimą. „Netinka.“ Štai dabar jau kažką sužinojai. Taisyklė buvo paprasčiausia: „skaičiai didėja“.' },
       { t: '8, 10, 12', g: 1, p: '„Tinka.“ Ir 20, 22, 24 tinka. Gali taip tikrinti visą dieną, būti tikras dėl „lyginių“ ir klysti. Taisyklė buvo „skaičiai didėja“.' },
       { t: '1, 2, 3', g: 2, p: '„Tinka.“ Oho, vadinasi, lyginiai čia ne prie ko! Geras klausimas: jis galėjo parodyti, kad klysti. Taisyklė – „skaičiai didėja“.' }] },
-    { tipas: 'aiskink', a: 'Patvirtinimo šališkumas', t: 'Ieškom to, kas patvirtina, ką jau manom. Nepiktybiškai ir net nepastebėdami.\nManai, kad bendradarbis tinginys? Matysi kiekvieną jo kavą. O tą vakarą, kai liko iki devynių, – ne.' },
+    { tipas: 'aiskink', a: 'Patvirtinimo šališkumas', t: 'Ieškom to, kas patvirtina, ką jau manom. Nepiktybiškai ir net nepastebėdami.\nManai, kad bendradarbis tinginys? Matysi kiekvieną jo kavą. O tą vakarą, kai jis dirbo iki devynių, – ne.' },
     { tipas: 'mitas', pies: 'lupaG', t: 'Jei perskaitysiu dešimt straipsnių, būsiu objektyvus', tiesa: false, p: 'Priklauso, kaip juos radai. Paieškoje „kodėl kava kenkia“ ir „kodėl kava sveika“ duoda du skirtingus pasaulius. Klausimas jau parinko atsakymą.' },
     { tipas: 'aiskink', pies: 'svarstykles', a: 'Vienas klausimas viską keičia', t: '„**Kas turėtų nutikti, kad pakeisčiau nuomonę?**“\nJei atsakymas „niekas“ – tai ne nuomonė, o komandos marškinėliai. Dėvėti galima, bet nevadink to mąstymu.' },
     { tipas: 'daryk', pies: 'lupaG', a: 'Pabandyk su tikra savo nuomone', t: 'Išsirink vieną, dėl kurios neseniai ginčijaisi.', kas: 'sarasas', v: ['Pasakiau sau: „esu tikras, kad…“', 'Sugalvojau vieną dalyką, kuris mane perkalbėtų', 'Suradau bent vieną protingą žmogų, kuris mano kitaip'] },
@@ -59,7 +59,7 @@ export const pamokos = [
   klausimai: [
     { k: 'Ką padaryti prieš sakant, kad nesutinki?', v: ['Perpasakoti kito mintį taip, kad jis sutiktų', 'Pakelti balsą', 'Išvardyti jo klaidas', 'Surasti liudytojų'], kodel: 'Suprastas žmogus nustoja gintis.' },
     { k: 'Kas yra „šiaudinė kaliausė“ ginče?', v: ['Iškreipta, silpna kito minties versija', 'Stipriausias argumentas', 'Trečias žmogus', 'Pertrauka'], kodel: 'Nugalėti ją lengva, tik kitas žmogus to niekada nesakė.' },
-    { k: 'Kodėl verta vengti žodžio „visada“?', v: ['Jį paneigia vienas pavyzdys', 'Jis nemandagus', 'Jis per ilgas', 'Reikia sakyti „niekada“'], kodel: 'Ir pokalbis nuo problemos nusuka prie to pavyzdžio.' }],
+    { k: 'Kodėl verta vengti žodžio „visada“?', v: ['Jį paneigia vienas pavyzdys', 'Jis nemandagus', 'Jis per ilgas', 'Reikia sakyti „niekada“'], kodel: 'Ir pokalbis nukrypsta nuo problemos prie to pavyzdžio.' }],
   s: ['RAPOPORT'],
 },
 {
@@ -83,14 +83,14 @@ export const pamokos = [
   s: ['CRUK', 'COCHRANE'],
 },
 {
-  id: 'mastymas-5', v: 'Ledai, dėl kurių skęsta žmonės', min: 4, pies: 'ledai',
+  id: 'mastymas-5', v: 'Ledai, dėl kurių daugėja nusikaltimų', min: 4, pies: 'ledai',
   kabliukas: 'Du dalykai kyla kartu. Ar vienas kaltas dėl kito?',
   zingsniai: [
     { tipas: 'scena', t: 'Duomenys tikri: kai mieste parduodama daugiau ledų, daugėja ir nusikaltimų.', k: 'Kodėl?', v: [
       { t: 'Abu kelia tas pats dalykas – karštis', g: 2, p: 'Taip. Karšta: daugiau ledų, daugiau žmonių gatvėse, daugiau konfliktų. Ledai niekuo dėti.' },
       { t: 'Cukrus daro žmones agresyvius', g: 0, p: 'Skamba moksliškai, todėl ir pavojinga. Galva mėgsta istoriją, kur A sukelia B.' },
       { t: 'Atsitiktinumas', g: 1, p: 'Kartais būna ir taip. Bet čia sutampa kiekvieną vasarą, tad kažkas trečias už to slepiasi.' }] },
-    { tipas: 'aiskink', pies: 'trys3', a: 'Trys klausimai prieš tikint', t: '**Gal atvirkščiai?** Ne sportas daro žvalų, o žvalūs eina sportuoti.\n**Gal kažkas trečias?** Karštis, pinigai, amžius.\n**Gal sutapo?** Jei lygini tūkstantį dalykų, keli tikrai sutaps.' },
+    { tipas: 'aiskink', pies: 'trys3', a: 'Trys klausimai prieš tikint', t: '**Gal atvirkščiai?** O jei ne sportas daro žvalų, o žvalūs eina sportuoti?\n**Gal kažkas trečias?** Karštis, pinigai, amžius.\n**Gal sutapo?** Jei lygini tūkstantį dalykų, keli tikrai sutaps.' },
     { tipas: 'mitas', pies: 'trys3', t: 'Sėkmingi žmonės keliasi 5 ryto, tad kelkis ir tapsi sėkmingas', tiesa: false, p: 'O kiek nesėkmingų irgi keliasi 5? Paklausk bet kurio kepėjo. Apie juos knygų nerašo, todėl jų nematai.' },
     { tipas: 'scena', pies: 'arbata', t: 'Peršalai. Gėrei močiutės arbatą ir po savaitės pasveikai. Vadinasi…', k: 'Vadinasi?', v: [
       { t: 'Nežinau. Per savaitę ir taip praeina', g: 2, p: 'Taip. „Po to“ nereiškia „dėl to“. Arbatą vis tiek gerk: ji šilta, o močiutei malonu.' },
@@ -99,7 +99,7 @@ export const pamokos = [
   issinesk: ['**Kartu ≠ dėl to.**', '**Atvirkščiai? Trečias? Sutapo?**', '**„Po to“ nereiškia „dėl to“.**'],
   klausimai: [
     { k: 'Miestuose, kur daugiau gaisrininkų, daugiau gaisrų. Ką tai reiškia?', v: ['Dideliuose miestuose daugiau ir to, ir to', 'Gaisrininkai sukelia gaisrus', 'Reikia mažiau gaisrininkų', 'Duomenys netikri'], kodel: 'Trečias veiksnys – miesto dydis.' },
-    { k: 'Kokius tris klausimus užduodi, kai du dalykai kyla kartu?', v: ['Gal atvirkščiai? Gal trečias? Gal sutapo?', 'Kas? Kur? Kada?', 'Kiek kainuoja? Kas moka? Kam?', 'Ar patinka? Ar tikiu? Ar dalinuosi?'], kodel: 'Dažniausiai užkliūva jau už pirmo ar antro.' },
+    { k: 'Kokius tris klausimus užduodi, kai du dalykai kyla kartu?', v: ['Gal atvirkščiai? Gal trečias? Gal sutapo?', 'Kas? Kur? Kada?', 'Kiek kainuoja? Kas moka? Kam?', 'Ar patinka? Ar tikiu? Ar dalinuosi?'], kodel: 'Dažniausiai graži teorija užkliūva jau už pirmo ar antro.' },
     { k: 'Kodėl „sėkmingų žmonių įpročių“ sąrašai apgauna?', v: ['Nematai tų, kurie darė tą patį ir nepasisekė', 'Sėkmingi žmonės meluoja', 'Įpročiai neegzistuoja', 'Neapgauna'], kodel: 'Tai atrankos klaida: laimėtojus matai, kitų – ne.' }],
   s: ['OS_KORELIACIJA'],
 },
@@ -122,7 +122,7 @@ export const pamokos = [
   issinesk: ['**„Prisimenam skirtingai. Man skaudėjo.“**', '**Atskirk prašymą nuo kabliuko** „jei tikrai mylėtum…“.', '**Bijai? Čia ne komunikacijos klausimas.** Ieškok pagalbos.'],
   klausimai: [
     { k: 'Kas yra gaslighting?', v: ['Nuolatinis vertimas abejoti savo atmintimi ir jausmais', 'Bet koks nesutikimas', 'Šaukimas', 'Kai kas nors pamiršta gimtadienį'], kodel: 'Raktiniai žodžiai: nuolat ir kad galėtų valdyti.' },
-    { k: 'Kaip skamba „aš“ žinutė?', v: ['„Kai vėluoji ir neparašai, aš nerimauju“', '„Tu visada vėluoji“', '„Aš manau, kad tu savanaudis“', '„Visi sako, kad tu vėluoji“'], kodel: 'Įvykis, tavo jausmas, prašymas. „Aš manau, kad tu…“ – vis dar kaltinimas.' },
+    { k: 'Kaip skamba „aš“ žinutė?', v: ['„Kai vėluoji ir neparašai, aš nerimauju. Parašyk bent žodį“', '„Tu visada vėluoji“', '„Aš manau, kad tu savanaudis“', '„Visi sako, kad tu vėluoji“'], kodel: 'Įvykis, tavo jausmas, prašymas. „Aš manau, kad tu…“ – vis dar kaltinimas.' },
     { k: '„Jei tikrai būtum draugas…“ Kaip atsakyti?', v: ['Atskirti draugystę nuo prašymo ir pasiūlyti, ką gali', 'Nusileisti', 'Nutraukti draugystę', 'Priminti senas skolas'], kodel: 'Gali būti geras draugas ir turėti užimtą šeštadienį.' }],
   s: ['APA_GAS', 'GORDON'],
 },
@@ -135,8 +135,8 @@ export const pamokos = [
       { t: 'Lieku, juk sumokėta', g: 0, p: 'Dabar sumokėsi ir pinigais, ir valanda. Bilieto tai nesugrąžins.' },
       { t: 'Lieku, gal pabaiga gera', g: 1, p: 'Sąžininga priežastis! Ji apie ateitį. Tik pasitikrink, ar tikrai tiki pabaiga, o ne gailiesi bilieto.' }] },
     { tipas: 'aiskink', pies: 'inkaras', a: 'Nuskendusios išlaidos', t: 'Pinigai, laikas ar metai, kurių **nebeatgausi**, traukia toliau dėti ten pat.\nTaip žmonės baigia nekenčiamas studijas, remontuoja mirusį automobilį ir metų metus lieka santykiuose, nes „jau tiek kartu“.' },
-    { tipas: 'aiskink', pies: 'nulis', a: 'Klausimas nuo nulio', t: '„**Jei šiandien rinkčiausi iš naujo, ar vėl tai pasirinkčiau?**“\nJei taip – tęsk ramiai. Jei ne – praeitis tau skolų neišrašė.' },
-    { tipas: 'mitas', pies: 'kinas', t: 'Mesti tai, ką pradėjai, visada silpnumas', tiesa: false, p: 'Mesti, kai **sunku**, ir mesti, kai **beprasmiška** – du skirtingi dalykai. Bėgti maratoną su skaudančia koja – ištvermė. Su lūžusia – jau ne.' },
+    { tipas: 'aiskink', pies: 'nulis', a: 'Klausimas nuo nulio', t: '„**Jei šiandien rinkčiausi iš naujo, ar vėl tai pasirinkčiau?**“\nJei taip – tęsk ramiai. Jei ne – praeičiai nieko neskolingas.' },
+    { tipas: 'mitas', pies: 'kinas', t: 'Mesti tai, ką pradėjai, visada silpnumas', tiesa: false, p: 'Mesti, kai **sunku**, ir mesti, kai **beprasmiška** – du skirtingi dalykai. Bėgti maratoną su nuospauda – ištvermė. Su lūžusia koja – jau ne.' },
     { tipas: 'scena', pies: 'automobilisR', t: 'Senas automobilis. Pernai įdėjai 1200 €. Dabar reikia dar 900 €, o vertas jis 1000 €.', v: [
       { t: 'Skaičiuoju tik nuo šiandien: ką už 900 € gaunu ir kokia alternatyva', g: 2, p: 'Taip. Pernykščių 1200 čia nebėra, jie nebalsuoja. Kartais taisyti vis tiek verta, bet dėl ateities, ne dėl praeities.' },
       { t: 'Taisau. Tiek jau įdėta!', g: 0, p: 'Tai ir yra tas balsas. Kitąmet jis sakys „jau įdėta 2100“.' }] },
@@ -157,7 +157,7 @@ export const pamokos = [
       { t: '„C“. Gal aš blogai matau', g: 1, p: 'Sveikas atvykęs į klubą. Bent kartą nusileido maždaug trys iš keturių žmonių.' }] },
     { tipas: 'spek', k: 'Jei bent vienas kitas žmogus pasako tiesą, kiek procentų vis dar pritaria grupės klaidai?', min: 0, max: 80, zing: 1, ats: 5, vnt: '%', paklaida: 6, p: 'Tiek reiškia vienas sąjungininkas. Todėl kartais svarbiausias žmogus susirinkime – ne tas, kas teisus pirmas, o tas, kas pasako „aš irgi taip matau“.' },
     { tipas: 'aiskink', pies: 'asch', a: 'Nereikia didvyrio', t: 'Ne „jūs visi klystat“. Užtenka klausimo:\n„**Gal aš ko nesuprantu – kodėl ne B?**“\nTai atidaro langą visiems, kurie tyliai galvojo tą patį. O jų beveik visada yra.' },
-    { tipas: 'aiskink', pies: 'skirtukai', a: 'Skaityk į šoną', t: 'Kaip tikrina profesionalai? Jie **nesėdi** įtartiname puslapyje ir nežiūri, ar gražus logotipas. Atsidaro naują langą ir ieško, ką apie jį sako **kiti**.\nTrisdešimt sekundžių į šoną vertingiau už pusvalandį žemyn.' },
+    { tipas: 'aiskink', pies: 'skirtukai', a: 'Skaityk į šoną', t: 'Kaip tikrina profesionalai? Jie **nesėdi** įtartiname puslapyje ir nežiūri, ar gražus logotipas. Atsidaro naują langą ir ieško, ką apie jį sako **kiti**.\nTrisdešimt sekundžių į šoną duoda daugiau nei pusvalandis žemyn.' },
     { tipas: 'eile', pies: 'skirtukai', k: 'Matai šokiruojantį įrašą. Kokia tvarka?', v: ['Sustok, nesidalyk', 'Pažiūrėk, kas čia per šaltinis', 'Surask geresnį šaltinį ta pačia tema', 'Nueik iki originalo: kas tiksliai pasakyta'], p: 'Dažnai jau trečias žingsnis viską išsprendžia, ir skaityti pirmo įrašo nebereikia.' },
   ],
   issinesk: ['**Vienas „aš irgi taip matau“** sugriauna grupės spaudimą.', '**„Gal ko nesuprantu – kodėl ne B?“**', '**Tikrink į šoną:** ką apie šaltinį sako kiti.'],
@@ -180,10 +180,10 @@ export const situacijos = [
       { t: '„Tai tave papiktino, kad jo neišklausė. Suprantu, ir mane papiktintų“', i: 'suprato' }, { t: 'Atsiverčiu telefoną su dvylika tyrimų', i: 'tyrimai' }] },
     tyrimai: { t: 'Dėdė atsilošia, sukryžiuoja rankas. Tyrimai puikūs. Dėdė nebesiklauso.', v: [{ t: 'Padedu telefoną: „Gerai. Tau svarbiau, kad neišklausė, taip?“', i: 'suprato' }, { t: 'Skaitau garsiai penktą tyrimą', i: 'vidutine' }] },
     suprato: { t: '„Būtent!“ – sako dėdė. Pirmą kartą per vakarą žiūri į tave be priešo akių.', v: [
-      { t: '„Tau su širdim – paklauskim tavo gydytojos kartu. Aš nuvešiu“', i: 'gera' }, { t: '„Bet vis tiek klysti“', i: 'vidutine' }] },
+      { t: '„Tavo širdį juk vis tiek reikia pasitikrinti. Paklauskim gydytojos kartu, aš nuvešiu“', i: 'gera' }, { t: '„Bet vis tiek klysti“', i: 'vidutine' }] },
     gera: { pabaiga: 'gera', t: 'Sausį nuvažiuojat. Gydytoja išklauso dvidešimt minučių. Ką dėdė nusprendė – jo reikalas, bet nusprendė paklausęs.', kodel: 'Po nuomone slypėjo įvykis. Kai jį išgirdai, ginčytis nebereikėjo.' },
     vidutine: { pabaiga: 'vidutine', t: 'Faktai tavo pusėje. Dėdė – ne. Kitąmet sėdėsit skirtinguose stalo galuose.', kodel: 'Faktai veikia tada, kai žmogus jaučiasi išgirstas. Eilė svarbi.' },
-    bloga: { pabaiga: 'bloga', t: 'Dėdė išeina parūkyti ir negrįžta. Mama plauna indus tylėdama.', kodel: 'Pavadinęs kvailu, nė vieno dar niekas neperkalbėjo. Nė karto istorijoje.' },
+    bloga: { pabaiga: 'bloga', t: 'Dėdė išeina parūkyti ir negrįžta. Mama plauna indus tylėdama.', kodel: 'Pavadintas kvailu dar niekas nuomonės nepakeitė. Nė karto istorijoje.' },
   },
 },
 {
@@ -191,7 +191,7 @@ export const situacijos = [
   mazgai: {
     pradzia: { t: 'Vadovas: „Paleidžiam penktadienį. Visi sutinkam?“ Visi linksi. Tu žinai, kad mokėjimai dar neveikia.', v: [
       { t: '„Gal ko nežinau – kaip bus su mokėjimais?“', i: 'klausimas' }, { t: 'Linkteliu. Gal kas kitas pasakys', i: 'linkt' }] },
-    linkt: { t: 'Koridoriuje trys kolegos: „Mokėjimai gi neveikia…“ – „Tai ko tylėjot?“ – „O tu ko?“', v: [{ t: 'Einam kartu pas vadovą, dabar', i: 'kartu' }, { t: 'Per vėlu, jau nuspręsta', i: 'bloga' }] },
+    linkt: { t: 'Koridoriuje trys kolegos: „Mokėjimai gi neveikia…“ – „Tai ko tylėjot?“ – „O tu ko linksėjai?“', v: [{ t: 'Einam kartu pas vadovą, dabar', i: 'kartu' }, { t: 'Per vėlu, jau nuspręsta', i: 'bloga' }] },
     klausimas: { t: 'Tyla. Vadovas raukiasi: „Sutvarkysim eigoje. Ar tu prieš?“', v: [
       { t: '„Aš už. Noriu, kad pavyktų. Siūlau pirmadienį“', i: 'pirmad' }, { t: '„Ne ne, viskas gerai“', i: 'linkt' }, { t: '„Čia katastrofa, jūs neatsakingi“', i: 'vidutine' }] },
     pirmad: { t: 'Pauzė. Tada Eglė iš kampo: „Aš irgi taip matau.“ Ir dar du linkteli.', v: [{ t: 'Pasiūlau, kas ką patikrins iki pirmadienio', i: 'gera' }] },
@@ -199,7 +199,7 @@ export const situacijos = [
     gera: { pabaiga: 'gera', t: 'Pirmadienį viskas veikia. Vadovas per pietus: „Ačiū, kad sustabdei.“ Eglei nuperki kavos.', kodel: 'Klausimas vietoj kaltinimo ir pasiūlymas vietoj problemos. Vienas balsas pažadino dar tris.' },
     vidutine: { pabaiga: 'vidutine', t: 'Buvai teisus, paleido vėliau. Bet mėnesį niekas nenorėjo sėdėti šalia.', kodel: 'Turinys – dešimt iš dešimties, forma – dvejetas. „Aš už, ir štai ko reikia“ pasako tą patį.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Išgelbėta, nors vadovui teko pačiam atšaukinėti tai, ką jau pažadėjo.', kodel: 'Kiekvienas laukė kito. Vienas klausimas susirinkime būtų sutaupęs gėdą visiems.' },
-    bloga: { pabaiga: 'bloga', t: 'Penktadienį 300 klientų negali sumokėti. Vadovas: „Kodėl niekas nepasakė?“ Visi žiūri į stalą.', kodel: 'Tyla atrodo saugi, kol nesusideda dešimties žmonių tylos.' },
+    bloga: { pabaiga: 'bloga', t: 'Penktadienį 300 klientų negali sumokėti. Vadovas: „Kodėl niekas nepasakė?“ Visi žiūri į stalą.', kodel: 'Tyla atrodo saugi, kol nepradeda tylėti visi dešimt.' },
   },
 },
 {
@@ -214,7 +214,7 @@ export const situacijos = [
     eina: { t: 'Kitą savaitę el. paštu: „Tik šiandien! 60 % nuolaida!“', v: [{ t: 'Nusišypsau ir perku vienkartinį pabandyti', i: 'gera' }] },
     gera: { pabaiga: 'gera', t: 'Pasportavai tris kartus, supratai, kad tau labiau patinka baseinas. Sutaupyta: 700 eurų ir sąžinė.', kodel: '„Tik šiandien“ kartojasi kas savaitę. Tau tereikėjo vieno sakinio.' },
     gera2: { pabaiga: 'gera', t: 'Mėnesinis, pasirodo, yra. Tiesiog apie jį „pamiršo paminėti“.', kodel: 'Du klausimai bet kokiai sutarčiai: kiek laiko ir kaip išeiti.' },
-    vidutine: { pabaiga: 'vidutine', t: 'Kovą nustoji vaikščioti. Mokėsi dar dvidešimt mėnesių.', kodel: 'Perkam ne sportą, o save – tokį, koks būsim nuo pirmadienio. Imk trumpą sutartį, ilgą visada spėsi.' },
+    vidutine: { pabaiga: 'vidutine', t: 'Kovą nustoji vaikščioti. Lieka rinktis: mokėti dar dvidešimt mėnesių arba 300 € už išėjimą.', kodel: 'Perkam ne sportą, o save – tokius, kokie būsim nuo pirmadienio. Imk trumpą sutartį, ilgą visada spėsi.' },
     bloga: { pabaiga: 'bloga', t: 'Po pusmečio sužinai apie 24 mėnesius. „Bet jūs gi pasirašėt.“', kodel: 'Kai nepatogu skaityti, nes kažkas laukia, – būtent tada ir reikia skaityti.' },
   },
 },

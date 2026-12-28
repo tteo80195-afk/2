@@ -10,10 +10,10 @@ const naujas = async (o = {}) => { const k = await nar.newContext({ viewport: { 
 const seka = async (v, f) => { try { await f(); console.log('gerai  ', v); } catch (e) { bedos.push(v); console.log('BLOGAI ', v, '\n   ', String(e.message).split('\n').slice(0, 12).join('\n    ')); } };
 const dabar = Date.now(), geraBusena = { versija: 1, testas: { kada: 1, atsakymai: {}, aktualu: [] }, baigtos: { 'pagalba-1': { kada: dabar - 9e7, kartai: 1 } }, nustatymai: { tema: 'sviesi', sriftas: 'vidutinis' } };
 const kortele = { S: 1, D: 5, paskut: dabar - 9e8, kitas: dabar - 1e6, kartai: 1, klaidos: 0 };
-const KELIAI = ['#/', '#/sritys', '#/sritis/pinigai', '#/sritis/nera', '#/pazanga', '#/kartojimas', '#/dabar', '#/dabar/nera', '#/pamoka/nera', '#/situacija/nera', '#/nustatymai', '#/pradzia', '#/%E0%A4%A', '#/constructor', '#/sritis/__proto__'];
+const KELIAI = ['#/', '#/sritys', '#/sritis/pinigai', '#/sritis/nera', '#/pazanga', '#/kartojimas', '#/dabar', '#/dabar/nera', '#/pamoka/nera', '#/situacija/nera', '#/mano', '#/spauda', '#/nustatymai', '#/pradzia', '#/%E0%A4%A', '#/constructor', '#/sritis/__proto__'];
 const BLOGI = {
   'ne JSON': '{{{', 'masyvas': '[]', 'nežinomi ID': JSON.stringify({ ...geraBusena, planas: ['nera-1'], eile: ['nera'], baigtos: { 'nera-9': { kada: dabar, kartai: 1 } }, situacijos: { 'nera-s9': { kada: dabar } }, korteles: { 'nera-9.0': kortele, 'pagalba-1.99': kortele, 'pagalba-1.0': kortele }, issukis: { id: 'nera', nuo: dabar }, issukiai: [{ id: 'nera', kada: dabar }] }),
-  'blogi tipai': JSON.stringify({ ...geraBusena, testas: 5, pradzia: 'x', issukis: 7, kartota: 'x', dienos: { a: 'x', '2026-01-01': null }, nustatymai: { tema: 3, sriftas: {} }, eile: [1, {}], planas: [null] }),
+  'blogi tipai': JSON.stringify({ ...geraBusena, testas: 5, pradzia: 'x', issukis: 7, kartota: 'x', mano: { t1: 5, v1: ['x'] }, dienos: { a: 'x', '2026-01-01': null }, nustatymai: { tema: 3, sriftas: {} }, eile: [1, {}], planas: [null] }),
 };
 await Promise.all([
   ...Object.entries(BLOGI).map(([v, d]) => seka(`sugadinti duomenys: ${v}`, async () => {
@@ -30,6 +30,12 @@ await Promise.all([
     await p.setInputFiles('input[type=file]', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('labas') }); await p.getByText('perskaityti nepavyko').waitFor();
     await p.setInputFiles('input[type=file]', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') }); await p.getByText('Tai ne „Atramos“').waitFor();
     await p.setInputFiles('input[type=file]', kelias); await p.getByText('Atkurta iš failo').waitFor(); assert.ok(await p.evaluate((r) => JSON.parse(localStorage[r]).baigtos['pagalba-1'], R)); assert.deepEqual(p.klaidos, []);
+  }),
+  seka('mano kortelė: išsisaugo, rodo numerį, telpa į spaudą', async () => {
+    const p = await naujas(); await p.goto(url); await p.evaluate(([r, x]) => { localStorage[r] = x; }, [R, JSON.stringify(geraBusena)]); await p.goto(`${url}#/mano`); await p.reload();
+    await p.getByLabel('Pirmas žmogus').fill('Mama <b>'); await p.getByLabel('Pirmo telefonas').fill('+370 600 00000'); await p.getByLabel('Vandens ventilis').fill('Tualete');
+    await p.goto(`${url}#/dabar`); assert.equal(await p.getByRole('link', { name: 'Mama <b>' }).getAttribute('href'), 'tel:+37060000000'); await p.getByText('Tualete').waitFor();
+    await p.goto(`${url}#/spauda`); assert.ok(await p.getByText('Mama <b>').count()); assert.ok(await p.locator('.sp-k').count() > 23); const n = ((await p.pdf({ preferCSSPageSize: true })).toString('latin1').match(/\/Type\s*\/Page\b/g) ?? []).length; console.log('   spaudos lapų:', n); assert.ok(n >= 1 && n <= 5); assert.deepEqual(p.klaidos, []);
   }),
   seka('be localStorage vis tiek veikia', async () => {
     const p = await naujas(); await p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('ne'); } })); await p.goto(`${url}#/dabar`); assert.ok(await p.locator('.sos-tinklas a').count() > 20); await p.goto(`${url}#/nustatymai`); await p.getByText('neleidžia saugoti').waitFor(); assert.deepEqual(p.klaidos, []);
@@ -56,7 +62,7 @@ await Promise.all([
   })),
   ...['sviesi', 'tamsi'].map((tema) => seka(`kontrastas ${tema}`, async () => {
     const p = await naujas(); await p.addInitScript(([r, x]) => { localStorage[r] = x; }, [R, JSON.stringify({ ...geraBusena, nustatymai: { tema, sriftas: 'vidutinis' } })]); const n = new Set();
-    for (const k of ['#/', '#/sritys', '#/sritis/kunas', '#/pazanga', '#/dabar', '#/dabar/nekvepuoja', '#/nustatymai', '#/pamoka/teises-1', '#/situacija/pinigai-s1', '#/pradzia']) {
+    for (const k of ['#/', '#/sritys', '#/sritis/kunas', '#/pazanga', '#/dabar', '#/dabar/nekvepuoja', '#/nustatymai', '#/mano', '#/spauda', '#/pamoka/teises-1', '#/situacija/pinigai-s1', '#/pradzia']) {
       await p.goto(url + k); await p.waitForTimeout(60); if (/pamoka/.test(k)) await p.locator('.var button').first().click();
       (await p.evaluate(() => {
         const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
