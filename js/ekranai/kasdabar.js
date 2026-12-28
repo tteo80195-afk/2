@@ -57,7 +57,7 @@ export function krizesKortele(adr) {
       p.style.maxHeight = ''; p.hidden = false; p.style.display = '';
       if (per() <= 0) return;
       const liks = p.getBoundingClientRect().height - per();
-      if (liks >= 80) p.style.maxHeight = `${Math.floor(liks)}px`; else p.style.display = 'none';
+      if (liks >= 60) p.style.maxHeight = `${Math.floor(liks)}px`; else p.style.display = 'none';
     }
     el.classList.toggle('ankstai', per() > 0);
     const d = Number(getComputedStyle(document.documentElement).getPropertyValue('--d')) || 1, sf = parseFloat(getComputedStyle(el).fontSize);
