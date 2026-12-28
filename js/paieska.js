@@ -4,10 +4,10 @@ const zodziai = (t) => be(t).split(/[^a-z0-9]+/).filter(Boolean);
 /** Žodžiai, be kurių klausimo prasmė nesikeičia: „ką daryti, jei dega“ → „dega“. */
 const TUSTI = new Set(['ka', 'kas', 'daryti', 'darau', 'jei', 'jeigu', 'kai', 'kaip', 'man', 'mane', 'yra', 'ar', 'su', 'is', 'del', 'labai', 'dabar', 'padekit', 'gelbekit']);
 /** Kas ar kur – svarbu tik rikiuojant: „dega butas“ ir „dūsta žmogus“ turi rasti tą patį, ką „dega“ ir „dūsta“. */
-const KAS_KUR = 'zmog vaik butas bute buto nam kambar gatv kiem namuo namie namai namas rank koja kojos kojai mama mamai tet tev teve vyr zmon dukr sun sunus brol ses draug kolega senel mociut kaimyn katin mano musu cia jis ji jam jai kazk kudik'.split(' ');
+const KAS_KUR = 'zmog vaik butas bute buto nam kambar gatv kiem namuo namie namai namas rank koja kojos kojai mama mamai tet tev teve vyr zmon dukr sun sunus brol ses draug kolega senel mociut kaimyn katin mano musu cia jis ji jam jai kazk kudik masin telefon'.split(' ');
 const papildomas = (z) => KAS_KUR.some((k) => (k.length > 3 ? z.startsWith(k) : z === k));
 /** Žodžiai, kurie vieni nieko nepasako apie krizę. */
-const SILPNI = ['noriu', 'nenor', 'nebenor', 'viskas', 'nera', 'nebegal', 'negal', 'gyven', 'bijau', 'skauda', 'daug', 'stipr'];
+const SILPNI = ['noriu', 'nenor', 'nebenor', 'viskas', 'nera', 'nebegal', 'negal', 'gyven', 'bijau', 'skauda', 'daug', 'stipr', 'pavog']; // „pavogė“ kamienas sutampa su „pavojus“
 const stiprus = (z) => !papildomas(z) && !SILPNI.some((s) => z.startsWith(s));
 /** Galūnė lietuviškai keičiasi, tad lyginam pradžią: „nuomos“ → „nuom“, „kraujuoja“ → „krauju“. */
 export const kamienas = (z) => (z.length >= 8 ? z.slice(0, -3) : z.length >= 6 ? z.slice(0, -2) : z.length >= 4 ? z.slice(0, -1) : z);
@@ -55,5 +55,7 @@ function rask(ind, uzklausa, kiek, trumpink) {
   if (sunku) return [sunku[1]];
   const [pirmos, kitos] = [r.filter(kortele), r.filter((x) => !kortele(x) && !x[2])];
   // Atsitiktinis paminėjimas tekste neverta vietos šalia tikro radinio.
-  return [...pirmos, ...kitos.filter(([v]) => v >= kitos[0][0] * 0.2)].slice(0, kiek).map(([, x]) => x);
+  // Kortelė, kurioje žodis tik paminėtas („telefoną“), eina po pamokų – kitaip apsimestų atsakymu.
+  const verti = kitos.filter(([v]) => v >= kitos[0][0] * 0.2), minimos = verti.filter(([, x]) => x.rusis === 'dabar');
+  return [...pirmos, ...verti.filter((x) => !minimos.includes(x)), ...minimos].slice(0, kiek).map(([, x]) => x);
 }

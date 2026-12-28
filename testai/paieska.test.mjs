@@ -37,5 +37,7 @@ test('naujos krizės: tinkama kortelė pirma', () => {
 test('panikoje rašoma fraze: kortelė vis tiek pirma', () => {
   const Q = { 'dega butas': ['gaisras'], 'namuose dega': ['gaisras'], 'dūsta žmogus': ['uzspringo', 'alergija'], 'vaikas dūsta': ['uzspringo', 'vaikas', 'kudikis'], nukrito: ['nekvepuoja', 'samone'], 'žmogus nukrito': ['nekvepuoja', 'samone'], griuvo: ['nekvepuoja'], uždūsta: ['uzspringo'], 'mamai skauda krūtinę': ['krutine'], 'draugas nenori gyventi': ['sunku'], 'kraujuoja ranka': ['kraujas'], 'stipriai kraujuoja koja': ['kraujas'], 'vyras muša': ['namai'], 'nebegaliu kvėpuoti': ['alergija', 'uzspringo', 'panika', 'krutine'] };
   for (const [q, id] of Object.entries(Q)) assert.ok(id.includes(pirmi(q)[0]), `${q}: ${pirmi(q)}`);
+  for (const [q, id] of [['vyras neatsibunda', 'nekvepuoja'], ['prievarta', 'namai'], ['užtvindė kaimynas', 'vanduo']]) assert.equal(pirmi(q)[0], id, q);
+  for (const q of ['mašina nevažiuoja', 'pavogė telefoną']) assert.notEqual(pirmi(q)[0], 'sirena', q);
   assert.deepEqual(pirmi('noriu valgyti').includes('sunku'), false);
 });
