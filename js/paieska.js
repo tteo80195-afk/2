@@ -41,6 +41,9 @@ function rask(ind, uzklausa, kiek, trumpink) {
   r.sort((a, b) => b[0] - a[0]);
   // Kas dabar kraujuoja, tam pamokos nereikia: krizės kortelė, tinkanti pagal pavadinimą ar raktažodžius, visada pirma.
   const kortele = ([, x]) => x.rusis === 'dabar' && q.every((z) => x.laukai.some(([svoris, zz]) => svoris >= 6 && zz.some((w) => w.startsWith(trumpink(z)))));
+  // Kai žmogus rašo „nenoriu gyventi“, jokių pamokų šalia: tik ši kortelė.
+  const sunku = r.find((x) => x[1].id === 'sunku' && kortele(x));
+  if (sunku) return [sunku[1]];
   const [pirmos, kitos] = [r.filter(kortele), r.filter((x) => !kortele(x))];
   // Atsitiktinis paminėjimas tekste neverta vietos šalia tikro radinio.
   return [...pirmos, ...kitos.filter(([v]) => v >= kitos[0][0] * 0.2)].slice(0, kiek).map(([, x]) => x);

@@ -221,6 +221,14 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--tekstas);flex:non
 .saka span{grid-column:-2/-1}.saka b{display:block;font-weight:760}.saka small{font-size:.76em;font-weight:560}
 .saka .pies{width:84px;max-height:58px;margin:0}
 .sp-geltona{background:#ffd43b}.sp-raudona{background:#c8232c;color:#fff}.sp-geltona2{background:linear-gradient(90deg,#c8232c 0 30px,var(--tusas) 30px 33px,#ffd43b 33px);padding-left:48px}
+.k112.palauk{background:color-mix(in srgb,var(--tusas) 14%,transparent);color:var(--tusas);font-size:1.12em;font-weight:680;text-align:center;line-height:1.2;padding:8px 14px}
+.palauk-e{font-weight:720!important}
+.numeriai{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.numeriai a{display:grid;align-content:center;justify-items:center;gap:1px;min-height:64px;padding:7px 6px;border-radius:18px;background:var(--popierius);color:var(--tusas);border:3px solid var(--tusas);text-decoration:none;text-align:center;font-size:.92em;line-height:1.15}
+.numeriai b{font-size:1.22em;font-weight:780;white-space:nowrap}
+.krk .i-kita{min-height:54px;justify-content:center}
+.krk .uzdaryk{order:-1;flex-basis:100%;min-height:52px;border-radius:16px;background:var(--tusas);color:#fff;font-weight:720;font-size:1.08em;text-align:center}
+.krk-v:has(.uzdaryk){flex-wrap:wrap}
 .krk .linija{width:100%;min-height:56px}
 .krk .pag{background:var(--tusas);color:#fff;min-height:68px;font-size:1.3em}
 .krk .sal{background:color-mix(in srgb,var(--tusas) 12%,transparent);min-height:68px}

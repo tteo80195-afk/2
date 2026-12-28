@@ -3,7 +3,7 @@
 Programėlė telefonui ir kompiuteriui: 10–15 minučių per dieną apie tai, ko mokykloje pritrūko. Teisės, kūnas, krizės, pirmoji pagalba, pinigai, mąstymas ir rankų darbai. Veikia be interneto, be paskyros, be sekimo: viskas, ką darai, lieka tik tavo įrenginyje.
 
 - **Šiandien** – klausimai, kuriuos pradedi pamiršti, viena pamoka ir viena situacija su pasekmėmis.
-- **Kas dabar?** – 23 krizių kortelės didelėmis raidėmis. Veikia be ryšio.
+- **Kas dabar?** – 29 krizių kortelės didelėmis raidėmis. Veikia be ryšio.
 - **Pažanga** – ne taškai, o tai, ką dar prisimeni.
 
 ## Paleisti

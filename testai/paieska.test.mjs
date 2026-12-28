@@ -27,3 +27,10 @@ test('kasdieniai žodžiai randa savo pamoką tarp pirmų trijų', () => {
   for (const [q, id] of Object.entries({ alga: 'teises-2', vokelis: 'pinigai-6', miegas: 'kunas-4', nuoma: 'teises-3', kreditas: 'pinigai-2', antibiotikai: 'kunas-2', seimas: 'teises-4', prezidentas: 'teises-5', garantija: 'pinigai-8', infliacija: 'pinigai-4', padanga: 'igudziai-5', radijas: 'krize-5' })) assert.ok(pirmi(q, 3).includes(id), `${q}: ${pirmi(q)}`);
   assert.equal(pirmi('miegas')[0], 'kunas-4');
 });
+
+test('naujos krizės: tinkama kortelė pirma', () => {
+  const Q = { 'nenoriu gyventi': 'sunku', savižudybė: 'sunku', nusižudyti: 'sunku', nebegaliu: 'sunku', 'viskas beprasmiška': 'sunku', 'noriu mirti': 'sunku', skęsta: 'skesta', 'vaikas skęsta': 'skesta', 'trenkė elektra': 'srove', nutrenkė: 'srove', 'prarijo tablečių': 'nuodai', 'išgėrė valiklio': 'nuodai', apsinuodijo: 'nuodai', muša: 'namai', 'bijau namuose': 'namai', smurtas: 'namai', 'kvepia dujomis': 'dujos', dujos: 'dujos', smalkės: 'smalkes' };
+  for (const [q, id] of Object.entries(Q)) assert.equal(ieskok(ind, q)[0]?.id, id, `${q}: ${pirmi(q)}`);
+  for (const q of ['nenoriu gyventi', 'savizudybe', 'nusižudyti', 'nebegaliu', 'viskas beprasmiška']) assert.deepEqual(pirmi(q, 9), ['sunku'], q);
+  assert.notEqual(pirmi('negaliu kvėpuoti')[0], 'sunku');
+});

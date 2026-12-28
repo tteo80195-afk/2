@@ -8,11 +8,14 @@ import { piesinys } from '../piesiniai/index.js';
 
 const RUSYS = { dabar: 'Krizės kortelė', pamoka: 'Pamoka', situacija: 'Situacija' };
 const uzklausos = {}; // kiekvienas ekranas prisimena savo – kad grįžus iš rasto puslapio nereikėtų rašyti iš naujo
+export const pamirskPaieska = () => { for (const k of Object.keys(uzklausos)) delete uzklausos[k]; };
 let ind = null;
 
 function radiniai(q, kur) {
   ind ??= indeksas({ pamokos, situacijos, korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI });
   const r = ieskok(ind, q);
+  // Sunkiausių žodžių neprisimenam: grįžus laukas būna tuščias.
+  if (kortelesKrizei.find((k) => k.id === r[0]?.id)?.rimta) pamirskPaieska();
   if (!r.length) return [h('section', { class: 'kort tarpas' }, h('h2', 'Tokio žodžio nepažįstu'),
     h('p', { class: 'blankus' }, 'Pabandyk kitu, vienu žodžiu: „dega“, „kraujas“, „alga“, „nuoma“.'),
     kur === 'dabar' ? h('p', 'Jei bėda rimta, neieškok toliau: skambink 112, ten viską paklaus patys.') : h('a', { class: 'pag', href: '#/dabar' }, 'Kažkas nutiko? „Kas dabar?“', pikt('pirmyn', 20)))];

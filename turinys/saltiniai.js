@@ -6,6 +6,18 @@ const taip = (v, url, pastaba) => ({ v, url, data: D, patikrinta: true, ...(past
 const ne = (v, url, pastaba = 'Matyta tik paieškos ištrauka') => ({ v, url, data: D, patikrinta: false, pastaba });
 
 export const SALTINIAI = {
+  // Pagalbos linijos ir retesnės krizės
+  LINIJOS: taip('Pagalbos linijos Lietuvoje, TherapyRoute apžvalga pagal pačių linijų puslapius, 2026', 'https://www.therapyroute.com/article/suicide-hotlines-and-crisis-lines-in-lithuania-by-therapyroute'),
+  VU_LINIJOS: taip('Vilniaus universiteto psichologinės ir emocinės pagalbos kontaktai, 2025', 'https://www2402.vu.lt/images/2025/01/15/psichologine-emocine-pagalba.pdf', 'Numerius sutikrino projekto vadovas'),
+  CADENT: taip('Cadent (dujų tinklas, D. Britanija), ką daryti užuodus dujas', 'https://www.cadentgas.com/emergencies/smell-gas', 'Neskambinti viduje – atsargumo taisyklė iš projekto vadovo'),
+  RCUK_SPEC: taip('Resuscitation Council UK, ypatingi atvejai: skendimas, 2025', 'https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines'),
+  HUS_NUODAI: taip('Helsinkio universiteto ligoninė, apsinuodijimų centras', 'https://www.hus.fi/en/hospitals-and-other-units/poison-information-center'),
+  APSINUODIJIMU_NR: ne('Apsinuodijimų informacijos numeris', 'https://www.lrvalstybe.lt/kontaktai/farmakologinio-budrumo-ir-apsinuodijimu-informacijos-skyrius-vilnius-20110', 'Numeris iš kontaktų sąrašo, dar nesutikrintas su VVKT'),
+  ALKAS_ESO: ne('ESO patarimai per audrą: 8 metrai nuo nutrūkusio laido', 'https://alkas.lt/?p=252318', 'Straipsnis senas, bet atstumas sutampa su kitais šaltiniais'),
+  ORDERIS: taip('Apsaugos nuo smurto artimoje aplinkoje įstatymas, 8 straipsnis (Infolex)', 'https://www.infolex.lt/ta/742733:str1', '15 dienų, skiria policijos pareigūnas; asmuo turi laikinai išsikelti ir nesiartinti'),
+  BH_ELEKTRA: taip('Better Health Channel, elektros smūgis', 'https://www.betterhealth.vic.gov.au/health/healthyliving/electric-shock'),
+  SAMARITANS: taip('Samaritans, kaip palaikyti žmogų, galvojantį apie savižudybę', 'https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/supporting-someone-suicidal-thoughts/'),
+  SJA_SKENDIMAS: taip('St John Ambulance, skendimas, 2025', 'https://www.sja.org.uk/first-aid-advice/drowning/'),
   // Pirmoji pagalba
   ERC: taip('Europos gaivinimo taryba (ERC), 2025 m. gairės visiems', 'https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf'),
   RCUK_BLS: taip('Resuscitation Council UK, suaugusiųjų gaivinimas, 2025', 'https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines'),

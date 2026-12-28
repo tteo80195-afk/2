@@ -10,8 +10,9 @@ import igudziai from './igudziai.js';
 import bendri from './bendri.js';
 import korteles from './korteles.js';
 import istorijos from './istorijos.js';
+import tylus from './tylus.js';
 
-export const PIESINIAI = { ...pagalba, ...krize, ...teises, ...pinigai, ...mastymas, ...kunas, ...igudziai, ...bendri, ...korteles, ...istorijos };
+export const PIESINIAI = { ...pagalba, ...krize, ...teises, ...pinigai, ...mastymas, ...kunas, ...igudziai, ...bendri, ...korteles, ...istorijos, ...tylus };
 /** Piešiniai, kurių užrašai pasako atsakymą į klausimą. Rodom juos be raidžių, kol žmogus pasirenka pats. */
 export const ISDUODA = new Set(('gargia gaivinimas uzspringo kosti kudikis heimlich spaudimas turniketas nosis kranas plevele insultas sonas bite traukuliai cukrus aed '
   + 'sienos automobilis rusys dronas vanduo suo telefonas112 mociuteT vaikasK mokykla tyliu durys telefonasS skundas stalcius du sniegas antra vokelis kreive deze telefonasG '

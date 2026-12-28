@@ -430,22 +430,22 @@ export const mastymas = [
 
 export const kunas = [
 {
-  id: 'kunas-s5', v: '„Detoksas ląstelėms“', pamoka: 'kunas-1', pies: 'detoksas', kabliukas: 'Pusseserė nustojo valgyti, nes taip liepė influencerė.',
+  id: 'kunas-s5', v: 'Milteliai mitochondrijoms', pamoka: 'kunas-1', pies: 'milteliai', kabliukas: 'Pusseserė sako, kad jos mitochondrijos pavargo. Vaistas kainuoja 60 €.',
   mazgai: {
-    pradzia: { t: 'Pusseserė trečią dieną geria tik citrinų vandenį už 60 €: „Ląstelės valosi!“ Balta kaip popierius, lipant laiptais sustoja antrame aukšte.', v: [
-      { t: '„O iš ko tavo ląstelės dabar gamina energiją?“', i: 'klausimas' }, { t: '„Duok, ir aš pabandysiu“', i: 'bandau' }, { t: '„Tu gal visai…“', i: 'tyciojuosi' }] },
-    klausimas: { t: '„Na… iš citrinos?“ Ji pati ima juoktis ir prisėda ant laiptų. Rankos dreba.', v: [
-      { t: '„Elektrinėms reikia maisto. Einam sriubos“', i: 'gera' }, { t: 'Skaitau paskaitą apie mitochondrijas', i: 'vidutine' }] },
-    bandau: { t: 'Antra diena. Galvoje rūkas, laiptai pailgėjo, pyksti ant durų rankenos.', v: [
-      { t: 'Gana. Avižos, kiaušinis, atsiprašau rankenos', i: 'gera2' }, { t: 'Vadinasi, veikia! Dar penkias dienas', i: 'bloga' }] },
-    tyciojuosi: { t: 'Ji užtrenkia duris. Po valandos parašo: „Man bloga, juoda akyse.“', v: [
-      { t: 'Grįžtu su sriuba ir be komentarų', i: 'vidutine2' }, { t: '„Sakiau juk“', i: 'bloga2' }] },
-    gera: { pabaiga: 'gera', t: 'Po dubens sriubos veidas vėl rausvas. „Sakė, kad blogai jaučiasi toksinai.“ – „Ne. Badavo trisdešimt trilijonų gyventojų.“', kodel: 'Ląstelėms energija ateina iš maisto ir deguonies. Citrinos vanduo – tik vanduo su citrina.' },
-    gera2: { pabaiga: 'gera', t: 'Po pusvalandžio pasaulis vėl normalus. Pusseserei nusiunti nuotrauką lėkštės: „Štai tikras detoksas.“ Vakare valgot kartu.', kodel: 'Silpnumas nebuvo ženklas, kad „valosi“. Elektrinės paprasčiausiai liko be kuro.' },
-    vidutine: { pabaiga: 'vidutine', t: 'Ties žodžiu „ATP“ ji užsimerkia. Ne iš nuobodulio: silpna. Pamokslą tenka baigti prie šaldytuvo.', kodel: 'Paaiškinimas geras, tik eilė ne ta. Pirma sriuba, tada biologija.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Suvalgo, nurausta, nurimsta. „Žinai, kas blogiausia? Kad tyčiojaisi.“ Atsiprašai.', kodel: 'Pašaipa užtrenkia duris kaip tik tada, kai žmogui reikia, kad kas nors pastebėtų: jam bloga.' },
-    bloga: { pabaiga: 'bloga', t: 'Ketvirtą dieną nualpsti parduotuvėje, prie duonos lentynos. Likimas turi humoro jausmą.', kodel: 'Svaigsta, silpna, juoda akyse – kūnas prašo maisto, o ne giria už valią.' },
-    bloga2: { pabaiga: 'bloga', t: 'Ji nebeatrašo. Vakare greitoji: nualpo vonioje ir susitrenkė galvą.', kodel: '„Sakiau juk“ dar niekam nepakėlė cukraus kraujyje. Juoda akyse – reikia žmogaus šalia.' },
+    pradzia: { t: 'Pusseserė rodo telefoną: „Ląstelių energijos milteliai“, 60 €. „Mano mitochondrijos pavargo, čia parašyta!“ Pati miega po penkias valandas, nes naktimis žiūri serialą apie vikingus.', v: [
+      { t: '„O iš ko ląstelės tą energiją gamina?“', i: 'klausimas' }, { t: '„Imkim du, gal bus nuolaida“', i: 'perkam' }, { t: '„Tai tau už kvailumą 60 €“', i: 'tyciojuosi' }] },
+    klausimas: { t: '„Na… iš miltelių?“ Ji pati išgirsta, kaip tai skamba. „Gerai, tai iš ko?“', v: [
+      { t: '„Iš pietų ir deguonies. Kiek tu šiandien miegojai?“', i: 'gera' }, { t: 'Piešiu ant servetėlės visą ląstelę', i: 'vidutine' }] },
+    perkam: { t: 'Atvažiuoja du stiklainiai. Skonis – lyg kreida būtų susipykusi su mango. Sudėtis: cukrus, kofeinas, dažiklis.', v: [
+      { t: 'Perskaitau etiketę balsu ir paklausiu, ar dar galima grąžinti', i: 'gera2' }, { t: 'Geriu toliau: juk žvalina', i: 'bloga' }] },
+    tyciojuosi: { t: '„Ačiū, labai padėjai.“ Ji užverčia telefoną. Krepšelyje – jau trys stiklainiai, iš principo.', v: [
+      { t: '„Atsiprašau. O kada tu paskutinį kartą išsimiegojai?“', i: 'vidutine2' }, { t: '„Tai ir pirk, man kas“', i: 'bloga2' }] },
+    gera: { pabaiga: 'gera', t: 'Ji skaičiuoja ant pirštų. „Penkias… ir vakar penkias.“ Vikingai lieka savaitgaliui, 60 € – piniginėje. Po savaitės parašo: „Mitochondrijos atleido.“', kodel: 'Ląstelės energiją gamina iš maisto ir deguonies. Milteliai čia tik brangus tarpininkas. O jei nuovargis nepraeina ir išsimiegojus – pas gydytoją, ne į parduotuvę.' },
+    gera2: { pabaiga: 'gera', t: 'Vienas stiklainis keliauja atgal, atidarytas lieka jums. Pusseserė ant jo užrašo: „Kreida su mango. 60 € pamoka.“', kodel: 'Etiketė pasakoja daugiau nei reklama. Cukrus ir kofeinas – ne remontas ląstelėms, o kava su kaukės kostiumu.' },
+    vidutine: { pabaiga: 'vidutine', t: 'Servetėlė graži, branduolys pavyko. Bet ties „ATP“ ji užmiega tiesiog prie stalo.', kodel: 'Paaiškinimas geras, tik atsakymas jau miegojo priešais tave: jai trūksta ne biologijos, o miego.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Tyla. „Prieš kokį mėnesį.“ Iš krepšelio du stiklainiai dingsta. Vienas lieka – už tą „kvailumą“.', kodel: 'Klausimas geras, tik atėjo po įgėlimo. Kai iš žmogaus pasišaipo, jis gina ne miltelius, o save.' },
+    bloga: { pabaiga: 'bloga', t: 'Dvi savaites žvalu iki pietų, o naktį spoksai į lubas. Užsisakai dar vieną: „pavargo ir mano“.', kodel: 'Žvalino kofeinas. Jis atima miegą, paskui parduoda tau žvalumą atgal – už 60 €.' },
+    bloga2: { pabaiga: 'bloga', t: 'Ateina visi trys stiklainiai. 180 €. Po mėnesio ji vis tiek pavargusi, tik dabar dar ir pykstanti.', kodel: 'Sukčiai laimi tada, kai artimi žmonės pasitraukia iš pokalbio. Užteko vieno klausimo: iš ko ląstelės gamina energiją?' },
   },
 },
 {

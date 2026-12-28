@@ -65,6 +65,14 @@ test('krizių kortelės: trumpi dideli sakiniai', () => {
   for (const k of kortelesKrizei) { assert.ok(k.z.length >= 3 && k.ne.length, k.id); assert.ok(['zmogus', 'aplink', 'spaudzia'].includes(k.gr)); for (const z of k.z) assert.ok(z.d.length <= 62, `${k.id}: per ilgas „${z.d}“`); }
 });
 
+test('kur skambinti dar negalima, 112 mygtuko nėra; nuorodos ir numeriai tikri', () => {
+  const k = (id) => kortelesKrizei.find((x) => x.id === id);
+  for (const id of ['dujos', 'radinys']) { assert.ok(k(id).z[0].palauk && k(id).z[1].palauk, id); assert.ok(!k(id).z[2].palauk, id); }
+  assert.ok(k('smalkes').z[0].palauk && !k('smalkes').z[1].palauk);
+  visur(kortelesKrizei, (x, r) => { if (r === 'nr') assert.match(x, /^(\+?\d{4,12}|1815|1856)$/); });
+  for (const x of kortelesKrizei) for (const z of x.z) if (z.i) assert.ok(k(z.i[0]), x.id);
+  for (const x of kortelesKrizei.filter((y) => y.sakos)) visur(x.sakos, (t, r) => { if (r === 'd') assert.ok(t.length <= 62, t); });
+});
 test('po „Tik nedaryk šito“ – tik draudimai, ne patarimai', () => {
   for (const k of kortelesKrizei) for (const n of k.ne) assert.match(n.replace(/\*\*/g, '').split(/[.!?:]/)[0], /(^|\s)(ne|jok|niek)/i, `${k.id}: „${n}“`);
 });
