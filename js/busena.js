@@ -4,7 +4,7 @@ import { nauja, ivertink, dienosPradzia } from './kartojimas.js';
 const RAKTAS = 'atrama.v1';
 export const tuscia = () => ({
   versija: 1, pradzia: null, testas: null, eile: [], planas: [], baigtos: {}, situacijos: {}, korteles: {},
-  kartota: null, issukis: null, issukiai: [], dienos: {}, mano: {}, nustatymai: { tema: 'auto', sriftas: 'vidutinis' },
+  kartota: null, issukis: null, issukiai: [], dienos: {}, mano: {}, darbai: {}, nustatymai: { tema: 'auto', sriftas: 'vidutinis' },
 });
 
 const arObjektas = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -26,6 +26,7 @@ export function sutvarkyk(x) {
   }
   r.dienos = Object.fromEntries(Object.entries(r.dienos).filter(([, s]) => Number.isFinite(s)));
   r.mano = Object.fromEntries(Object.entries(r.mano).filter(([, t]) => typeof t === 'string').map(([k, t]) => [k, t.slice(0, 200)]));
+  r.darbai = Object.fromEntries(Object.entries(r.darbai).filter(([, d]) => arObjektas(d) && Number.isFinite(d.kada) && ['vakare', 'padaryta', 'ne'].includes(d.b)));
   r.planas = r.planas.filter((s) => typeof s === 'string');
   r.eile = r.eile.filter((s) => typeof s === 'string');
   r.issukiai = r.issukiai.filter((i) => arObjektas(i) && typeof i.id === 'string' && Number.isFinite(i.kada));
@@ -80,4 +81,13 @@ export function atsakyk(id, g, dabar = Date.now()) {
 export function baikSituacija(id, pabaiga, dabar = Date.now()) {
   b.situacijos[id] = { kada: dabar, pabaiga, kartai: (b.situacijos[id]?.kartai ?? 0) + 1 };
   issaugok();
+}
+
+/** „Vienas dalykas šiandienai“: 'vakare' – primink, 'padaryta', 'ne' – atmesta. */
+export function pazymekDarba(id, kas, dabar = Date.now()) {
+  b.darbai[id] = { kada: dabar, b: kas };
+  issaugok();
+}
+export function klaustaApieDarba(id, dabar = Date.now()) {
+  if (b.darbai[id]) { b.darbai[id].klausta = dabar; issaugok(); }
 }

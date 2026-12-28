@@ -3,6 +3,7 @@ import { grotuvas } from './grotuvas.js';
 import { zingsnis } from './zingsniai.js';
 import { pamokos, pamokaPagal } from '../../turinys/index.js';
 import { b, baikPamoka, issaugok } from '../busena.js';
+import { darboKortele } from './darbas.js';
 import { dienosPlanas } from '../planas.js';
 import { situacijos } from '../../turinys/index.js';
 
@@ -39,6 +40,7 @@ export function pamoka(id) {
     gr.rodyk({ i, piesinys: p.pies, turinys: [
       h('h2', { tabindex: '-1' }, 'Išsinešk tai'),
       h('ul', { class: 'issinesk' }, p.issinesk.map((x, j) => h('li', h('span', { 'aria-hidden': 'true' }, j + 1), h('span', tekstas(x))))),
+      darboKortele(p),
       h('p', { class: 'maza blankus' }, `Rytoj paklausiu ${kiek(p.klausimai.length, 'klausimo', 'klausimų', 'klausimų')} iš šitos pamokos. Atsimeni – kitą kartą klausiu vėliau, pamiršai – greičiau.`),
       saltiniai(p),
     ], veiksmai: [

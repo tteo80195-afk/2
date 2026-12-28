@@ -110,14 +110,60 @@ export const korteles = [
   ne: ['Jokio ledo, sviesto, dantų pastos, grietinės.', 'Pūslių neprakirpk.'], s: ['PSO_NUDEGIMAI', 'NHS_NUDEGIMAI'],
 },
 {
-  id: 'sirena', v: 'Kaukia sirena, oro pavojus', sritis: 'krize', gr: 'aplink',
+  id: 'sirena', v: 'Oro pavojus', ik: 'sirena', sritis: 'krize', gr: 'aplink', linija: { nr: '1856', v: 'Kur priedanga? Skambink 1856' },
+  // Spausdinimui ir „Visi žingsniai“. Ekrane kelias trumpesnis: spalva → vieta → ką daryti.
   z: [
-    { d: 'Į priedangą. Toli? Į vietą be langų.', t: 'Rūsys, koridorius, vonia: nuo gatvės turi skirti **bent dvi sienos**. Liftu nevažiuok.', pies: 'sienos' },
-    { d: 'Lauke? Dauba, griovys, požeminė perėja.', t: 'Jau sprogsta – griūk ten, kur stovi, ir užsidenk galvą bei kaklą.', pies: 'griovys' },
-    { d: 'Automobilyje? Sustok saugiai ir išlipk.', t: 'Automobilis nėra priedanga. Ne ant tilto, ne prie degalinės.', pies: 'automobilis' },
-    { d: 'Įjunk LRT radiją. Lauk atšaukimo.', t: 'Artimiesiems – žinutę, ne skambutį. Eik lauk tik gavęs pranešimą, kad pavojaus nebėra.', pies: 'radijas' },
+    { d: 'Raudona – slėpkis dabar. Geltona – ruoškis.', t: 'Geltona po raudonos – dar neišeik. **Balta – viskas.** Sirena be žinutės – elkis kaip per raudoną.', pies: 'spalvos' },
+    { d: 'Namie: rūsys arba vieta be langų.', t: 'Tarp tavęs ir gatvės – **dvi sienos**. Ne prie lango, ne balkone, ne lifte. Viršutinis aukštas netinka.', pies: 'sienos' },
+    { d: 'Lauke: priedanga, perėja, tvirtas pastatas.', t: 'Sprogsta – gulk, denk galvą ir kaklą. Griovys geriau nei lygus laukas. Automobilis neapsaugo: sustok, išjunk variklį, išlipk.', pies: 'griovys' },
+    { d: 'Vaikas mokykloje? Nevažiuok.', t: 'Mokykla veda jį į saugią vietą. Pasiimsi po baltos arba kai mokykla parašys.', pies: 'mokykla' },
   ],
-  ne: ['Neik prie lango žiūrėti.', 'Nefilmuok ir neviešink.', 'Neik ieškoti, kur nukrito.'], s: ['LT72_SIGNALAI', 'LT72_ORO', 'KAM_ORO'],
+  sakos: {
+    k: 'Kokia spalva?', t: 'Pažiūrėk į perspėjimą telefone.', v: [
+      { id: 'geltona', v: 'Geltona', t: 'Ruoškis', z: [
+        { d: 'Dar ne bėgam. Išsirink vietą be langų.', t: 'Pavojus tikėtinas, bet virš Lietuvos dar nieko nėra. **Telefoną laikyk po ranka**, su garsu.', pies: 'sienos' },
+        { d: 'Pasidėk po ranka, ko reikės.', t: 'Telefonas, baterija, dokumentai, vaistai, vanduo. Taps raudona – eik slėptis iškart.', pies: 'kuprine' },
+      ], ne: ['Neik laukan be reikalo.', 'Neskambinėk visiems, parašyk žinutę.'] },
+      { id: 'raudona', v: 'Raudona', t: 'Slėpkis dabar', sakos: {
+        k: 'Slėpkis dabar. Kur esi?', v: [
+          { id: 'namie', v: 'Namie ar darbe', pies: 'sienos', z: [
+            { d: 'Į rūsį ar priedangą, jei tikrai arti.', t: 'Tinka ir požeminė aikštelė. Lipk laiptais.', pies: 'iRusi' },
+            { d: 'Toli? Koridorius, vonia, sandėliukas.', t: 'Be langų. Tarp tavęs ir gatvės – **dvi sienos**.', pies: 'sienos' },
+            { d: 'Toliau nuo langų. Ne balkone, ne lifte.', t: 'Viršutinis aukštas netinka: nulipk laiptais žemiau.', pies: 'neCia' },
+            { d: 'Lauk baltos.', t: 'Telefonas, baterija, vaistai, vanduo – tik jei guli po ranka.', pies: 'laukBaltos' },
+          ] },
+          { id: 'lauke', v: 'Lauke', pies: 'griovys', z: [
+            { d: 'Į artimiausią priedangą ar pastatą.', t: 'Tinka ir požeminė perėja. Pastatas – tvirtas, ne paviljonas.', pies: 'zenklai' },
+            { d: 'Girdi ar matai, kad skrenda žemai? Gulk.', t: 'Sprogsta – irgi gulk. **Denk galvą ir kaklą.**', pies: 'griovys' },
+            { d: 'Griovys ar duobė – geriau nei lygus laukas.', t: 'Lauk ten, kol bus saugu pasiekti priedangą.', pies: 'griovys' },
+          ] },
+          { id: 'automobilyje', v: 'Automobilyje', pies: 'automobilis', z: [
+            { d: 'Nestabdyk staigiai. Rask, kur sustoti.', t: 'Ne ant tilto, ne po estakada, ne tunelyje, ne prie degalinės.', pies: 'neTiltas' },
+            { d: 'Sustok ne ant kelio. Variklį išjunk, išlipk.', t: 'Automobilis neapsaugo. Palik vietos kitiems pravažiuoti.', pies: 'islipk' },
+            { d: 'Į pastatą ar priedangą.', t: 'Užmiestyje – toliau nuo mašinos, į griovį. Denk galvą ir kaklą.', pies: 'griovys' },
+          ] },
+          { id: 'autobuse', v: 'Autobuse, troleibuse', pies: 'autobusas', z: [
+            { d: 'Klausyk vairuotojo.', t: 'Vietą sustoti parenka vairuotojas. Laikykis.', pies: 'autobusas' },
+            { d: 'Sustojo? Į priedangą, perėją ar rūsį.', t: 'Artimiausią, ne geriausią.', pies: 'zenklai' },
+            { d: 'Gatvėje be reikalo nestovėk.', t: 'Lauk baltos. Artimiesiems – trumpa žinutė.', pies: 'laukBaltos' },
+          ] },
+          { id: 'mokykloje', v: 'Vaikas mokykloje', pies: 'mokykla', z: [
+            { d: 'Nevažiuok. Mokykla veda vaikus į saugią vietą.', t: 'Sunku, žinau. Bet kelyje pavojinga tau, o jo ten jau nebus.', pies: 'mokykla' },
+            { d: 'Slėpkis ten, kur esi.', t: 'Be langų, dvi sienos. Vaikui reikia tavęs po visko.', pies: 'sienos' },
+            { d: 'Pasiimsi po baltos.', t: 'Arba kai mokykla parašys. Mokytojai – viena žinutė, ne skambučiai.', pies: 'laukBaltos' },
+          ] },
+        ] },
+        ne: ['Nefilmuok ir nekelk į internetą.', 'Neik prie nukritusio drono ar nuolaužų.', 'Neskambinėk visiems, parašyk žinutę.'] },
+      { id: 'geltona2', v: 'Geltona po raudonos', t: 'Dar neišeik', z: [
+        { d: 'Dar neišeik. Lauk baltos.', t: 'Dabar virš galvos nieko nėra, bet gali grįžti. Būk ten, kur esi.', pies: 'spalvos' },
+      ], ne: ['Neik prie lango žiūrėti.', 'Neik ieškoti, kur nukrito.'] },
+      { id: 'balta', v: 'Balta', t: 'Viskas, baigėsi', z: [
+        { d: 'Viskas, gali išeiti. Pažiūrėk, kaip kaimynai.', t: 'Radai nuolaužą ar droną? Pasitrauk ir **iš toli** skambink 112.', pies: 'kaimynai' },
+      ], ne: ['Neliesk nukritusių daiktų ir neik artyn.'] },
+    ],
+    be: { v: 'Kaukia sirena, o žinutės nėra', i: 'raudona' },
+  },
+  ne: ['Neik prie lango žiūrėti.', 'Nefilmuok ir nekelk į internetą.', 'Neik prie nukritusio drono ar nuolaužų.', 'Neskambinėk visiems, parašyk žinutę.', 'Neskambink 112 pasiteirauti: priedangos ir evakuacija – **1856**.'], s: ['LT72_ORO', 'LT72_SIGNALAI', 'KAM_ORO'],
 },
 {
   id: 'chemija', v: 'Cheminis debesis, aitrus kvapas', sritis: 'krize', gr: 'aplink', skambink: true,

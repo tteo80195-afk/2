@@ -6,6 +6,7 @@ import { diegimoKortele } from '../diegimas.js';
 import { dienosPlanas, dienosPriminimas } from '../planas.js';
 import { piesinys } from '../piesiniai/index.js';
 import { issukioKortele } from './issukis.js';
+import { darbuKorteles } from './darbas.js';
 
 const VALANDA = () => new Date().getHours();
 function sveikas(dp) {
@@ -47,6 +48,7 @@ export function siandien() {
       h('section', { class: `plakatas didysis${pl.slepk ? ' slepk' : ''}`, style: { '--sritis': `var(--${pl.sr})` } }, svg(piesinys(pl.pies)),
         h('div', { class: 'apie' }, h('p', { class: 'zyma' }, pl.zyma), h('h2', pl.v), h('p', pl.t), h('a', { class: 'pag', href: pl.href }, pl.m, pikt('pirmyn', 20)))),
       h('div', { class: 'salia tarpas' },
+        ...darbuKorteles(),
         h('section', { class: 'kort', style: 'padding:12px' }, h('h2', { class: 'sr' }, 'Šiandienos planas'),
           h('div', { class: 'eiga3' }, zingsniai.map((z, i) => {
             const vid = [h('span', { class: `zenkl ${z.yra ? 'yra' : i === dabar ? 'dabar' : ''}` }, z.yra ? pikt('varnele', 20) : String(i + 1)), h('span', h('b', z.a, z.yra && h('span', { class: 'sr' }, ' – padaryta')), h('span', { class: 'maza blankus' }, z.t))];

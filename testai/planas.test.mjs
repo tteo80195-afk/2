@@ -6,6 +6,7 @@ import { b, tuscia, sutvarkyk, pakeisk, baikPamoka, baikSituacija, atsakyk, prid
 import { pridekDienu, laikasKartoti } from '../js/kartojimas.js';
 import { parinkIssuki } from '../js/ekranai/issukis.js';
 import { issukiai } from '../turinys/issukiai.js';
+import { darbaiRodyti } from '../js/siandien-darbas.js';
 
 const T = new Date(2026, 5, 10, 15, 0).getTime();
 test('eilė: pirma aktualu, tada nežinoma, visada visos 7', () => {
@@ -67,4 +68,13 @@ test('dienos priminimas: tik iš anksčiau baigtų pamokų, tą pačią dieną n
   assert.equal(dienosPriminimas(b, P, d).t, dienosPriminimas(b, P, d + 3600e3).t);
   const sesios = Array.from({ length: 5 }, (_, i) => dienosPriminimas(b, P, d + i * para).t);
   assert.equal(new Set(sesios).size, 5);
+});
+test('vienas dalykas šiandienai: tą dieną primena, kitą vieną kartą klausia, paskui tyli', () => {
+  const D = 864e5, d = { [pamokos[0].id]: { kada: T, b: 'vakare' } };
+  assert.equal(darbaiRodyti(d, pamokos, T + 5 * 36e5)[0].rusis, 'vakare');
+  assert.equal(darbaiRodyti(d, pamokos, T + D)[0].rusis, 'klausimas');
+  assert.deepEqual(darbaiRodyti({ [pamokos[0].id]: { kada: T, b: 'vakare', klausta: T + D } }, pamokos, T + 2 * D), []);
+  assert.deepEqual(darbaiRodyti(d, pamokos, T + 9 * D), []);
+  for (const b of ['padaryta', 'ne']) assert.deepEqual(darbaiRodyti({ [pamokos[0].id]: { kada: T, b } }, pamokos, T + D), []);
+  assert.deepEqual(sutvarkyk({ versija: 1, darbai: { a: { kada: 'x', b: 'vakare' }, b: { kada: 1, b: 'kitkas' }, c: { kada: 1, b: 'ne' } } }).darbai, { c: { kada: 1, b: 'ne' } });
 });

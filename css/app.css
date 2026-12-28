@@ -96,6 +96,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .slysta{list-style:none;padding:0;display:grid;gap:4px}
 .slysta a{display:block;padding:9px 0;text-decoration:none;line-height:1.35}
 .slysta li+li{border-top:1px solid var(--linija)}
+/* vienas dalykas šiandienai */
+.darbas{display:grid;gap:10px;background:color-mix(in srgb,var(--sritis) 30%,var(--kortele));border-radius:20px;padding:16px 18px}
+.darbas .ka{font-size:1.12em;line-height:1.38}
+.darbas .eilute .sal{flex:1 1 auto;padding-inline:12px}
+.darbas [role=status]:focus{outline:0}
 .primink p{font-size:1.12em;line-height:1.38}
 .primink{background:color-mix(in srgb,var(--sritis) 30%,var(--kortele))}
 .laikrodis{font:inherit;font-weight:700;font-size:1.1em;color:inherit;background:var(--fonas);border:0;border-radius:14px;padding:9px 14px;min-height:48px}
@@ -196,10 +201,18 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--tekstas);flex:non
 .krk-t{padding:10px 20px 24px;display:flex;flex-direction:column;gap:18px;max-width:900px;width:100%;margin:0 auto;justify-content:center}
 .krk-t .did{font-size:clamp(28px,calc(8.6vw*var(--d)),58px);font-weight:760;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;outline:none}
 .krk-t .pap{font-size:clamp(19px,5.2vw,26px);line-height:1.35;font-weight:500}
-.krk-t .pies{max-height:26dvh;max-width:520px;margin:0 auto}
+.krk-t>.pies{max-height:26dvh;max-width:520px;margin:0 auto}
 .krk-a{position:sticky;bottom:0;background:var(--sritis);padding:10px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px}
 .krk-a>*{max-width:900px;width:100%;margin:0 auto}
 .krk-a .du{display:grid;grid-template-columns:auto 1fr;gap:10px}
+/* oro pavojus: spalva → vieta */
+.krk:has(.sp-geltona){--sritis:#e9ebf3!important}
+.sakos{display:grid;gap:10px}
+.saka{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;min-height:78px;padding:10px 18px;border-radius:20px;background:#fff;color:var(--tusas);border:3px solid var(--tusas);text-align:left;font-size:1.3em;line-height:1.12}
+.saka span{grid-column:-2/-1}.saka b{display:block;font-weight:760}.saka small{font-size:.76em;font-weight:560}
+.saka .pies{width:84px;max-height:58px;margin:0}
+.sp-geltona{background:#ffd43b}.sp-raudona{background:#c8232c;color:#fff}.sp-geltona2{background:linear-gradient(90deg,#c8232c 0 30px,var(--tusas) 30px 33px,#ffd43b 33px);padding-left:48px}
+.krk .linija{width:100%;min-height:56px}
 .krk .pag{background:var(--tusas);color:#fff;min-height:68px;font-size:1.3em}
 .krk .sal{background:color-mix(in srgb,var(--tusas) 12%,transparent);min-height:68px}
 .visi{padding:0;list-style:none;display:grid;gap:18px}
@@ -312,7 +325,7 @@ textarea:focus{outline:none;border-color:var(--tekstas)}
   .planas7{grid-template-columns:1fr 1fr;gap:12px 20px}
 }
 /* Žemas telefono ekranas krizės metu: viskas glausčiau, kad žingsnis tilptų be slinkimo. */
-@media(max-height:720px) and (max-width:700px){.krk-t{padding:4px 18px 10px;gap:11px}.krk-t .did{font-size:clamp(25px,calc(7.4vw*var(--d)),44px)}.krk-t .pap{font-size:clamp(17px,calc(4.7vw*var(--d)),24px);line-height:1.28}.krk-t .pies{max-height:22dvh}.krk-a{gap:8px;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}.krk .pag,.krk .k112,.krk-a .sal{min-height:56px}}
+@media(max-height:720px) and (max-width:700px){.krk-t{padding:4px 18px 10px;gap:11px}.krk-t .did{font-size:clamp(25px,calc(7.4vw*var(--d)),44px)}.krk-t .pap{font-size:clamp(17px,calc(4.7vw*var(--d)),24px);line-height:1.28}.krk-t>.pies{max-height:22dvh}.saka{min-height:66px;padding-block:6px;font-size:1.16em}.sakos{gap:8px}.saka .pies{width:72px;max-height:50px}.krk .linija{min-height:52px}.krk .krk-t .sal{min-height:52px}.krk-a{gap:8px;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}.krk .pag,.krk .k112,.krk-a .sal{min-height:56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pais{stroke-dashoffset:0;stroke-dasharray:none}}
 
 /* mano kortelė ir spauda */

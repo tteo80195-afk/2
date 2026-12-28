@@ -20,6 +20,9 @@ export function kasDabar() {
 export function krizesKortele(id) {
   const k = kortelePagal(id);
   if (!k) return null;
+  // Kortelė su šakomis (oro pavojus): kelias – ką žmogus jau pasirinko.
+  const kelias = [];
+  const saka = () => kelias.at(-1) ?? k, nes = () => kelias.findLast((x) => x.ne)?.ne ?? k.ne;
   let i = 0, visi = false; const valymai = [];
   const el = h('main', { class: 'krk', style: { '--sritis': `var(--${k.sritis})` } });
   let uzraktas = null;
@@ -39,25 +42,36 @@ export function krizesKortele(id) {
   addEventListener('resize', talpink); document.fonts?.ready.then(talpink);
   const pies = () => {
     isvalyk();
-    const z = k.z[i], pask = i === k.z.length - 1;
+    const s = saka(), Z = s.z, z = Z?.[i], pask = i === (Z?.length ?? 0) - 1;
+    const linija = k.linija && h('a', { class: 'sal linija', href: `tel:${k.linija.nr}` }, pikt('telefonas', 24), k.linija.v);
+    const atgal = () => { if (i > 0) i--; else kelias.pop(); pies(); };
     const virsus = h('header', { class: 'krk-v' }, h('a', { class: 'ikona', href: '#/dabar', 'aria-label': 'Atgal į sąrašą' }, pikt('atgal')), h('h1', k.v),
       h('button', { type: 'button', class: 'sal', style: 'min-height:46px;font-size:1em', onclick: () => { visi = !visi; pies(); } }, visi ? 'Po vieną' : 'Visi žingsniai'));
     const sk = k.skambink && k112(k.skambink === true ? undefined : k.skambink);
     if (visi) {
-      el.replaceChildren(virsus, h('div', { class: 'krk-t', style: 'justify-content:start' }, h('ol', { class: 'visi' }, k.z.map((x, j) => h('li', h('span', `${j + 1}`), h('div', tekstas(x.d), x.t && h('p', tekstas(x.t)))))), k.ne && nedaryk(k), k.z.some((x) => x.ritmas) && ritmas(valymai), h('div', { style: 'font-size:.95em' }, saltiniai(k))), h('div', { class: 'krk-a' }, sk));
+      el.replaceChildren(virsus, h('div', { class: 'krk-t', style: 'justify-content:start' }, h('ol', { class: 'visi' }, k.z.map((x, j) => h('li', h('span', `${j + 1}`), h('div', tekstas(x.d), x.t && h('p', tekstas(x.t)))))), k.ne && nedaryk(k), k.z.some((x) => x.ritmas) && ritmas(valymai), h('div', { style: 'font-size:.95em' }, saltiniai(k))), h('div', { class: 'krk-a' }, sk, linija));
       scrollTo(0, 0); return;
     }
+    if (s.sakos) { el.replaceChildren(virsus, ...pasirink(s.sakos, { linija, atgal: kelias.length > 0 && atgal, eik: (x) => { kelias.push(x); i = 0; pies(); } })); scrollTo(0, 0); el.querySelector('.did').focus({ preventScroll: true }); return; }
     const did = h('p', { class: 'did', tabindex: '-1' }, tekstas(z.d));
     el.replaceChildren(virsus,
-      h('div', { class: 'krk-t' }, z.pies && svg(piesinys(z.pies)), h('p', { class: 'zyma' }, `${i + 1} iš ${k.z.length}`), did, z.ritmas && ritmas(valymai), z.t && h('p', { class: 'pap' }, tekstas(z.t)), pask && k.ne && nedaryk(k), z.skelbk && skelbk(z.skelbk)),
-      h('div', { class: 'krk-a' }, sk, h('div', { class: i > 0 ? 'du' : '' },
-        i > 0 && h('button', { type: 'button', class: 'sal', 'aria-label': 'Ankstesnis žingsnis', onclick: () => { i--; pies(); } }, pikt('atgal', 30)),
+      h('div', { class: 'krk-t' }, z.pies && svg(piesinys(z.pies)), h('p', { class: 'zyma' }, `${kelias.length ? `${kelias.map((x) => x.v).join(' · ')} · ` : ''}${i + 1} iš ${Z.length}`), did, z.ritmas && ritmas(valymai), z.t && h('p', { class: 'pap' }, tekstas(z.t)), pask && nes() && nedaryk({ ne: nes() }), z.skelbk && skelbk(z.skelbk)),
+      h('div', { class: 'krk-a' }, sk, pask && kelias.length > 1 && linija, h('div', { class: i > 0 || kelias.length ? 'du' : '' },
+        (i > 0 || kelias.length > 0) && h('button', { type: 'button', class: 'sal', 'aria-label': i > 0 ? 'Ankstesnis žingsnis' : 'Atgal, pasirinkti kitaip', onclick: atgal }, pikt('atgal', 30)),
         pask ? (k.ciklas !== undefined ? h('button', { type: 'button', class: 'pag pilnas', onclick: () => { i = k.ciklas; pies(); } }, 'Kartoti') : h('a', { class: 'pag pilnas', href: b.testas ? '#/dabar' : '#/pradzia' }, 'Baigta')) : h('button', { type: 'button', class: 'pag pilnas', onclick: () => { i++; pies(); } }, 'Toliau'))));
     scrollTo(0, 0); did.focus({ preventScroll: true });
     talpink();
   };
   pies();
   return { el, pavadinimas: k.v, pilnas: true, baik: () => { isvalyk(); removeEventListener('resize', talpink); document.removeEventListener('visibilitychange', matom); uzraktas?.release?.().catch?.(() => {}); } };
+}
+
+/** Klausimas su dideliais mygtukais: spalva arba vieta. Spalva niekada nėra vienintelis ženklas – šalia visada žodis. */
+function pasirink(s, { linija, atgal, eik }) {
+  return [h('div', { class: 'krk-t rinkis' }, h('p', { class: 'did', tabindex: '-1' }, s.k), s.t && h('p', { class: 'pap' }, s.t),
+    h('div', { class: 'sakos' }, s.v.map((x) => h('button', { type: 'button', class: `saka ${x.pies ? '' : `sp-${x.id}`}`, onclick: () => eik(x) }, x.pies && svg(piesinys(x.pies)), h('span', h('b', x.v), x.t && h('small', x.t))))),
+    s.be && h('button', { type: 'button', class: 'sal', onclick: () => eik(s.v.find((x) => x.id === s.be.i)) }, s.be.v)),
+  h('div', { class: 'krk-a' }, h('div', { class: atgal ? 'du' : '' }, atgal && h('button', { type: 'button', class: 'sal', 'aria-label': 'Atgal, pasirinkti kitaip', onclick: atgal }, pikt('atgal', 30)), linija))];
 }
 
 const nedaryk = (k) => h('div', { class: 'ats', style: 'background:var(--popierius);color:var(--tusas)' }, h('b', { class: 'v1' }, 'Tik nedaryk šito'), h('ul', { style: 'padding-left:1.1em' }, k.ne.map((x) => h('li', tekstas(x)))));
