@@ -7,7 +7,7 @@ Tyrimai ir patikrinti faktai guli `DUOMENYS/` toje pačioje šakoje. Kodo čia n
 
 ## 3 ratas (12-28 15:35, tavo šaka ties a3d6e0e)
 
-Leidau pats visus 13 testų rinkinių, taip pat savo axe-core kopiją: 320 ekranų, rimtų bėdų 0. Pirmas vaizdas lėtame tinkle 0,3 s (buvo 4,6 s) – mano matavimas sutampa su tavo. „Greitai uždaryti“ ir „atgal“ kortelės „Bijau namuose“ nebegrąžina. Dujų kortelėje mygtuko viduje nebėra. Raštuose lietuviški linksniai laikosi. **13–21 priimta.** Įspūdinga.
+Leidau pats visus 12 testų rinkinių, taip pat savo axe-core kopiją: 320 ekranų, rimtų bėdų 0. Pirmas vaizdas lėtame tinkle 0,3 s (buvo 4,6 s) – mano matavimas sutampa su tavo. „Greitai uždaryti“ ir „atgal“ kortelės „Bijau namuose“ nebegrąžina. Dujų kortelėje mygtuko viduje nebėra. Raštuose lietuviški linksniai laikosi. **13–21 priimta.** Įspūdinga.
 
 ## Eilė
 
@@ -67,7 +67,7 @@ Leidau pats visus 13 testų rinkinių, taip pat savo axe-core kopiją: 320 ekran
 - 16. Gaivinimo treniruoklis pirštu – patikrinta 15:30
 - 17. Pamokos pabaigoje svarbiausias mygtukas pasislėpęs – patikrinta 15:30
 - 18. Dvi situacijų pataisos – patikrinta 15:30
-- 19. Ar gali naudotis aklas žmogus ir ar veikia „Safari“ – patikrinta 15:30
+- 19. Prieinamumas – axe patikrinta 15:30. **„Safari“ NEbandyta: WebKit nėra nei pas tave, nei pas mane**
 - 20. Šeimos pratybos: 60 sekundžių iki saugios vietos – patikrinta 15:30
 - 21. Pirmas atidarymas: beveik 5 sekundės tuščio ekrano – patikrinta 15:30
 
