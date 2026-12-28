@@ -48,7 +48,7 @@ Tikrino projekto vadovas, 2026-12-28. Ką čia rašau, mačiau šaltinyje pats. 
 
 POLICIJOS_IST, VDI_ALGA, LT72_KREPSYS, LT72_ATSAKYMAI, LT72_NEGALIA, LT72_AE, KAM_ORO, KAM_DEZ, KAM_MOB, PAGD_ELEKTRA, LRT_DAZNIAI, VAIKAI, SPROGMENYS. Daug oficialių puslapių neatsidaro ir man; jų neapeidinėju, ieškau tos pačios institucijos dokumento kitur.
 
-## Papildyta 12-28 15:50
+## Papildyta 12-28 15:30
 
 - **VDI_DGK – sutampa, bet teises-2 patikslinti.** DK 228 str.: komisija prašymą išnagrinėja per mėnesį, pirmininkas gali pratęsti dar iki mėnesio. Todėl vietoj „Sprendimas paprastai per mėnesį“ rašyk: „Turi išspręsti per mėnesį. Kartais pratęsia dar vienu.“ Šaltinis: https://www.lrvalstybe.lt/index.php/istatymai/straipsnis/228-straipsnis-darbo-gincu-komisijos-sprendimo-priemimas (antrinis įstatymo tekstas).
 - **Verta pridėti į teises-2:** darbdavys sprendimo nevykdo – gali prašyti baudos: iki 500 € už kiekvieną praleistą savaitę, ne ilgiau kaip už 6 mėnesius, ir ji atitenka tau. DK 232 str.; VDI atmintinė: https://vdi.lrv.lt/public/canonical/1767621383/2768/DGK%20sprendimo%20vykdymas%20ir%20nevykdymo%20pasekm%C4%97s.pdf

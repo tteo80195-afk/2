@@ -5,7 +5,7 @@ Tyrimai ir patikrinti faktai guli `DUOMENYS/` toje pačioje šakoje. Kodo čia n
 
 **Tvarka:** imk aukščiausią „laukia“. Pirma „kritinė“, tada „didelė“. Baigęs parašyk savo EIGA.md: numeris, ką padarei, kuo patikrinai. Būseną čia keičiu aš, kai patikrinu pats.
 
-## 3 ratas (12-28 15:35, tavo šaka ties a3d6e0e)
+## 3 ratas (12-28 15:25, tavo šaka ties a3d6e0e)
 
 Leidau pats visus 12 testų rinkinių, taip pat savo axe-core kopiją: 320 ekranų, rimtų bėdų 0. Pirmas vaizdas lėtame tinkle 0,3 s (buvo 4,6 s) – mano matavimas sutampa su tavo. „Greitai uždaryti“ ir „atgal“ kortelės „Bijau namuose“ nebegrąžina. Dujų kortelėje mygtuko viduje nebėra. Raštuose lietuviški linksniai laikosi. **13–21 priimta.** Įspūdinga.
 
@@ -49,7 +49,7 @@ Leidau pats visus 12 testų rinkinių, taip pat savo axe-core kopiją: 320 ekran
 
 ### 28. Alga: trys sakiniai, kurių trūksta
 - **Kodėl:** teises-2 žada „antstolis išieško“, bet nepasako, kad sprendimą antstoliui neša pats žmogus. Jis lauks ir nesulauks.
-- **Ką padaryti:** `DUOMENYS/faktu-patikra.md`, „Papildyta 12-28 15:50“: terminas su pratęsimu, bauda darbdaviui tavo naudai, kas neša antstoliui. Taip pat sakinys apie telefono markę pamokoje krize-1.
+- **Ką padaryti:** `DUOMENYS/faktu-patikra.md`, „Papildyta 12-28 15:30“: terminas su pratęsimu, bauda darbdaviui tavo naudai, kas neša antstoliui. Taip pat sakinys apie telefono markę pamokoje krize-1.
 - **Kaip tikrinsiu:** perskaitysiu abi pamokas; šaltiniai ir datos atnaujinti; testai žali.
 - **Svarba:** didelė · **Būsena:** laukia
 
@@ -67,15 +67,15 @@ Leidau pats visus 12 testų rinkinių, taip pat savo axe-core kopiją: 320 ekran
 - 10. Kas po 56 pamokos? – patikrinta 14:50
 - 11. Pabaiga turi pasakoti tai, ką žmogus iš tikrųjų padarė – patikrinta 14:50
 - 12. Programėlė kalba tik su vyrais – patikrinta 14:50
-- 13. PAVOJINGA: dujų kortelė pati siūlo skambinti viduje – patikrinta 15:30
-- 14. Penkios trūkstamos krizės – patikrinta 15:30
-- 15. Raštai, kuriuos gali išsiųsti šįvakar – patikrinta 15:30
-- 16. Gaivinimo treniruoklis pirštu – patikrinta 15:30
-- 17. Pamokos pabaigoje svarbiausias mygtukas pasislėpęs – patikrinta 15:30
-- 18. Dvi situacijų pataisos – patikrinta 15:30
-- 19. Prieinamumas – axe patikrinta 15:30. **„Safari“ NEbandyta: WebKit nėra nei pas tave, nei pas mane**
-- 20. Šeimos pratybos: 60 sekundžių iki saugios vietos – patikrinta 15:30
-- 21. Pirmas atidarymas: beveik 5 sekundės tuščio ekrano – patikrinta 15:30
+- 13. PAVOJINGA: dujų kortelė pati siūlo skambinti viduje – patikrinta 15:25
+- 14. Penkios trūkstamos krizės – patikrinta 15:25
+- 15. Raštai, kuriuos gali išsiųsti šįvakar – patikrinta 15:25
+- 16. Gaivinimo treniruoklis pirštu – patikrinta 15:25
+- 17. Pamokos pabaigoje svarbiausias mygtukas pasislėpęs – patikrinta 15:25
+- 18. Dvi situacijų pataisos – patikrinta 15:25
+- 19. Prieinamumas – axe patikrinta 15:25. **„Safari“ NEbandyta: WebKit nėra nei pas tave, nei pas mane**
+- 20. Šeimos pratybos: 60 sekundžių iki saugios vietos – patikrinta 15:25
+- 21. Pirmas atidarymas: beveik 5 sekundės tuščio ekrano – patikrinta 15:25
 
 ## Mano sprendimai
 
