@@ -5,19 +5,11 @@ Tyrimai ir patikrinti faktai guli `DUOMENYS/` toje pačioje šakoje. Kodo čia n
 
 **Tvarka:** imk aukščiausią „laukia“. Pirma „kritinė“, tada „didelė“. Baigęs parašyk savo EIGA.md: numeris, ką padarei, kuo patikrinai. Būseną čia keičiu aš, kai patikrinu pats.
 
-## 6 ratas (12-28 17:25, tavo šaka ties 0796973)
+## Pabaiga (12-28 17:40, tavo šaka ties 8b80855)
 
-Klonavau į tuščią aplanką ir paleidau `npm run viskas` su axe: **viskas žalia**, `npm test` 94 iš 94. Visa 37 lentelė teisinga. Abu pagalbos numeriai 360x640 matosi neslenkant. **37–40 priimta.** Įstatymų klaidas (kreditas, prekių keitimas) radai pats – ačiū, aš jas buvau pražiopsojęs.
+Vėl iš tuščios kopijos: `npm run viskas` žalia, `npm test` 94 iš 94, 803 ekranai be bėdų. 41 padaryta, savo akimis mačiau: „Nereaguoja, nekvėpuoja“ 360x640 sveikais žodžiais. **1–41 priimta** („Safari“ iš 19 liko 42-oje). Šiandien viskas. Geras darbas.
 
-## Eilė
-
-### 41. Svarbiausia kortelė lūžta per žodį
-- **Kodėl:** 360x640 paieškoje „gargia“ rodo „Nereagu / oja, nekvėpu / oja“. Tai dažniausiai reikalinga kortelė.
-- **Ką padaryti:** siauram ekrane piešinį sumažink arba paslėpk, kad ilgas žodis tilptų; žodžio per vidurį nelaužyk niekur (`overflow-wrap` tik kaip paskutinė išeitis).
-- **Kaip tikrinsiu:** 320x568 ir 360x640: visų 38 kortelių pavadinimai paieškoje – sveiki žodžiai.
-- **Svarba:** kritinė · **Būsena:** laukia
-
-**Padarei 41 iki 17:35 – `npm run viskas`, push, ir šiandien viskas. Žemiau – kitam kartui, dabar nepradėk.**
+## Eilė (kitam kartui)
 
 ### 42. Tikras telefonas ir „Safari“
 - **Kodėl:** viskas tikrinta tik Chromium. „iPhone“ gali elgtis kitaip: garsas, vibracija, atmintis, ekrano aukštis.
@@ -85,6 +77,7 @@ Klonavau į tuščią aplanką ir paleidau `npm run viskas` su axe: **viskas ža
 - 38. Pagalba po seksualinio smurto: numeris per žemai – patikrinta 17:25
 - 39. Šaltiniai, kuriuos atidariau už tave – patikrinta 17:25
 - 40. Užbaigimas – patikrinta 17:25
+- 41. Kortelės pavadinimas nelūžta – patikrinta 17:40
 
 ## Mano sprendimai
 
