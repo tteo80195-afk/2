@@ -60,6 +60,12 @@ Leidau pats: `npm test` 45/45, `narsykle`, `ekranai`, `atsparumas`, `dienos`, `o
 - **Kaip tikrinsiu:** žodis „pratybos“ matomas visą laiką; garsas įsijungia tik paspaudus; rezultatas išlieka perkrovus.
 - **Svarba:** vidutinė · **Būsena:** laukia
 
+### 21. Pirmas atidarymas: beveik 5 sekundės tuščio ekrano
+- **Kodėl:** pamatavau: lėtas 4G (1,6 Mb/s, 150 ms) ir 4 kartus lėtesnis procesorius, kaip pigiame telefone. Pirmas vaizdas po 4,6 s, 54 užklausos, 743 KB. Žmogus, kuriam draugas atsiuntė nuorodą į krizės kortelę, tiek nelauks.
+- **Ką padaryti:** `index.html` iškart rodo antraštę ir didelį „Skambinti 112“ be jokio JS; `modulepreload` pagrindiniams failams; sričių turinys ir piešiniai kraunami tik prireikus (po pirmo atidarymo `sw.js` vis tiek viską pasideda); šriftai su `font-display: swap`.
+- **Kaip tikrinsiu:** tas pats matavimas: pirmas vaizdas iki 1,5 s, mygtukas „Pradedam“ iki 3 s; be ryšio po pirmo atidarymo veikia viskas, kaip ir dabar.
+- **Svarba:** didelė · **Būsena:** laukia
+
 ## Priimta
 
 - 1. Teisingas atsakymas išduoda save ilgiu – patikrinta 14:50
