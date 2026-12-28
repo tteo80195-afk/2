@@ -68,3 +68,9 @@ Projekto chato užduotys 13–21:
 Kita:
 - Naujokas (atskiras modelis, ne žmogus) praėjo pirmą savaitę: 24 pastabos, sutvarkytos. Svarbiausios: „dega butas“ ir „žmogus nukrito“ nerasdavo krizės kortelės; dešimt klausimų klausė to, ko pamoka aiškiai nepasakė; „Šiandien“ ekranas kartais pats pasakydavo kartojimo atsakymą; „Ištrinti viską“ trynė be klausimo.
 - Padaryta: krizių žingsniai telpa be slinkimo ir su „Didelėmis“ raidėmis 390x664 ekrane (jei netelpa, raidės truputį sumažėja, bet ne mažiau nei įprastos). 320x568 ekrane „Oro pavojaus“ spalvų sąrašą vis dar reikia paslinkti 30 px.
+
+## 12-28 15:20
+- Padaryta: krizės kortelę galima nusiųsti („Visi žingsniai“ apačioje), nuoroda atsidaro iškart ties ja. „Bijau namuose“ šio mygtuko tyčia neturi.
+- Padaryta: paieška supranta „neatsibunda“, „prievarta“, „užtvindė kaimynas“. Kortelė, kurioje žodis tik paminėtas, nebeapsimeta atsakymu: „pavogė telefoną“ rodydavo „Oro pavojų“.
+- Kortelės avarijai kelyje, gyvatės įkandimui ir kaulo lūžiui nėra. Tada ekranas taip ir pasako ir siūlo skambinti 112.
+- Dabar: naujas dalis (raštus, ritmą, pratybas, naujas korteles) skaito skaitytojas, kuris jų nematė (modelis, ne žmogus).

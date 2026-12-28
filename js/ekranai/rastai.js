@@ -4,6 +4,7 @@ import { srZenklas } from '../sritys.js';
 import { b, issaugok } from '../busena.js';
 import { rastai as visi, rastasPagal, APACIA } from '../../turinys/rastai.js';
 import { gabalai, tekstu, trukstaLauku, reiksme, terminas, iso, MENESIAI } from '../rastai.js';
+import { kopijuok } from '../kopijuok.js';
 import { saltiniaiTrumpai } from './saltiniai.js';
 
 const siandien = () => iso(new Date());
@@ -37,13 +38,9 @@ export function rastas(id) {
     busena.textContent = '';
   };
   const zinia = (pr) => { const tr = trukstaLauku(r, v, siandien()); busena.textContent = tr.length ? `${pr} Bet dar įrašyk: ${tr.map((l) => l.tuscia).join(', ')}.` : `${pr} Perskaityk dar kartą ir siųsk.`; };
-  const kopijuok = async () => {
-    const t = tekstu(r, v, siandien());
-    try { await navigator.clipboard.writeText(t); } catch {
-      const a = h('textarea', { readonly: true, style: 'position:fixed;top:0;opacity:0' }); a.value = t; document.body.append(a); a.select(); const gerai = document.execCommand('copy'); a.remove();
-      if (!gerai) { getSelection().selectAllChildren(laiskas); busena.textContent = 'Naršyklė neleido. Tekstą pažymėjau – kopijuok ranka.'; return; }
-    }
-    zinia('Nukopijuota.');
+  const kopija = async () => {
+    if (await kopijuok(tekstu(r, v, siandien()))) return zinia('Nukopijuota.');
+    getSelection().selectAllChildren(laiskas); busena.textContent = 'Naršyklė neleido. Tekstą pažymėjau – kopijuok ranka.';
   };
   const dalinkis = async () => { try { await navigator.share({ text: tekstu(r, v, siandien()) }); } catch { /* žmogus persigalvojo */ } };
   const laukas = (l) => {
@@ -65,6 +62,6 @@ export function rastas(id) {
     r.kitas && h('p', { style: 'margin-bottom:14px' }, h('a', { class: 'sal', href: `#/rastai/${r.kitas[0]}` }, r.kitas[1])),
     h('div', { class: 'dvi' }, forma,
       h('div', { class: 'tarpas' }, term, h('section', { class: 'kort tarpas' }, h('h2', 'Tavo raštas'), laiskas,
-        h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'pag', onclick: kopijuok }, 'Kopijuoti'), typeof navigator.share === 'function' && h('button', { type: 'button', class: 'sal', onclick: dalinkis }, 'Bendrinti')), busena,
+        h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'pag', onclick: kopija }, 'Kopijuoti'), typeof navigator.share === 'function' && h('button', { type: 'button', class: 'sal', onclick: dalinkis }, 'Bendrinti')), busena,
         r.pat && h('p', r.pat), h('p', { class: 'maza blankus' }, APACIA), h('p', { class: 'maza' }, h('a', { href: `#/pamoka/${r.pamoka}` }, 'Pamoka apie tai')), saltiniaiTrumpai(r))))) };
 }

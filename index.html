@@ -26,7 +26,7 @@ body{margin:0;background:#eceef5;color:#1b1a2b;font-family:Bricolage,system-ui,s
 <script>
 // Kas jau lankėsi, tam programėlė atsidaro iš atminties – laukimo ekrano nerodom. Kas ateina iš nuorodos į kortelę, tam iškart siunčiam ją.
 try{if(localStorage['atrama.v1'])document.documentElement.className='buvo'}catch(e){}
-for(var f of (location.hash.indexOf('#/dabar')===0?'js/ekranai/kasdabar js/ekranai/saltiniai js/ekranai/mano js/ekranai/paieska js/paieska js/sritys js/piesiniai/index js/piesiniai/pagrindas js/piesiniai/pagalba js/piesiniai/krize js/piesiniai/teises js/piesiniai/pinigai js/piesiniai/mastymas js/piesiniai/kunas js/piesiniai/igudziai js/piesiniai/bendri js/piesiniai/korteles js/piesiniai/istorijos js/piesiniai/tylus turinys/krizes turinys/korteles turinys/saltiniai turinys/raktazodziai':'js/ekranai/pradzia js/piesiniai/pagrindas js/piesiniai/bendri').split(' ')){var l=document.createElement('link');l.rel='modulepreload';l.href=f+'.js';document.head.append(l)}
+for(var f of (location.hash.indexOf('#/dabar')===0?'js/ekranai/kasdabar js/ekranai/saltiniai js/ekranai/mano js/garsas js/kopijuok js/ekranai/paieska js/paieska js/sritys js/piesiniai/index js/piesiniai/pagrindas js/piesiniai/pagalba js/piesiniai/krize js/piesiniai/teises js/piesiniai/pinigai js/piesiniai/mastymas js/piesiniai/kunas js/piesiniai/igudziai js/piesiniai/bendri js/piesiniai/korteles js/piesiniai/istorijos js/piesiniai/tylus turinys/krizes turinys/korteles turinys/saltiniai turinys/raktazodziai':'js/ekranai/pradzia js/piesiniai/pagrindas js/piesiniai/bendri').split(' ')){var l=document.createElement('link');l.rel='modulepreload';l.href=f+'.js';document.head.append(l)}
 </script>
 </head>
 <body>

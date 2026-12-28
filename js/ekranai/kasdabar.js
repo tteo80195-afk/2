@@ -5,6 +5,7 @@ import { piesinys } from '../piesiniai/index.js';
 import { b } from '../busena.js';
 import { saltiniai } from './saltiniai.js';
 import { taktas } from '../garsas.js';
+import { kopijuok } from '../kopijuok.js';
 import { manoSantrauka } from './mano.js';
 import { paieskosLaukas, pamirskPaieska } from './paieska.js';
 
@@ -67,7 +68,7 @@ export function krizesKortele(id) {
     const sk = apie112(k, z);
     if (visi) {
       const V = k.rimta && s.z ? s : k, laukt = V.z.find((x) => x.palauk);
-      el.replaceChildren(virsus, h('div', { class: 'krk-t', style: 'justify-content:start' }, h('ol', { class: 'visi' }, V.z.map((x, j) => h('li', h('span', `${j + 1}`), h('div', tekstas(x.d), x.t && h('p', tekstas(x.t)), x.palauk && h('p', { class: 'palauk-e' }, x.palauk), numeriai(x.tel), kitaKortele(x))))), nedaryk(V.ne ? V : k), k.z.some((x) => x.ritmas) && ritmas(valymai), h('div', { style: 'font-size:.95em' }, saltiniai(k))), h('div', { class: 'krk-a' }, apie112(k, laukt), linija));
+      el.replaceChildren(virsus, h('div', { class: 'krk-t', style: 'justify-content:start' }, h('ol', { class: 'visi' }, V.z.map((x, j) => h('li', h('span', `${j + 1}`), h('div', tekstas(x.d), x.t && h('p', tekstas(x.t)), x.palauk && h('p', { class: 'palauk-e' }, x.palauk), numeriai(x.tel), kitaKortele(x))))), nedaryk(V.ne ? V : k), k.z.some((x) => x.ritmas) && ritmas(valymai), !k.slapta && nusiusk(k), h('div', { style: 'font-size:.95em' }, saltiniai(k))), h('div', { class: 'krk-a' }, apie112(k, laukt), linija));
       scrollTo(0, 0); return;
     }
     if (s.sakos) { el.replaceChildren(virsus, ...pasirink(s.sakos, { linija, sk: k.rimta && sk, atgal: kelias.length > 0 && atgal, eik: (x) => { kelias.push(x); i = 0; pies(); } })); scrollTo(0, 0); el.querySelector('.did').focus({ preventScroll: true }); return; }
@@ -93,6 +94,15 @@ function pasirink(s, { linija, sk, atgal, eik }) {
 }
 
 const nedaryk = (k) => h('div', { class: 'ats', style: 'background:var(--popierius);color:var(--tusas)' }, h('b', { class: 'v1' }, 'Atsargiai'), h('ul', { style: 'padding-left:1.1em' }, k.ne.map((x) => h('li', tekstas(x)))));
+
+/** Nuoroda draugui: atsidaro iškart ties šia kortele. */
+function nusiusk(k) {
+  const busena = h('span', { class: 'maza', role: 'status' }), url = `${location.origin}${location.pathname}#/dabar/${k.id}`;
+  return h('div', { class: 'eilute' }, h('button', { type: 'button', class: 'sal', style: 'min-height:52px', onclick: async () => {
+    if (navigator.share) { try { await navigator.share({ title: k.v, url }); } catch { /* žmogus persigalvojo */ } return; }
+    busena.textContent = await kopijuok(url) ? 'Nuoroda nukopijuota.' : url;
+  } }, 'Nusiųsti kortelę'), busena);
+}
 
 /** Tekstas, kurį galima perskaityti garsiai policijai, bankui ar 112. */
 const skelbk = (t) => h('blockquote', { style: '--kortele:#fff;background:var(--popierius)' }, h('p', t));
