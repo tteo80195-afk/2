@@ -76,3 +76,8 @@ test('Dujos visada prieš gaisrą; degėsiai – gaisras; „kvepia“ nėra „
   assert.equal(pirmi('kvepia degėsiais')[0], 'gaisras'); assert.ok(!pirmi('kvepia').includes('nekvepuoja'));
   assert.equal(pirmi('pjovė ranką')[0], 'kraujas'); assert.equal(pirmi('nutirpo ranka')[0], 'insultas'); assert.equal(trumpai('dulkės akyse')?.id, 'akis');
 });
+test('Kaip rašo išsigandęs žmogus: „nebe…“, „man bloga“, „užuodžiu“', () => {
+  for (const [q, id] of Object.entries({ 'užuodžiu dujas': 'dujos', 'jaučiu dujas': 'dujos', nebekvėpuoja: 'nekvepuoja', nebereaguoja: 'nekvepuoja', paspringo: 'uzspringo', 'įstrigo kaulas': 'uzspringo', 'matau dūmus': 'gaisras', 'man bloga': 'krutine', nusinuodijo: 'nuodai', 'nebėra jėgų': 'sunku', 'nebėra prasmės': 'sunku' })) assert.equal(pirmi(q)[0], id, q);
+  for (const q of ['nebėra vandens', 'nebėra elektros', 'nebėra duonos']) assert.ok(!pirmi(q).includes('sunku'), q);
+  assert.ok(!pirmi('bloga nuotaika').includes('krutine')); assert.ok(!pirmi('įkando voras').includes('gyvate'));
+});

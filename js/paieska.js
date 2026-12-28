@@ -2,7 +2,7 @@
 const be = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const zodziai = (t) => be(t).split(/[^a-z0-9]+/).filter(Boolean);
 /** Žodžiai, be kurių klausimo prasmė nesikeičia: „ką daryti, jei dega“ → „dega“. */
-const TUSTI = new Set(['ka', 'kas', 'daryti', 'darau', 'jei', 'jeigu', 'kai', 'kaip', 'man', 'mane', 'yra', 'ar', 'su', 'is', 'del', 'labai', 'dabar', 'padekit', 'gelbekit']);
+const TUSTI = new Set(['ka', 'kas', 'daryti', 'darau', 'jei', 'jeigu', 'kai', 'kaip', 'man', 'mane', 'yra', 'ar', 'su', 'is', 'del', 'labai', 'dabar', 'padekit', 'gelbekit', 'jauciu', 'jauciuosi', 'jauciasi', 'matau', 'girdziu']);
 /** Kas ar kur – svarbu tik rikiuojant: „dega butas“ ir „dūsta žmogus“ turi rasti tą patį, ką „dega“ ir „dūsta“. */
 const KAS_KUR = 'zmog vaik butas bute buto nam kambar gatv kiem namuo namie namai namas rank koja kojos kojai mama mamai tet tev teve vyr zmon dukr sun sunus brol ses draug kolega senel mociut kaimyn katin mano musu cia jis ji jam jai kazk kudik masin telefon'.split(' ');
 const papildomas = (z) => KAS_KUR.some((k) => (k.length > 3 ? z.startsWith(k) : z === k));
@@ -34,7 +34,7 @@ const SUNKU = [
 ];
 export const arSunku = (uzklausa) => { const t = zodziai(uzklausa).join(' '); return SUNKU.some((r) => r.test(t)); };
 /** Žodis sutampa, o bėda ne ta: kai čiaupas tuščias, niekas neskęsta. */
-const NE_TA = { susalo: /prakait/, nudege: /\b(nera|nebera|dingo|neteka|nebeteka)\b/, srove: /^(?!.*(srov|elektr|laid|rozet)).*\bkrato\b/, gaisras: /\bkarsci/, insultas: /\bvaik|\bsu manim|tin(o|sta|usi)\b/, nekvepuoja: /\b(nukritau|griuvau|parkritau|pargriuvau)\b|sird\w* (dauz|plak|permu)/, vaikas: /sird\w* (dauz|plak|permu)/, samone: /\b(nukritau|griuvau|parkritau|pargriuvau)\b/, skesta: /verdan|\bkarst\w* vand|\b(nera|nebera|dingo|neteka|nebeteka|isjung\w*|atjung\w*|baigesi)\b.*\bvand|\bvand\w* (nera|nebera|dingo|neteka|nebeteka|baigesi)/, dingo: /\bvand/, vanduo: /\b(nera|nebera|dingo|neteka|isjung\w*|atjung\w*)\b.*\bvand/, elektra: /\bpameciau\b|\bvand/ };
+const NE_TA = { sunku: /\bnebera (\w+ )?(vand|elektr|duon|rys|internet|svies|silum|duj|pinig|laik|maist|cukr|kur|kav|piet|bilet|viet)/, krutine: /\bsekasi|\bsekes|nuotaik|\boras\b|\bsapn/, panika: /\bsekasi|\bsekes|nuotaik|\boras\b|\bsapn/, luzis: /\bistrig/, gyvate: /\bvor|\bsuo\b|\bsun[iy]|\bkat[eiy]/, perkaito: /aliej|rieb|\bvand/, susalo: /prakait/, nudege: /\b(nera|nebera|dingo|neteka|nebeteka)\b/, srove: /^(?!.*(srov|elektr|laid|rozet)).*\bkrato\b/, gaisras: /\bkarsci/, insultas: /\bvaik|\bsu manim|tin(o|sta|usi)\b/, nekvepuoja: /\b(nukritau|griuvau|parkritau|pargriuvau)\b|sird\w* (dauz|plak|permu)/, vaikas: /sird\w* (dauz|plak|permu)/, samone: /\b(nukritau|griuvau|parkritau|pargriuvau)\b/, skesta: /verdan|\bkarst\w* vand|\b(nera|nebera|dingo|neteka|nebeteka|isjung\w*|atjung\w*|baigesi)\b.*\bvand|\bvand\w* (nera|nebera|dingo|neteka|nebeteka|baigesi)/, dingo: /\bvand/, vanduo: /\b(nera|nebera|dingo|neteka|isjung\w*|atjung\w*)\b.*\bvand/, elektra: /\bpameciau\b|\bvand/ };
 
 /** Randa tuos, kuriuose yra visi užklausos žodžiai; geriausi – pirmi. Neradus – bando trumpesnę žodžio pradžią. */
 export function ieskok(ind, uzklausa, kiek = 12) {
@@ -46,8 +46,8 @@ export function ieskok(ind, uzklausa, kiek = 12) {
 const pazymek = (sar, n) => Object.defineProperty(sar, 'tikros', { value: n });
 
 function rask(ind, uzklausa, kiek, trumpink) {
-  // „Kvepia“ be varnelės virstų „kvėpuoja“.
-  const visi = zodziai(uzklausa).map((z) => (/^kvepi(a|antis|ancia)?$/.test(z) ? 'smirda' : z)).filter((z) => z.length > 1), svarbus = visi.filter((z) => !TUSTI.has(z)), q = svarbus.length ? svarbus : visi;
+  // „Kvepia“ be varnelės virstų „kvėpuoja“, o „nebekvėpuoja“ – tas pats, kas „nekvėpuoja“.
+  const visi = zodziai(uzklausa).map((z) => (/^kvepi(a|antis|ancia)?$/.test(z) ? 'smirda' : /^nebe(?!r[ao])\w{4}/.test(z) ? `ne${z.slice(4)}` : z)).filter((z) => z.length > 1), svarbus = visi.filter((z) => !TUSTI.has(z)), q = svarbus.length ? svarbus : visi;
   if (!q.length) return [];
   const r = [], fraze = visi.join(' ');
   for (const x of ind) {
