@@ -62,3 +62,8 @@ test('trečia partija: šaudo, astma, trumpi atsakymai ir klaidingi radiniai', (
   for (const q of ['nėra vandens', 'dingo vanduo', 'pamečiau pasą']) { const r = ieskok(ind, q); assert.ok(!r.tikros, `${q}: ${pirmi(q)}`); }
   assert.ok(pirmi('nėra vandens', 3).includes('krize-3')); assert.equal(trumpai('skauda dantį'), undefined);
 });
+test('Karštis – ne gaisras, nukritęs aš pats – ne be sąmonės, nekalba – insultas', () => {
+  assert.equal(pirmi('vaikas dega karščiu')[0], 'kunas-2'); assert.equal(pirmi('dega namas')[0], 'gaisras');
+  assert.equal(pirmi('nukritau negaliu atsikelti')[0], 'luzis'); assert.equal(pirmi('mama nukrito')[0], 'nekvepuoja');
+  assert.equal(pirmi('močiutė nekalba')[0], 'insultas'); assert.ok(!pirmi('vaikas nekalba').includes('insultas'));
+});
