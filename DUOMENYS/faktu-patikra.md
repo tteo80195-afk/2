@@ -46,4 +46,13 @@ Tikrino projekto vadovas, 2026-12-28. Ką čia rašau, mačiau šaltinyje pats. 
 
 ## Dar netikrinta
 
-POLICIJOS_IST, VDI_DGK, VDI_ALGA, LT72_KREPSYS, LT72_ATSAKYMAI, LT72_ZINUTES (telefono nustatymų kelias), LT72_NEGALIA, LT72_AE, KAM_ORO, KAM_DEZ, KAM_MOB, PAGD_ELEKTRA, LRT_DAZNIAI, VAIKAI, SPROGMENYS. Daug oficialių puslapių neatsidaro ir man; jų neapeidinėju, ieškau tos pačios institucijos dokumento kitur.
+POLICIJOS_IST, VDI_ALGA, LT72_KREPSYS, LT72_ATSAKYMAI, LT72_NEGALIA, LT72_AE, KAM_ORO, KAM_DEZ, KAM_MOB, PAGD_ELEKTRA, LRT_DAZNIAI, VAIKAI, SPROGMENYS. Daug oficialių puslapių neatsidaro ir man; jų neapeidinėju, ieškau tos pačios institucijos dokumento kitur.
+
+## Papildyta 12-28 15:50
+
+- **VDI_DGK – sutampa, bet teises-2 patikslinti.** DK 228 str.: komisija prašymą išnagrinėja per mėnesį, pirmininkas gali pratęsti dar iki mėnesio. Todėl vietoj „Sprendimas paprastai per mėnesį“ rašyk: „Turi išspręsti per mėnesį. Kartais pratęsia dar vienu.“ Šaltinis: https://www.lrvalstybe.lt/index.php/istatymai/straipsnis/228-straipsnis-darbo-gincu-komisijos-sprendimo-priemimas (antrinis įstatymo tekstas).
+- **Verta pridėti į teises-2:** darbdavys sprendimo nevykdo – gali prašyti baudos: iki 500 € už kiekvieną praleistą savaitę, ne ilgiau kaip už 6 mėnesius, ir ji atitenka tau. DK 232 str.; VDI atmintinė: https://vdi.lrv.lt/public/canonical/1767621383/2768/DGK%20sprendimo%20vykdymas%20ir%20nevykdymo%20pasekm%C4%97s.pdf
+- **„Darbdavys nevykdo – išieško antstolis“ – taip, bet pats jis neateina:** sprendimas įsiteisėja po mėnesio, jei niekas nesikreipė į teismą, ir tada **tu** jį neši antstoliui. Žmogus kitaip lauks. Ta pati VDI atmintinė.
+- **LT72_ZINUTES – iš dalies.** „Tai atskira telefono funkcija“ ir „lietuviška SIM pirma“ – sutampa (https://lt72.lt/trumpieji-perspejimo-pranesimai/). Meniu kelio „iPhone: Nustatymai → Pranešimai → apačioje“ LT72 puslapyje neradau, o pats puslapis keistas 2022 m. Kelią palik, bet pridėk: „Nerandi? lt72.lt turi atskirą puslapį tavo telefono markei.“
+- **Seimui siūloma keisti komisijos terminą** (ministerijos skaidrės, 2026-06: 40 darbo dienų). Tai tik siūlymas. Prie šios pamokos dėk „pasitikrink“ datą.
+- **Lūžio kortelė:** nejudinti, paremti pagalve ar drabužiais – Britanijos Raudonasis Kryžius, https://www.redcross.org.uk/first-aid/learn-first-aid/broken-bone; nevalgyti ir negerti, kyšantis kaulas, tirpimas, kreiva galūnė, stiprus kraujavimas – greitoji ar priėmimo skyrius, NHS, https://www.nhs.uk/conditions/broken-arm/. „Šaltis iki 20 min.“ šaltinio neturi – skaičių išmesk, palik „Šaltis per rankšluostį“ tik jei rasi šaltinį.

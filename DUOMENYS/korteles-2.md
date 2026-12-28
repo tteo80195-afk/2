@@ -45,9 +45,8 @@ Bandžiau paiešką: „lūžo koja“, „avarija“, „gyvatė“, „šąla�
 ## 6. „Lūžo ar išniro“
 1. d: „Nejudink ir netiesink.“ t: „Prilaikyk taip, kaip skauda mažiausiai. Paremk striuke ar pagalve.“
 2. d: „Kyšo kaulas, stipriai kraujuoja, kreiva koja, pirštai balti ar nejaučia? 112.“ t: „Kraują stabdyk spausdamas aplink kaulą, ne jį.“
-3. d: „Šaltis per rankšluostį.“ t: „Iki 20 minučių.“
-4. d: „Neduok valgyti ir gerti.“ t: „Gali reikėti operacijos.“
-- Šaltinio pats neatidariau: prieš dėdamas susirask NHS „broken bones“ ir St John Ambulance „fractures“ ir pasitikrink kiekvieną žingsnį.
+3. d: „Neduok valgyti ir gerti.“ t: „Gali reikėti operacijos.“
+- Šaltiniai (radau): https://www.redcross.org.uk/first-aid/learn-first-aid/broken-bone ir https://www.nhs.uk/conditions/broken-arm/. Šalčio žingsnį išmečiau: šaltinio neradau.
 
 ## 7. „Dingo vaikas“
 1. d: „Pirma – vandens ir gatvės pusė.“ t: „Tvenkinys, upė, kelias. Tada spintos, rūsys, automobilis.“

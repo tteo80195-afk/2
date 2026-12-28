@@ -19,7 +19,7 @@ Leidau pats visus 12 testų rinkinių, taip pat savo axe-core kopiją: 320 ekran
 
 ### 23. Septynios krizės, kurių paieška neranda
 - **Kodėl:** „lūžo koja“ rodo dvi pamokas ne į temą, „pasiklydo vaikas“ – miško kortelę suaugusiam, „gyvatė“ – situaciją su vyru stotelėje. Blogas atsakymas čia pavojingesnis už tuščią.
-- **Ką padaryti:** `DUOMENYS/korteles-2.md`: avarija, galva, sušalo, perkaito, gyvatė, lūžis, dingo vaikas, ir mažas įrašas apie erkę. Lūžio kortelę pirma pats sutikrink su šaltiniais, kaip parašyta.
+- **Ką padaryti:** `DUOMENYS/korteles-2.md`: avarija, galva, sušalo, perkaito, gyvatė, lūžis, dingo vaikas, ir mažas įrašas apie erkę. Lūžio šaltinius jau radau, sudėti faile.
 - **Kaip tikrinsiu:** 25 užklausos; kiekviena kortelė telpa 360x640; avarijos 1 žingsnyje 112 mygtuko nėra (pirma saugi vieta).
 - **Svarba:** kritinė · **Būsena:** laukia
 
@@ -45,6 +45,12 @@ Leidau pats visus 12 testų rinkinių, taip pat savo axe-core kopiją: 320 ekran
 - **Kodėl:** duomenys tik telefone. „Safari“ po savaitės gali juos ištrinti. Kopija – vienintelis draudimas, o joje dabar ir „Mano kortelė“, raštų laukai, pratybos, ritmo rekordas.
 - **Ką padaryti:** testas: pilna būsena → kopija → „Ištrinti viską“ → atkūrimas → būsena sutampa laukas į lauką; sena kopija (versija 1 be naujų laukų) irgi atsidaro. Prieš išsaugant su „Mano kortele“ – sakinys „Faile bus tavo telefonai ir vaistai. Saugok kaip raktus.“ Po 14 dienų be kopijos – vienas ramus priminimas.
 - **Kaip tikrinsiu:** pats pakartosiu ranka per Playwright.
+- **Svarba:** didelė · **Būsena:** laukia
+
+### 28. Alga: trys sakiniai, kurių trūksta
+- **Kodėl:** teises-2 žada „antstolis išieško“, bet nepasako, kad sprendimą antstoliui neša pats žmogus. Jis lauks ir nesulauks.
+- **Ką padaryti:** `DUOMENYS/faktu-patikra.md`, „Papildyta 12-28 15:50“: terminas su pratęsimu, bauda darbdaviui tavo naudai, kas neša antstoliui. Taip pat sakinys apie telefono markę pamokoje krize-1.
+- **Kaip tikrinsiu:** perskaitysiu abi pamokas; šaltiniai ir datos atnaujinti; testai žali.
 - **Svarba:** didelė · **Būsena:** laukia
 
 ## Priimta
