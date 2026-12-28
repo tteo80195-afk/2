@@ -232,6 +232,7 @@ textarea:focus{outline:none;border-color:var(--tekstas)}
 .planas7 b{font-weight:650;line-height:1.22;display:block}
 
 /* judesys piešiniuose */
+.pies :is(circle,path,rect,ellipse,text)[class]{transform-box:fill-box;transform-origin:center}
 .pais{stroke-dasharray:1;animation:pais .7s .15s ease-out both}
 @keyframes pais{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .sv-pulsas{animation:pulsas 1s ease-in-out infinite}

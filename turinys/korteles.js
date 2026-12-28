@@ -122,7 +122,7 @@ export const korteles = [
 {
   id: 'chemija', v: 'Cheminis debesis, aitrus kvapas', sritis: 'krize', gr: 'aplink', skambink: true,
   z: [
-    { d: 'Į vidų ir aukštyn. NE į rūsį.', t: 'Daug pavojingų dujų renkasi žemai.', pies: 'rusys' },
+    { d: 'Į vidų ir aukštyn. NE į rūsį.', t: 'Daug pavojingų dujų renkasi žemai.', pies: 'aukstyn' },
     { d: 'Uždaryk langus, duris, orlaides.', t: 'Išjunk ventiliaciją. Plyšius – šlapiu rankšluosčiu ar lipnia juosta.', pies: 'sienos' },
     { d: 'Lauke? Eik skersai vėjui.', t: 'Burną ir nosį prisidenk drėgnu audiniu.', pies: 'signalas' },
     { d: 'Pateko ant odos? Drabužius žemyn, daug vandens.', t: 'Akis plauk 10–15 minučių. Paskui radijas ir nurodymai.', pies: 'vanduo' },

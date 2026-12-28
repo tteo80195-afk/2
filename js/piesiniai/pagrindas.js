@@ -61,8 +61,8 @@ export function galva(x, y, { veidas = 'ramus', r = 17, f = B, plauk, zv = 0, k 
  * Žmogus. (x, y) – klubai. Rankos ir kojos duodamos galais, atskaita nuo klubų.
  * kr/dr – kairė ir dešinė ranka [x, y], kk/dk – kojos.
  */
-export function zm(x, y, { s = 1, f = B, veidas, plauk, kr = [-24, 2], dr = [24, 2], kk = [-9, 44], dk = [9, 44], pasv = 0, k, zv, galvosK, sijonas = false, rankosK } = {}) {
-  const lank = ([hx, hy], sx) => `M${sx} -34Q${sx + (hx - sx) * 0.55 + (sx < 0 ? -5 : 5)} ${(-34 + hy) / 2 + 5} ${hx} ${hy}`;
+export function zm(x, y, { s = 1, f = B, veidas, plauk, kr = [-24, 2], dr = [24, 2], kk = [-9, 44], dk = [9, 44], pasv = 0, k, zv, galvosK, sijonas = false, rankosK, ties = false } = {}) {
+  const lank = ([hx, hy], sx) => ties ? `M${sx} -34L${hx} ${hy}` : `M${sx} -34Q${sx + (hx - sx) * 0.55 + (sx < 0 ? -5 : 5)} ${(-34 + hy) / 2 + 5} ${hx} ${hy}`;
   const rankos = lin(lank(kr, -12) + lank(dr, 12), { st: 5.5 });
   return g(
     lin(`M-6 -2L${kk[0]} ${kk[1]}h-6M6 -2L${dk[0]} ${dk[1]}h6`, { st: 5.5 }) +
@@ -92,3 +92,13 @@ export const liepsna = (x, y, s = 1, k = 'sv-liepsna') => g(plot('M0 0C-22 0 -24
 export const kryzius = (x, y, s = 1, f = R) => g(plot('M-6 -18H6V-6H18V6H6V18H-6V6H-18V-6H-6Z', f), { x, y, s });
 export const varnele = (x, y, s = 1, sp = G) => g(lin('M-12 0L-3 10L14 -12', { sp, st: 6, p: true }), { x, y, s });
 export const iksas = (x, y, s = 1, sp = R) => g(lin('M-10 -10L10 10M10 -10L-10 10', { sp, st: 6, p: true }), { x, y, s });
+
+/** Klūpantis žmogus iš šono, žiūri į dešinę (kr = -1 – į kairę). (x, y) – klubai, keliai 26 žemiau. */
+export const klup = (x, y, { f = B, veidas, plauk, ranka = [44, 4], ranka2, kr = 1, s = 1, k } = {}) =>
+  `<g transform="translate(${x} ${y}) scale(${kr * s} ${s})"><g${kl(k)}>${lin('M0 0L18 26H-20', { st: 6 })}${plot('M-10 2Q-4 -30 6 -40Q20 -46 28 -34Q22 -10 14 6Q2 12 -10 2Z', f)}${lin(`M18 -32L${ranka[0]} ${ranka[1]}`, { st: 5.5 })}${ranka2 ? lin(`M18 -32L${ranka2[0]} ${ranka2[1]}`, { st: 5.5 }) : ''}${galva(26, -58, { veidas, plauk, zv: 4 })}</g></g>`;
+export const lipd = (x, y, s = 1) => g(st(-11, -8, 22, 16, B, { r: 4 }) + lin('M-4 0h8M0 -4v8', { sp: R, st: 3 }), { x, y, s });
+export const zaib = (x, y, s = 1, f = R, k) => g(plot('M4 -18L-10 4H0L-4 18L11 -5H1Z', f, { st: 3 }), { x, y, s, k });
+export const langas = (x, y, w = 56, h = 56, f = B) => st(x, y, w, h, f, { r: 3 }) + lin(`M${x + w / 2} ${y}V${y + h}M${x} ${y + h / 2}H${x + w}`);
+export const lapas = (x, y, w = 60, h = 78, { pas = 0, eil = 4, k, f = B } = {}) => g(plot(`M0 0H${w - 14}L${w} 14V${h}H0Z`, f) + Array.from({ length: eil }, (_, i) => lin(`M9 ${20 + i * ((h - 28) / eil)}H${i % 3 === 2 ? w * 0.6 : w - 9}`, { st: 2.5 })).join(''), { x, y, r: pas, k });
+export const auto = (x, y, { s = 1, f = B, kr = 1 } = {}) => `<g transform="translate(${x} ${y}) scale(${s * kr} ${s})">${plot('M-58 0V-18Q-56 -26 -40 -28L-26 -50H16L34 -28Q56 -26 58 -14V0Z', f)}${plot('M-32 -29L-21 -44H-6V-29ZM2 -29V-44H13L25 -29Z', T, { st: 1 })}${ap(-34, 0, 12, B)}${ap(34, 0, 12, B)}<circle cx="-34" cy="0" r="3" fill="${T}" stroke="none"/><circle cx="34" cy="0" r="3" fill="${T}" stroke="none"/></g>`;
+export const suo = (x, y, { s = 1, f = B, kr = 1 } = {}) => `<g transform="translate(${x} ${y}) scale(${s * kr} ${s})">${lin('M-20 -4V18M-10 0V18M14 0V18M22 -4V18', { st: 5 })}${plot('M-26 -18Q0 -24 24 -18Q30 -6 22 2Q0 8 -22 2Q-30 -6 -26 -18Z', f)}${lin('M-26 -14Q-40 -22 -38 -34', { st: 5, k: 'sv-supa' })}${plot('M20 -14Q14 -38 32 -40Q48 -40 54 -26Q50 -16 38 -16Z', f)}${plot('M24 -36Q16 -34 18 -20Q26 -22 28 -34Z', T, { st: 2 })}<circle cx="37" cy="-30" r="2.4" fill="${T}" stroke="none"/><circle cx="53" cy="-27" r="3.4" fill="${T}" stroke="none"/></g>`;

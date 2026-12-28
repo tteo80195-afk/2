@@ -7,7 +7,7 @@ Programėlė **„Atrama“**: 10–15 min. per dieną, kad tikrame gyvenime bū
 - [x] Pirmas atidarymas ir trumpas pradinis testas
 - [x] 7 dienų planas pagal testo rezultatą
 - [x] 7 tikros pamokos (po vieną iš srities)
-- [ ] Piešiniai visoms pamokoms, situacijoms ir kortelėms (~170)
+- [x] Piešiniai visoms pamokoms, situacijoms ir kortelėms (~170)
 - [ ] Testai, nuotraukos 390x844 ir 1440x900, push
 
 ## 2. Kartojimas
