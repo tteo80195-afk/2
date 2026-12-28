@@ -79,6 +79,18 @@ Leidau pats: `npm test` 31/31, `narsykle`, `atsparumas`, `ekranai` visais dydži
 - **Kaip tikrinsiu:** įkeliu būseną su 56 baigtomis pamokomis: 14 dienų iš eilės „Šiandien“ turi ką pasiūlyti, nieko tuščio.
 - **Svarba:** vidutinė · **Būsena:** laukia
 
+### 11. Pabaiga turi pasakoti tai, ką žmogus iš tikrųjų padarė
+- **Kodėl:** 14 kelių baigiasi svetima istorija. Kepsninės nemačiau, o mane bara dėl kepsninės. Tą akimirką visa programėlė tampa testu, o ne gyvenimu.
+- **Ką padaryti:** `DUOMENYS/situaciju-pabaigos.md`: 14 paruoštų pabaigų ir 6 senų pataisos. Lyderiai čia yra žaidimai, kuriuose kiekvienas pasirinkimas turi savo pasekmę.
+- **Kaip tikrinsiu:** programa pereisiu visus kelius ir perskaitysiu pabaigas su dviem ar daugiau įėjimų; nė vienos su „arba“ pasakojime ir nė vienos apie neįvykusį dalyką.
+- **Svarba:** kritinė · **Būsena:** laukia
+
+### 12. Programėlė kalba tik su vyrais
+- **Kodėl:** „Tu ramus“, „jei esi tikras“, „nepatikrinęs“, „pasiruošęs“. Pusė skaitytojų – moterys, ir lietuviškai tai girdisi kiekvieną kartą.
+- **Ką padaryti:** pirmiausia perrašyk neutraliai, kur skamba natūraliai („Tau ramu“, „jei neabejoji“, „persiunčiau nepatikrinus“). Kur nepavyksta – pirmame ekrane vienas nebūtinas klausimas „Kaip kreiptis? Kaip į vaikiną / kaip į merginą“ ir forma `{ramus|rami}`. Nepasirinkus – neutralu.
+- **Kaip tikrinsiu:** žodžių sąrašas teste (tikras, ramus, teisus, šlapias, pasiruošęs, pavargęs, nepatikrinęs, sulaikytas…): kiekvienas arba apie trečią asmenį, arba su abiem formom. Pereinu 5 pamokas pasirinkus „ji“.
+- **Svarba:** didelė · **Būsena:** laukia
+
 ## Mano sprendimai
 
 | Kada | Sprendimas | Kodėl |
