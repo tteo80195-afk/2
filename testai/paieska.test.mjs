@@ -92,3 +92,9 @@ test('Vadovo lentelė (37): gargia, kava, putos, langas, vandenys, arklys', () =
   for (const q of ['nosis bėga', 'pasidaryti sau pusryčius', 'noriu pasikabinti paveikslą']) { assert.ok(!ieskok(ind, q).tikros, q); assert.equal(trumpai(q), undefined, q); }
   assert.equal(trumpai('nubėgo vandenys')?.id, 'gimdo'); assert.equal(trumpai('jodinėjau, nukritau nuo arklio'), undefined); assert.equal(trumpai('jodo tabletės')?.id, 'jodas');
 });
+test('Dar viena išsigandusių frazių partija', () => {
+  const YRA = { 'nejaučia pusės kūno': ['insultas'], 'temsta akyse': ['samone'], 'nugrimzdo': ['skesta'], 'pamečiau vaiką': ['dingo'], 'seka mane': ['namai'], autoavarija: ['avarija'], 'nusidegino liežuvį': ['nudege'], 'užsiliepsnojo plaukai': ['gaisras'], 'tėvas geria ir muša': ['namai'], 'sprogo balionas': ['dujos'] };
+  for (const [q, id] of Object.entries(YRA)) { const r = ieskok(ind, q); assert.deepEqual(r.slice(0, r.tikros).map((x) => x.id), id, q); }
+  for (const q of ['negaliu įkvėpti', 'trūksta oro', 'nesikiša oras']) { const r = ieskok(ind, q).slice(0, 4).map((x) => x.id); for (const id of ['uzspringo', 'astma', 'krutine', 'panika']) assert.ok(r.includes(id), `${q}: ${id}`); }
+  assert.equal(pirmi('oro pavojus')[0], 'sirena'); assert.ok(!pirmi('radau narkotikų').includes('radinys')); assert.ok(pirmi('man baisu').includes('panika'));
+});
