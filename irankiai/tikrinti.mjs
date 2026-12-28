@@ -31,7 +31,6 @@ Jie remiasi bendra praktika, bet nė vienas atidarytas šaltinis jų nepasako pa
 - [ ] Degant drabužiams – sustok, krisk, voliokis
 - [ ] Įsmigusio daikto netraukti, spausti aplink jį
 - [ ] Tamsus šlapimas po didelio krūvio – pas gydytoją tą pačią dieną (situacija kunas-s3)
-- [ ] Vandens kiekis: rašom 12 litrų žmogui trims dienoms, bet oficialiuose tekstuose yra ir kitokių skaičių
 
 `;
 const jau = new Set();

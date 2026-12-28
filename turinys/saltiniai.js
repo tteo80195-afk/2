@@ -1,8 +1,8 @@
 // Vienas šaltinių sąrašas visai programėlei.
-// patikrinta: true – puslapis tikrai atidarytas ir perskaitytas nurodytą dieną.
+// patikrinta: true – puslapis tikrai atidarytas ir perskaitytas nurodytą dieną (mano arba projekto vadovo, žr. šakos „uzduotys“ DUOMENYS).
 // patikrinta: false – puslapio atidaryti nepavyko (403) arba matyta tik paieškos ištrauka. Sutikrinus užtenka pakeisti čia.
 const D = '2026-12-28';
-const taip = (v, url) => ({ v, url, data: D, patikrinta: true });
+const taip = (v, url, pastaba) => ({ v, url, data: D, patikrinta: true, ...(pastaba && { pastaba }) });
 const ne = (v, url, pastaba = 'Matyta tik paieškos ištrauka') => ({ v, url, data: D, patikrinta: false, pastaba });
 
 export const SALTINIAI = {
@@ -22,35 +22,38 @@ export const SALTINIAI = {
   BPC: taip('Bendrasis pagalbos centras, skambinimas 112', 'https://112.lt/skambinimas-numeriu-112/'),
 
   // Teisės
-  KONSTITUCIJA: ne('Lietuvos Respublikos Konstitucija, lrs.lt', 'https://www.lrs.lt/home/Konstitucija/Konstitucija.htm', 'Citatos laukia sutikrinimo su originalu'),
-  KT: ne('Konstitucinis Teismas, dažni klausimai', 'https://www.lrkt.lt/lt/informacija-asmenims/dazniausiai-uzduodami-klausimai/1610'),
+  KONSTITUCIJA: taip('Lietuvos Respublikos Konstitucija, lrs.lt', 'https://www.lrs.lt/docs2/SLFGGGFD.DOC', '36, 55, 56 ir 140 straipsniai dar nesutikrinti'),
+  KT: taip('Visuotinė lietuvių enciklopedija, Konstitucinis Teismas', 'https://www.vle.lt/straipsnis/lietuvos-respublikos-konstitucinis-teismas'),
   POLICIJOS_IST: ne('Policijos įstatymas, 22 str., e-tar', 'https://www.e-tar.lt/portal/lt/legalAct/TAR.CA89372D00AA/asr'),
-  ANK: ne('Administracinių nusižengimų kodeksas, 597–599 str.', 'https://www.infolex.lt/ta/336765:str597'),
-  BPK: ne('Baudžiamojo proceso kodeksas, 21, 140, 147 str.', 'https://www.infolex.lt/ta/10708:str140'),
-  DK: ne('Darbo kodeksas, e-tar', 'https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89', 'Pasikeitė nuo 2026-11-01, sutikrinti naują redakciją'),
+  ANK: taip('Administracinių nusižengimų kodeksas, 597 str.', 'https://lrvalstybe.lt/istatymai/straipsnis/597-straipsnis-administracinis-sulaikymas'),
+  BPK_147: taip('Baudžiamojo proceso kodeksas, 147 str., poėmis', 'https://lrvalstybe.lt/index.php/istatymai/straipsnis/147-straipsnis-poemis'),
+  BPK: ne('Baudžiamojo proceso kodeksas, 21 ir 140 str.', 'https://www.infolex.lt/ta/10708:str140'),
+  DK: taip('Darbo kodeksas, 54, 55, 146 ir 220 str.', 'https://www.infolex.lt/ta/368200:str55'),
   VDI_DGK: ne('Valstybinė darbo inspekcija, darbo ginčų komisijos', 'https://vdi.lrv.lt/lt/darbo-gincai/apie-dgk/apie-darbo-gincu-komisijas/'),
   VDI_ALGA: ne('Valstybinė darbo inspekcija, darbo apmokėjimas', 'https://vdi.lrv.lt/lt/administracine-informacija/darbo-apmokejimas/'),
   CK_NUOMA: ne('Civilinis kodeksas, 6.583, 6.609–6.618 str.', 'https://www.infolex.lt/ta/12755:str6.610'),
-  VGTPT: ne('Valstybės garantuojama teisinė pagalba', 'https://vgtpt.lrv.lt/lt/naujienos/teisine-pagalba-kas-gali-pasinaudoti-ir-kokie-yra-jos-privalumai/'),
+  VGTPT: taip('Europos e. teisingumo portalas, teisinė pagalba Lietuvoje', 'https://e-justice.europa.eu/topics/taking-legal-action/legal-aid/lt_lt'),
 
   // Krizė
-  LT72_SIGNALAI: ne('LT72, civilinės saugos signalai', 'https://lt72.lt/civilines-saugos-signalai-kaip-elgtis-juos-isgirdus/'),
-  LT72_ORO: ne('LT72, ką daryti gavus įspėjimą apie oro pavojų', 'https://lt72.lt/ka-daryti-gavus-ispejima-apie-oro-pavoju-skirtingose-situacijose/'),
+  LT72_SIGNALAI: taip('LRT, sirenos kaukia 3 minutes', 'https://www.lrt.lt/naujienos/lietuvoje/2/2914032/visoje-lietuvoje-kauke-sirenos-3-minutes-testuotos-perspejimo-sistemos'),
+  SIRENU_TYRIMAS: taip('VILNIUS TECH, sirenų girdimumas, 2026', 'https://doi.org/10.3846/mla.2026.27718'),
+  LT72_ORO: taip('LT72 atmintinė „Oro pavojus“, 2026-06', 'https://lt72.lt/wp-content/uploads/2026/06/ATMINTINE_ORO-PAVOJUS.pdf'),
   LT72_PRIEDANGOS: ne('LT72, priedangos ir kolektyvinės apsaugos statiniai', 'https://lt72.lt/kolektyvines-apsaugos-statiniai-priedangos-ir-rusiai-3/'),
-  LT72_ATSARGOS: ne('LT72, kaip pasiruošti', 'https://lt72.lt/kaip-pasiruosti-3/', 'Vandens kiekiai skirtinguose oficialiuose tekstuose nesutampa'),
+  LT72_ATSARGOS: taip('LT72, maisto ir vandens atsargos', 'https://lt72.lt/maisto-atsargos/'),
   LT72_KREPSYS: ne('LT72, išvykimo krepšys', 'https://lt72.lt/isvykimo-krepsys-5/'),
   LT72_ATSAKYMAI: ne('LT72, atsakymai į klausimus', 'https://lt72.lt/atsakymai/'),
-  LT72_DRONAI: ne('LT72, ką daryti pamačius droną', 'https://lt72.lt/rekomendacijos-kaip-elgtis-pamacius-bepiloti-orlaivi-drona/'),
+  LT72_DRONAI: taip('LT72 atmintinė „Oro pavojus“, apie dronus', 'https://lt72.lt/wp-content/uploads/2026/06/ATMINTINE_ORO-PAVOJUS.pdf'),
   LT72_ZINUTES: ne('LT72, perspėjimai telefone', 'https://lt72.lt/kaip-aktyvinti-perspejimo-funkcija-telefonuose-kad-gautumete-perspejimo-pranesimus/'),
   LT72_NEGALIA: ne('LT72, pasirengimas žmonėms su negalia', 'https://lt72.lt/wp-content/uploads/2023/02/Ar-jus-esate-pasiruose.pdf'),
   LT72_AE: ne('LT72, jei įvyktų atominės elektrinės avarija', 'https://lt72.lt/kaip-elgtis-jei-ivyktu-atomines-elektrines-avarija/'),
   KAM_ORO: ne('KAM, oro pavojaus perspėjimų spalvos', 'https://kam.lt/ka-butina-zinoti-ir-kaip-suprasti-informacija-apie-oro-pavojaus-perspejimus/'),
-  KAM_LEIDINYS: ne('KAM, „Jei krizė arba karas“', 'https://kam.lt/wp-content/uploads/2024/09/Jei-krize-arba-karas-kaip-elgtis-Lietuvai-el.pdf'),
+  KAM_LEIDINYS: taip('KAM leidinys „Jei krizė ar karas“ (Joniškio savivaldybė)', 'https://joniskis.lt/data/public/uploads/2025/04/jei-krize-ar-karas.pdf'),
   KAM_DEZ: ne('KAM, ką reikia žinoti apie dezinformaciją', 'https://kam.lt/duk/ka-reikia-zinoti-apie-dezinformacija/'),
   KAM_MOB: ne('KAM, mobilizacija ir ekstremaliosios situacijos', 'https://kam.lt/duk_kategorijos/mobilizacija-ir-ekstremaliosios-situacijos/'),
   PAGD_ELEKTRA: ne('PAGD, 72 valandos be elektros, vandens ir ryšio', 'https://pagd.lrv.lt/lt/naujienos/72-valandos-be-elektros-vandens-ir-rysio-ar-jusu-namai-tam-paruosti-sAc/'),
   PAGD_CHEM: ne('PAGD, kaip elgtis esant cheminei taršai', 'https://pagd.lrv.lt/lt/ugniagesiai-pataria/kaip-elgtis-esant-cheminei-tarsai/'),
   BPC_SMS: ne('Bendrasis pagalbos centras, SMS į 112', 'https://bpc.lrv.lt/lt/pagalbos-iskvietimas/sms-zinute/'),
+  BEREC: taip('BEREC, ryšys su 112 ES šalyse', 'https://www.berec.europa.eu/en/emergency-means'),
   LRT_DAZNIAI: ne('LRT radijo dažniai', 'https://apie.lrt.lt/naudinga-informacija/lrt-radiju-dazniai'),
   VAIKAI: ne('Vaiko teisės, vaikų saugumas be panikos', 'https://vaikoteises.lrv.lt/lt/naujienos/vaiku-saugumas-be-panikos-kaip-rasti-pusiausvyra-tarp-budrumo-ir-perdeto-nerimo-QBD/'),
   SPROGMENYS: ne('Kariuomenės išminuotojai, radus sprogmenį', 'https://kariuomene.lt/kas-mes-esame/naujienos/kariuomenes-isminuotojai-praso-gyventojus-radus-sprogmeni-elgtis-atsakingai/2074'),
@@ -80,12 +83,14 @@ export const SALTINIAI = {
   NHS_PANIKA: taip('NHS, panikos atakos', 'https://www.nhs.uk/mental-health/conditions/panic-disorder/'),
   NIMH_PANIKA: taip('NIMH, panikos sutrikimas', 'https://www.nimh.nih.gov/health/publications/panic-disorder-when-fear-overwhelms'),
   OS_INSULINAS: taip('OpenStax, kasa ir insulinas', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas'),
+  CDC_INSULINAS: taip('CDC, atsparumas insulinui', 'https://www.cdc.gov/diabetes/about/insulin-resistance-type-2-diabetes.html'),
   CDC_SKAIDULOS: taip('CDC, skaidulos ir cukrus', 'https://www.cdc.gov/diabetes/healthy-eating/fiber-helps-diabetes.html'),
   PSO_MITYBA: taip('PSO, sveika mityba', 'https://www.who.int/news-room/fact-sheets/detail/healthy-diet'),
   ROEDIGER: taip('Roediger ir Karpicke, 2006: bandymas prisiminti', 'https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf'),
   CEPEDA: taip('Cepeda ir kt., 2008: kada kartoti', 'https://digitalcommons.usf.edu/psy_facpub/1766/'),
 
   // Pinigai
+  LB_KREDITAS: taip('Lietuvos bankas, kredito atsisakymas', 'https://www.lb.lt/lt/jau-turite-vartojimo-paskola'),
   VKI_IST: ne('Vartojimo kredito įstatymas, nauja redakcija', 'https://www.infolex.lt/ta/142009', 'Skaityta per infolex, ne oficialų e-tar'),
   LRT_PASKOLOS: taip('LRT, būsto paskolų taisyklės nuo 2026 m.', 'https://www.lrt.lt/naujienos/verslas/4/3008007/pradinio-inaso-reikalavimas-pirmam-bustui-mazeja-nuo-15-iki-10-proc'),
   ES_GRAZINIMAS: taip('Europos Sąjunga, prekių grąžinimas', 'https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_lt.htm'),
@@ -126,7 +131,7 @@ export const SALTINIAI = {
   LRT_DETEKTORIAI: taip('LRT, dūmų detektoriai Lietuvoje', 'https://www.lrt.lt/naujienos/lietuvoje/2/3118271/60-proc-gyventoju-lietuvoje-isirenge-dumu-detektorius-ju-neturejo-beveik-visi-zuvusieji'),
   CDC_CO: taip('CDC, smalkės', 'https://www.cdc.gov/carbon-monoxide/about/index.html'),
   NHS_CO: taip('NHS, apsinuodijimas smalkėmis', 'https://www.nhs.uk/conditions/carbon-monoxide-poisoning/'),
-  KET: ne('Kelių eismo taisyklės, 92 punktas', 'https://www.infolex.lt/ta/65354', 'Skaityta per infolex, ne oficialų e-tar'),
+  KET: taip('Kelių eismo taisyklės, e-seimas', 'https://e-seimas.lrs.lt/rs/legalact/TAD/74aeb0909cf911ef955ff95815eb5ce5/'),
   RAC: taip('RAC, kaip pakeisti ratą', 'https://www.rac.co.uk/drive/advice/car-maintenance/how-to-change-a-tyre/'),
   MAZGAS_KILPA: taip('Animated Knots, kilpinis mazgas', 'https://www.animatedknots.com/bowline-knot'),
   MAZGAS_TIESUS: taip('Animated Knots, tiesusis mazgas', 'https://www.animatedknots.com/square-knot'),

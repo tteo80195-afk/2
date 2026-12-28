@@ -56,13 +56,13 @@ await Promise.all([
   }),
   ...[['390x664', 'vidutinis'], ['360x640', 'vidutinis'], ['390x664', 'didelis']].map(([d, sr]) => seka(`krizės žingsnis telpa be slinkimo ${d} ${sr}`, async () => {
     const [width, height] = d.split('x').map(Number), p = await naujas({ viewport: { width, height } }); await p.addInitScript(([r, x]) => { localStorage[r] = x; }, [R, JSON.stringify({ ...geraBusena, nustatymai: { tema: 'sviesi', sriftas: sr } })]); await p.goto(url); const n = [];
-    for (const k of kortelesKrizei) { await p.evaluate((h) => { location.hash = h; }, `#/dabar/${k.id}`); await p.waitForSelector('.krk-t'); await p.waitForTimeout(30);
+    for (const k of kortelesKrizei.filter((x) => !x.sakos)) { await p.evaluate((h) => { location.hash = h; }, `#/dabar/${k.id}`); await p.waitForSelector('.krk-t'); await p.waitForTimeout(30);
       for (let z = 0; z < k.z.length; z++) { const per = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight); if (per > 1) n.push(`${k.id}-${z + 1}: ${per}px`); if (z < k.z.length - 1) await p.evaluate(() => document.querySelector('.krk-a .du .pag, .krk-a > div .pag').click()); } }
     console.log(`   ${d} ${sr}: netelpa ${n.length}`, n.join(', ')); if (sr === 'vidutinis') assert.ok(n.filter((x) => !kortelesKrizei.some((k) => k.z[k.z.length - 1] && x.startsWith(`${k.id}-${k.z.length}:`))).length === 0, 'netelpa ne paskutiniai žingsniai');
   })),
   ...['sviesi', 'tamsi'].map((tema) => seka(`kontrastas ${tema}`, async () => {
     const p = await naujas(); await p.addInitScript(([r, x]) => { localStorage[r] = x; }, [R, JSON.stringify({ ...geraBusena, nustatymai: { tema, sriftas: 'vidutinis' } })]); const n = new Set();
-    for (const k of ['#/', '#/sritys', '#/sritis/kunas', '#/pazanga', '#/dabar', '#/dabar/nekvepuoja', '#/nustatymai', '#/mano', '#/spauda', '#/pamoka/teises-1', '#/situacija/pinigai-s1', '#/pradzia']) {
+    for (const k of ['#/', '#/sritys', '#/sritis/kunas', '#/pazanga', '#/dabar', '#/dabar/sirena', '#/dabar/nekvepuoja', '#/nustatymai', '#/mano', '#/spauda', '#/pamoka/teises-1', '#/situacija/pinigai-s1', '#/pradzia']) {
       await p.goto(url + k); await p.waitForTimeout(60); if (/pamoka/.test(k)) await p.locator('.var button').first().click();
       (await p.evaluate(() => {
         const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true });

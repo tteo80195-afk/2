@@ -36,7 +36,7 @@ async function darbininkas(n, is) {
     } else if (t === 'situacija') for (let z = 0; z < 9; z++) {
       await tikrink(`${x.id}-${z}`, z < 2); if (await p.locator('.salt').count()) break;
       await p.evaluate(() => document.querySelector('.var button').click());
-    } else for (let z = 0; z < x.z.length; z++) { await tikrink(`dabar-${x.id}-${z}`); if (z < x.z.length - 1) await p.evaluate(() => document.querySelector('.krk-a .du .pag, .krk-a > div .pag').click()); }
+    } else if (x.sakos) await tikrink(`dabar-${x.id}`); /* šakas pereina testai/oro-pavojus.mjs */ else for (let z = 0; z < x.z.length; z++) { await tikrink(`dabar-${x.id}-${z}`); if (z < x.z.length - 1) await p.evaluate(() => document.querySelector('.krk-a .du .pag, .krk-a > div .pag').click()); }
   }
   await p.close();
 }

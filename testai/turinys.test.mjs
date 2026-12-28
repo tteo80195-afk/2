@@ -23,7 +23,9 @@ test('kiekviena pamoka, situacija ir kortelė turi šaltinį su nuoroda, data ir
   }
 });
 test('oficialūs Lietuvos teisės ir krizės puslapiai, kurių neatidarėme, pažymėti „nepatikrinta“', () => {
-  for (const [k, s] of Object.entries(SALTINIAI)) if (/(^|\.)(lt72|lrs|e-tar|lrv|kam)\.lt/.test(new URL(s.url).hostname)) assert.equal(s.patikrinta, false, k);
+  // Šiuos perskaitė projekto vadovas (šaka „uzduotys“, DUOMENYS/faktu-patikra.md).
+  const vadovas = new Set(['KONSTITUCIJA', 'LT72_ORO', 'LT72_DRONAI', 'LT72_ATSARGOS', 'KET']);
+  for (const [k, s] of Object.entries(SALTINIAI)) if (/(^|\.)(lt72|lrs|e-tar|lrv|kam)\.lt/.test(new URL(s.url).hostname) && !vadovas.has(k)) assert.equal(s.patikrinta, false, k);
 });
 test('pamokos: žingsniai, klausimai ir išvados tvarkingi', () => {
   for (const p of pamokos) {
@@ -58,6 +60,7 @@ test('situacijos: visi keliai veda į pabaigą, yra gera ir bloga', () => {
     assert.ok(pamokos.some((p) => p.id === s.pamoka && p.sritis === s.sritis), s.id);
   }
 });
+test('situacijų pabaigos pasakoja vieną istoriją, be „arba“', () => { for (const s of situacijos) for (const [k, m] of Object.entries(s.mazgai)) if (m.pabaiga) assert.doesNotMatch(m.t, /\sarba\s/, `${s.id} ${k}`); });
 test('krizių kortelės: trumpi dideli sakiniai', () => {
   for (const k of kortelesKrizei) { assert.ok(k.z.length >= 3 && k.ne.length, k.id); assert.ok(['zmogus', 'aplink', 'spaudzia'].includes(k.gr)); for (const z of k.z) assert.ok(z.d.length <= 62, `${k.id}: per ilgas „${z.d}“`); }
 });

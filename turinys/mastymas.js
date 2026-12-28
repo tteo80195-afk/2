@@ -225,7 +225,7 @@ export const situacijos = [
     eina: { t: 'Kitą savaitę el. paštu: „Tik šiandien! 60 % nuolaida!“', v: [{ t: 'Nusišypsau ir perku vienkartinį pabandyti', i: 'gera' }] },
     gera: { pabaiga: 'gera', t: 'Pasportavai tris kartus, supratai, kad tau labiau patinka baseinas. Sutaupyta: 700 eurų ir sąžinė.', kodel: '„Tik šiandien“ kartojasi kas savaitę. Tau tereikėjo vieno sakinio.' },
     gera2: { pabaiga: 'gera', t: 'Mėnesinis, pasirodo, yra. Tiesiog apie jį „pamiršo paminėti“.', kodel: 'Du klausimai bet kokiai sutarčiai: kiek laiko ir kaip išeiti.' },
-    vidutine: { pabaiga: 'vidutine', t: 'Kovą nustoji vaikščioti. Lieka rinktis: mokėti dar dvidešimt mėnesių arba 300 € už išėjimą.', kodel: 'Perkam ne sportą, o save – tokius, kokie būsim nuo pirmadienio. Imk trumpą sutartį, ilgą visada spėsi.' },
+    vidutine: { pabaiga: 'vidutine', t: 'Kovą nustoji vaikščioti. Išeiti kainuoja 300 €, likti – dar dvidešimt įmokų.', kodel: 'Perkam ne sportą, o save – tokius, kokie būsim nuo pirmadienio. Imk trumpą sutartį, ilgą visada spėsi.' },
     bloga: { pabaiga: 'bloga', t: 'Po pusmečio sužinai apie 24 mėnesius. „Bet jūs gi pasirašėt.“', kodel: 'Kai nepatogu skaityti, nes kažkas laukia, – būtent tada ir reikia skaityti.' },
   },
 },
@@ -240,7 +240,7 @@ export const situacijos = [
       { t: '„Atvažiuosiu kas antrą šeštadienį, o trečiadieniais skambinu. Tiks?“', i: 'gera' }, { t: '„Tada atvažiuosiu kiekvieną savaitgalį“', i: 'vidutine' }] },
     gera: { pabaiga: 'gera', t: 'Pirmą mėnesį dar paburba. Paskui trečiadieniais ima skambinti pati. Su receptais.', kodel: 'Už kabliuko buvo vienatvė. Atsakei į ją, o ribą pasakei su konkrečiu pasiūlymu.' },
     vidutine: { pabaiga: 'vidutine', t: 'Tris savaites pavyksta. Ketvirtą randi priežastį nevažiuoti, ir viskas iš naujo.', kodel: 'Pažadas iš kaltės ilgai netveria. Mažiau, bet tikrai – geriau nei daug ir su pykčiu.' },
-    bloga: { pabaiga: 'bloga', t: 'Du mėnesius nesikalbat. Abu laukiat, kol paskambins kitas.', kodel: 'Nei nutylėtas pyktis, nei trenktas ragelis nepasako to, kas svarbiausia: „noriu tave matyti, bet ne taip“.' },
+    bloga: { pabaiga: 'bloga', t: 'Du mėnesius nesikalbat. Abu laukiat, kol paskambins kitas.', kodel: 'Pyktis nepasako to, kas svarbiausia: „noriu tave matyti, bet ne taip“.' },
   },
 },
 ];

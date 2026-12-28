@@ -12,7 +12,7 @@ export function saltiniai(p) {
     h('ul', p.saltiniai.map((s) => h('li',
       h('span', { class: `busena ${s.patikrinta ? 'taip' : 'ne'}` }, s.patikrinta ? 'patikrinta' : 'nepatikrinta'), ' ',
       h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.v),
-      h('span', { class: 'blankus' }, s.patikrinta ? ` · ${data(s.data)} ${s.data.slice(0, 4)}` : ` · žiūrėta ${data(s.data)} ${s.data.slice(0, 4)}${s.pastaba ? `. ${s.pastaba}` : ''}`)))));
+      h('span', { class: 'blankus' }, s.patikrinta ? ` · ${data(s.data)} ${s.data.slice(0, 4)}${s.pastaba ? `. ${s.pastaba}` : ''}` : ` · žiūrėta ${data(s.data)} ${s.data.slice(0, 4)}${s.pastaba ? `. ${s.pastaba}` : ''}`)))));
 }
 
 export function pamoka(id) {
