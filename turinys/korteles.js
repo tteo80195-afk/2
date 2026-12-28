@@ -220,7 +220,7 @@ export const korteles = [
   id: 'srove', v: 'Trenkė elektra', sritis: 'pagalba', gr: 'zmogus', skambink: true,
   z: [
     { d: 'Neliesk žmogaus. Pirma – srovė.', t: 'Išjunk pagrindinį jungiklį skydinėje arba ištrauk kištuką. Negali? Nesiartink ir skambink 112.', pies: 'jungiklisP' },
-    { d: 'Lauke nukritęs laidas? Nesiartink.', t: 'Bent **8 metrai**, ir sulaikyk kitus. Prie medžio, už kurio laidas užkibo, irgi neik.', pies: 'laidas8', nepatikrinta: '8 metrai – iš spaudos pagal ESO, paties ESO puslapio atverti nepavyko.' },
+    { d: 'Lauke nukritęs laidas? Nesiartink.', t: 'Bent **8 metrai**, ir sulaikyk kitus. Prie medžio, už kurio laidas užkibo, irgi neik.', pies: 'laidas8' },
     { d: 'Srovės nebėra, o žmogus nekvėpuoja? Gaivink.', t: 'Nereaguoja, bet kvėpuoja – ant šono ir 112.', pies: 'gaivinimas', i: ['nekvepuoja.2', 'Kaip spausti'] },
     { d: 'Atrodo, viskas gerai? Vis tiek pas gydytoją.', t: 'Srovė sužaloja viduje, o širdis gali sutrikti vėliau.', pies: 'pulsas' },
   ],
@@ -400,7 +400,7 @@ export const korteles = [
     { d: 'Sustok. Avarinės šviesos. Liemenė.', t: 'Išlipk ten, kur nevažiuoja. Tada pastatyk trikampį.', pies: 'avariniai', palauk: '112 – kai stovėsi saugiai nuo eismo' },
     { d: 'Visi už atitvaro. Tada 112.', t: 'Kelias, kryptis, kiek sužeistų, ar kas įstrigęs.', pies: 'uzAtvaro' },
     { d: 'Sužeistas? Be reikalo neištrauk.', t: 'Tegul pats nejudina galvos. Trauk tik jei dega, skęsta ar reikia gaivinti.', pies: 'galvosNejudink' },
-    { d: 'Visi sveiki ir sutariat, kas kaltas?', t: 'Nufotografuokit, užpildykit deklaraciją. Nesutariat – policija.', pies: 'dviDeklaracija', nepatikrinta: 'Žiūrėta spaudos straipsnyje, ne pačiose Kelių eismo taisyklėse.' },
+    { d: 'Visi sveiki ir sutariat, kas kaltas?', t: 'Nufotografuokit, užpildykit deklaraciją. Nesutariat – policija.', pies: 'dviDeklaracija', nepatikrinta: 'Žiūrėta taisyklių kopijoje, ne oficialiame registre.' },
   ],
   ne: ['Neišvažiuok vien palikus raštelį ant stiklo.', 'Jokio alkoholio „nuo streso“, kol viskas neaišku.'], s: ['RCUK_FA', 'KET_IVYKIS'],
 },

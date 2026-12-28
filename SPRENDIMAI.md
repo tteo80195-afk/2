@@ -33,7 +33,7 @@
 - „Nuo ląstelės iki žmogaus“ (12) ir „Kaip veikia valstybė“ (8) stovi **šalia** 56 dienos pamokų, ne tarp jų. Kodėl: jos eina griežtai iš eilės, o 7 dienų planas maišo sritis. Žmogus kelią pasirenka pats („Noriu kasdien po vieną iš čia“), tada dienos pamoka ateina iš jo. Baigus 56 pamokas keliai pasiūlomi savaime.
 - Klausimai iš kelių patenka į tą patį kartojimą, su ta pačia dienos riba.
 - Kiekvienoje biologijos pamokoje – vienas žaislas (`js/piesiniai/zaislai.js`). Logika be DOM, tad tikrinama testu.
-- Konstitucijos tekstas skaitytas WIPO bibliotekoje: lietuviškas, bet 2006 m. redakcija, tad šaltinis pažymėtas „nepatikrinta“. Pažodžiui cituojami tik 2, 7, 77 ir 109 straipsniai; 2 ir 7 pažymėti matomai. Tiesioginių mero rinkimų ir kitų vėliau keistų vietų pamokose nėra.
+- Konstitucijos tekstas: iš pradžių skaitytas 2006 m. redakcija, 17:05 atsidarė dabartinė (Infolex, nuo 2022-05-22). Kiekvienas pamokose minimas straipsnis sulygintas su ja, prieštaravimų neradau. Oficialaus e-tar ir lrs.lt puslapio iš čia vis dar atverti negaliu.
 
 ## 12-28 16:10 – popietė
 - **Kai susikaupia 20 ir daugiau klausimų, nauja pamoka kas antrą dieną palaukia**, o klausimų tą dieną iki 16 vietoj 10. Kodėl: 60 dienų simuliacija parodė, kad klystant kas trečią klausimą krūva auga be galo (iki 66). Dabar ji tirpsta, o diena vis tiek telpa į 15 min. Dvi dienos iš eilės be pamokos nebūna.

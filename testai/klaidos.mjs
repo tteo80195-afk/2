@@ -55,6 +55,8 @@ const darbai = [
     await p.reload(); await p.locator('.krk-t .zyma').waitFor(); assert.equal(await zyma(), k); await p.goto(`${url}#/dabar`); await p.locator('.paieska').waitFor(); await p.goto(`${url}#/dabar/vaikas`); await p.getByRole('button', { name: /Vyresnis nei metai/ }).waitFor();
     await p.goto(`${url}#/dabar/sunku`); await p.waitForTimeout(200); assert.equal(await p.evaluate(() => sessionStorage['atrama.krize'] ?? null), null, 'jautri kortelė pėdsako nepalieka'); gerai('perkrovus krizės kortelė tęsiasi nuo to paties žingsnio, atidarius iš naujo – nuo pradžios');
   },
+  async () => { const p = await naujas(B()); await p.setViewportSize({ width: 360, height: 640 }); await p.goto(`${url}#/dabar`); await p.locator('.paieska').fill('išprievartavo'); await p.locator('.rimtas').waitFor(); await p.waitForTimeout(200);
+    assert.ok(await p.evaluate(() => { const m = document.querySelector('nav').getBoundingClientRect().top, y = [...document.querySelectorAll('.rimtas a[href^="tel:"]')].map((e) => e.getBoundingClientRect().bottom); return y.length === 2 && y.every((b) => b > 0 && b <= m); })); gerai('po smurto abu numeriai matosi neslenkant (360x640)'); },
 ];
 try { await Promise.all(darbai.map((f) => f().catch((e) => { blogai++; console.log(`KLAIDA: ${e.message.slice(0, 500)}\n${e.stack.split('\n').find((x) => x.includes('klaidos.mjs')) ?? ''}`); }))); } finally { await nar.close(); srv.closeAllConnections(); srv.close(); }
 assert.equal(blogai, 0);

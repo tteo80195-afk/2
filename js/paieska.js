@@ -24,6 +24,7 @@ export function indeksas({ pamokos, situacijos, korteles, rastai = [], irankiai 
 /** Kai žmogui blogiausia, jis parašo vieną kartą. Todėl ne raktažodžiai, o įprastos frazės: su „ne“ ir be, be lietuviškų raidžių.
  *  Geriau kartą parodyti be reikalo prie liūdnos frazės, nei nutylėti. */
 const SUNKU = [
+  /\bpasidar\w* (sau )?gal[oa]\b/,
   /\b(nor\w*|galvoj\w*|mastau|svajoj\w*|mint\w*|laik\w* pats) (\w+ ){0,3}(nu)?mir(ti|t|ciau|siu)\b/, /^(nu)?mirti$/, /\bne(be)?(nor|nesinor)\w* (\w+ ){0,2}(gyvent?\w*|egzistuot\w*|nubust\w*|nubusti|prabust\w*|pabust\w*|atsibust\w*)\b/, /\bne(be)?nor\w* (cia )?buti$/, /\b(nenor|nebenor|nesinor|nebesinor)\w* (daugiau )?nieko( daugiau)?$|\bnieko (daugiau )?(nebenor|nenor|nebesinor|nesinor)\w*$/,
   /\bmanes (cia )?(nebut\w*|nebebut\w*|nebus|nebera|niekam)\b/, /\bbe manes\b.*\b(geriau|lengviau)|\b(geriau|lengviau)\b.*\bbe manes\b/, /\b(geriau|gaila)\b.*\b(negim|mirt|mirc|neegzist)\w*|\bnegim(es|usi)\b/,
   /\b(nu|pa)?si?zud\w*|\bnusizud\w*|\bzud(ytis|aus|osi|ysi\w*)\b|\bsavizud\w*|\bsuicid\w*/, /\b(pasi|nusi)kar(ti|t|siu|iau|e|s|es|usi)\b|\bkar(iuosi|siuosi)\b/,
@@ -34,7 +35,7 @@ const SUNKU = [
 ];
 export const arSunku = (uzklausa) => { const t = zodziai(uzklausa).join(' '); return SUNKU.some((r) => r.test(t)); };
 /** Žodis sutampa, o bėda ne ta: kai čiaupas tuščias, niekas neskęsta. */
-const NE_TA = { alergija: /\b(dulk|siuksl|skiedr|krisl|drozl|pjuven)/, sunku: /\bnebera (\w+ )?(vand|elektr|duon|rys|internet|svies|silum|duj|pinig|laik|maist|cukr|kur|kav|piet|bilet|viet)/, krutine: /\bsekasi|\bsekes|nuotaik|\boras\b|\bsapn/, panika: /\bsekasi|\bsekes|nuotaik|\boras\b|\bsapn/, luzis: /\bistrig/, gyvate: /\bvor|\bsuo\b|\bsun[iy]|\bkat[eiy]/, perkaito: /aliej|rieb|\bvand/, susalo: /prakait/, nudege: /\b(nera|nebera|neturi\w*|dingo|neteka|nebeteka)\b/, srove: /^(?!.*(srov|elektr|laid|rozet)).*\bkrato\b|\b(nera|nebera|neturi\w*|dingo)\b/, gaisras: /\bkarsci/, insultas: /\bvaik|\bsu manim|tin(o|sta|usi)\b/, nekvepuoja: /\b(nukritau|griuvau|parkritau|pargriuvau)\b|sird\w* (dauz|plak|permu)/, vaikas: /sird\w* (dauz|plak|permu)/, samone: /\b(nukritau|griuvau|parkritau|pargriuvau)\b/, skesta: /verdan|\bkarst\w* vand|\b(nera|nebera|neturi\w*|dingo|neteka|nebeteka|isjung\w*|atjung\w*|baigesi)\b.*\bvand|\bvand\w* (nera|nebera|neturi\w*|dingo|neteka|nebeteka|baigesi)/, dingo: /\bvand/, vanduo: /\b(nera|nebera|neturi\w*|dingo|neteka|isjung\w*|atjung\w*)\b.*\bvand|\bzem(e|es|em|emis)\b/, elektra: /\bpameciau\b|\bvand/ };
+const NE_TA = { galva: /\bkav|\barbat|\bsriub/, saudo: /\bpasidary/, miskas: /\bpaveiksl|\bpasikab/, alergija: /\bmelyn|\b(dulk|siuksl|skiedr|krisl|drozl|pjuven)/, sunku: /\bnebera (\w+ )?(vand|elektr|duon|rys|internet|svies|silum|duj|pinig|laik|maist|cukr|kur|kav|piet|bilet|viet)/, krutine: /\bsekasi|\bsekes|nuotaik|\boras\b|\bsapn/, panika: /\bsekasi|\bsekes|nuotaik|\boras\b|\bsapn/, luzis: /\bistrig/, gyvate: /\bvor|\bsuo\b|\bsun[iy]|\bkat[eiy]/, perkaito: /\bkav|\barbat|\bsriub|aliej|rieb|\bvand/, susalo: /prakait/, nudege: /\bnubeg|\b(nera|nebera|neturi\w*|dingo|neteka|nebeteka)\b/, srove: /^(?!.*(srov|elektr|laid|rozet)).*\bkrato\b|\b(nera|nebera|neturi\w*|dingo)\b/, gaisras: /\bkarsci/, insultas: /\bmelyn|\bvaik|\bsu manim|tin(o|sta|usi)\b/, nekvepuoja: /\b(nukritau|griuvau|parkritau|pargriuvau)\b|sird\w* (dauz|plak|permu)/, vaikas: /sird\w* (dauz|plak|permu)/, samone: /\b(nukritau|griuvau|parkritau|pargriuvau)\b/, skesta: /\bnubeg|verdan|\bkarst\w* vand|\b(nera|nebera|neturi\w*|dingo|neteka|nebeteka|isjung\w*|atjung\w*|baigesi)\b.*\bvand|\bvand\w* (nera|nebera|neturi\w*|dingo|neteka|nebeteka|baigesi)/, dingo: /\bvand|\bpaveiksl|\bpasikab/, vanduo: /\bnos(is|ies|y)\b|\b(nera|nebera|neturi\w*|dingo|neteka|isjung\w*|atjung\w*)\b.*\bvand|\bzem(e|es|em|emis)\b/, elektra: /\bpameciau\b|\bvand/ };
 
 /** Randa tuos, kuriuose yra visi užklausos žodžiai; geriausi – pirmi. Neradus – bando trumpesnę žodžio pradžią. */
 export function ieskok(ind, uzklausa, kiek = 12) {
@@ -47,7 +48,7 @@ const pazymek = (sar, n) => Object.defineProperty(sar, 'tikros', { value: n });
 
 function rask(ind, uzklausa, kiek, trumpink) {
   // „Kvepia“ be varnelės virstų „kvėpuoja“, o „nebekvėpuoja“ – tas pats, kas „nekvėpuoja“.
-  const visi = zodziai(uzklausa).map((z) => (/^kvepi(a|antis|ancia)?$/.test(z) ? 'smirda' : /^nebe(?!r[ao])\w{4}/.test(z) ? `ne${z.slice(4)}` : z)).filter((z) => z.length > 1), svarbus = visi.filter((z) => !TUSTI.has(z)), q = svarbus.length ? svarbus : visi;
+  const visi = zodziai(be(uzklausa).replace(/\b(melyn\w* (veid|lup)\w*|(veid|lup)\w* melyn\w*)/, 'melynuoja')).map((z) => (/^kvepi(a|antis|ancia)?$/.test(z) ? 'smirda' : /^nebe(?!r[ao])\w{4}/.test(z) ? `ne${z.slice(4)}` : z)).filter((z) => z.length > 1), svarbus = visi.filter((z) => !TUSTI.has(z)), q = svarbus.length ? svarbus : visi;
   if (!q.length) return [];
   const r = [], fraze = visi.join(' ');
   for (const x of ind) {

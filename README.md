@@ -12,17 +12,21 @@ Programėlė telefonui ir kompiuteriui: 10–15 minučių per dieną apie tai, k
 - **Didžiausios raidės** – mygtukas „Aa“ pačiame pirmame ekrane, kad būtų galima skaityti be akinių.
 - **Pažanga** – ne taškai, o tai, ką dar prisimeni.
 
-## Paleisti
+## Atidaryti „Android“ telefone
+
+1. Šitame puslapyje atidaryk `dist/atrama.html` ir paspausk atsisiuntimo ženkliuką (Download raw file).
+2. Programėlėje „Failai“ (Files) susirask jį tarp atsisiuntimų ir bakstelėk.
+3. Paklaus, kuo atidaryti – rinkis „Chrome“. Viskas, interneto nebereikia.
+
+Failas vienas, apie 1 MB, be serverio. „Chrome“ jį paprastai rodo ir be ryšio, bet pažanga atidarius failą ne visada išlieka, tad kasdien patogiau tikra svetainė. „iPhone“ programėlėje „Failai“ jis tik parodomas ir neveikia: peržiūra nepaleidžia programos. Tikrame telefone šių žingsnių išbandyti neturėjau kaip.
+
+## Paleisti kompiuteryje
 
 ```bash
 npm start
 ```
 
-Tada atsidaryk `http://localhost:8080`. Kūrimo žingsnio ir priklausomybių nėra: paprastas HTML, CSS ir JS moduliai.
-
-### Vienas failas telefonui
-
-`dist/atrama.html` – visa programėlė viename faile, be serverio. Perkuriamas komanda `npm run vienas`. „Android“ telefone atidaryk jį su „Chrome“. „iPhone“ programėlėje „Failai“ jis tik parodomas, bet neveikia: peržiūra nepaleidžia programos. Vieno failo versijoje pažanga gali neišlikti, tad kasdieniam naudojimui geriau tikra svetainė.
+Tada atsidaryk `http://localhost:8080`. Kūrimo žingsnio ir priklausomybių nėra: paprastas HTML, CSS ir JS moduliai. Vieno failo versiją perkuria `npm run vienas`.
 
 ## Patikros
 

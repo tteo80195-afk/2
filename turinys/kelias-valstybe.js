@@ -23,7 +23,7 @@ export const pamokos = [
     { k: 'Kam pagal Konstituciją priklauso suverenitetas?', v: ['Tautai', 'Seimui', 'Prezidentui, kaip valstybės vadovui', 'Konstituciniam Teismui'], kodel: '2 straipsnis. Visi kiti galią tik pasiskolina.' },
     { k: 'Kas yra referendumas?', v: ['Kai piliečiai patys balsuoja dėl klausimo', 'Kai Seimas balsuoja du kartus iš eilės', 'Kai Prezidentas klausia ministrų nuomonės', 'Kai teismas klausia liudytojų'], kodel: 'Tai tiesioginis kelias. Kitas – per išrinktus atstovus.' },
     { k: 'Ką gali daryti tarp rinkimų, jei nesutinki su įstaigos sprendimu?', v: ['Kritikuoti, skųsti, teikti peticiją', 'Nieko, reikia sulaukti kitų rinkimų dienos', 'Nemokėti mokesčių', 'Atšaukti sprendimą savo parašu'], kodel: '33 straipsnis. Už kritiką persekioti draudžiama.' }],
-  s: ['KONST_WIPO', 'KONSTITUCIJA'],
+  s: ['KONST_LT', 'KONSTITUCIJA'],
 },
 {
   id: 'valstybe-2', v: 'Taisyklės pačiai valdžiai', min: 4, pies: 'knyga',
@@ -44,7 +44,7 @@ export const pamokos = [
     { k: 'Kas nutinka įstatymui, kuris prieštarauja Konstitucijai?', v: ['Jis negalioja', 'Galioja iki artimiausių Seimo rinkimų', 'Galioja, jei jį pasirašė Prezidentas', 'Galioja tik įstaigoms, ne žmonėms'], kodel: '7 straipsnis. O ar prieštarauja, pasako Konstitucinis Teismas.' },
     { k: 'Įstaiga remiasi „slapta vidine taisykle“. Ko paprašai?', v: ['Nurodyti paskelbtą įstatymą', 'Leisti pasikalbėti su vyriausiuoju vadovu asmeniškai', 'Padaryti išimtį', 'Nieko, reikia vykdyti'], kodel: 'Galioja tik paskelbti įstatymai.' },
     { k: 'Kodėl Konstituciją pakeisti sunkiau nei įstatymą?', v: ['Kad niekas nepakeistų taisyklių paskubomis', 'Kad Seimas turėtų daugiau darbo tarp sesijų', 'Nes ji labai ilga', 'Nes keisti ją draudžiama'], kodel: 'Du balsavimai, trys mėnesiai, du trečdaliai balsų.' }],
-  s: ['KONST_WIPO', 'KONSTITUCIJA'],
+  s: ['KONST_LT', 'KONSTITUCIJA'],
 },
 {
   id: 'valstybe-3', v: 'Darbo pokalbis kas ketverius metus', min: 5, pies: 'seimas',
@@ -65,7 +65,7 @@ export const pamokos = [
     { k: 'Nuo kelerių metų gali balsuoti?', v: ['Nuo 18', 'Nuo 16', 'Nuo 21, kaip ir kandidatuoti', 'Nuo 25'], kodel: '34 straipsnis: rinkimų dieną turi būti sukakę 18.' },
     { k: 'Ar Seimo narys privalo vykdyti rinkėjų nurodymus?', v: ['Ne, jis sprendžia pagal sąžinę', 'Taip, jei nurodymą pasirašė tūkstantis žmonių', 'Taip, visada', 'Tik biudžeto klausimais'], kodel: '59 straipsnis. Tavo svertas – argumentas ir kiti rinkimai.' },
     { k: 'Kuris darbas priklauso Seimui?', v: ['Tvirtinti biudžetą', 'Remontuoti miesto gatves ir skirstyti darželius', 'Spręsti, kas kaltas dėl vagystės', 'Vadovauti policijai'], kodel: 'Įstatymai, biudžetas, Vyriausybės priežiūra.' }],
-  s: ['KONST_WIPO', 'KONSTITUCIJA'],
+  s: ['KONST_LT', 'KONSTITUCIJA'],
 },
 {
   id: 'valstybe-4', v: 'Kaip gimsta įstatymas', min: 5, pies: 'veto',
@@ -89,7 +89,7 @@ export const pamokos = [
     { k: 'Kiek piliečių parašų reikia, kad Seimas privalėtų svarstyti jų projektą?', v: ['50 tūkstančių', '1 tūkstančio', '300 tūkstančių', 'Pusės visų rinkėjų'], kodel: '68 straipsnis. 300 tūkstančių – jau referendumui.' },
     { k: 'Kas nutinka po Prezidento veto?', v: ['Seimas gali svarstyti ir priimti iš naujo', 'Įstatymas laikomas atmestu visam laikui', 'Įstatymą perrašo Vyriausybė', 'Skelbiami nauji rinkimai'], kodel: '72 straipsnis: reikia daugiau nei pusės visų Seimo narių balsų.' },
     { k: 'Seimas įstatymą priėmė šiandien. Ar jis jau galioja?', v: ['Dar ne: jį turi pasirašyti ir paskelbti', 'Taip, nuo balsavimo pabaigos toje pačioje posėdžių salėje', 'Taip, bet tik valstybės įstaigoms', 'Tik jei apie jį parašė spauda'], kodel: '70 straipsnis. O kartais data nurodyta dar vėlesnė.' }],
-  s: ['KONST_WIPO', 'KONSTITUCIJA'],
+  s: ['KONST_LT', 'KONSTITUCIJA'],
 },
 {
   id: 'valstybe-5', v: 'Vienas žmogus, penkeri metai', min: 5, pies: 'prezidentas',
@@ -113,7 +113,7 @@ export const pamokos = [
     { k: 'Kiek laiko renkamas Prezidentas?', v: ['Penkeriems metams', 'Ketveriems metams, kaip ir Seimas', 'Septyneriems metams', 'Iki gyvos galvos'], kodel: '78 straipsnis. Ir ne daugiau kaip du kartus iš eilės.' },
     { k: 'Kas skiria Ministrą Pirmininką?', v: ['Prezidentas, Seimui pritarus', 'Prezidentas vienas, savo nuožiūra per dešimt dienų', 'Seimo Pirmininkas', 'Piliečiai tiesiogiai per rinkimus'], kodel: 'Du raktai vienai spynai – 92 straipsnis.' },
     { k: 'Per kiek dienų Prezidentas pasirašo arba grąžina įstatymą?', v: ['Per 10', 'Per 3', 'Per 30', 'Terminas nenustatytas'], kodel: '71 straipsnis. Tai laikas, kai dar verta rašyti laišką.' }],
-  s: ['KONST_WIPO', 'KONSTITUCIJA'],
+  s: ['KONST_LT', 'KONSTITUCIJA'],
 },
 {
   id: 'valstybe-6', v: 'Kas laiko piniginę', min: 5, pies: 'susirinkimas',
@@ -137,7 +137,7 @@ export const pamokos = [
     { k: 'Kas sudaro Vyriausybę?', v: ['Ministras Pirmininkas ir ministrai', 'Prezidentas, Seimo Pirmininkas ir jų patarėjai', 'Visi 141 Seimo narys', 'Savivaldybių vadovai'], kodel: '91 straipsnis, vienas trumpiausių.' },
     { k: 'Kas parengia, o kas patvirtina valstybės biudžetą?', v: ['Rengia Vyriausybė, tvirtina Seimas', 'Rengia Seimas, tvirtina Prezidentas', 'Rengia ir tvirtina ministerija', 'Rengia Prezidentas, tvirtina teismas'], kodel: '94 ir 131 straipsniai.' },
     { k: 'Kam skųstis, kai valdininkas mėnesius vilkina ir tyli?', v: ['Seimo kontrolieriams', 'Konstituciniam Teismui, ir iškart', 'Artimiausiam policijos ekipažui', 'Lietuvos bankui'], kodel: '73 straipsnis: skundai dėl piktnaudžiavimo ir biurokratizmo.' }],
-  s: ['KONST_WIPO', 'KONSTITUCIJA'],
+  s: ['KONST_LT', 'KONSTITUCIJA'],
 },
 {
   id: 'valstybe-7', v: 'Valdžia, kurią sutinki parduotuvėje', min: 4, pies: 'gatve',
@@ -161,7 +161,7 @@ export const pamokos = [
     { k: 'Kas gali balsuoti savivaldybės tarybos rinkimuose?', v: ['Visi nuolatiniai jos gyventojai nuo 18 metų', 'Tik Lietuvos piliečiai, gimę toje savivaldybėje', 'Tik būsto savininkai', 'Tik sumokėję mokesčius'], kodel: '119 straipsnis: ir piliečiai, ir kiti nuolatiniai gyventojai.' },
     { k: 'Kur kreiptis, jei savivaldybės sprendimas pažeidė tavo teises?', v: ['Į teismą', 'Į Seimą, kad perbalsuotų', 'Į kaimyninę savivaldybę', 'Niekur, jis galutinis'], kodel: '124 straipsnis. Ir nepraleisk termino.' },
     { k: 'Ar savivaldybė yra ministerijos skyrius?', v: ['Ne, ji veikia savarankiškai', 'Taip, ir vykdo visus ministro nurodymus', 'Taip, bet tik miestuose', 'Ne, ji pavaldi Prezidentui'], kodel: '120 straipsnis: laisvai ir savarankiškai pagal savo kompetenciją.' }],
-  s: ['KONST_WIPO', 'KONSTITUCIJA', 'VU_MERAS'],
+  s: ['KONST_LT', 'KONSTITUCIJA', 'KONST_119'],
 },
 {
   id: 'valstybe-8', v: 'Vieta, kur valdžia lygi su tavim', min: 5, pies: 'teismas',
@@ -186,6 +186,6 @@ export const pamokos = [
     { k: 'Ką sprendžia Konstitucinis Teismas?', v: ['Ar įstatymas neprieštarauja Konstitucijai', 'Kas kaltas, kai byla labai sunki ir garsi', 'Kaip paskirstyti biudžetą', 'Kas laimėjo savivaldos rinkimus'], kodel: '102 straipsnis.' },
     { k: 'Ką daro teisėjas, kai įtaria, kad įstatymas prieštarauja Konstitucijai?', v: ['Stabdo bylą ir klausia Konstitucinio Teismo', 'Pats perrašo įstatymą ir tada sprendžia bylą', 'Taiko jį, nes privalo', 'Klausia Prezidento'], kodel: '110 straipsnis.' },
     { k: 'Kas Lietuvoje vykdo teisingumą?', v: ['Tik teismai', 'Teismai ir Teisingumo ministerija kartu', 'Policija ir prokurorai', 'Seimas'], kodel: '109 straipsnis. Ministerija tvarko reikalus, bet bylų nesprendžia.' }],
-  s: ['KONST_WIPO', 'KONSTITUCIJA', 'KONST_2019'],
+  s: ['KONST_LT', 'KONSTITUCIJA', 'KONST_2019'],
 },
 ];

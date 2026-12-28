@@ -1,6 +1,6 @@
 # TIKRINTI
 
-Failą kuria `npm run tikrinti`, ranka nekeisk. Čia viskas, kas programėlėje pažymėta „nepatikrinta“: 26 šaltiniai. Mano aplinkoje šių puslapių atidaryti nepavyko (403), o apsaugos neapeidinėjau.
+Failą kuria `npm run tikrinti`, ranka nekeisk. Čia viskas, kas programėlėje pažymėta „nepatikrinta“: 24 šaltiniai. Mano aplinkoje šių puslapių atidaryti nepavyko (403), o apsaugos neapeidinėjau.
 
 **Kaip naudotis.** Atidaryk šaltinį, palygink teiginius. Sutampa – `turinys/saltiniai.js` pakeisk `ne(…)` į `taip(…)` ir datą. Nesutampa – taisyk tekstą nurodytame faile. Tada `npm run sw && npm test`.
 
@@ -27,24 +27,10 @@ Numeris iš kontaktų sąrašo, dar nesutikrintas su VVKT
 - [ ] Nedaryk: Jokių „priešnuodžių“: nei pieno, nei druskos.
 - [ ] Nedaryk: Nelauk, kol pablogės.
 
-## ESO patarimai per audrą: 8 metrai nuo nutrūkusio laido
+## Kelių eismo taisyklės, 219–222 punktai (kopija)
 
-https://alkas.lt/?p=252318  
-Straipsnis senas, bet atstumas sutampa su kitais šaltiniais
-
-### Krizės kortelė `srove`: Trenkė elektra
-
-- [ ] Neliesk žmogaus. Pirma – srovė. Išjunk pagrindinį jungiklį skydinėje arba ištrauk kištuką. Negali? Nesiartink ir skambink 112.
-- [ ] Lauke nukritęs laidas? Nesiartink. Bent 8 metrai, ir sulaikyk kitus. Prie medžio, už kurio laidas užkibo, irgi neik.
-- [ ] Srovės nebėra, o žmogus nekvėpuoja? Gaivink. Nereaguoja, bet kvėpuoja – ant šono ir 112.
-- [ ] Atrodo, viskas gerai? Vis tiek pas gydytoją. Srovė sužaloja viduje, o širdis gali sutrikti vėliau.
-- [ ] Nedaryk: Neliesk, kol neišjungta srovė.
-- [ ] Nedaryk: Nepilk vandens.
-
-## Kelių eismo taisyklės, 219 punktas (spaudos straipsnis)
-
-https://reidasofficial.lt/patarimai-ir-rekomendacijos/keliu-eismo-taisykles-naujienos/ket-219-eismo-ivykis-pareigos-ka-daryti/  
-Straipsnis perskaitytas, bet pačių taisyklių teksto iš čia atverti nepavyko
+https://reidasofficial.lt/keliu-eismo-taisykles/eismo-dalyviu-pareigos-ivykus-eismo-ivykiui  
+Žiūrėta taisyklių kopijoje, ne oficialiame registre
 
 ### Krizės kortelė `avarija`: Avarija kelyje
 
@@ -116,7 +102,7 @@ Skaitė projekto vadovas; iš čia neatsidaro
 
 ### Pamoka `teises-2`: Alga vėluoja jau trečią savaitę
 
-- [ ] Alga vėluoja. Vadovas: „Klientas nesumokėjo, palauk dar savaitėlę, mes gi šeima.“ → Parašau el. laišką: kiek skolingi, už kokį mėnesį, iki kada prašau sumokėti. Taip. Pokalbis virtuvėje išgaruoja, laiškas lieka. Rašai mandagiai, bet su skaičiais ir data.
+- [ ] Alga vėluoja. Vadovas: „Klientas nesumokėjo, palauk dar savaitėlę, mes gi šeima.“ → Parašau laišką su suma ir data. Taip. Pokalbis virtuvėje išgaruoja, laiškas lieka. Rašai mandagiai, bet su skaičiais ir data.
 - [ ] Kada alga jau vėluoja: Mokėti turi ne rečiau kaip du kartus per mėnesį, nebent prašei mokėti kartą. Jei sutartyje neparašyta kitaip, už praėjusį mėnesį – ne vėliau kaip per 10 darbo dienų jam pasibaigus. Todėl pirma atsidaryk savo sutartį.
 - [ ] Jei klientas nesumokėjo įmonei, įmonė gali nemokėti tau – MITAS. Verslo rizika – savininko. Jis ir pelnu su tavim nesidalija, kai klientas sumoka laiku. Už kiekvieną pavėluotą dieną dar priklauso delspinigiai. Jų dydis 2026 m. lapkritį keitėsi, tad pasitikrink vdi.lrv.lt.
 - [ ] Darbo ginčų komisija: nemokama: Tai ne teismas, togų nebus. Prašymą rasi Darbo inspekcijos puslapyje vdi.lrv.lt. Pridedi sutartį, laiškus, banko išrašą. Advokato nereikia. Turi išspręsti per mėnesį. Kartais pratęsia dar vienu.
@@ -173,7 +159,7 @@ Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 
 ### Pamoka `krize-2`: Kur slėptis, jei neturi bunkerio
 
-- [ ] Telefonas rėkia: oro pavojus, raudona. Tu ketvirtame aukšte. Priedanga už dešimties minučių kelio. → Einu į koridorių ar vonią, kur tarp manęs ir lauko dvi sienos. Pirma siena sustabdo smūgį, antra – tai, kas pralėkė pro pirmą. Priedanga geriau, bet tik jei spėji. O jei tavo aukštas paskutinis – pirma nulipk laiptais žemiau.
+- [ ] Telefonas rėkia: oro pavojus, raudona. Tu ketvirtame aukšte. Priedanga už dešimties minučių kelio. → Einu į koridorių ar vonią. Pirma siena sustabdo smūgį, antra – tai, kas pralėkė pro pirmą. Priedanga geriau, bet tik jei spėji. O jei tavo aukštas paskutinis – pirma nulipk laiptais žemiau.
 - [ ] Dviejų sienų taisyklė: Nuo lauko tave turi skirti bent dvi sienos. Koridorius, vonia, sandėliukas. Be langų. Gyveni paskutiniame aukšte? Jis netinka. Nulipk laiptais žemiau. Atsistok dabar ir parodyk pirštu: kuri vieta tavo namuose tokia? Štai ir viskas, planą jau turi.
 - [ ] Du ženklai, dvi reikšmės: Geltonas „Priedanga“ – trumpam, kelioms valandoms. Rūsys, požeminė aikštelė. Oranžinis su mėlynu trikampiu – kolektyvinės apsaugos statinys. Čia ilgiau: mokykla ar sporto salė, kur duos maisto ir vandens. „Slėptuvės“ skirtos tarnyboms, tad jų neieškok.
 - [ ] Važiuoji užmiestyje. Raudona. Aplink laukai. → Sustoju, guluosi griovyje, dengiu galvą. Taip. Skeveldros lekia į šonus ir aukštyn. Griovys saugo geriau nei skarda.
@@ -282,7 +268,7 @@ Paties puslapio atverti nepavyko, lyginta tik su paieškos ištrauka
 - [ ] Geltona po raudonos reiškia „dar neišeik“. Tyla irgi. Lauk baltos.
 - [ ] Spėjot per plauką. Pavojingiausia vieta kirpykloje buvo gražiausia: prie stiklo.
 - [ ] Gal ir tikrina. Bet sužinoti užtrunka penkias sekundes: žinutė telefone.
-- [ ] Per sprogimą dažnai žeidžia ne jis, o langas. Nuo stiklo traukiamės pirmiausia.
+- [ ] Likai prie vitrinos. Per raudoną pirmas darbas – toliau nuo stiklo.
 - [ ] Sirena sako „dėmesio“, žinutė sako, ką daryti. Jos neperskaitei du kartus.
 
 ## LT72, pasirengimas žmonėms su negalia

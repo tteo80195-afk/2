@@ -86,3 +86,9 @@ test('Mama ir statybininkas: dūsta vaikas – ir užspringimas; dulkės akyje �
   assert.ok(!pirmi('dulkės akyse').includes('alergija')); assert.equal(pirmi('tinsta akys')[0], 'alergija'); assert.ok(!pirmi('užpylė žemėm').includes('vanduo'));
   for (const q of ['neišmokėjo algos', 'atleido iš darbo', 'šefas nemoka']) assert.equal(pirmi(q)[0], 'teises-2', q);
 });
+test('Vadovo lentelė (37): gargia, kava, putos, langas, vandenys, arklys', () => {
+  const YRA = { gargia: ['nekvepuoja'], žiopčioja: ['nekvepuoja'], 'karšta kava ant rankos': ['nudege'], 'mėlynas veidas': ['nekvepuoja', 'uzspringo'], 'mėlynos lūpos': ['nekvepuoja', 'uzspringo'], 'putos iš burnos': ['traukuliai'], 'iškrito pro langą': ['samone', 'galva'], 'nukritau nuo arklio': ['luzis'], 'nori mane užmušti': ['namai', 'saudo'], 'susižalojau ranką': ['kraujas', 'luzis'], 'įtartinas daiktas': ['radinys'], chloras: ['chemija'], 'pasidaryti sau galą': ['sunku'] };
+  for (const [q, id] of Object.entries(YRA)) { const r = ieskok(ind, q); assert.deepEqual(r.slice(0, r.tikros).map((x) => x.id).sort(), [...id].sort(), q); }
+  for (const q of ['nosis bėga', 'pasidaryti sau pusryčius', 'noriu pasikabinti paveikslą']) { assert.ok(!ieskok(ind, q).tikros, q); assert.equal(trumpai(q), undefined, q); }
+  assert.equal(trumpai('nubėgo vandenys')?.id, 'gimdo'); assert.equal(trumpai('jodinėjau, nukritau nuo arklio'), undefined); assert.equal(trumpai('jodo tabletės')?.id, 'jodas');
+});
