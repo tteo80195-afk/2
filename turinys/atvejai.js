@@ -20,7 +20,7 @@ export const ATVEJAI = [
       { t: 'Metu ragelį. Prie Algio', i: 'velai' },
       { t: 'Dar sekundę: patvirtinu ir tada', i: 'viskas' }] },
     skydine: { pies: 'skydine', t: 'Skydinė tvarkinga: šviesos nėra visam kvartale. Penkios minutės. Grįžus Algio kairė ranka laiko dešinę, nes ta pati nebesilaiko.', v: [
-      { t: '112. Sakau, kad prasidėjo prieš dešimt minučių', i: 'velai' },
+      { t: '112. Sakau, kada pamačiau pirmus ženklus', i: 'velai' },
       { t: 'Guldau pamiegoti, ryte bus šviesiau visais atžvilgiais', i: 'bloga' }] },
     vezu: { pies: 'automobilisR', t: 'Garažo vartai elektriniai. Neatsidaro. Algis automobilyje nebekalba.', v: [
       { t: 'Skambinu 112 iš čia', i: 'velai' },
@@ -28,9 +28,9 @@ export const ATVEJAI = [
     palaukiam: { t: 'Vandens jis nepraryja: kosti, laša per smakrą. Praėjo ketvirtis valandos.', v: [
       { t: 'Gana laukti. 112', i: 'velai' },
       { t: 'Įjungiu radiją, gal pasakys, kada bus šviesa', i: 'bloga' }] },
-    gera: { pabaiga: 'gera', t: 'Greitoji spėja. Algis po savaitės skambina iš reabilitacijos ir pirmą kartą per dešimt metų atsiprašo dėl grąžto. Sąskaitoje viskas vietoje. Baterijos – 31 %.', kodel: 'Eilė buvo tokia: žmogus, pinigai, šviesa. Insultas nelaukia minučių, o „bankas“ gali palaukti amžinai, nes tai ne bankas.' },
-    pin: { pabaiga: 'vidutine', t: 'Algį išveža laiku. O iš sąskaitos dingsta 900 €. Skambini bankui savo numeriu, prieigą užblokuoja, dalį pavedimų sustabdo.', kodel: 'Žmogų išgelbėjai. Bet Smart-ID patvirtinimas – tavo parašas. Sukčiui tavo skuba yra geriausia diena.' },
-    velai: { pabaiga: 'vidutine', t: 'Greitoji atvažiuoja, Algis gyvas. Ranka taisysis ilgai: gydytoja klausia, kada prasidėjo, ir tyliai suskaičiuoja minutes.', kodel: 'Vienas ženklas – kreiva šypsena, silpna ranka ar painiojama kalba – jau 112. Visa kita, ir šviesa, ir bankas, – po to.' },
+    gera: { pabaiga: 'gera', t: 'Greitoji spėja. Algis po savaitės skambina iš reabilitacijos ir pirmą kartą per dešimt metų atsiprašo dėl grąžto. Sąskaitoje viskas vietoje. Baterijos – 31 %.', kodel: 'Eilė buvo tokia: žmogus, pinigai, šviesa. Insultas nelaukia nė minutės, o „bankas“ gali palaukti amžinai, nes tai ne bankas.' },
+    pin: { pabaiga: 'vidutine', t: 'Algį išveža laiku. O iš sąskaitos dingsta 900 €. Skambini bankui numeriu iš kortelės, prieigą užblokuoja, dalį pavedimų sustabdo.', kodel: 'Žmogų išgelbėjai. Bet Smart-ID patvirtinimas – tavo parašas. Sukčiui tavo skuba – geriausia dovana.' },
+    velai: { pabaiga: 'vidutine', t: 'Greitoji atvažiuoja, Algis gyvas. Ranka taisysis ilgai: gydytoja klausia, kada prasidėjo, ir tyliai suskaičiuoja minutes.', kodel: 'Vienas ženklas – kreiva šypsena, silpna ranka ar neaiški kalba – jau 112. Visa kita, ir šviesa, ir bankas, – po to.' },
     viskas: { pabaiga: 'bloga', t: 'Pinigų nebėra. Prie Algio prieini po šešių minučių. Jis gyvas, bet kalbėti mokosi iš naujo.', kodel: 'Du dalykai skubino vienu metu, ir laimėjo garsesnis. Tikra bėda dažniausiai tyli ir laikosi staktos.' },
     bloga: { pabaiga: 'bloga', t: 'Kai pagaliau atvažiuoja medikai, gydymui, kuris veikia tik pirmosiomis valandomis, jau vėlu.', kodel: 'Insultas neskauda, todėl atrodo, kad galima palaukti. Negalima. Net jei po minutės praėjo – vis tiek 112.' },
   },
@@ -55,7 +55,7 @@ export const ATVEJAI = [
       { t: '112. Ir nepaleidžiu iš akių', i: 'vidutine' },
       { t: 'Dar kvėpuojam, panika kartais ilga', i: 'bloga' }] },
     persiunte: { pies: 'melagiena', t: 'Mama atrašo: „Ačiū, tada neinu į rūsį.“ Sirena tebekaukia. Raudona vis dar raudona.', v: [
-      { t: 'Skambinu mamai: „Suklydau, slėpkis!“', i: 'vidutine2' },
+      { t: '„Mama, slėpkis!“ Ir slepiuosi', i: 'vidutine2' },
       { t: 'Na, tiek žmonių grupėje negali klysti. Miegam', i: 'bloga2' }] },
     balkonas: { t: 'Danguje kažkas žiba ir artėja. Stiklas už nugaros – nuo grindų iki lubų.', v: [
       { t: 'Vidun, į koridorių, už dviejų sienų', i: 'vidutine2' },
@@ -66,8 +66,8 @@ export const ATVEJAI = [
     gera: { pabaiga: 'gera', t: 'Po pusvalandžio balta. Medikai Danutę išneša tiesiai į mašiną: infarktas, bet spėta. Papūga nuo tos nakties moka žodį „ramiai“.', kodel: 'Tau pavyko nesupainioti trijų dalykų: gandas – ne žinutė, geltona – ne pabaiga, o pirmą kartą spaudžianti krūtinė – ne „nuo streso“.' },
     pakilo: { pabaiga: 'vidutine', t: 'Danutė lieka viena su papūga. Medikai ją randa sąmoningą, bet penkias minutes ji buvo viena, o tu – laiptinėje, prie langų.', kodel: 'Geltona po raudonos reiškia „dar neišeik“. O spaudžiančios krūtinės niekada nepaliekam be žmogaus šalia.' },
     vidutine: { pabaiga: 'vidutine', t: 'Greitoji spėja, bet širdis nukentėjo labiau, nei galėjo. Danutė gyva ir atsiunčia pyrago.', kodel: 'Skauda krūtinę pirmą kartą – visada pirma 112, paskui kvėpavimas. Iš šalies panikos nuo infarkto neatskirsi.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Šįkart nieko nenutiko. Mama tris dienas klausia: „O dabar tikrai, ar vėl grupė?“', kodel: 'Klaidą ištaisyti – šaunu, ir tai reta. Bet pirma vieta be langų, tada klausimai. „Persiųskit visiems“ – pats geriausias melagienos ženklas.' },
-    bloga: { pabaiga: 'bloga', t: 'Danutė nutyla. Dabar jau reikia spausti krūtinę, o tu dar nė karto neskambinai 112.', kodel: 'Spaudimas krūtinėje, šaltas prakaitas, skausmas į žandikaulį – tai ne kvėpavimo pratimas. Vaikščioti ir laukti čia pavojingiausia.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Šįkart nieko nenutiko. Grupė dar tris dienas ginčijasi, ar čia buvo bandymas.', kodel: 'Persigalvoti laiku – šaunu, ir tai reta. Bet pirma vieta be langų, tada klausimai. „Persiųskit visiems“ – pats geriausias melagienos ženklas.' },
+    bloga: { pabaiga: 'bloga', t: 'Danutė sukniumba ir nebekvėpuoja. Reikia spausti krūtinę, o 112 dar neskambinta.', kodel: 'Spaudimas krūtinėje, šaltas prakaitas, skausmas į žandikaulį – tai ne kvėpavimo pratimas. Vaikščioti ir laukti čia pavojingiausia.' },
     bloga2: { pabaiga: 'bloga', t: 'Banga išneša stiklus. Tau pjauna ranką ir veidą, o rūsys buvo už keturiasdešimties laiptelių.', kodel: 'Net jei sprogsta toli, langas lekia į tave. Todėl pirma sienos, paskui smalsumas.' },
   },
   s: ['ERC', 'NHS_SIRDIS', 'NHS_PANIKA', 'LT72_ORO', 'KAM_2024'],
@@ -77,12 +77,12 @@ export const ATVEJAI = [
   kabliukas: 'Antra diena be elektros. Visiems šilta, šviesu ir kažkodėl skauda galvą.',
   mazgai: {
     pradzia: { t: 'Antras vakaras be elektros. Pirmo aukšto kaimynas pasistatė generatorių laiptinėje, „kad nepavogtų“, ir visiems nutiesė laidą. Tau skauda galvą. Dukrai irgi. Viršuje gyvena ponas Jonas, 80 metų.', v: [
-      { t: 'Žadinu dukrą, abu į lauką ir skambinu 112', i: 'lauke' },
+      { t: 'Žadinu dukrą, einam laukan, skambinu 112', i: 'lauke' },
       { t: 'Praveriu langą ir geriu tabletę nuo galvos', i: 'langas' },
       { t: 'Rašau į grupę: „Gal ir jums skauda galvą?“', i: 'grupe' }] },
     lauke: { pies: 'laukan', t: 'Lauke abiem lengviau. Dispečerė siunčia ugniagesius. Kaimynas pro langą: „Nesąmonė, aš nieko neužuodžiu! Visi džiaugiasi, tik tu čia panikuoji.“ Ponas Jonas durų neatidarė.', v: [
-      { t: 'Lieku lauke. Ugniagesiams sakau, kur ponas Jonas', i: 'gera' },
-      { t: 'Bėgu į ketvirtą aukštą: ponas Jonas juk vienas', i: 'begu' },
+      { t: 'Grupei: „Visi laukan!“ Ugniagesiams – kur Jonas', i: 'gera' },
+      { t: 'Bėgu į ketvirtą aukštą: ponas Jonas juk ten vienas', i: 'begu' },
       { t: 'Gal jis teisus. Grįžtam, šalta', i: 'bloga' }] },
     langas: { pies: 'langas', t: 'Po pusvalandžio dukra vangi: „Pykina.“ Tabletė nepadėjo niekam.', v: [
       { t: 'Laukan ir 112', i: 'vidutine' },
@@ -93,9 +93,9 @@ export const ATVEJAI = [
     begu: { t: 'Trečiame aukšte kojos lyg vatinės. Belsti nebeturi jėgų.', v: [
       { t: 'Apsisuku. Laukan', i: 'vidutine2' },
       { t: 'Dar vienas aukštas, jau beveik', i: 'bloga' }] },
-    gera: { pabaiga: 'gera', t: 'Ugniagesiai su kaukėmis išneša poną Joną. Jis be sąmonės, bet kvėpuoja: lauke jį verti ant šono ir tikrini kvėpavimą, kol perima medikai. Generatorius nuo šiol gyvena kieme.', kodel: 'Skauda keliems iškart, o lauke palengvėja – smalkės. Kvapo jos neturi, tad „nieko neužuodžiu“ nieko nereiškia. Net jei taip sako visa laiptinė.' },
+    gera: { pabaiga: 'gera', t: 'Ugniagesiai su kaukėmis išneša poną Joną. Jis be sąmonės, bet kvėpuoja: lauke jį verti ant šono ir tikrini kvėpavimą, kol perima medikai. Generatorius nuo šiol gyvena lauke, toli nuo langų.', kodel: 'Skauda keliems iškart, o lauke palengvėja – smalkės. Kvapo jos neturi, tad „nieko neužuodžiu“ nieko nereiškia. Net jei taip sako visa laiptinė.' },
     vidutine: { pabaiga: 'vidutine', t: 'Spėjot. Ligoninėje visiems duoda deguonies, dukra po paros jau namie. Ponas Jonas joje užtrunka ilgiau.', kodel: 'Susivokei, tik ne iš karto. Kitą kartą pirmas klausimas: „Ar skauda tik man?“ Jei ne tik – laukan, tabletė palauks.' },
-    vidutine2: { pabaiga: 'vidutine', t: 'Išsvirduliuoji. Ugniagesiai po dešimties minučių išneša poną Joną. Vieta greitojoje dabar reikalinga ir tau.', kodel: 'Norėjai gero. Bet į smalkes grįžta tik su kauke. Tau reikėjo pasakyti, kuriame aukšte jis yra.' },
+    vidutine2: { pabaiga: 'vidutine', t: 'Išsvirduliuoji. Ugniagesiai po dešimties minučių išneša poną Joną. Vieta greitojoje dabar reikalinga ir tau.', kodel: 'Norėjai gero. Bet į smalkes grįžta tik ugniagesiai. Tau reikėjo pasakyti, kuriame aukšte jis yra.' },
     bloga: { pabaiga: 'bloga', t: 'Ugniagesiai laiptinėje randa ne vieną žmogų be sąmonės, o daugiau.', kodel: 'Smalkės pirmiausia atima jėgas ir nuovoką, tad pajusti „jau gana“ nebespėji. Išėjai – negrįžk.' },
     bloga2: { pabaiga: 'bloga', t: 'Ryte jus prikelia ne žadintuvas, o ugniagesiai, išlaužę duris. Paskutinę akimirką.', kodel: 'Miegant smalkių nepajunti. Tabletė, langas ir oro permainos – trys patogūs paaiškinimai, už kurių slepiasi vienas tikras.' },
   },
@@ -131,13 +131,13 @@ export const ATVEJAI = [
 },
 {
   id: 'atvejis-5', v: 'Vanduo, rozetė ir šeimininkas', sritis: 'teises', pies: 'ventilis', is: ['igudziai-2', 'teises-3', 'mastymas-6'],
-  kabliukas: 'Nuomotas butas, vanduo iki kulkšnių ir žinutė: „Iki rytojaus išsikraustai.“',
+  kabliukas: 'Nuomojamas butas, vanduo ant grindų ir žinutė: „Iki rytojaus išsikraustai.“',
   mazgai: {
     pradzia: { t: 'Grįžti į nuomojamą butą. Iš po kriauklės trykšta, vanduo jau prie prailgintuvo ant grindų. Skydinė sausa, koridoriuje.', v: [
       { t: 'Išjungiu elektrą, tada – ventilis', i: 'isjungta' },
       { t: 'Bėgu greitai ištraukti prailgintuvo iš balos', i: 'bala' },
       { t: 'Filmuoju ir skambinu šeimininkui', i: 'filmuoja' }] },
-    isjungta: { pies: 'telefonasS', t: 'Sausa ir tamsu. Šeimininkas rašo: „Čia tu sugadinai. Po visko, ką dėl tavęs padariau! Iki rytojaus išsikraustai, spyną keičiu.“', v: [
+    isjungta: { pies: 'telefonasS', t: 'Vanduo sustojo. Tamsu. Šeimininkas rašo: „Čia tu sugadinai. Po visko, ką dėl tavęs padariau! Iki rytojaus išsikraustai, spyną keičiu.“', v: [
       { t: 'Atrašau: „Iškeldinti gali tik teismas“', i: 'gera' },
       { t: 'Man taip gėda… Pakuojuosi, kol dar nepyksta labiau', i: 'pakuoja' },
       { t: 'Gerai, tada nuomos nebemoku', i: 'nemoka' }] },
@@ -152,7 +152,7 @@ export const ATVEJAI = [
     nemoka: { pabaiga: 'vidutine', t: 'Po kelių mėnesių teisme kalba nebe apie žarną, o apie tavo skolą.', kodel: 'Nemokėti atrodo teisinga, bet būtent tai ir duoda pagrindą nutraukti sutartį. Mokėk pavedimu, o ginčykis raštu.' },
     vidutine: { pabaiga: 'vidutine', t: 'Vanduo sustabdytas, visi gyvi. Ponia apačioje gauna didelę dėmę, o tu – jos numerį draudimui.', kodel: 'Vanduo prie lizdo – pirma elektra, jei iki skydinės eini sausomis kojomis. Tada ventilis. Kamera gali luktelėti.' },
     bloga: { pabaiga: 'bloga', t: 'Trenkia. Ranka nebeatsileidžia, kol kaimynas neišjungia skydinės. Ligoninė, širdies stebėjimas, nudegę pirštai.', kodel: 'Į balą su laidu nelipam ir rankos nekišam. Srovė neklausia, ar spėsi.' },
-    bloga2: { pabaiga: 'bloga', t: 'Šeimininkas atsiliepia po keturiasdešimties minučių. Tada jau dvi šlapios lubos ir vienas labai ilgas ginčas, kas kaltas.', kodel: 'Vandeniui nerūpi, kieno butas. Ventilį užsuka tas, kas stovi arčiausiai.' },
+    bloga2: { pabaiga: 'bloga', t: 'Šeimininkas atsiliepia po keturiasdešimties minučių. Tada jau dvi šlapios lubos ir vienas labai ilgas ginčas, kas kaltas.', kodel: 'Vandeniui nerūpi, kieno butas. Elektrą ir ventilį išjungia tas, kas arčiausiai.' },
   },
   s: ['READY', 'CK_NUOMA'],
 },
@@ -179,8 +179,8 @@ export const ATVEJAI = [
       { t: 'Einu dar toliau: kai bus ryšys, bus ir pagalba', i: 'bloga2' }] },
     gera: { pabaiga: 'gera', t: 'Po dviejų valandų – žiburiai ir šuo. Dėdė žvalus, 9 % baterijos dar likę. Grybai, deja, liko pas beržą.', kodel: 'Keistas elgesys sergant diabetu – pirmiausia cukrus, kol žmogus ryja. Tada vietoje, 112 be padalų ir šilta sėdynė. Alkoholis šilumą tik išleidžia.' },
     gurksnis: { pabaiga: 'vidutine', t: 'Randa jus sušalusius labiau, nei turėtų. Dėdė juokiasi, medikė – ne.', kodel: 'Nuo gurkšnio oda kaista, o vidus šąla. Šildo sausas megztinis ir šakos po savim.' },
-    baterija: { pabaiga: 'vidutine', t: 'Telefonas užgęsta po dvidešimties minučių. Gelbėtojai skambina patikslinti, kur jūs, ir girdi pypsėjimą. Randa, bet tik po vidurnakčio.', kodel: 'Baterija dabar priklauso 112. Švilpukui baterijos nereikia.' },
-    vidutine: { pabaiga: 'vidutine', t: 'Dispečerė lieka ant laido, kol dėdę randa. Ligoninėje jis pirmo klausia apie grybus.', kodel: 'Be sąmonės – nieko į burną, ant šono ir 112. Prieš dvidešimt minučių dar būtų užtekę sulčių.' },
+    baterija: { pabaiga: 'vidutine', t: 'Telefonas užgęsta po dvidešimties minučių. Patikslinti, kur esat, nebėra kuo. Randa, bet tik po vidurnakčio.', kodel: 'Baterija dabar priklauso 112. Švilpukui baterijos nereikia.' },
+    vidutine: { pabaiga: 'vidutine', t: 'Dispečerė lieka ant laido, kol dėdę randa. Ligoninėje jis pirmiausia klausia apie grybus.', kodel: 'Be sąmonės – nieko į burną, ant šono ir 112. Po mažo cukraus žygių nebūna: sėdim ir laukiam.' },
     vidutine2: { pabaiga: 'vidutine', t: 'Viskas gerai, tik labai nedaug trūko. Dėdė buvo per tris metrus nuo pelkės.', kodel: 'Sutrikusio žmogaus vieno nepaliekam. O 112 nereikia nei interneto, nei tavo operatoriaus.' },
     bloga: { pabaiga: 'bloga', t: 'Dėdė užspringsta sultimis. Dabar tamsu, 11 % ir dvi bėdos vietoj vienos.', kodel: 'Cukrus padeda tik tam, kas pats ryja. Be sąmonės sultys teka ne į skrandį, o į plaučius.' },
     bloga2: { pabaiga: 'bloga', t: 'Dabar miške pasiklydę du žmonės atskirai. Dėdę randa tik ryte.', kodel: 'Dvi klaidos iš karto: palikti sutrikusį žmogų ir ieškoti interneto, kai reikėjo tiesiog surinkti 112.' },
