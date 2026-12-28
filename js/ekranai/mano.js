@@ -48,5 +48,5 @@ export function spauda() {
       turi.length > 0 && h('section', { class: 'sp-k sp-mano' }, h('h2', 'Mano kortelė'), turi.map(([v, l]) => h('div', h('h3', v), h('dl', { class: 'mano-dl' }, l.map(([k, vardas]) => [h('dt', vardas), h('dd', b.mano[k])]))))),
       // Slaptos kortelės ant šaldytuvo nekabinam.
       kortelesKrizei.filter((k) => !k.slapta).map((k) => h('section', { class: 'sp-k' }, h('h2', k.v), k.atskirai ? k.atskirai.map((x) => [h('h3', x.v), zingsniai(x.z)]) : zingsniai(k.z), k.ne && h('p', { class: 'sp-ne' }, h('b', 'Atsargiai: '), k.ne.map((x, i) => [i > 0 && ' ', tekstas(x)])))),
-      h('p', { class: 'sp-pab' }, `„Atrama“, ${dataM(Date.now())}. Dalis patarimų dar laukia sutikrinimo su oficialiais šaltiniais – žr. programėlėje. Mokytis geriausia gyvai, pirmosios pagalbos kursuose.`))) };
+      h('p', { class: 'sp-pab' }, `„Atrama“, ${dataM(Date.now())} Dalis patarimų dar laukia sutikrinimo su oficialiais šaltiniais – žr. programėlėje. Mokytis geriausia gyvai, pirmosios pagalbos kursuose.`))) };
 }

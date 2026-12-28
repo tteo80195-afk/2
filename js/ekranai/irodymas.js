@@ -20,11 +20,11 @@ export function irodymas() {
     gr.el.style.setProperty('--sritis', 'var(--pinigai)');
     const zen = (a) => h('span', { class: `ir-z ${a}` }, h('span', { 'aria-hidden': 'true' }, ZENKLAI[a][0]), h('span', { class: 'sr' }, ZENKLAI[a][1]));
     const silpna = r.eil.find((e) => e.dabar !== 'gerai'), pam = silpna && (pamokos.find((p) => p.sritis === silpna.s && !b.baigtos[p.id]) ?? pamokos.find((p) => p.sritis === silpna.s));
-    gr.rodyk({ i: n, piesinys: null, turinys: [
+    gr.el.classList.add('ir-galas'); gr.rodyk({ i: n, piesinys: 'planas', turinys: [
       h('h2', { tabindex: '-1' }, `Tada ${r.pries}, dabar ${r.dabar} iš ${r.viso}`), h('p', isvada(r)),
       h('table', { class: 'ir-l' }, h('thead', h('tr', h('th', { scope: 'col' }, 'Sritis'), h('th', { scope: 'col' }, 'Pirma diena'), h('th', { scope: 'col' }, 'Dabar'))),
         h('tbody', r.eil.map((e) => h('tr', { style: { '--sritis': `var(--${e.s})` } }, h('th', { scope: 'row' }, h('span', { class: 'ir-s' }, svg(srZenklas(e.s)), SRITYS[e.s].v)), h('td', zen(e.pries)), h('td', zen(e.dabar)))))),
-      h('p', { class: 'maza blankus' }, `Pirmas testas – ${dataM(x.priesKada ?? b.testas.kada)}, šis – ${dataM(x.kada)}. Klausimai skirtingi, po vieną sričiai, tad tai ne pažymys, o apytikris vaizdas.`),
+      h('p', { class: 'maza blankus' }, `Pirmas testas: ${dataM(x.priesKada ?? b.testas.kada)} Šis: ${dataM(x.kada)} Klausimai skirtingi, po vieną sričiai, tad tai ne pažymys, o apytikris vaizdas.`),
     ], veiksmai: [pam ? h('a', { class: 'pag pilnas', href: `#/pamoka/${pam.id}` }, `${b.baigtos[pam.id] ? 'Pakartoti' : 'Pamoka'}: ${SRITYS[pam.sritis].v}`) : h('a', { class: 'pag pilnas', href: '#/' }, 'Į šiandieną'), pam && h('a', { class: 'sal pilnas', href: '#/' }, 'Užteks šiandien')].filter(Boolean) });
   };
   if (b.irodymas) rezultatas(); else klausk(0);

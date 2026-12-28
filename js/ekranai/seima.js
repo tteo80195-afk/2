@@ -22,8 +22,8 @@ export function seima() {
   const rasyk = (k) => (e) => { const t = e.target.value.trim(); if (t) b.mano[k] = t.slice(0, 200); else delete b.mano[k]; issaugok(); eiga.textContent = `Išsaugota. Užpildyta ${planoUzpildyta()} iš ${visi.length}.`; };
   return { pavadinimas: 'Šeimos planas', el: h('main', { class: 'lapas', style: { '--sritis': 'var(--krize)' } },
     h('div', { class: 'virsus' }, h('h1', 'Šeimos planas'), h('a', { class: 'ikona', href: '#/dabar', 'aria-label': 'Atgal į „Kas dabar?“' }, pikt('uzdaryti'))),
-    h('p', { style: 'max-width:60ch;margin-bottom:14px' }, 'Arbata, visi prie stalo, dvidešimt minučių. Pildykit tik tai, kas jums tinka: ko neturit, palikit tuščią. Viskas lieka šiame telefone, niekas nieko nesiunčia.'),
-    h('div', { class: 'dvi seima' }, PLANAS.map(([v, pat, l]) => h('fieldset', { class: 'kort tarpas laukai' }, h('legend', v), h('p', { class: 'maza blankus' }, pat), l.map(([k, vardas, pvz, tipas]) => h('label', h('span', vardas), h('input', { type: tipas ?? 'text', maxlength: '200', autocomplete: 'off', placeholder: pvz, value: b.mano[k] ?? '', oninput: rasyk(k) })))))),
+    h('p', { style: 'max-width:60ch;margin-bottom:14px' }, 'Arbata, visi prie stalo, dvidešimt minučių. Pildykit tik tai, kas jums tinka: ko neturit, palikit tuščią. Viskas lieka šiame įrenginyje, niekas nieko nesiunčia.'),
+    h('div', { class: 'seima' }, PLANAS.map(([v, pat, l]) => h('fieldset', { class: 'kort tarpas laukai' }, h('legend', v), h('p', { class: 'maza blankus' }, pat), l.map(([k, vardas, pvz, tipas]) => h('label', h('span', vardas), h('input', { type: tipas ?? 'text', maxlength: '200', autocomplete: 'off', placeholder: pvz, value: b.mano[k] ?? '', oninput: rasyk(k) })))))),
     h('div', { class: 'eilute', style: 'margin:16px 0' }, h('a', { class: 'pag', href: '#/spauda/seima' }, 'Peržiūrėti lapą'), h('a', { class: 'sal', href: '#/pratybos' }, 'Pasitikrinti pratybom'), eiga),
     saltiniai({ saltiniai: [SALTINIAI.KAM_2024, SALTINIAI.KAM_2014, SALTINIAI.LT72_ORO] })) };
 }
@@ -37,7 +37,7 @@ export function seimosLapas() {
     h('div', { class: 'lapai sp-seima' },
       h('p', { class: 'sp-112' }, h('b', 'Mūsų planas'), h('span', 'Bėda – ', h('b', '112'), '. Kur priedanga, kaip evakuotis – ', h('b', '1856'), ', visą parą.')),
       PLANAS.map(([v, , l]) => h('section', { class: 'sp-k' }, h('h2', v), h('dl', { class: 'mano-dl' }, l.map(([k, vardas]) => [h('dt', vardas), h('dd', { class: b.mano[k] ? '' : 'sp-tus' }, b.mano[k] ?? '')])))),
-      h('p', { class: 'sp-pab' }, `Sirena – įsijungiam LRT. Raudona – slepiamės. Išeinam tik po baltos. Tinklas perkrautas – rašom žinutę, neskambinam. „Atrama“, ${dataM(Date.now())}.`))) };
+      h('p', { class: 'sp-pab' }, `Sirena – įsijungiam LRT. Raudona – slepiamės. Išeinam tik po baltos. Tinklas perkrautas – rašom žinutę, neskambinam. „Atrama“, ${dataM(Date.now())}`))) };
 }
 
 /** Nuoroda „Kas dabar?“ ekrane. */

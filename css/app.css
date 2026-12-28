@@ -409,3 +409,6 @@ details.ka summary{cursor:pointer;font-weight:650}details.ka p{margin-top:8px;fo
 .ir-z{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;font-weight:800;border:2px solid var(--tekstas)}.ir-z.gerai{background:var(--tekstas);color:var(--kortele)}.ir-z.nezinau{border-style:dashed}
 /* Šeimos planas popieriuje: vienas A4 */
 .sp-seima .sp-112{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px;font-size:1.05em}.sp-tus{border-bottom:1.5px dotted #1b1a2b;min-height:1.5em}
+@media(max-width:899px){.ir-galas .grot-p{display:none}.ir-galas .grot-t{margin-top:6px}}
+.seima{columns:2 340px;column-gap:16px}.seima>fieldset{break-inside:avoid;margin-bottom:16px;width:100%}
+@media print{.sp-seima{font-size:12pt!important}.sp-seima .sp-k{padding:10px 0 16px}.sp-seima .mano-dl{gap:11px 14px}}
