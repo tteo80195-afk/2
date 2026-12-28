@@ -27,14 +27,23 @@ Tikrino projekto vadovas, 2026-12-28. Ką čia rašau, mačiau šaltinyje pats. 
 | LT72_ORO, LT72_DRONAI | Spalvos, dvi sienos, automobilis, vaikai mokykloje, dronai, pirma SIM kortelė | https://lt72.lt/wp-content/uploads/2026/06/ATMINTINE_ORO-PAVOJUS.pdf **Keisk į taip** |
 | LT72_PRIEDANGOS | Geltonas ženklas „Priedanga“, iki kelių valandų | ta pati atmintinė. Kolektyvinės apsaugos statinio ženklo nemačiau |
 | PAGD_CHEM | Aukštyn, ne į rūsį; skersai vėjui | Tik per savivaldybės atmintinę: https://naujas.anyksciai.lt/data/public/uploads/2017/12/chemine.docx |
+| BPK | 147 str.: neatidėliotinu atveju daiktą gali paimti pareigūno ar prokuroro nutarimu, bet teisėjas turi patvirtinti per **3 dienas**, kitaip daiktą grąžina. Pamokoje teises-7 vietoj „per kelias dienas“ rašyk „per tris dienas“ | https://lrvalstybe.lt/index.php/istatymai/straipsnis/147-straipsnis-poemis. **Keisk į taip** 147 str.; 21 ir 140 str. dar netikrinau |
+| KT | Nuo 2019-09-01 gali kreiptis kiekvienas, perėjęs visus teismus. Terminas – 4 mėnesiai | https://www.vle.lt/straipsnis/lietuvos-respublikos-konstitucinis-teismas **Keisk į taip** |
+| VGTPT | Pirminė teisinė pagalba nemokama, nežiūrint pajamų, iki valandos, savivaldybėje | https://e-justice.europa.eu/topics/taking-legal-action/legal-aid/lt_lt ir Panevėžio savivaldybė per paninfo.lt. **Keisk į taip** |
+| LT72_SIGNALAI | Sirena kaukia 3 minutes, tikrinama paprastai du kartus per metus, po jos kalba LRT | https://www.lrt.lt/naujienos/lietuvoje/2/2914032/visoje-lietuvoje-kauke-sirenos-3-minutes-testuotos-perspejimo-sistemos. „9 sekundės kaukimo, 6 sekundės pauzė“ nemačiau: palik „nepatikrinta“ arba išmesk, žmogui to nereikia |
+| BPC_SMS | SMS į 112 veikia tik su lietuviška SIM kortele | BEREC lentelė, https://www.berec.europa.eu/en/emergency-means. Pridėk šį sakinį į krize-5 |
+| KAM_LEIDINYS | Surinkimo punktas be automobilio, rekomenduojami maršrutai, dvi susitikimo vietos, gyvūno ženklelis su dviem numeriais. Vandens – 9–12 l trims paroms | https://joniskis.lt/data/public/uploads/2025/04/jei-krize-ar-karas.pdf **Keisk į taip** |
 | CK_NUOMA | 6 mėnesiai savininkui, 1 mėnuo nuomininkui, iškeldina teismas | Tik antriniame šaltinyje (finonamai.lt). Palik „nepatikrinta“ |
 
 ## C. Verta pridėti, nes naudinga
 
 - **1856** – visą parą dirbanti linija klausimams apie oro pavojų, priedangas ir evakuaciją. 112 lieka tikram pavojui. Įdėk į krizės kortelę „Oro pavojus“ ir pamoką krize-1. (LT72 atmintinė)
 - pinigai-2: pirmas **2 dienas** vartojimo kredito galima atsisakyti visai nemokamai, net be palūkanų. Paskui iki 14 dienos – su palūkanomis už tas dienas. (Lietuvos bankas)
+- krize-1: sirenas 2026 m. girdi maždaug 69 % gyventojų. Todėl telefono perspėjimai svarbesni, nei atrodo. Geras „spėk“ klausimas. (VILNIUS TECH straipsnis, https://doi.org/10.3846/mla.2026.27718)
+- teises-6: nemokamas teisininkas tuo pačiu klausimu konsultuoja vieną kartą. Todėl eik su visais popieriais. (Panevėžio savivaldybė; kitur gali skirtis)
+- krize-6: KAM leidinys sako „daugiau nei vienas patikimas šaltinis“. Mūsų „bent tris“ – griežčiau, gerai, bet neteik kaip KAM nurodymo.
 - teises-s1: jei pasirašei šalių susitarimą, atšaukimo įstatymas nenumato. Todėl popierius skaitomas namie. (VDI atstovė per LRT, 2026-11)
 
 ## Dar netikrinta
 
-KT, POLICIJOS_IST, BPK, VDI_DGK, VDI_ALGA, VGTPT, LT72_SIGNALAI, LT72_KREPSYS, LT72_ATSAKYMAI, LT72_ZINUTES, LT72_NEGALIA, LT72_AE, KAM_ORO, KAM_LEIDINYS, KAM_DEZ, KAM_MOB, PAGD_ELEKTRA, BPC_SMS, LRT_DAZNIAI, VAIKAI, SPROGMENYS. Tęsiu.
+POLICIJOS_IST, VDI_DGK, VDI_ALGA, LT72_KREPSYS, LT72_ATSAKYMAI, LT72_ZINUTES (telefono nustatymų kelias), LT72_NEGALIA, LT72_AE, KAM_ORO, KAM_DEZ, KAM_MOB, PAGD_ELEKTRA, LRT_DAZNIAI, VAIKAI, SPROGMENYS. Daug oficialių puslapių neatsidaro ir man; jų neapeidinėju, ieškau tos pačios institucijos dokumento kitur.
