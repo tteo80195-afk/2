@@ -5,7 +5,7 @@ import { pertrauka, PERTRAUKA } from './planas.js';
 const RAKTAS = 'atrama.v1';
 export const tuscia = () => ({
   versija: 1, pradzia: null, testas: null, eile: [], planas: [], baigtos: {}, situacijos: {}, korteles: {},
-  kartota: null, issukis: null, issukiai: [], dienos: {}, mano: {}, darbai: {}, grizo: null, pradeta: null, rastai: {}, ritmas: null, pratybos: [], nustatymai: { tema: 'auto', sriftas: 'vidutinis' },
+  kartota: null, issukis: null, issukiai: [], dienos: {}, mano: {}, darbai: {}, grizo: null, pradeta: null, rastai: {}, ritmas: null, pratybos: [], kelias: null, irodymas: null, nustatymai: { tema: 'auto', sriftas: 'vidutinis' },
 });
 
 const arObjektas = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -32,6 +32,8 @@ export function sutvarkyk(x) {
   r.rastai = Object.fromEntries(Object.entries(r.rastai).filter(([, x]) => arObjektas(x)).map(([k, x]) => [k, Object.fromEntries(Object.entries(x).filter(([, t]) => typeof t === 'string').map(([l, t]) => [l, t.slice(0, 600)]))]));
   if (!(arObjektas(r.ritmas) && ['tempas', 'pataike', 'kada'].every((f) => Number.isFinite(r.ritmas[f])))) r.ritmas = null;
   r.pratybos = r.pratybos.filter((x) => arObjektas(x) && Number.isFinite(x.kada) && Number.isFinite(x.sek));
+  if (typeof r.kelias !== 'string') r.kelias = null;
+  if (!(arObjektas(r.irodymas) && Number.isFinite(r.irodymas.kada) && arObjektas(r.irodymas.atsakymai))) r.irodymas = null;
   r.planas = r.planas.filter((s) => typeof s === 'string');
   r.eile = r.eile.filter((s) => typeof s === 'string');
   r.issukiai = r.issukiai.filter((i) => arObjektas(i) && typeof i.id === 'string' && Number.isFinite(i.kada));

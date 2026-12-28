@@ -1,6 +1,6 @@
 // „Vienas dalykas šiandienai“: mažas veiksmas po pamokos ir jo priminimas „Šiandien“ ekrane.
 import { h, tekstas } from '../ui.js';
-import { pamokos } from '../../turinys/index.js';
+import { visosPamokos as pamokos } from '../../turinys/index.js';
 import { b, pazymekDarba, klaustaApieDarba } from '../busena.js';
 import { laikasKartoti } from '../kartojimas.js';
 import { darbaiRodyti, dienuSkirtumas } from '../siandien-darbas.js';

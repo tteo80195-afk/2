@@ -21,15 +21,20 @@ export function septynios(eile, pamokos, baigtos = {}) {
 
 export const tosPaciosDienos = (a, b) => dienosPradzia(a) === dienosPradzia(b);
 
-/** Kita nebaigta pamoka: pirma planas, paskui sritis, kurioje baigta mažiausiai. */
-export function kitaPamoka(busena, pamokos) {
+/** Kita pasirinkto vientiso kelio pamoka – iš eilės, nes kiekviena remiasi ankstesne. */
+export const kelioPamoka = (busena, keliai) => keliai.find((k) => k.id === busena.kelias)?.pamokos.find((p) => !busena.baigtos[p.id])?.id ?? null;
+
+/** Kita nebaigta pamoka: pasirinktas kelias, planas, paskui sritis, kurioje baigta mažiausiai. Visas baigus – likę keliai. */
+export function kitaPamoka(busena, pamokos, keliai = []) {
+  const kelyje = kelioPamoka(busena, keliai);
+  if (kelyje) return kelyje;
   const baigta = (id) => Boolean(busena.baigtos[id]);
   const isPlano = busena.planas.find((id) => !baigta(id) && pamokos.some((p) => p.id === id));
   if (isPlano) return isPlano;
   const eile = busena.eile?.length ? busena.eile : BAZINE;
   const kiek = (s) => pamokos.filter((p) => p.sritis === s && baigta(p.id)).length;
   const laisvos = eile.filter((s) => pamokos.some((p) => p.sritis === s && !baigta(p.id)));
-  if (!laisvos.length) return null;
+  if (!laisvos.length) return keliai.flatMap((k) => k.pamokos).find((p) => !baigta(p.id))?.id ?? null;
   const s = laisvos.reduce((m, x) => (kiek(x) < kiek(m) ? x : m));
   return pamokos.find((p) => p.sritis === s && !baigta(p.id)).id;
 }
@@ -91,7 +96,8 @@ export function senaPamoka(busena, pamokos, dabar) {
 }
 
 /** Dienos sudėtis: kartojimas → pamoka → situacija. Apie 10–15 min. Baigus visas pamokas – „Palaikom formą“. */
-export function dienosPlanas(busena, { pamokos, situacijos }, dabar) {
+export function dienosPlanas(busena, { pamokos: pagrindines, situacijos, keliai = [] }, dabar) {
+  const pamokos = [...pagrindines, ...keliai.flatMap((k) => k.pamokos)];
   const siandien = (k) => k && tosPaciosDienos(k, dabar);
   // Kopijoje iš kitos versijos gali būti pamokų ar kortelių, kurių čia nebėra – jų nerodom.
   const yra = (sar) => { const ids = new Set(sar.map((x) => x.id)); return ([id]) => ids.has(id); };
@@ -100,7 +106,7 @@ export function dienosPlanas(busena, { pamokos, situacijos }, dabar) {
     .filter(([, b]) => siandien(b.kada)).sort((a, b) => b[1].kada - a[1].kada)[0]?.[0];
   const situacijaSiandien = Object.entries(busena.situacijos).filter(yra(situacijos))
     .filter(([, b]) => siandien(b.kada)).sort((a, b) => b[1].kada - a[1].kada)[0]?.[0];
-  const nauja = kitaPamoka(busena, pamokos), forma = !nauja && pamokos.length > 0;
+  const nauja = kitaPamoka(busena, pagrindines, keliai), forma = !nauja && pamokos.length > 0;
   const k = kartojimoEile(busena, dabar, (id) => kort.has(id), forma);
   return {
     forma, grizta: griztama(busena, dabar),

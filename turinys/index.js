@@ -10,6 +10,7 @@ import * as antra from './situacijos1.js';
 import { SALTINIAI } from './saltiniai.js';
 import { issukiai } from './issukiai.js';
 import { TESTAS } from './testas.js';
+import { KELIAI } from './keliai.js';
 
 const SRITYS = { pagalba, krize, teises, pinigai, mastymas, kunas, igudziai };
 const papildyk = (raktas) => Object.entries(SRITYS).flatMap(([sritis, m]) => [...m[raktas], ...(raktas === 'situacijos' ? antra[sritis] : [])].map((x) => {
@@ -19,11 +20,15 @@ const papildyk = (raktas) => Object.entries(SRITYS).flatMap(([sritis, m]) => [..
 
 export const pamokos = papildyk('pamokos');
 export const situacijos = papildyk('situacijos');
+/** Vientisi keliai. Į `pamokos` (56 dienos pamokas) jie neįeina: žmogus juos renkasi pats. */
+export const keliai = Object.entries(KELIAI).map(([id, k]) => ({ ...k, id, pamokos: k.pamokos.map((x, i) => ({ ...x, sritis: k.sritis, kelias: id, nr: i + 1, saltiniai: x.s.map((s) => SALTINIAI[s]) })) }));
+export const visosPamokos = [...pamokos, ...keliai.flatMap((k) => k.pamokos)];
 export { kortelesKrizei, kortelePagal } from './krizes.js';
 export { issukiai, TESTAS, SALTINIAI };
 
 const pagal = (sar) => { const m = new Map(sar.map((x) => [x.id, x])); return (id) => m.get(id); };
-export const pamokaPagal = pagal(pamokos);
+export const pamokaPagal = pagal(visosPamokos);
+export const keliasPagal = pagal(keliai);
 export const situacijaPagal = pagal(situacijos);
 export const issukisPagal = pagal(issukiai);
 /** „pagalba-1.0“ → { k: klausimas, pamoka } */

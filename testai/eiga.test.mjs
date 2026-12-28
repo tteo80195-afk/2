@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { BAZINE, septynios, dienosPlanas, kartojimoEile, GRIZUS_RIBA } from '../js/planas.js';
 import { sveikinimas, kartojimoTekstas, kartojimoMin } from '../js/sveikinimai.js';
 import { APIE, SVEIKINIMAI } from '../turinys/apie.js';
-import { pamokos, situacijos, klausimasPagal } from '../turinys/index.js';
+import { pamokos, visosPamokos, keliai, situacijos, klausimasPagal } from '../turinys/index.js';
 import { b, pakeisk, tuscia, baikPamoka, baikSituacija, atsakyk } from '../js/busena.js';
 
 const T = new Date(2026, 11, 28, 19).getTime(), diena = (n) => { const d = new Date(T); d.setDate(d.getDate() + n); return d.getTime(); };
@@ -37,7 +37,7 @@ test('pasisveikinimai: per 7 dienas nė vienas nepasikartoja, kiekvienam metui b
     b.baigtos['pagalba-1'].kada = t.getTime() - 864e5; m.push(sveikinimas(b, dienosPlanas(b, T3, t.getTime()), t.getTime())); } assert.equal(new Set(m).size, 7, m.join(' | ')); }
 });
 test('kartojimo tekstas mini pamokos temą, laikas – pagal klausimų kiekį', () => {
-  assert.deepEqual(Object.keys(APIE).sort(), pamokos.map((p) => p.id).sort());
+  assert.deepEqual(Object.keys(APIE).sort(), visosPamokos.map((p) => p.id).sort());
   pradek(['teises', 'pinigai', 'pagalba', 'krize', 'mastymas', 'kunas', 'igudziai']); gyvenk(diena(0));
   const dp = dienosPlanas(b, T3, diena(1)), t = kartojimoTekstas(b, dp, klausimasPagal(dp.kartojimas.pirma).pamoka.id, diena(1));
   assert.match(t, /policiją/); assert.match(t, /[Vv]akar/);

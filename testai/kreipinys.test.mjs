@@ -1,7 +1,7 @@
 // Programėlė kalba su visais: jokio „tu ramus“, „esi tikras“, „skambink pats“. Trečias asmuo (kaimynas, dronas, bankas) – laisvai.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pamokos, situacijos, kortelesKrizei, issukiai, TESTAS } from '../turinys/index.js';
+import { visosPamokos as pamokos, situacijos, kortelesKrizei, issukiai, TESTAS } from '../turinys/index.js';
 import { SVEIKINIMAI } from '../turinys/apie.js';
 
 const tekstai = (x, kelias = '') => typeof x === 'string' ? [[kelias, x]] : x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => ['pies', 'ik', 'sritis', 'tipas', 'kas', 'irankis', 'id', 'i', 's', 'is'].includes(k) ? [] : tekstai(v, `${kelias}.${k}`)) : [];

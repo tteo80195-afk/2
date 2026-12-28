@@ -28,3 +28,9 @@
 | 12-28 | „Nuomą moku laiku“ iš pradžių nepažymėta | Saugiau praleisti tiesą nei netyčia parašyti netiesą |
 | 12-28 | Pratybų signalas – du tylūs varpeliai kas tris sekundes | Neturi priminti sirenos nei vaikams, nei kaimynams |
 | 12-28 | axe-core projekte nelaikom, kelias nurodomas komandai | Projektas be priklausomybių, o įrankis reikalingas tik patikrai |
+
+## 12-28 16:10 – vientisi keliai
+- „Nuo ląstelės iki žmogaus“ (12) ir „Kaip veikia valstybė“ (8) stovi **šalia** 56 dienos pamokų, ne tarp jų. Kodėl: jos eina griežtai iš eilės, o 7 dienų planas maišo sritis. Žmogus kelią pasirenka pats („Noriu kasdien po vieną iš čia“), tada dienos pamoka ateina iš jo. Baigus 56 pamokas keliai pasiūlomi savaime.
+- Klausimai iš kelių patenka į tą patį kartojimą, su ta pačia dienos riba.
+- Kiekvienoje biologijos pamokoje – vienas žaislas (`js/piesiniai/zaislai.js`). Logika be DOM, tad tikrinama testu.
+- Konstitucijos tekstas skaitytas WIPO bibliotekoje: lietuviškas, bet 2006 m. redakcija, tad šaltinis pažymėtas „nepatikrinta“. Pažodžiui cituojami tik 2, 7, 77 ir 109 straipsniai; 2 ir 7 pažymėti matomai. Tiesioginių mero rinkimų ir kitų vėliau keistų vietų pamokose nėra.

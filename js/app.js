@@ -6,7 +6,7 @@ const saknis = document.getElementById('app');
 const NAV = [['#/', 'siandien', 'Šiandien'], ['#/sritys', 'sritys', 'Sritys'], ['#/pazanga', 'pazanga', 'Pažanga'], ['#/dabar', 'dabar', 'Kas dabar?']];
 // Pirmam vaizdui užtenka mažo gabalo; likę ekranai ir visas turinys atkeliauja iškart po jo.
 const pradzia = () => import('./ekranai/pradzia.js'), dabar = () => import('./ekranai/kasdabar.js'), visi = () => import('./ekranai/visi.js');
-const KELIAI = { '': [visi, (m) => m.siandien()], sritys: [visi, (m) => m.sritys()], sritis: [visi, (m, id) => m.sritis(id)], dabar: [dabar, (m, id) => (id ? m.krizesKortele(id) : m.kasDabar())], pazanga: [visi, (m) => m.pazanga()], nustatymai: [visi, (m) => m.nustatymai(piesk)], pradzia: [pradzia, (m) => m.pradzia()], pamoka: [visi, (m, id) => m.pamoka(id)], situacija: [visi, (m, id) => m.situacija(id)], kartojimas: [visi, (m) => m.kartojimas()], rastai: [visi, (m, id) => (id ? m.rastas(id) : m.rastaiSarasas())], ritmas: [visi, (m) => m.ritmas()], pratybos: [visi, (m) => m.pratybos()], mano: [visi, (m) => m.mano()], spauda: [visi, (m) => m.spauda()] };
+const KELIAI = { '': [visi, (m) => m.siandien()], sritys: [visi, (m) => m.sritys()], sritis: [visi, (m, id) => m.sritis(id)], kelias: [visi, (m, id) => m.kelias(id)], dabar: [dabar, (m, id) => (id ? m.krizesKortele(id) : m.kasDabar())], pazanga: [visi, (m) => m.pazanga()], nustatymai: [visi, (m) => m.nustatymai(piesk)], pradzia: [pradzia, (m) => m.pradzia()], pamoka: [visi, (m, id) => m.pamoka(id)], situacija: [visi, (m, id) => m.situacija(id)], kartojimas: [visi, (m) => m.kartojimas()], rastai: [visi, (m, id) => (id ? m.rastas(id) : m.rastaiSarasas())], ritmas: [visi, (m) => m.ritmas()], pratybos: [visi, (m) => m.pratybos()], mano: [visi, (m) => m.mano()], spauda: [visi, (m) => m.spauda()] };
 const ikelta = new Map();
 const krauk = (gauk) => gauk().then((m) => { ikelta.set(gauk, m); return m; });
 let ekranas = null, bandymas = 0, keista = false;
@@ -14,7 +14,7 @@ let ekranas = null, bandymas = 0, keista = false;
 function piesk() {
   const [vardas = '', id] = location.hash.replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
   // Be pradinio testo pasiekiamos tik krizių kortelės, nustatymai ir tiesiogiai atidaryta pamoka ar situacija.
-  if (!b.testas && ['', 'sritys', 'sritis', 'pazanga', 'kartojimas'].includes(vardas)) { location.replace('#/pradzia'); return; }
+  if (!b.testas && ['', 'sritys', 'sritis', 'kelias', 'pazanga', 'kartojimas'].includes(vardas)) { location.replace('#/pradzia'); return; }
   const [gauk, kurk] = Object.hasOwn(KELIAI, vardas) ? KELIAI[vardas] : [], n = ++bandymas;
   if (gauk && !ikelta.has(gauk)) { krauk(gauk).then(() => { if (n === bandymas) piesk(); }, () => { if (n === bandymas) nepavyko(); }); return; }
   ekranas?.baik?.();
@@ -24,7 +24,7 @@ function piesk() {
 
 function rodyk(vardas) {
   document.title = `${ekranas.pavadinimas} · Atrama`;
-  const akt = `#/${['sritis', 'rastai'].includes(vardas) ? 'sritys' : vardas}`;
+  const akt = `#/${['sritis', 'rastai', 'kelias'].includes(vardas) ? 'sritys' : vardas}`;
   const nav = h('nav', { class: 'nav', 'aria-label': 'Pagrindinis meniu' }, h('div', { class: 'zyme' }, 'Atrama'), NAV.map(([href, z, t]) => h('a', { href, class: z === 'dabar' ? 'sos' : '', 'aria-current': href === akt ? 'page' : null }, pikt(z), t)));
   saknis.replaceChildren(ekranas.pilnas ? ekranas.el : h('div', { class: 'rem' }, nav, ekranas.el));
   scrollTo(0, 0);

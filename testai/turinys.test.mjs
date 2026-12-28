@@ -1,20 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { pamokos, situacijos, kortelesKrizei, issukiai, TESTAS, SALTINIAI, klausimasPagal } from '../turinys/index.js';
+import { pamokos as pagrindines, visosPamokos as pamokos, keliai, situacijos, kortelesKrizei, issukiai, TESTAS, SALTINIAI, klausimasPagal } from '../turinys/index.js';
 import { SRICIU_ID } from '../js/sritys.js';
 import { ZINGSNIU_TIPAI, IRANKIU_VARDAI } from '../js/ekranai/zingsniai.js';
 import { PIESINIAI, piesinys } from '../js/piesiniai/index.js';
+import { ZAISLAI } from '../js/piesiniai/zaislai.js';
 import { kurk } from '../irankiai/sw-sarasas.mjs';
 
 const visur = (o, f, k = '') => { if (o && typeof o === 'object') for (const [r, x] of Object.entries(o)) visur(x, f, r); else f(o, k); };
 
 test('po 8 pamokas ir 8 situacijas kiekvienai sričiai, po vieną pamokai, ID unikalūs', () => {
   for (const s of SRICIU_ID) {
-    assert.equal(pamokos.filter((p) => p.sritis === s).length, 8, s); assert.equal(situacijos.filter((p) => p.sritis === s).length, 8, s); assert.equal(new Set(situacijos.filter((p) => p.sritis === s).map((x) => x.pamoka)).size, 8, s);
+    assert.equal(pagrindines.filter((p) => p.sritis === s).length, 8, s); assert.equal(situacijos.filter((p) => p.sritis === s).length, 8, s); assert.equal(new Set(situacijos.filter((p) => p.sritis === s).map((x) => x.pamoka)).size, 8, s);
     assert.equal(issukiai.filter((p) => p.sritis === s).length, 3, s); assert.equal(TESTAS.filter((p) => p.sritis === s).length, 1, s);
   }
   for (const sar of [pamokos, situacijos, kortelesKrizei, issukiai]) assert.equal(new Set(sar.map((x) => x.id)).size, sar.length);
+});
+test('vientisi keliai: 12 + 8 pamokų, kiekvienoje biologijos – savas žaislas, kiekvienoje valstybės – „Ką gali?“ su straipsniu', () => {
+  const [l, v] = keliai; assert.deepEqual([l.pamokos.length, v.pamokos.length], [12, 8]);
+  const z = l.pamokos.map((p) => p.zingsniai.filter((x) => x.tipas === 'zaisk').map((x) => x.kas)); assert.ok(z.every((x) => x.length === 1)); assert.equal(new Set(z.flat()).size, 12); for (const k of z.flat()) assert.ok(ZAISLAI[k], k);
+  for (const p of v.pamokos) { const s = p.zingsniai.filter((x) => x.tipas === 'scena' && x.t.startsWith('**Ką gali?**')); assert.equal(s.length, 1, p.id); assert.match(s[0].v.find((x) => x.g === 2).p, /\d+ straipsn/, p.id); }
 });
 test('kiekviena pamoka, situacija ir kortelė turi šaltinį su nuoroda, data ir tikrinimo būsena', () => {
   for (const x of [...pamokos, ...situacijos, ...kortelesKrizei]) {

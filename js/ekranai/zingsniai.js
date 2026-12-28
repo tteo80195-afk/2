@@ -1,5 +1,6 @@
 // Pamokos žingsniai. Kiekvienas grąžina elementų sąrašą; kai galima eiti toliau, kviečia leisk(true).
 import { h, tekstas, pastraipos, maisyk, pikt, pranesk } from '../ui.js';
+import { zaislas } from './zaisk.js';
 
 const ISVADA = { 2: 'Geras pasirinkimas.', 1: 'Pusiau.', 0: 'Prastas pasirinkimas.' };
 const ZEN = { 2: '✓', 1: '~', 0: '×' };
@@ -43,14 +44,16 @@ export function variantai(v, sekla, { onPirmas, vienas = false, teisinga = false
 const Z = {
   scena(z, { leisk, sekla }) {
     leisk(false);
+    // Jei pasakojimas baigiasi savo klausimu, antro „Ką darai?“ nebereikia.
+    const [, t = z.t, kl] = (!z.k && z.t.match(/^(.+[.!…“])\s+([^.!?…\n]{4,}\?)$/s)) || [];
     const dar = h('p', { class: 'maza blankus', hidden: true }, 'Paspausk ir kitus, jei smalsu, kuo baigtųsi.');
-    return [z.a ? antr(z.a) : h('h2', { class: 'sr', tabindex: '-1' }, 'Istorija'), ...pastraipos(z.t), h('p', { class: 'kl' }, z.k ?? 'Ką darai?'),
+    return [z.a ? antr(z.a) : h('h2', { class: 'sr', tabindex: '-1' }, 'Istorija'), ...pastraipos(t), h('p', { class: 'kl' }, z.k ?? kl ?? 'Ką darai?'),
       variantai(z.v, sekla, { teisinga: true, onPirmas: () => { dar.hidden = z.v.length < 3; leisk(true); } }), dar];
   },
   aiskink(z) { return [antr(z.a), ...pastraipos(z.t)]; },
   citata(z) {
     return [z.a ? antr(z.a) : h('h2', { class: 'sr', tabindex: '-1' }, z.is), h('blockquote', h('p', z.c), h('cite', z.is)), ...pastraipos(z.t),
-      !z.patikrinta && h('p', { class: 'maza blankus' }, 'Tekstas dar nesutikrintas su oficialiu šaltiniu.')];
+      !z.patikrinta && h('p', { class: 'maza blankus' }, 'Nepatikrinta su oficialiu šaltiniu.')];
   },
   mitas(z, { leisk, sekla }) {
     leisk(false);
@@ -108,6 +111,8 @@ const Z = {
     } }, 'Spėju');
     return [h('p', { class: 'blankus' }, 'Spėk iš akies'), antr(z.k), h('div', { class: 'spek' }, out, r, h('div', { class: 'skale maza blankus' }, h('span', f(z.min)), h('span', f(z.max)))), b, ats];
   },
+  /** Žaislas: jo piešinys eina į viršutinę pamokos dalį vietoj įprasto. */
+  zaisk(z, ap) { const { scena, turinys } = zaislas(z.kas, ap); ap.scena?.(scena); return [h('p', { class: 'blankus' }, 'Pajudink ir pažiūrėk'), antr(z.a), z.t && h('p', tekstas(z.t)), ...turinys]; },
   daryk(z, ap) { return [h('p', { class: 'blankus' }, 'Pabandyk dabar'), antr(z.a), ...pastraipos(z.t), IRANKIAI[z.kas](z, ap)]; },
 };
 const pikt2 = (d) => { const p = pikt('atgal'); p.firstElementChild.setAttribute('d', d); return p; };

@@ -1,6 +1,7 @@
 // Ekranai, kuriems reikia viso turinio. Kraunami vienu ypu po pirmo vaizdo.
 export { siandien } from './siandien.js';
 export { sritys, sritis } from './sritys.js';
+export { kelias } from './kelias.js';
 export { pazanga } from './pazanga.js';
 export { nustatymai } from './nustatymai.js';
 export { pamoka } from './pamoka.js';

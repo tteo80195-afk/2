@@ -13,7 +13,7 @@ let atidaryta = 0;
 export const pamirskPaieska = () => { for (const k of Object.keys(uzklausos)) delete uzklausos[k]; };
 // Kol pamokos dar kraunasi, ieškom bent tarp krizių kortelių: jų reikia pirmiausia.
 let ind = null, viskas = false;
-const visas = () => Promise.all([import('../../turinys/index.js'), import('../../turinys/rastai.js')]).then(([m, { rastai }]) => { if (viskas) return; viskas = true; ind = indeksas({ pamokos: m.pamokos, situacijos: m.situacijos, rastai, irankiai: Object.entries(IRANKIAI).map(([id, x]) => ({ id, v: x.v, apie: x.t, zodziai: x.zodziai ?? '', sritis: x.sritys[0] })), korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI }); });
+const visas = () => Promise.all([import('../../turinys/index.js'), import('../../turinys/rastai.js')]).then(([m, { rastai }]) => { if (viskas) return; viskas = true; ind = indeksas({ pamokos: m.visosPamokos, situacijos: m.situacijos, rastai, irankiai: Object.entries(IRANKIAI).map(([id, x]) => ({ id, v: x.v, apie: x.t, zodziai: x.zodziai ?? '', sritis: x.sritys[0] })), korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI }); });
 
 function radiniai(q, kur) {
   ind ??= indeksas({ pamokos: [], situacijos: [], korteles: kortelesKrizei, raktazodziai: RAKTAZODZIAI });

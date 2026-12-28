@@ -25,7 +25,7 @@ export function grotuvas({ sritis, isKur, pavadinimas, zingsniu = 0, vienas = fa
       eiga.replaceChildren(...Array.from({ length: n }, (_, j) => h('i', { class: j <= i ? 'yra' : '' })));
       eiga.setAttribute('aria-label', `${Math.min(i + 1, n)} iš ${n}`);
       pies.classList.toggle('slepk', slepk);
-      if (p) { pies.hidden = false; pies.replaceChildren(svg(piesinys(p))); } else if (p === null) pies.replaceChildren();
+      if (p) { pies.hidden = false; pies.replaceChildren(p instanceof Node ? p : svg(piesinys(p))); } else if (p === null) pies.replaceChildren();
       turinys.classList.remove('ieina'); void turinys.offsetWidth; turinys.classList.add('ieina');
       turinys.replaceChildren(...t); turinys.scrollTop = 0;
       veiksmai.replaceChildren(...v);

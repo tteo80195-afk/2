@@ -7,6 +7,8 @@ export const APIE = {
   'mastymas-1': 'spaudimą „tik šiandien“', 'mastymas-2': 'galvą, kuri save gina', 'mastymas-3': 'ginčus', 'mastymas-4': 'procentus antraštėse', 'mastymas-5': 'ledus ir nusikaltimus', 'mastymas-6': 'manipuliacijas', 'mastymas-7': 'gaištamus pinigus', 'mastymas-8': 'drąsą sakyti „ne“',
   'kunas-1': 'ląsteles', 'kunas-2': 'imunitetą', 'kunas-3': 'širdį', 'kunas-4': 'miegą', 'kunas-5': 'raumenis', 'kunas-6': 'stresą', 'kunas-7': 'cukrų ir bandeles', 'kunas-8': 'atmintį',
   'igudziai-1': 'elektrą namuose', 'igudziai-2': 'vandens ventilį', 'igudziai-3': 'degančią keptuvę', 'igudziai-4': 'smalkes', 'igudziai-5': 'nuleistą padangą', 'igudziai-6': 'mazgus', 'igudziai-7': 'šaldytuvą', 'igudziai-8': 'mišką be ryšio',
+  'lastele-1': 'ląstelės dalis', 'lastele-2': 'ATP ir bandelę', 'lastele-3': 'DNR raides', 'lastele-4': 'baltymus', 'lastele-5': 'nervus', 'lastele-6': 'eritrocitus', 'lastele-7': 'antikūnus', 'lastele-8': 'hormonus', 'lastele-9': 'sinapses', 'lastele-10': 'chromosomas', 'lastele-11': 'mutacijas', 'lastele-12': 'ūdras ir dumblius',
+  'valstybe-1': 'suverenitetą', 'valstybe-2': 'Konstituciją', 'valstybe-3': 'rinkimus', 'valstybe-4': 'įstatymo kelią', 'valstybe-5': 'prezidento galias', 'valstybe-6': 'Vyriausybę ir biudžetą', 'valstybe-7': 'savivaldybę', 'valstybe-8': 'Konstitucinį Teismą',
 };
 
 /** Po 7 kiekvienam metui: per savaitę nė vienas nepasikartoja. */

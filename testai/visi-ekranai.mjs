@@ -2,13 +2,13 @@
 // node testai/visi-ekranai.mjs [nuotraukų_aplankas] [390x844|1440x900|320x568] [didelis]
 import { mkdir } from 'node:fs/promises';
 import { chromium, serveris } from './bendra.mjs';
-import { pamokos, situacijos, kortelesKrizei } from '../turinys/index.js';
+import { visosPamokos, situacijos, kortelesKrizei } from '../turinys/index.js';
 const [, , apl, dydis = '390x844', raides = 'vidutinis'] = process.argv;
 const [width, height] = dydis.split('x').map(Number);
 if (apl) await mkdir(apl, { recursive: true });
 const { srv, url } = await serveris();
 const nar = await chromium.launch(), bedos = new Set(); let ekranu = 0;
-const darbai = [...pamokos.map((p) => ['pamoka', p]), ...situacijos.map((s) => ['situacija', s]), ...kortelesKrizei.map((k) => ['dabar', k])];
+const darbai = [...visosPamokos.map((p) => ['pamoka', p]), ...situacijos.map((s) => ['situacija', s]), ...kortelesKrizei.map((k) => ['dabar', k])].filter(([, x]) => !process.env.TIK || new RegExp(process.env.TIK).test(x.id));
 
 async function darbininkas(n, is) {
   const p = await nar.newPage({ viewport: { width, height }, locale: 'lt-LT', reducedMotion: 'reduce' });
@@ -32,6 +32,7 @@ async function darbininkas(n, is) {
     await p.evaluate((h) => { location.hash = h; }, `#/${t}/${x.id}`); await p.waitForFunction(([h, v]) => location.hash === h && (document.querySelector('.krk h1')?.textContent ?? v).replace(/\s+/g, ' ') === v && document.querySelector('.grot,.krk'), [x.slapta ? '#/dabar' : `#/${t}/${x.id}`, x.v.replace(/\s+/g, ' ')]); await p.waitForTimeout(30);
     if (t === 'pamoka') for (let z = 0; z <= x.zingsniai.length; z++) {
       await p.evaluate(() => { const g = document.querySelector('.grot-t'); ([...g.querySelectorAll('.var button,.tn button')].at(-1) ?? [...g.querySelectorAll('button')].find((b) => /^(Tikrinu|Spėju)$/.test(b.textContent)))?.click(); });
+      if (x.zingsniai[z]?.tipas === 'zaisk') { await tikrink(`${x.id}-${z}-pradzia`); await p.evaluate(() => { for (let i = 0; i < 80 && document.querySelector('.grot-a .pag').disabled; i++) { const m = [...document.querySelectorAll('.zaisl-m button:not([disabled])')]; m[i % 3 ? m.length - 1 : i / 3 % m.length]?.click(); } }); if (await p.evaluate(() => document.querySelector('.grot-a .pag').disabled)) bedos.add(`${x.id}: žaislo pabaigti nepavyko`); }
       await tikrink(`${x.id}-${z}`); if (z < x.zingsniai.length) await p.evaluate(() => document.querySelector('.grot-a .pag').click());
     } else if (t === 'situacija') for (let z = 0; z < 9; z++) {
       await tikrink(`${x.id}-${z}`, z < 2); if (await p.locator('.salt').count()) break;
